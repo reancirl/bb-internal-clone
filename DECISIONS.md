@@ -86,6 +86,21 @@ funnels are not added together. The flat `/leads` inbox still shows every lead.
 
 ---
 
+## D-007 · 2026-11-19 · Lead texts go out through RingCentral, not textbee
+
+**Why.** The maintainer has a RingCentral account and asked to replace textbee as the SMS provider.
+The alert path (who is texted, and what the message says) did not change.
+
+**Consequences.** `SMS_DRIVER=ringcentral` uses `RingCentralSmsSender`. textbee and its env vars are
+gone. Credentials stay in `RINGCENTRAL_CLIENT_ID`, `RINGCENTRAL_CLIENT_SECRET`, `RINGCENTRAL_JWT`,
+and `RINGCENTRAL_FROM`. The from-number has to belong to the JWT user's extension and have the
+SmsSender feature. `log` remains the default. Delivery to a Philippine number depends on that
+RingCentral account; the app does not fall back to another provider.
+
+**Related.** FEAT-001.
+
+---
+
 ## D-008 · 2026-11-26 · The feedback widget always posts through the server relay
 
 **Why.** SS LawnOps can also post straight from the browser to Planora when `VITE_PLANORA_API_URL`
@@ -96,7 +111,6 @@ reports into Planora from anywhere, without this app's rate limit.
 **Consequences.** Only `POST /api/bug-report` is used. The intake key lives in the server `.env`
 (`INTAKE_KEY`) and never reaches the browser. Each IP is held to 10 reports per 10 minutes. Screenshots
 pass through this server, so PHP's `upload_max_filesize` (≥ 5M) and `post_max_size` (≥ 28M) must allow
-them; a body over `post_max_size` gets the same field error as an oversize screenshot. D-007 is used on
-the FEAT-001 branch, so this decision takes the next free number.
+them; a body over `post_max_size` gets the same field error as an oversize screenshot.
 
 **Related.** FEAT-004.
