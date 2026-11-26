@@ -5,6 +5,7 @@ import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import { createRoot } from 'react-dom/client';
 import { Toaster } from 'sonner';
 import { route as routeFn } from 'ziggy-js';
+import FeedbackWidget from './components/feedback/feedback-widget';
 import { initializeTheme } from './hooks/use-appearance';
 
 declare global {
@@ -23,6 +24,7 @@ createInertiaApp({
             <>
                 <App {...props} />
                 <Toaster richColors position="top-right" closeButton />
+                <FeedbackWidget />
             </>,
         );
     },

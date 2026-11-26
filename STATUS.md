@@ -1,6 +1,6 @@
 # Project Status — BuffaloBuilt Internal
 
-**Last updated:** 2026-11-16 (Session 8, FEAT-003) · **Baseline commit:** `f6dafa0`
+**Last updated:** 2026-11-26 (Session 10, FEAT-004) · **Baseline commit:** `f6dafa0`
 
 This file is the single source of truth for project state. Read it in full at the start of every
 session. Verify its claims against the code before acting on them.
@@ -61,13 +61,15 @@ the suite now runs on the engine production actually uses. The backlog is High a
 
 | Total | 🔴 Pending | 🟡 In Progress | 🟢 Fixed | 🔵 Verified | ⚪ Deferred | ❌ Won't Fix |
 |---|---|---|---|---|---|---|
-| 55 | 42 | 0 | 1 | 10 | 2 | 0 |
+| 57 | 43 | 0 | 1 | 11 | 2 | 0 |
 
-By priority (not yet 🔵 Verified): **Critical 0** · **High 7** · **Medium 18** · **Low 20**
+By priority (not yet 🔵 Verified): **Critical 0** · **High 7** · **Medium 18** · **Low 21**
 
 ## Current task
 
-None. **FEAT-003** (HubSpot lead intake) is 🔵 Verified and is on `main`. **FEAT-002** (Cornerstone lead funnel) is 🔵 Verified. **FEAT-001** (SMS lead alerts)
+None. **FEAT-004** (in-app bug report widget relaying to Planora) is 🔵 Verified on
+`feat/FEAT-004-bug-report-widget`; after it deploys, set `PLANORA_API_URL` + `INTAKE_KEY` in the
+server `.env`. Planora's auto-accept stays off, so reports wait under Feedback → Pending. **FEAT-003** (HubSpot lead intake) is 🔵 Verified and is on `main`. **FEAT-002** (Cornerstone lead funnel) is 🔵 Verified. **FEAT-001** (SMS lead alerts)
 is 🟢 Fixed in `22a0ae7` and stays off `main` until the maintainer asks to ship it.
 
 ## Next recommended tasks
@@ -144,6 +146,8 @@ Status key: 🔴 Pending · 🟡 In Progress · 🟢 Fixed · 🔵 Verified · �
 | FEAT-001 | Medium | Notifications | Admins only hear about new leads by email; the maintainer wants a text message on their phone for every lead | `users.phone` + `users.sms_notifications` (off by default); `SmsChannel` on `LeadReceived`; `SmsSender` with `log` (default) and `textbee` drivers chosen by `SMS_DRIVER`; profile fields and a throttled "Send test text" button | — | 🟢 Fixed 2026-11-09 · `22a0ae7` · taken off `main` 2026-11-12 until the maintainer asks to ship it | — |
 | FEAT-002 | Medium | Leads | Spec-home sales need their own board so those leads can be moved off the main pipeline | `leads.funnel` (`general` default, `cornerstone`); same stages; pipeline, analytics, and both dashboards filter by funnel; move keeps the stage. Column drop target follows the pointer, including the column title | — | 🔵 Verified 2026-11-12 · `a13d36c` · `./vendor/bin/phpunit` 298 pass · browser pass on `/admin/leads` | — |
 | FEAT-003 | Medium | Leads | Google Ads and Meta leads are created in HubSpot, and this CRM needs them on the sales board. *2026-11-16: Make was dropped; HubSpot posts the contact-created event itself.* | `POST /api/webhooks/hubspot` verifies the v3 signature, reads the contact, stores `google_ads`, `meta_ads`, or `hubspot`. The HubSpot contact id is the idempotency key | — | 🔵 Verified 2026-11-16 · on `main` · `./vendor/bin/phpunit` 303 pass on the feature branch | — |
+| FEAT-004 | Medium | Feedback | Staff have no way to report a bug from inside the app; SS LawnOps already files reports with Planora from a floating widget | Port the LawnOps widget: floating flag button on every page (login included) → `POST /api/bug-report` → `PlanoraFeedbackRelay` forwards JSON or multipart (≤5 screenshots, 5 MB each) to `PLANORA_API_URL/api/v1/intake/INTAKE_KEY/feedback`; Planora's status and errors pass through; `throttle:api-bug-report` 10 per 10 min per IP. Relay only (D-008) | — | 🔵 Verified 2026-11-26 · browser pass: a report sent from the local widget arrived in Planora's Feedback queue (Pending) · `./vendor/bin/phpunit` 301 pass (10 in `BugReportRelayTest`) · `npm run lint` and `vite build` clean · 2026-11-26 intake key set in local `.env`; a title-less report through local `/api/bug-report` came back as Planora's 422 (a bad key gives 404), so the live path works without creating a card · server `.env` still to be set after deploy | — |
+| BUG-012 | Low | Dashboard | `dashboard.tsx:403-404` reads `lead.submitted_at`, which the `Lead` TS type does not declare, so `tsc --noEmit` fails (the model and props do carry it) | Add `submitted_at: string \| null` to the `Lead` type | — | 🔴 Pending | — |
 
 ---
 
@@ -238,6 +242,29 @@ database queue and produced the text in the log.
 
 **Not on main.** Reverted off `main` on 2026-11-12. The implementation remains in `22a0ae7`. Ship it
 only when the maintainer asks.
+
+### FEAT-004 — In-app bug report widget (Planora) · 🔵 Verified
+
+Requested 2026-11-26: bring the SS LawnOps bug report flow (`81720ac` in that repo) into this app.
+
+**Flow.** `components/feedback/feedback-widget.tsx` is mounted once in `app.tsx`, beside the toaster,
+so it shows on every page including login. It validates in the browser (`lib/feedback.ts`, copied
+unchanged from LawnOps), appends `Page: <path>` to the description, and posts JSON, or multipart when
+there are screenshots, to `route('api.bug-report.store')`. `Api\BugReportRelayController` rejects
+other content types (415) and oversize bodies (422 on `screenshots`; `bootstrap/app.php` maps
+`PostTooLargeException` to the same error), then `App\Support\PlanoraFeedbackRelay` forwards the
+request. Planora's status and body come back unchanged so field errors land on the right input.
+No intake configured → 503 "not configured"; Planora unreachable → 502.
+
+**Differences from LawnOps.** No browser-direct mode (`VITE_PLANORA_API_URL` / `VITE_INTAKE_KEY`)
+— see D-008. React here is 19.0, which lacks `useEffectEvent`, so the widget uses a small
+`useLatestCallback` instead. The relay lives in `app/Support`, the controller under `Api/`, and the
+route is named `api.bug-report.store` to match this repo.
+
+**Planora.** Board "BB-Internal". Auto-accept is off: a report lands under Feedback → Pending and
+becomes a To Do card only when an Owner or Admin approves it. A report sent from the local widget on
+2026-11-26 arrived there. **To finish on the server:** set `PLANORA_API_URL` and `INTAKE_KEY` in the
+server `.env` after deploy and refresh the config cache.
 
 ### FEAT-002 — Cornerstone / spec home funnel · 🔵 Verified
 

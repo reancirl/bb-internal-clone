@@ -292,3 +292,33 @@ hidden email-notifications checkbox stay.
 **New task IDs.** FEAT-003.
 
 **Recommended next task.** Upload the HubSpot project after this commit is on the server. Then BUG-005.
+
+---
+
+## 2026-11-26 · Session 10 · FEAT-004 bug report widget from SS LawnOps
+
+**Investigated.** SS LawnOps' widget (`81720ac` in that repo): floating button → `POST /api/bug-report`
+→ `PlanoraFeedbackRelay` → Planora intake. Pure form logic sits in `lib/feedback.ts`; the relay has
+10 feature tests. This app is on React 19.0 (no `useEffectEvent`) and uses Ziggy, not Wayfinder.
+
+**Changed.** Branch `feat/FEAT-004-bug-report-widget` from `main`. Added `App\Support\PlanoraFeedbackRelay`,
+`Api\BugReportRelayController`, the `api.bug-report.store` route with `throttle:api-bug-report`, the
+`PostTooLargeException` mapping, `services.planora` config, `.env.example` keys,
+`components/feedback/feedback-widget.tsx`, `lib/feedback.ts`, and the mount in `app.tsx`.
+Dropped LawnOps' browser-direct mode (D-008).
+
+**Tested.** `./vendor/bin/phpunit` 301 pass, 1774 assertions (10 new in `BugReportRelayTest`).
+`vendor/bin/pint --test` passed on the changed PHP. ESLint and Prettier clean on the new files.
+`npx vite build` succeeded. `tsc --noEmit` shows the same 3 errors as `main` (BUG-011, BUG-012).
+
+**Unfinished.** Server `.env` keys, after deploy. Locally the intake key is set; a title-less request
+through the relay returned Planora's 422, and a real report from the browser arrived in Planora's
+Feedback queue as Pending (auto-accept is off), so FEAT-004 is 🔵.
+
+**Problems encountered.** None in the port. `tsc` surfaced an untracked type gap on the dashboard.
+
+**Decisions.** D-008.
+
+**New task IDs.** FEAT-004, BUG-012.
+
+**Recommended next task.** Merge and deploy FEAT-004, set the server `.env` keys. Then BUG-005.

@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Api\Admin\RateController;
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\BugReportRelayController;
 use App\Http\Controllers\Api\HubSpotLeadController;
 use App\Http\Controllers\Api\LeadController;
 use App\Http\Controllers\Api\PriceBookController;
@@ -37,6 +38,13 @@ Route::post('leads', [LeadController::class, 'store'])
 // with the app client secret. The contact itself is read back from HubSpot.
 Route::post('webhooks/hubspot', [HubSpotLeadController::class, 'store'])
     ->middleware('throttle:api-hubspot');
+
+// In-app feedback widget (FEAT-004). Public on purpose: the widget shows on
+// every page, including login, so someone who cannot sign in can still report
+// it. The relay holds the Planora intake key; throttled per IP.
+Route::post('bug-report', BugReportRelayController::class)
+    ->middleware('throttle:api-bug-report')
+    ->name('api.bug-report.store');
 
 // Authenticated mobile app routes
 Route::middleware(['auth:sanctum', 'abilities:mobile'])->group(function () {

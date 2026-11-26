@@ -62,7 +62,7 @@ class AppServiceProvider extends ServiceProvider
     }
 
     /**
-     * Named limiters for the two public API endpoints (SEC-002).
+     * Named limiters for the public API endpoints (SEC-002).
      */
     private function configureRateLimiters(): void
     {
@@ -84,6 +84,12 @@ class AppServiceProvider extends ServiceProvider
         // HubSpot contact webhooks. One request can carry several events.
         RateLimiter::for('api-hubspot', function (Request $request) {
             return Limit::perMinute(60)->by($request->ip());
+        });
+
+        // Feedback widget relay (FEAT-004). Public, so cap each IP at 10 reports
+        // per 10 minutes to keep a script from flooding Planora.
+        RateLimiter::for('api-bug-report', function (Request $request) {
+            return Limit::perMinutes(10, 10)->by($request->ip());
         });
     }
 }

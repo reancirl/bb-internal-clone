@@ -35,6 +35,14 @@ return [
         'access_token' => env('HUBSPOT_ACCESS_TOKEN'),
     ],
 
+    // Planora feedback intake (FEAT-004). The widget posts to /api/bug-report,
+    // which relays to {api_url}/api/v1/intake/{intake_key}/feedback.
+    'planora' => [
+        'api_url' => env('PLANORA_API_URL'),
+        'intake_key' => env('INTAKE_KEY'),
+        'intake_url' => env('PLANORA_INTAKE_URL'),
+    ],
+
     'slack' => [
         'notifications' => [
             'bot_user_oauth_token' => env('SLACK_BOT_USER_OAUTH_TOKEN'),

@@ -83,3 +83,20 @@ Moving a lead changes only the funnel. Pipeline analytics and both dashboards ar
 funnels are not added together. The flat `/leads` inbox still shows every lead.
 
 **Related.** FEAT-002.
+
+---
+
+## D-008 · 2026-11-26 · The feedback widget always posts through the server relay
+
+**Why.** SS LawnOps can also post straight from the browser to Planora when `VITE_PLANORA_API_URL`
+and `VITE_INTAKE_KEY` are set, which compiles the intake key into the public JavaScript bundle. This
+app's widget is public (it shows on the login page), so a key in the bundle would let anyone file
+reports into Planora from anywhere, without this app's rate limit.
+
+**Consequences.** Only `POST /api/bug-report` is used. The intake key lives in the server `.env`
+(`INTAKE_KEY`) and never reaches the browser. Each IP is held to 10 reports per 10 minutes. Screenshots
+pass through this server, so PHP's `upload_max_filesize` (≥ 5M) and `post_max_size` (≥ 28M) must allow
+them; a body over `post_max_size` gets the same field error as an oversize screenshot. D-007 is used on
+the FEAT-001 branch, so this decision takes the next free number.
+
+**Related.** FEAT-004.
