@@ -5,6 +5,7 @@ import { CSS } from '@dnd-kit/utilities';
 import { cn } from '@/lib/utils';
 import { Mail, Phone, MapPin, DollarSign, Calendar, User } from 'lucide-react';
 import { format, isPast, parseISO } from 'date-fns';
+import { Button } from '@/components/ui/button';
 import { Link } from '@inertiajs/react';
 
 interface LeadCardProps {
@@ -12,10 +13,11 @@ interface LeadCardProps {
   users: { id: number; name: string }[];
   /** When provided, clicking the card calls this instead of navigating to the detail page. */
   onClick?: () => void;
+  onMove?: () => void;
 }
 
-export function LeadCard({ lead, users, onClick }: LeadCardProps) {
-  const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
+export function LeadCard({ lead, users, onClick, onMove }: LeadCardProps) {
+  const { listeners, setNodeRef, transform, transition, isDragging } = useSortable({
     id: lead.id,
   });
 
@@ -32,12 +34,13 @@ export function LeadCard({ lead, users, onClick }: LeadCardProps) {
     <div
       ref={setNodeRef}
       style={style}
-      {...attributes}
       {...listeners}
       className={cn(
-        'group bg-card text-card-foreground hover:border-primary/50 hover:bg-accent/50 relative cursor-move rounded-lg border p-3 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md',
+        'group bg-card text-card-foreground hover:border-primary/50 relative cursor-move rounded-lg border p-3 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md dark:bg-[#22252b]',
+        isOverdue
+          ? 'border-[#bf7777] dark:border-[#a46767]'
+          : 'border-[#b8bec7] dark:border-[#616975]',
         isDragging && 'opacity-50 shadow-lg',
-        isOverdue && 'border-red-300 bg-red-50 dark:border-red-900 dark:bg-red-950/40',
       )}
     >
       {onClick ? (
@@ -54,6 +57,7 @@ export function LeadCard({ lead, users, onClick }: LeadCardProps) {
         <Link
           href={`/admin/leads/${lead.id}`}
           className="absolute inset-0 z-10"
+          aria-label={lead.first_name + ' ' + lead.last_name}
           onClick={(e) => e.stopPropagation()}
         />
       )}
@@ -113,6 +117,11 @@ export function LeadCard({ lead, users, onClick }: LeadCardProps) {
             <User className="h-3 w-3" />
             {assignedUser.name}
           </div>
+        )}
+        {onMove && (
+          <Button type="button" variant="outline" size="sm" className="relative z-20 mt-1 h-7" onPointerDown={(event) => event.stopPropagation()} onClick={onMove} aria-label={'Move to another column for ' + lead.first_name + ' ' + lead.last_name}>
+            Move to
+          </Button>
         )}
       </div>
     </div>

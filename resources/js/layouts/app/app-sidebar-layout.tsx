@@ -9,13 +9,14 @@ interface AppSidebarLayoutProps {
     children: React.ReactNode;
     breadcrumbs?: BreadcrumbItem[];
     headerAction?: React.ReactNode;
+    fitViewport?: boolean;
 }
 
-export default function AppSidebarLayout({ children, breadcrumbs = [], headerAction }: AppSidebarLayoutProps) {
+export default function AppSidebarLayout({ children, breadcrumbs = [], headerAction, fitViewport = false }: AppSidebarLayoutProps) {
     return (
         <AppShell variant="sidebar">
             <AppSidebar />
-            <AppContent variant="sidebar">
+            <AppContent variant="sidebar" className={fitViewport ? 'h-dvh min-h-0 min-w-0 overflow-hidden md:peer-data-[variant=inset]:h-[calc(100dvh-1rem)] peer-data-[variant=inset]:min-h-0' : undefined}>
                 <AppSidebarHeader breadcrumbs={breadcrumbs} headerAction={headerAction} />
                 {children}
             </AppContent>

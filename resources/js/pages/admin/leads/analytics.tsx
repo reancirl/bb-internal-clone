@@ -5,21 +5,11 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import AppLayout from '@/layouts/app-layout';
 import { cn } from '@/lib/utils';
 import { type BreadcrumbItem } from '@/types';
-import { LEAD_FUNNELS, type CrmUser, type Lead, type LeadFunnel } from '@/types/crm';
+import { LEAD_FUNNELS, type CrmUser, type Lead, type LeadFunnel, type LeadStage } from '@/types/crm';
 import { Head, Link, router } from '@inertiajs/react';
 import { isBefore, startOfDay } from 'date-fns';
 import { AlertCircle, ArrowLeft, Award, DollarSign, Target } from 'lucide-react';
 import { useMemo } from 'react';
-
-const STATUS_ORDER: Lead['status'][] = [
-    'new',
-    'contacted',
-    'qualified',
-    'meeting_scheduled',
-    'proposal_sent',
-    'won',
-    'lost',
-];
 
 const STAGE_BAR_COLORS: Record<Lead['status'], string> = {
     new: 'bg-blue-500',
@@ -54,9 +44,10 @@ interface LeadsAnalyticsProps {
     leads: Lead[];
     users: CrmUser[];
     funnel: LeadFunnel;
+    stages: LeadStage[];
 }
 
-export default function LeadsAnalytics({ leads, users, funnel }: LeadsAnalyticsProps) {
+export default function LeadsAnalytics({ leads, users, funnel, stages: columns }: LeadsAnalyticsProps) {
     const pipelineHref = funnel === 'cornerstone' ? '/admin/leads?funnel=cornerstone' : '/admin/leads';
     const breadcrumbs: BreadcrumbItem[] = [
         { title: 'Dashboard', href: '/dashboard' },
@@ -86,12 +77,12 @@ export default function LeadsAnalytics({ leads, users, funnel }: LeadsAnalyticsP
                 : 0;
 
         // Stage breakdown with both count and dollar value
-        const stages = STATUS_ORDER.map((status) => {
-            const matching = leads.filter((l) => l.status === status);
+        const stages = columns.map((column) => {
+            const matching = leads.filter((l) => l.lead_stage_id === column.id);
             const valueCents = matching.reduce((sum, l) => sum + (l.estimated_value_cents ?? 0), 0);
             const shareOfLeads = leads.length > 0 ? Math.round((matching.length / leads.length) * 100) : 0;
             return {
-                status,
+                ...column,
                 count: matching.length,
                 valueCents,
                 shareOfLeads,
@@ -153,7 +144,7 @@ export default function LeadsAnalytics({ leads, users, funnel }: LeadsAnalyticsP
             byRep,
             userNameMap,
         };
-    }, [leads, users]);
+    }, [leads, users, columns]);
 
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
@@ -243,10 +234,10 @@ export default function LeadsAnalytics({ leads, users, funnel }: LeadsAnalyticsP
                             </CardHeader>
                             <CardContent className="space-y-4">
                                 {stats.stages.map((stage) => (
-                                    <div key={stage.status} className="space-y-1.5">
+                                    <div key={stage.id} className="space-y-1.5">
                                         <div className="flex items-center justify-between gap-2 text-sm">
                                             <div className="flex items-center gap-2.5">
-                                                <StatusPill status={stage.status} />
+                                                <StatusPill status={stage.reporting_status} label={stage.label} />
                                                 <span className="text-muted-foreground text-xs">
                                                     {stage.count} lead{stage.count === 1 ? '' : 's'} ({stage.shareOfLeads}%)
                                                 </span>
@@ -259,7 +250,7 @@ export default function LeadsAnalytics({ leads, users, funnel }: LeadsAnalyticsP
                                             <div
                                                 className={cn(
                                                     'h-full rounded-full transition-all',
-                                                    STAGE_BAR_COLORS[stage.status],
+                                                    STAGE_BAR_COLORS[stage.reporting_status],
                                                 )}
                                                 style={{ width: `${stage.shareOfLeads}%` }}
                                             />

@@ -7,7 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import AppLayout from '@/layouts/app-layout';
 import { type BreadcrumbItem } from '@/types';
-import { CrmUser, LEAD_FUNNELS, Lead, LeadActivity } from '@/types/crm';
+import { correspondingStage, CrmUser, type FunnelStages, LEAD_FUNNELS, Lead, LeadActivity, type LeadFunnel } from '@/types/crm';
 import { Head, Link, router } from '@inertiajs/react';
 import { format, parseISO } from 'date-fns';
 import {
@@ -31,9 +31,11 @@ interface LeadShowProps {
     lead: Lead;
     activities: LeadActivity[];
     users: CrmUser[];
+    funnelStages: FunnelStages;
 }
 
-export default function LeadShow({ lead, activities, users }: LeadShowProps) {
+export default function LeadShow({ lead, activities, users, funnelStages }: LeadShowProps) {
+    const [destination, setDestination] = useState<LeadFunnel | null>(null);
     const [modalOpen, setModalOpen] = useState(false);
 
     const assignedUser = users.find((u) => u.id === lead.assigned_to_user_id);
@@ -43,15 +45,15 @@ export default function LeadShow({ lead, activities, users }: LeadShowProps) {
         { title: 'CRM Pipeline', href: pipelineHref },
     ];
 
-    const moveFunnel = (funnel: string) => {
-        if (funnel === lead.funnel) return;
+    const moveFunnel = (funnel: LeadFunnel, stageId: number) => {
 
         router.patch(
             `/admin/leads/${lead.id}`,
-            { funnel },
+            { funnel, lead_stage_id: stageId },
             {
                 preserveScroll: true,
                 onError: () => toast.error('Could not move this lead.'),
+                onSuccess: () => setDestination(null),
             },
         );
     };
@@ -82,7 +84,7 @@ export default function LeadShow({ lead, activities, users }: LeadShowProps) {
                                 {lead.first_name} {lead.last_name}
                             </h1>
                             <div className="mt-2 flex items-center gap-2">
-                                <StatusPill status={lead.status} />
+                                <StatusPill status={lead.status} label={lead.stage?.label} />
                                 <PriorityBadge priority={lead.priority} />
                             </div>
                         </div>
@@ -115,10 +117,18 @@ export default function LeadShow({ lead, activities, users }: LeadShowProps) {
                         <Card>
                             <CardHeader>
                                 <CardTitle>Funnel</CardTitle>
-                                <CardDescription>Moving a lead keeps its current stage.</CardDescription>
+                                <CardDescription>Move this lead to another funnel or column.</CardDescription>
                             </CardHeader>
-                            <CardContent>
-                                <Select value={lead.funnel} onValueChange={moveFunnel}>
+                            <CardContent className="space-y-3">
+                                <Select value={destination ?? lead.funnel} onValueChange={(funnel: LeadFunnel) => {
+                                    if (funnel === lead.funnel) {
+                                        setDestination(null);
+                                        return;
+                                    }
+                                    const stage = correspondingStage(lead, funnelStages[lead.funnel], funnelStages[funnel]);
+                                    if (stage) moveFunnel(funnel, stage.id);
+                                    else setDestination(funnel);
+                                }}>
                                     <SelectTrigger id="lead-funnel">
                                         <SelectValue />
                                     </SelectTrigger>
@@ -127,6 +137,14 @@ export default function LeadShow({ lead, activities, users }: LeadShowProps) {
                                             <SelectItem key={item.value} value={item.value}>
                                                 {item.label}
                                             </SelectItem>
+                                        ))}
+                                    </SelectContent>
+                                </Select>
+                                <Select value={destination ? '' : String(lead.lead_stage_id ?? '')} onValueChange={(id) => moveFunnel(destination ?? lead.funnel, Number(id))}>
+                                    <SelectTrigger aria-label="Column"><SelectValue placeholder="Choose a destination column" /></SelectTrigger>
+                                    <SelectContent>
+                                        {funnelStages[destination ?? lead.funnel].map((stage) => (
+                                            <SelectItem key={stage.id} value={String(stage.id)}>{stage.label}</SelectItem>
                                         ))}
                                     </SelectContent>
                                 </Select>

@@ -4,11 +4,13 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Lead;
+use App\Models\LeadStage;
 use App\Notifications\LeadReceived;
 use App\Support\Notify;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 
@@ -83,17 +85,20 @@ class HubSpotLeadController extends Controller
         }
 
         try {
-            $lead = Lead::create([
-                'first_name' => trim((string) ($properties['firstname'] ?? '')) ?: 'Unknown',
-                'last_name' => trim((string) ($properties['lastname'] ?? '')),
-                'email' => $email,
-                'phone' => $phone !== '' ? $phone : '—',
-                'build_location' => trim((string) ($properties['city'] ?? '')) ?: null,
-                'source' => $this->source($properties),
-                'submitted_at' => now(),
-                'external_source' => 'hubspot',
-                'external_id' => $hubspotId,
-            ]);
+            $lead = DB::transaction(function () use ($properties, $email, $phone, $hubspotId) {
+                LeadStage::lockConfiguration();
+                return Lead::create([
+                    'first_name' => trim((string) ($properties['firstname'] ?? '')) ?: 'Unknown',
+                    'last_name' => trim((string) ($properties['lastname'] ?? '')),
+                    'email' => $email,
+                    'phone' => $phone !== '' ? $phone : '—',
+                    'build_location' => trim((string) ($properties['city'] ?? '')) ?: null,
+                    'source' => $this->source($properties),
+                    'submitted_at' => now(),
+                    'external_source' => 'hubspot',
+                    'external_id' => $hubspotId,
+                ]);
+            });
         } catch (UniqueConstraintViolationException) {
             return;
         }

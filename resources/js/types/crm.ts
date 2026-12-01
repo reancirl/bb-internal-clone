@@ -8,6 +8,17 @@ export const LEAD_FUNNELS: { value: LeadFunnel; label: string }[] = [
   { value: 'cornerstone', label: 'Cornerstone / spec homes' },
 ];
 
+export interface LeadStage {
+  id: number;
+  label: string;
+  color: string | null;
+  reporting_status: Lead['status'];
+  legacy_key: Lead['status'] | null;
+  is_intake: boolean;
+}
+
+export type FunnelStages = Record<LeadFunnel, LeadStage[]>;
+
 export interface Lead {
   id: number;
   first_name: string;
@@ -24,6 +35,8 @@ export interface Lead {
     | 'proposal_sent'
     | 'won'
     | 'lost';
+  lead_stage_id: number | null;
+  stage?: LeadStage | null;
   priority: 'low' | 'medium' | 'high';
   source: string;
   funnel: LeadFunnel;
@@ -46,6 +59,7 @@ export interface NewLead {
   build_location?: string | null;
   project_details?: string | null;
   status?: Lead['status'];
+  lead_stage_id?: number;
   priority?: Lead['priority'];
   source?: string;
   funnel?: LeadFunnel;
@@ -72,4 +86,13 @@ export interface LeadActivity {
 export interface CrmUser {
   id: number;
   name: string;
+}
+
+export function correspondingStage(lead: Lead, from: LeadStage[], to: LeadStage[]): LeadStage | undefined {
+  const current = from.find((stage) => stage.id === lead.lead_stage_id);
+  if (current?.is_intake) return to.find((stage) => stage.is_intake);
+  if (current?.legacy_key) return to.find((stage) => stage.legacy_key === current.legacy_key);
+  if (!current) return undefined;
+  const matches = to.filter((stage) => stage.label === current.label && stage.reporting_status === current.reporting_status);
+  return matches.length === 1 ? matches[0] : undefined;
 }

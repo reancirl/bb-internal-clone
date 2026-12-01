@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Head, Link, router } from '@inertiajs/react';
-import { Lead, NewLead, CrmUser, LEAD_FUNNELS, type LeadFunnel } from '@/types/crm';
+import { Lead, NewLead, CrmUser, LEAD_FUNNELS, type LeadFunnel, type LeadStage, type FunnelStages } from '@/types/crm';
 import { LeadCard } from '@/components/leads/lead-card';
+import { StageSettings, type ColumnAction } from '@/components/leads/stage-settings';
 import { LeadFormModal } from '@/components/leads/lead-form-modal';
 import {
+  closestCenter,
   CollisionDetection,
   DndContext,
   DragEndEvent,
@@ -13,11 +15,13 @@ import {
   PointerSensor,
   pointerWithin,
   rectIntersection,
-  useDroppable,
+  useDndContext,
   useSensor,
   useSensors,
 } from '@dnd-kit/core';
-import { SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable';
+import { arrayMove, rectSortingStrategy, SortableContext, useSortable, verticalListSortingStrategy } from '@dnd-kit/sortable';
+import { CSS } from '@dnd-kit/utilities';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import AppLayout from '@/layouts/app-layout';
 import { type BreadcrumbItem } from '@/types';
 import { Input } from '@/components/ui/input';
@@ -39,44 +43,26 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { Search, Plus, BarChart3 } from 'lucide-react';
+import { Search, Plus, BarChart3, GripVertical, Settings2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
-
-const STATUSES: Lead['status'][] = [
-  'new',
-  'contacted',
-  'qualified',
-  'meeting_scheduled',
-  'proposal_sent',
-  'won',
-  'lost',
-];
-
-const STATUS_LABELS = {
-  new: 'New',
-  contacted: 'Contacted',
-  qualified: 'Qualified',
-  meeting_scheduled: 'Meeting Scheduled',
-  proposal_sent: 'Proposal Sent',
-  won: 'Won',
-  lost: 'Lost',
-};
 
 const breadcrumbs: BreadcrumbItem[] = [
   { title: 'Dashboard', href: '/dashboard' },
   { title: 'CRM Pipeline', href: '/admin/leads' },
 ];
 
-// closestCorners measures a tall column by its four corners, so a card held
-// over the title stays closest to the column it came from. The body only
-// wins once the card is lower. The column under the pointer is the target,
-// including the header, on every stage.
+const columnId = (id: number) => 'stage-' + id;
+
 const columnCollision: CollisionDetection = (args) => {
+  if (typeof args.active.id === 'string') {
+    return closestCenter({ ...args, droppableContainers: args.droppableContainers.filter((container) => typeof container.id === 'string') });
+  }
+
   const droppableContainers = args.droppableContainers.filter((container) => container.id !== args.active.id);
   const hits = pointerWithin({ ...args, droppableContainers });
   const collisions = hits.length > 0 ? hits : rectIntersection({ ...args, droppableContainers });
-  const column = collisions.find((hit) => STATUSES.includes(hit.id as Lead['status']));
+  const column = collisions.find((hit) => typeof hit.id === 'string' && hit.id.startsWith('stage-'));
   if (!column) return collisions;
   return [column, ...collisions.filter((hit) => hit.id !== column.id)];
 };
@@ -85,9 +71,12 @@ interface LeadsIndexProps {
   leads: Lead[];
   users: CrmUser[];
   funnel: LeadFunnel;
+  funnelStages: FunnelStages;
+  archivedStages: LeadStage[];
 }
 
-export default function LeadsIndex({ leads: serverLeads, users, funnel }: LeadsIndexProps) {
+export default function LeadsIndex({ leads: serverLeads, users, funnel, funnelStages, archivedStages }: LeadsIndexProps) {
+  const stages = funnelStages[funnel];
   // Local copy so drag-and-drop updates instantly; re-synced whenever the
   // server sends fresh props (after a patch/post round-trip).
   const [leads, setLeads] = useState<Lead[]>(serverLeads);
@@ -97,10 +86,13 @@ export default function LeadsIndex({ leads: serverLeads, users, funnel }: LeadsI
   const [priorityFilter, setPriorityFilter] = useState<string>('all');
   const [assignedFilter, setAssignedFilter] = useState<string>('all');
   const [activeDragId, setActiveDragId] = useState<number | null>(null);
-  const [dropTarget, setDropTarget] = useState<Lead['status'] | null>(null);
+  const [dropTarget, setDropTarget] = useState<number | null>(null);
   const [newLeadOpen, setNewLeadOpen] = useState(false);
+  const [columnAction, setColumnAction] = useState<ColumnAction | null>(null);
+  const [moveLead, setMoveLead] = useState<Lead | null>(null);
+  const [reordering, setReordering] = useState(false);
   const [editLead, setEditLead] = useState<Lead | null>(null);
-  const [pendingLost, setPendingLost] = useState<Lead | null>(null);
+  const [pendingLost, setPendingLost] = useState<{ lead: Lead; stage: LeadStage; destination: LeadFunnel } | null>(null);
   const [savingLead, setSavingLead] = useState(false);
 
   // Require 8px of movement before a drag starts, so plain clicks reach the
@@ -136,35 +128,29 @@ export default function LeadsIndex({ leads: serverLeads, users, funnel }: LeadsI
     return true;
   });
 
-  // Group by status
-  const leadsByStatus = STATUSES.reduce(
-    (acc, status) => {
-      acc[status] = filteredLeads.filter((lead) => lead.status === status);
-      return acc;
-    },
-    {} as Record<Lead['status'], Lead[]>,
-  );
-
   // Success toasts come from the server flash via <FlashToaster />; only
   // failures are toasted manually here.
   const updateLeadStatus = (
     leadId: number,
-    newStatus: Lead['status'],
+    stage: LeadStage,
+    destination: LeadFunnel,
     extra: Record<string, string | null> = {},
   ) => {
     const previous = leads;
     setLeads((prev) =>
-      prev.map((l) => (l.id === leadId ? { ...l, status: newStatus } : l)),
+      destination === funnel
+        ? prev.map((lead) => lead.id === leadId ? { ...lead, status: stage.reporting_status, lead_stage_id: stage.id } : lead)
+        : prev.filter((lead) => lead.id !== leadId),
     );
 
     router.patch(
       `/admin/leads/${leadId}`,
-      { status: newStatus, ...extra },
+      { funnel: destination, lead_stage_id: stage.id, ...extra },
       {
         preserveScroll: true,
         onError: () => {
           setLeads(previous);
-          toast.error('Could not update lead status.');
+          toast.error('Could not move lead.');
         },
       },
     );
@@ -202,20 +188,19 @@ export default function LeadsIndex({ leads: serverLeads, users, funnel }: LeadsI
     });
   };
 
-  // Dropping over a card yields the card's id; over a column yields the status.
-  const resolveTargetStatus = (overId: string | number | null): Lead['status'] | null => {
-    if (overId === null) return null;
-    const overLead = leads.find((l) => l.id === overId);
-    const status = (overLead ? overLead.status : overId) as Lead['status'];
-    return STATUSES.includes(status) ? status : null;
+  const resolveTargetStage = (overId: string | number | null) => {
+    const stageId = typeof overId === 'string'
+      ? Number(overId.replace('stage-', ''))
+      : leads.find((lead) => lead.id === overId)?.lead_stage_id;
+    return stages.find((stage) => stage.id === stageId);
   };
 
   const handleDragStart = (event: DragStartEvent) => {
-    setActiveDragId(event.active.id as number);
+    setActiveDragId(typeof event.active.id === 'number' ? event.active.id : null);
   };
 
   const handleDragOver = (event: DragOverEvent) => {
-    setDropTarget(resolveTargetStatus(event.over?.id ?? null));
+    if (typeof event.active.id === 'number') setDropTarget(resolveTargetStage(event.over?.id ?? null)?.id ?? null);
   };
 
   const handleDragEnd = (event: DragEndEvent) => {
@@ -223,23 +208,36 @@ export default function LeadsIndex({ leads: serverLeads, users, funnel }: LeadsI
     setActiveDragId(null);
     setDropTarget(null);
 
-    const newStatus = resolveTargetStatus(over?.id ?? null);
-    if (!newStatus) return;
-
-    const leadId = active.id as number;
-    const lead = leads.find((l) => l.id === leadId);
-    if (!lead) return;
-
-    // Don't update if dropping in same status
-    if (lead.status === newStatus) return;
-
-    // Moving to Lost asks for a reason first; the card only moves on confirm.
-    if (newStatus === 'lost') {
-      setPendingLost(lead);
+    if (typeof active.id === 'string') {
+      const ids = stages.map((stage) => columnId(stage.id));
+      const from = ids.indexOf(active.id);
+      const to = ids.indexOf(String(over?.id));
+      if (from < 0 || to < 0 || from === to || reordering) return;
+      setReordering(true);
+      router.patch('/admin/lead-stages/order', {
+        funnel,
+        stage_ids: arrayMove(stages.map((stage) => stage.id), from, to),
+      }, {
+        preserveScroll: true,
+        onFinish: () => setReordering(false),
+        onError: (errors) => toast.error(errors.stage_ids ?? 'Could not reorder columns.'),
+      });
       return;
     }
 
-    updateLeadStatus(leadId, newStatus);
+    const stage = resolveTargetStage(over?.id ?? null);
+    const lead = leads.find((item) => item.id === active.id);
+    if (stage && lead) requestMove(lead, stage, funnel);
+  };
+
+  const requestMove = (lead: Lead, stage: LeadStage, destination: LeadFunnel) => {
+    setMoveLead(null);
+    if (lead.lead_stage_id === stage.id) return;
+    if (stage.reporting_status === 'lost' && lead.status !== 'lost') {
+      setPendingLost({ lead, stage, destination });
+      return;
+    }
+    updateLeadStatus(lead.id, stage, destination);
   };
 
   const handleDragCancel = () => {
@@ -250,21 +248,23 @@ export default function LeadsIndex({ leads: serverLeads, users, funnel }: LeadsI
   const activeLead = leads.find((lead) => lead.id === activeDragId);
 
   return (
-    <AppLayout breadcrumbs={breadcrumbs}>
+    <AppLayout breadcrumbs={breadcrumbs} fitViewport>
       <Head title="CRM Pipeline" />
 
-      <div className="flex flex-col gap-4 overflow-hidden p-4 md:h-[calc(100svh-80px)] md:max-h-[calc(100svh-80px)] md:shrink-0 md:p-6">
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-4 overflow-hidden p-4 md:p-6">
         {/* Header */}
-        <div className="flex items-start justify-between gap-4">
+        <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <h1 className="text-foreground text-2xl font-semibold">CRM Pipeline</h1>
-            <p className="text-muted-foreground text-sm">
-              {funnel === 'cornerstone'
-                ? 'Same stages as the sales pipeline. A lead keeps its stage when it moves here.'
-                : 'Kanban board for tracking leads through the sales pipeline.'}
-            </p>
+
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <Button variant="outline" onClick={() => setColumnAction({ mode: 'add' })}>
+              <Plus className="size-4" /> Add column
+            </Button>
+            <Button variant="outline" onClick={() => setColumnAction({ mode: 'manage' })}>
+              <Settings2 className="size-4" /> Manage columns
+            </Button>
             <Button variant="outline" asChild>
               <Link
                 href={funnel === 'general' ? '/admin/leads/analytics' : `/admin/leads/analytics?funnel=${funnel}`}
@@ -342,37 +342,12 @@ export default function LeadsIndex({ leads: serverLeads, users, funnel }: LeadsI
         </div>
 
         {/* Kanban Board */}
-        {filteredLeads.length === 0 ? (
-          <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-3 rounded-lg border border-dashed p-8 text-center">
-            <Search className="text-muted-foreground/40 h-10 w-10" />
-            <div>
-              <p className="text-foreground font-medium">
-                {leads.length === 0
-                  ? funnel === 'cornerstone'
-                    ? 'No leads in this funnel'
-                    : 'No leads yet'
-                  : 'No leads match your filters'}
-              </p>
-              <p className="text-muted-foreground text-sm">
-                {leads.length === 0
-                  ? funnel === 'cornerstone'
-                    ? 'Move a lead here from the sales pipeline, or create one on this board.'
-                    : 'Create your first lead to start the pipeline.'
-                  : 'Try adjusting your search or filter criteria.'}
-              </p>
-            </div>
-            {leads.length === 0 ? (
-              <Button onClick={() => setNewLeadOpen(true)}>
-                <Plus className="mr-2 h-4 w-4" />
-                New Lead
-              </Button>
-            ) : (
-              <Button variant="outline" onClick={clearFilters}>
-                Clear filters
-              </Button>
-            )}
+        {filteredLeads.length === 0 && leads.length > 0 && (
+          <div className="flex items-center gap-3 text-sm">
+            No leads match your filters.
+            <Button variant="outline" size="sm" onClick={clearFilters}>Clear filters</Button>
           </div>
-        ) : (
+        )}
           <DndContext
             sensors={sensors}
             collisionDetection={columnCollision}
@@ -381,23 +356,42 @@ export default function LeadsIndex({ leads: serverLeads, users, funnel }: LeadsI
             onDragEnd={handleDragEnd}
             onDragCancel={handleDragCancel}
           >
-            <div className="grid min-h-0 flex-1 grid-cols-1 gap-4 md:grid-cols-2 md:auto-rows-[minmax(0,1fr)] lg:grid-cols-4 xl:grid-cols-7">
-              {STATUSES.map((status) => (
+            <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-4 overflow-y-auto overscroll-contain md:flex-row md:overflow-x-auto md:overflow-y-hidden md:pb-3">
+              <SortableContext items={stages.map((stage) => columnId(stage.id))} strategy={rectSortingStrategy}>
+              {stages.map((stage) => (
                 <KanbanColumn
-                  key={status}
-                  status={status}
-                  leads={leadsByStatus[status]}
+                  key={stage.id}
+                  stage={stage}
+                  leads={filteredLeads.filter((lead) => lead.lead_stage_id === stage.id)}
                   users={users}
-                  isDropTarget={activeDragId !== null && dropTarget === status}
+                  isDropTarget={activeDragId !== null && dropTarget === stage.id}
                   onLeadClick={setEditLead}
+                  onMoveLead={setMoveLead}
+                  reordering={reordering}
+                  canArchive={stages.length > 1}
+                  onColumnAction={(mode) => setColumnAction({ mode, stage })}
                 />
               ))}
+              </SortableContext>
+              <Button variant="outline" className="shrink-0 border-dashed md:w-56" onClick={() => setColumnAction({ mode: 'add' })}>
+                <Plus className="size-4" /> Add column
+              </Button>
             </div>
 
             <DragOverlay>
               {activeLead && <LeadCard lead={activeLead} users={users} />}
             </DragOverlay>
           </DndContext>
+
+        {columnAction && (
+          <StageSettings action={columnAction} funnel={funnel} stages={stages}
+            archivedStages={archivedStages}
+            hasLeads={'stage' in columnAction && leads.some((lead) => lead.lead_stage_id === columnAction.stage.id)}
+            onClose={() => setColumnAction(null)} />
+        )}
+
+        {moveLead && (
+          <MoveLeadDialog lead={moveLead} funnelStages={funnelStages} onClose={() => setMoveLead(null)} onMove={requestMove} />
         )}
 
         {/* Create / Edit Lead Modal */}
@@ -414,22 +408,68 @@ export default function LeadsIndex({ leads: serverLeads, users, funnel }: LeadsI
           saving={savingLead}
           lead={editLead}
           defaultFunnel={funnel}
+          funnelStages={funnelStages}
           onDelete={deleteLead}
         />
 
         {/* Lost Reason Dialog */}
         <LostReasonDialog
-          lead={pendingLost}
+          lead={pendingLost?.lead ?? null}
           onCancel={() => setPendingLost(null)}
           onConfirm={(reason) => {
             if (pendingLost) {
-              updateLeadStatus(pendingLost.id, 'lost', { lost_reason: reason || null });
+              updateLeadStatus(pendingLost.lead.id, pendingLost.stage, pendingLost.destination, { lost_reason: reason || null });
             }
             setPendingLost(null);
           }}
         />
       </div>
     </AppLayout>
+  );
+}
+
+function MoveLeadDialog({ lead, funnelStages, onClose, onMove }: {
+  lead: Lead;
+  funnelStages: FunnelStages;
+  onClose: () => void;
+  onMove: (lead: Lead, stage: LeadStage, funnel: LeadFunnel) => void;
+}) {
+  const [funnel, setFunnel] = useState(lead.funnel);
+  const [stageId, setStageId] = useState('');
+  const choices = funnelStages[funnel].filter((stage) => stage.id !== lead.lead_stage_id);
+  const destination = choices.find((stage) => String(stage.id) === stageId);
+
+  return (
+    <Dialog open onOpenChange={(open) => { if (!open) onClose(); }}>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Move lead</DialogTitle>
+          <DialogDescription>Choose where to move {lead.first_name} {lead.last_name}.</DialogDescription>
+        </DialogHeader>
+        <div className="space-y-2">
+          <Label htmlFor="move-funnel">Funnel</Label>
+          <Select value={funnel} onValueChange={(value: LeadFunnel) => { setFunnel(value); setStageId(''); }}>
+            <SelectTrigger id="move-funnel"><SelectValue /></SelectTrigger>
+            <SelectContent>
+              {LEAD_FUNNELS.map((item) => <SelectItem key={item.value} value={item.value}>{item.label}</SelectItem>)}
+            </SelectContent>
+          </Select>
+        </div>
+        <div className="space-y-2">
+          <Label htmlFor="move-column">Column</Label>
+          <Select value={stageId} onValueChange={setStageId} disabled={!choices.length}>
+            <SelectTrigger id="move-column"><SelectValue placeholder={choices.length ? 'Choose a column' : 'No other columns in this funnel'} /></SelectTrigger>
+            <SelectContent>
+              {choices.map((stage) => <SelectItem key={stage.id} value={String(stage.id)}>{stage.label}</SelectItem>)}
+            </SelectContent>
+          </Select>
+        </div>
+        <DialogFooter>
+          <Button variant="outline" onClick={onClose}>Cancel</Button>
+          <Button disabled={!destination} onClick={() => { if (destination) onMove(lead, destination, funnel); }}>Move lead</Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   );
 }
 
@@ -485,49 +525,92 @@ function LostReasonDialog({
 }
 
 function KanbanColumn({
-  status,
+  stage,
   leads,
   users,
   isDropTarget,
   onLeadClick,
+  onMoveLead,
+  onColumnAction,
+  canArchive,
+  reordering,
 }: {
-  status: Lead['status'];
+  stage: LeadStage;
   leads: Lead[];
   users: CrmUser[];
   isDropTarget: boolean;
   onLeadClick: (lead: Lead) => void;
+  onMoveLead: (lead: Lead) => void;
+  onColumnAction: (mode: 'rename' | 'color' | 'archive') => void;
+  canArchive: boolean;
+  reordering: boolean;
 }) {
   // Registers the whole column as a drop zone so leads can be dropped on
   // empty columns (cards only cover the space they occupy).
-  const { setNodeRef } = useDroppable({ id: status });
+  const id = columnId(stage.id);
+  const { active } = useDndContext();
+  const { setNodeRef, setActivatorNodeRef, attributes, listeners, transform, transition, isDragging } = useSortable({
+    id, disabled: { draggable: reordering, droppable: false },
+  });
+  const isColumnDrag = typeof active?.id === 'string';
+  const hasFixedBackground = stage.reporting_status === 'won' || stage.reporting_status === 'lost';
+  const accentColor = stage.color ?? (stage.reporting_status === 'won' ? '#788252' : stage.reporting_status === 'lost' ? '#a95b49' : null);
 
   return (
     <div
       ref={setNodeRef}
+      style={{
+        backgroundColor: stage.color && !hasFixedBackground
+          ? `color-mix(in srgb, ${stage.color} 28%, var(--column-base))`
+          : undefined,
+        transform: isColumnDrag ? CSS.Translate.toString(transform) : undefined,
+        transition: isColumnDrag ? transition : undefined,
+      }}
       className={cn(
-        'bg-muted/50 flex flex-col rounded-lg border p-3 transition-all md:h-full md:min-h-0 md:overflow-hidden',
-        status === 'won' &&
-          'border-green-200 bg-green-50 dark:border-green-900 dark:bg-green-950/30',
-        status === 'lost' &&
-          'border-red-200 bg-red-50 dark:border-red-900 dark:bg-red-950/30',
-        isDropTarget && 'ring-primary/60 bg-accent border-primary/40 ring-2',
+        'flex shrink-0 flex-col rounded-lg border p-3 transition-all md:h-full md:min-h-0 md:w-56 md:overflow-hidden',
+        stage.reporting_status === 'won'
+          ? 'border-[#cbd6cb] bg-[#e9eee8] dark:border-[#39453c] dark:bg-[#202923]'
+          : stage.reporting_status === 'lost'
+            ? 'border-[#dfcdcd] bg-[#f2e9e9] dark:border-[#4d3b3d] dark:bg-[#2b2224]'
+            : 'bg-[var(--column-base)] [--column-base:#f5f5f5] dark:[--column-base:#17191d]',
+        isDragging && 'relative z-10',
+        isDropTarget && 'ring-primary/60 ring-2',
       )}
     >
       {/* Column Header */}
-      <div className="mb-3 flex items-center justify-between">
-        <h3 className="text-foreground text-sm font-semibold">{STATUS_LABELS[status]}</h3>
-        <span className="bg-background text-muted-foreground flex h-6 w-6 items-center justify-center rounded-full text-xs font-medium">
+      <div className="mb-3 flex shrink-0 items-center gap-2">
+        <Button variant="ghost" size="icon" ref={setActivatorNodeRef} className="size-6 shrink-0 touch-none cursor-grab"
+          {...attributes} {...listeners} aria-label={'Drag to reorder ' + stage.label} tabIndex={-1}>
+          <GripVertical className="size-4" />
+        </Button>
+        <h3 className="text-foreground flex min-w-0 flex-1 items-center gap-1.5 text-sm font-semibold">
+          {accentColor && <span aria-hidden="true" className="size-2 shrink-0 rounded-full" style={{ backgroundColor: accentColor }} />}
+          <span className="min-w-0 break-words">{stage.label}</span>
+        </h3>
+        <span className="bg-background text-muted-foreground flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-medium">
           {leads.length}
         </span>
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button variant="ghost" size="icon" className="size-7 shrink-0" aria-label={'Settings for ' + stage.label}>
+              <Settings2 className="size-4" />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end">
+            <DropdownMenuItem onSelect={() => onColumnAction('rename')}>Rename</DropdownMenuItem>
+            <DropdownMenuItem onSelect={() => onColumnAction('color')}>Change color</DropdownMenuItem>
+            <DropdownMenuItem disabled={!canArchive} onSelect={() => onColumnAction('archive')}>Archive</DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
       </div>
 
       {/* Droppable Area */}
       <SortableContext
-        id={status}
+        id={id}
         items={leads.map((l) => l.id)}
         strategy={verticalListSortingStrategy}
       >
-        <div className="min-h-[200px] space-y-3 md:min-h-0 md:flex-1 md:overflow-y-auto">
+        <div className="min-h-[200px] space-y-3 md:min-h-0 md:flex-1 md:overflow-y-auto md:overscroll-y-contain">
           {leads.length === 0 && (
             <p
               className={cn(
@@ -541,7 +624,7 @@ function KanbanColumn({
             </p>
           )}
           {leads.map((lead) => (
-            <LeadCard key={lead.id} lead={lead} users={users} onClick={() => onLeadClick(lead)} />
+            <LeadCard key={lead.id} lead={lead} users={users} onClick={() => onLeadClick(lead)} onMove={() => onMoveLead(lead)} />
           ))}
         </div>
       </SortableContext>

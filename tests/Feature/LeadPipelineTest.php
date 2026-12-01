@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Lead;
+use App\Models\LeadStage;
 use App\Models\Project;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -323,5 +324,113 @@ class LeadPipelineTest extends TestCase
         $this->assertNotNull($lead);
         $this->assertSame('website', $lead->source);
         $this->assertSame(Lead::FUNNEL_GENERAL, $lead->funnel);
+    }
+
+    public function test_custom_columns_can_be_added_reordered_renamed_and_archived(): void
+    {
+        $this->actingAs(User::factory()->admin()->create());
+        $lead = $this->makeLead();
+        $intake = $lead->stage;
+
+        $this->post('/admin/lead-stages', [
+            'funnel' => Lead::FUNNEL_GENERAL,
+            'label' => 'Contract signed',
+            'category' => 'won',
+            'color' => '#22c55e',
+        ])->assertSessionHasNoErrors();
+        $stage = LeadStage::where('label', 'Contract signed')->firstOrFail();
+        $this->assertSame('#22c55e', $stage->color);
+        $this->patch("/admin/lead-stages/{$stage->id}", ['color' => '#14b8a6'])->assertSessionHasNoErrors();
+        $this->assertSame('#14b8a6', $stage->fresh()->color);
+        $ids = LeadStage::active()->where('funnel', Lead::FUNNEL_GENERAL)->pluck('id')->reverse()->values()->all();
+
+        $this->patch('/admin/lead-stages/order', [
+            'funnel' => Lead::FUNNEL_GENERAL,
+            'stage_ids' => $ids,
+        ])->assertSessionHasNoErrors();
+        $this->assertSame(0, $stage->fresh()->position);
+
+        $this->patch("/admin/leads/{$lead->id}", ['lead_stage_id' => $stage->id])->assertSessionHasNoErrors();
+        $this->patch("/admin/lead-stages/{$stage->id}", ['label' => 'Signed'])->assertSessionHasNoErrors();
+        $this->assertSame('Signed', $lead->fresh()->stage->label);
+        $this->assertSame(Lead::STATUS_WON, $lead->fresh()->status);
+        $this->assertNotNull($lead->fresh()->won_at);
+
+        $this->delete("/admin/lead-stages/{$stage->id}")->assertSessionHasErrors('replacement_id');
+        $this->delete("/admin/lead-stages/{$stage->id}", ['replacement_id' => $intake->id])->assertSessionHasNoErrors();
+        $this->assertNotNull($stage->fresh()->archived_at);
+        $this->assertSame($intake->id, $lead->fresh()->lead_stage_id);
+        $this->assertNull($lead->fresh()->won_at);
+
+        $this->get('/admin/leads')->assertInertia(fn ($page) => $page
+            ->where('archivedStages.0.id', $stage->id));
+        $restoreUrl = "/admin/lead-stages/{$stage->id}/restore";
+        $this->post($restoreUrl)->assertSessionHasNoErrors();
+        $restored = $stage->fresh();
+        $this->assertNull($restored->archived_at);
+        $this->assertSame('Signed', $restored->label);
+        $this->assertSame('#14b8a6', $restored->color);
+        $this->assertSame(Lead::STATUS_WON, $restored->reporting_status);
+        $this->assertSame($stage->id, LeadStage::active()->where('funnel', Lead::FUNNEL_GENERAL)->get()->last()->id);
+        $this->assertSame($intake->id, $lead->fresh()->lead_stage_id);
+        $this->post($restoreUrl)->assertSessionHasNoErrors();
+        $this->assertSame($restored->position, $stage->fresh()->position);
+    }
+
+    public function test_column_creation_requires_a_valid_color(): void
+    {
+        $this->actingAs(User::factory()->admin()->create());
+        $data = ['funnel' => Lead::FUNNEL_GENERAL, 'label' => 'Follow up', 'category' => 'open'];
+
+        $this->post('/admin/lead-stages', $data)->assertSessionHasErrors('color');
+        $this->post('/admin/lead-stages', [...$data, 'color' => '#bad'])->assertSessionHasErrors('color');
+    }
+
+    public function test_archiving_intake_routes_new_leads_to_the_replacement(): void
+    {
+        $this->actingAs(User::factory()->admin()->create());
+        $intake = LeadStage::matching(Lead::FUNNEL_GENERAL, Lead::STATUS_NEW);
+
+        $this->post('/admin/lead-stages', [
+            'funnel' => Lead::FUNNEL_GENERAL,
+            'label' => 'Incoming',
+            'category' => 'open',
+            'color' => '#3b82f6',
+        ])->assertSessionHasNoErrors();
+        $stage = LeadStage::where('label', 'Incoming')->firstOrFail();
+
+        $this->delete("/admin/lead-stages/{$intake->id}", ['replacement_id' => $stage->id])->assertSessionHasNoErrors();
+
+        $this->assertTrue($stage->fresh()->is_intake);
+        $this->assertSame($stage->id, $this->makeLead()->lead_stage_id);
+
+        $this->post("/admin/lead-stages/{$intake->id}/restore")->assertSessionHasNoErrors();
+        $this->assertFalse($intake->fresh()->is_intake);
+        $this->assertSame($stage->id, $this->makeLead()->lead_stage_id);
+    }
+
+    public function test_a_custom_column_requires_an_active_destination_when_moving_to_another_funnel(): void
+    {
+        $this->actingAs(User::factory()->admin()->create());
+        $lead = $this->makeLead();
+        $this->post('/admin/lead-stages', [
+            'funnel' => Lead::FUNNEL_GENERAL,
+            'label' => 'Waiting on homeowner',
+            'category' => 'open',
+            'color' => '#3b82f6',
+        ])->assertSessionHasNoErrors();
+        $stage = LeadStage::where('label', 'Waiting on homeowner')->firstOrFail();
+        $destination = LeadStage::matching(Lead::FUNNEL_CORNERSTONE, Lead::STATUS_NEW);
+
+        $this->patch("/admin/leads/{$lead->id}", ['lead_stage_id' => $stage->id])->assertSessionHasNoErrors();
+        $this->patch("/admin/leads/{$lead->id}", ['funnel' => Lead::FUNNEL_CORNERSTONE])->assertSessionHasErrors('lead_stage_id');
+        $this->patch("/admin/leads/{$lead->id}", ['lead_stage_id' => $destination->id])->assertSessionHasErrors('lead_stage_id');
+        $this->patch("/admin/leads/{$lead->id}", [
+            'funnel' => Lead::FUNNEL_CORNERSTONE,
+            'lead_stage_id' => $destination->id,
+        ])->assertSessionHasNoErrors();
+
+        $this->assertSame($destination->id, $lead->fresh()->lead_stage_id);
+        $this->assertSame(Lead::FUNNEL_CORNERSTONE, $lead->fresh()->funnel);
     }
 }

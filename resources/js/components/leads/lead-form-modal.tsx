@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, usePage } from '@inertiajs/react';
-import { LEAD_FUNNELS, NewLead, type CrmUser, type Lead, type LeadFunnel } from '@/types/crm';
+import { LEAD_FUNNELS, correspondingStage, NewLead, type FunnelStages, type CrmUser, type Lead, type LeadFunnel } from '@/types/crm';
 import {
   Dialog,
   DialogContent,
@@ -34,6 +34,7 @@ interface LeadFormModalProps {
   onDelete?: () => void;
   /** Funnel a new lead is added to. The board the user is viewing. */
   defaultFunnel?: LeadFunnel;
+  funnelStages: FunnelStages;
 }
 
 const leadSources = ['website', 'google_ads', 'meta_ads', 'hubspot', 'referral', 'social_media', 'email_campaign', 'trade_show', 'other'];
@@ -48,6 +49,7 @@ const emptyForm = {
   priority: 'medium' as Lead['priority'],
   source: 'website',
   funnel: 'general' as LeadFunnel,
+  lead_stage_id: '',
   estimated_value_dollars: '',
   next_follow_up_date: '',
   assigned_to_user_id: '',
@@ -64,6 +66,7 @@ function formFromLead(lead: Lead): typeof emptyForm {
     priority: lead.priority,
     source: lead.source || 'website',
     funnel: lead.funnel,
+    lead_stage_id: lead.lead_stage_id?.toString() ?? '',
     estimated_value_dollars:
       lead.estimated_value_cents !== null ? (lead.estimated_value_cents / 100).toString() : '',
     next_follow_up_date: lead.next_follow_up_date ?? '',
@@ -85,6 +88,7 @@ export function LeadFormModal({
   lead = null,
   onDelete,
   defaultFunnel = 'general',
+  funnelStages,
 }: LeadFormModalProps) {
   const { errors } = usePage().props;
   const isEdit = lead !== null;
@@ -101,6 +105,7 @@ export function LeadFormModal({
   }, [open, lead, defaultFunnel]);
 
   const handleSave = () => {
+    if (lead && form.funnel !== lead.funnel && !form.lead_stage_id) return;
     if (!form.first_name.trim() || !form.last_name.trim() || !form.email.trim() || !form.phone.trim()) return;
 
     onSave({
@@ -115,6 +120,7 @@ export function LeadFormModal({
       priority: form.priority,
       source: form.source || 'website',
       funnel: form.funnel,
+      ...(form.lead_stage_id ? { lead_stage_id: Number(form.lead_stage_id) } : {}),
       estimated_value_cents: form.estimated_value_dollars
         ? Math.round(parseFloat(form.estimated_value_dollars) * 100)
         : null,
@@ -135,7 +141,7 @@ export function LeadFormModal({
           <DialogTitle>{isEdit ? 'Edit Lead' : 'New Lead'}</DialogTitle>
           <DialogDescription>
             {isEdit
-              ? `Update ${lead.first_name} ${lead.last_name}'s details. Changing the funnel keeps the current stage.`
+              ? `Update ${lead.first_name} ${lead.last_name}'s details.`
               : 'Add a lead to the funnel you are viewing.'}
           </DialogDescription>
         </DialogHeader>
@@ -241,7 +247,13 @@ export function LeadFormModal({
 
           <div className="space-y-2">
             <Label htmlFor="funnel">Funnel</Label>
-            <Select value={form.funnel} onValueChange={(v) => set('funnel', v)}>
+            <Select value={form.funnel} onValueChange={(value: LeadFunnel) => {
+              const stages = funnelStages[value];
+              const stage = lead && value === lead.funnel
+                ? stages.find((item) => item.id === lead.lead_stage_id)
+                : lead && correspondingStage(lead, funnelStages[lead.funnel], stages);
+              setForm((previous) => ({ ...previous, funnel: value, lead_stage_id: stage?.id.toString() ?? '' }));
+            }}>
               <SelectTrigger id="funnel">
                 <SelectValue />
               </SelectTrigger>
@@ -254,6 +266,17 @@ export function LeadFormModal({
               </SelectContent>
             </Select>
             <FieldError message={errors.funnel} />
+          </div>
+
+          <div className="space-y-2">
+            <Label htmlFor="lead-stage">Column</Label>
+            <Select value={form.lead_stage_id || (!lead ? String(funnelStages[form.funnel].find((stage) => stage.is_intake)?.id ?? '') : '')} onValueChange={(value) => set('lead_stage_id', value)}>
+              <SelectTrigger id="lead-stage"><SelectValue placeholder="Choose a destination column" /></SelectTrigger>
+              <SelectContent>
+                {funnelStages[form.funnel].map((stage) => <SelectItem key={stage.id} value={String(stage.id)}>{stage.label}</SelectItem>)}
+              </SelectContent>
+            </Select>
+            <FieldError message={errors.lead_stage_id} />
           </div>
 
           <div className="grid grid-cols-2 gap-4">
@@ -350,6 +373,7 @@ export function LeadFormModal({
                 onClick={handleSave}
                 disabled={
                   saving ||
+                  Boolean(lead && form.funnel !== lead.funnel && !form.lead_stage_id) ||
                   !form.first_name.trim() ||
                   !form.last_name.trim() ||
                   !form.email.trim() ||

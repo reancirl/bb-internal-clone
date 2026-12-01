@@ -4,6 +4,7 @@ import { cn } from '@/lib/utils';
 interface StatusPillProps {
   status: Lead['status'];
   className?: string;
+  label?: string;
 }
 
 const statusConfig = {
@@ -16,7 +17,7 @@ const statusConfig = {
   lost: { label: 'Lost', color: 'bg-red-100 text-red-800 border-red-200 dark:bg-red-950/60 dark:text-red-300 dark:border-red-900' },
 };
 
-export function StatusPill({ status, className }: StatusPillProps) {
+export function StatusPill({ status, className, label }: StatusPillProps) {
   const config = statusConfig[status];
 
   return (
@@ -27,7 +28,7 @@ export function StatusPill({ status, className }: StatusPillProps) {
         className,
       )}
     >
-      {config.label}
+      {label ?? config.label}
     </span>
   );
 }

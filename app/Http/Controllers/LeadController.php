@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Lead;
 use App\Models\LeadActivity;
+use App\Models\LeadStage;
 use App\Models\Project;
 use App\Models\User;
 use App\Support\TakeoffTemplate;
@@ -12,6 +13,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -68,6 +70,8 @@ class LeadController extends Controller
             'leads' => Lead::where('funnel', $funnel)->orderByDesc('created_at')->get(),
             'users' => $this->assignableUsers(),
             'funnel' => $funnel,
+            'funnelStages' => LeadStage::active()->get()->groupBy('funnel'),
+            'archivedStages' => LeadStage::where('funnel', $funnel)->whereNotNull('archived_at')->latest('archived_at')->orderBy('id')->get(),
         ]);
     }
 
@@ -83,13 +87,15 @@ class LeadController extends Controller
             'leads' => Lead::where('funnel', $funnel)->orderByDesc('created_at')->get(),
             'users' => $this->assignableUsers(),
             'funnel' => $funnel,
+            'stages' => LeadStage::active()->where('funnel', $funnel)->get(),
         ]);
     }
 
     public function show(Lead $lead): Response
     {
         return Inertia::render('admin/leads/show', [
-            'lead' => $lead,
+            'lead' => $lead->load('stage'),
+            'funnelStages' => LeadStage::active()->get()->groupBy('funnel'),
             'activities' => $lead->activities()->with('user:id,name')->get()
                 ->map(fn (LeadActivity $a) => $this->serializeActivity($a)),
             'users' => $this->assignableUsers(),
@@ -108,28 +114,34 @@ class LeadController extends Controller
             'source' => ['nullable', Rule::in(Lead::SOURCES)],
             'funnel' => ['nullable', Rule::in(Lead::FUNNELS)],
             'status' => ['nullable', Rule::in(Lead::STATUSES)],
+            'lead_stage_id' => ['nullable', 'integer'],
             'priority' => ['nullable', Rule::in(Lead::PRIORITIES)],
             'estimated_value_cents' => ['nullable', 'integer', 'min:0'],
             'next_follow_up_date' => ['nullable', 'date'],
             'assigned_to_user_id' => ['nullable', 'exists:users,id'],
         ]);
 
-        $lead = Lead::create([
-            ...$data,
-            'source' => $data['source'] ?? 'other',
-            'funnel' => $data['funnel'] ?? Lead::FUNNEL_GENERAL,
-            'status' => $data['status'] ?? Lead::STATUS_NEW,
-            'priority' => $data['priority'] ?? 'medium',
-            'submitted_at' => now(),
-        ]);
+        DB::transaction(function () use ($request, $data) {
+            LeadStage::lockConfiguration();
+            $stage = $this->resolveStage($data, $data['funnel'] ?? Lead::FUNNEL_GENERAL);
+            $lead = new Lead([
+                ...$data,
+                'source' => $data['source'] ?? 'other',
+                'priority' => $data['priority'] ?? 'medium',
+                'submitted_at' => now(),
+                'status' => Lead::STATUS_NEW,
+            ]);
+            $lead->moveToStage($stage);
+            $lead->save();
 
-        $lead->activities()->create([
-            'user_id' => $request->user()->id,
-            'activity_type' => 'note',
-            'title' => 'Lead created',
-            'description' => 'Lead added to the '.str_replace('_', ' ', $lead->status).' pipeline.',
-            'completed_at' => now(),
-        ]);
+            $lead->activities()->create([
+                'user_id' => $request->user()->id,
+                'activity_type' => 'note',
+                'title' => 'Lead created',
+                'description' => 'Lead added to '.$stage->label.'.',
+                'completed_at' => now(),
+            ]);
+        });
 
         return back()->with('success', 'Lead created.');
     }
@@ -146,6 +158,7 @@ class LeadController extends Controller
             'source' => ['sometimes', Rule::in(Lead::SOURCES)],
             'funnel' => ['sometimes', Rule::in(Lead::FUNNELS)],
             'status' => ['sometimes', Rule::in(Lead::STATUSES)],
+            'lead_stage_id' => ['sometimes', 'required', 'integer'],
             'priority' => ['sometimes', Rule::in(Lead::PRIORITIES)],
             'estimated_value_cents' => ['sometimes', 'nullable', 'integer', 'min:0'],
             'next_follow_up_date' => ['sometimes', 'nullable', 'date'],
@@ -153,45 +166,55 @@ class LeadController extends Controller
             'lost_reason' => ['sometimes', 'nullable', 'string'],
         ]);
 
-        $previousStatus = $lead->status;
-        $previousFunnel = $lead->funnel;
-        $lead->fill($data);
+        $message = DB::transaction(function () use ($request, $lead, $data) {
+            LeadStage::lockConfiguration();
+            $lead = Lead::with('stage')->lockForUpdate()->findOrFail($lead->id);
+            $previousFunnel = $lead->funnel;
+            $previousStage = $lead->stage;
+            $funnel = $data['funnel'] ?? $previousFunnel;
+            $stage = $this->resolveStage($data, $funnel, $lead);
+            unset($data['status'], $data['lead_stage_id']);
+            $lead->fill($data);
+            $lead->moveToStage($stage);
+            $lead->save();
 
-        if (array_key_exists('funnel', $data) && $data['funnel'] !== $previousFunnel) {
-            $lead->activities()->create([
-                'user_id' => $request->user()->id,
-                'activity_type' => 'note',
-                'title' => 'Moved to '.Lead::FUNNEL_LABELS[$data['funnel']],
-                'description' => 'Lead moved from '.Lead::FUNNEL_LABELS[$previousFunnel].' to '.Lead::FUNNEL_LABELS[$data['funnel']].'. Stage unchanged.',
-                'completed_at' => now(),
-            ]);
-        }
-
-        if (array_key_exists('status', $data) && $data['status'] !== $previousStatus) {
-            $lead->won_at = $data['status'] === Lead::STATUS_WON ? now() : null;
-            $lead->lost_at = $data['status'] === Lead::STATUS_LOST ? now() : null;
-            if ($data['status'] !== Lead::STATUS_LOST) {
-                $lead->lost_reason = null;
+            if (! $lead->wasChanged('lead_stage_id')) {
+                return 'Lead updated.';
             }
 
+            $funnelChanged = $lead->wasChanged('funnel');
+            $destination = $funnelChanged ? Lead::FUNNEL_LABELS[$funnel] : $stage->label;
             $lead->activities()->create([
                 'user_id' => $request->user()->id,
                 'activity_type' => 'note',
-                'title' => 'Status changed to '.str_replace('_', ' ', $data['status']),
-                'description' => 'Lead moved from '.str_replace('_', ' ', $previousStatus).' to '.str_replace('_', ' ', $data['status']).'.',
+                'title' => ($funnelChanged ? 'Moved to ' : 'Stage changed to ').$destination,
+                'description' => 'Lead moved from '.($previousStage?->label ?? Lead::FUNNEL_LABELS[$previousFunnel]).' to '.$stage->label.'.',
                 'completed_at' => now(),
             ]);
-        }
 
-        $lead->save();
-
-        $message = match (true) {
-            $lead->wasChanged('status') => 'Lead moved to '.ucwords(str_replace('_', ' ', $lead->status)).'.',
-            $lead->wasChanged('funnel') => 'Lead moved to '.Lead::FUNNEL_LABELS[$lead->funnel].'.',
-            default => 'Lead updated.',
-        };
+            return 'Lead moved to '.$destination.'.';
+        });
 
         return back()->with('success', $message);
+    }
+
+    private function resolveStage(array $data, string $funnel, ?Lead $lead = null): LeadStage
+    {
+        if (isset($data['lead_stage_id'])) {
+            $stage = LeadStage::active()->where('funnel', $funnel)->find($data['lead_stage_id']);
+        } elseif (isset($data['status']) || ! $lead) {
+            $stage = LeadStage::matching($funnel, $data['status'] ?? Lead::STATUS_NEW);
+        } elseif ($lead->funnel === $funnel) {
+            $stage = $lead->stage ?? LeadStage::matching($funnel, $lead->status);
+        } elseif ($lead->stage?->legacy_key || ! $lead->stage) {
+            $stage = LeadStage::matching($funnel, $lead->status);
+        } else {
+            $stage = null;
+        }
+
+        return $stage ?? throw ValidationException::withMessages([
+            'lead_stage_id' => 'Choose an active column in the destination funnel.',
+        ]);
     }
 
     public function destroy(Lead $lead): RedirectResponse

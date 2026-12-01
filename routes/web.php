@@ -14,6 +14,7 @@ use App\Http\Controllers\DailyLogController;
 use App\Http\Controllers\DailyLogPhotoController;
 use App\Http\Controllers\JobController;
 use App\Http\Controllers\LeadController;
+use App\Http\Controllers\LeadStageController;
 use App\Http\Controllers\PriceBookController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\ProjectPhotoController;
@@ -164,6 +165,11 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     // CRM Pipeline (leads kanban, detail, analytics, activities)
     Route::get('leads', [LeadController::class, 'pipeline'])->name('leads.index');
     Route::get('leads/analytics', [LeadController::class, 'analytics'])->name('leads.analytics');
+    Route::post('lead-stages', [LeadStageController::class, 'store'])->name('lead-stages.store');
+    Route::patch('lead-stages/order', [LeadStageController::class, 'reorder'])->name('lead-stages.reorder');
+    Route::patch('lead-stages/{stage}', [LeadStageController::class, 'update'])->name('lead-stages.update');
+    Route::post('lead-stages/{stage}/restore', [LeadStageController::class, 'restore'])->name('lead-stages.restore');
+    Route::delete('lead-stages/{stage}', [LeadStageController::class, 'destroy'])->name('lead-stages.destroy');
     Route::post('leads', [LeadController::class, 'store'])->name('leads.store');
     Route::get('leads/{lead}', [LeadController::class, 'show'])->name('leads.show');
     Route::patch('leads/{lead}', [LeadController::class, 'update'])->name('leads.update');

@@ -58,6 +58,7 @@ class Lead extends Model
         'external_source',
         'external_id',
         'funnel',
+        'lead_stage_id',
         'status',
         'priority',
         'estimated_value_cents',
@@ -68,6 +69,48 @@ class Lead extends Model
         'lost_at',
         'converted_project_id',
     ];
+
+
+    protected static function booted(): void
+    {
+        static::creating(function (Lead $lead) {
+            if ($lead->lead_stage_id !== null) {
+                return;
+            }
+
+            $funnel = $lead->funnel ?? self::FUNNEL_GENERAL;
+            $stage = LeadStage::matching($funnel, $lead->status ?? self::STATUS_NEW);
+
+            if ($stage) {
+                $lead->lead_stage_id = $stage->id;
+
+                return;
+            }
+
+            $lead->moveToStage(LeadStage::matching($funnel, self::STATUS_NEW));
+        });
+    }
+
+    public function moveToStage(LeadStage $stage): void
+    {
+        $this->lead_stage_id = $stage->id;
+        $this->funnel = $stage->funnel;
+
+        if ($this->status !== $stage->reporting_status) {
+            $this->status = $stage->reporting_status;
+            $this->won_at = $this->status === self::STATUS_WON ? now() : null;
+            $this->lost_at = $this->status === self::STATUS_LOST ? now() : null;
+
+            if ($this->status !== self::STATUS_LOST) {
+                $this->lost_reason = null;
+            }
+        }
+    }
+
+    public function stage(): BelongsTo
+    {
+        return $this->belongsTo(LeadStage::class, 'lead_stage_id');
+    }
 
     protected function casts(): array
     {

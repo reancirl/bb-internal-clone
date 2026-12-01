@@ -5,6 +5,7 @@ interface AppLayoutProps {
     children: React.ReactNode;
     breadcrumbs?: BreadcrumbItem[];
     headerAction?: React.ReactNode;
+    fitViewport?: boolean;
 }
 
 export default ({ children, breadcrumbs, headerAction, ...props }: AppLayoutProps) => (
