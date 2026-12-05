@@ -39,8 +39,9 @@ class LeadStageController extends Controller
     public function update(Request $request, LeadStage $stage): RedirectResponse
     {
         $data = $request->validate([
-            'label' => ['required_without:color', 'string', 'max:80'],
-            'color' => ['required_without:label', 'string', 'regex:/^#[0-9a-fA-F]{6}$/D'],
+            'label' => ['required_without_all:color,tracks_turns', 'string', 'max:80'],
+            'color' => ['required_without_all:label,tracks_turns', 'string', 'regex:/^#[0-9a-fA-F]{6}$/D'],
+            'tracks_turns' => ['sometimes', 'boolean'],
         ]);
 
         DB::transaction(function () use ($stage, $data) {

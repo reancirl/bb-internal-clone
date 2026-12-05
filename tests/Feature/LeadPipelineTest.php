@@ -433,4 +433,106 @@ class LeadPipelineTest extends TestCase
         $this->assertSame($destination->id, $lead->fresh()->lead_stage_id);
         $this->assertSame(Lead::FUNNEL_CORNERSTONE, $lead->fresh()->funnel);
     }
+
+    public function test_qualified_and_proposal_sent_columns_track_turns(): void
+    {
+        $this->actingAs(User::factory()->admin()->create());
+        $lead = $this->makeLead();
+
+        foreach (Lead::FUNNELS as $funnel) {
+            $tracked = LeadStage::active()->where('funnel', $funnel)->where('tracks_turns', true)->pluck('legacy_key')->sort()->values()->all();
+            $this->assertSame([Lead::STATUS_PROPOSAL_SENT, Lead::STATUS_QUALIFIED], $tracked);
+        }
+
+        $this->assertSame(Lead::TURN_OURS, $lead->turn);
+        $this->assertSame(Lead::TURN_OURS, $lead->fresh()->turn);
+        $this->get('/admin/leads')->assertInertia(fn ($page) => $page
+            ->where('leads.0.turn', Lead::TURN_OURS)
+            ->where('leads.0.last_contacted_at', null)
+            ->has('funnelStages.general.0.tracks_turns'));
+    }
+
+    public function test_column_turn_tracking_can_be_switched_off_and_on(): void
+    {
+        $this->actingAs(User::factory()->admin()->create());
+        $stage = LeadStage::matching(Lead::FUNNEL_GENERAL, Lead::STATUS_QUALIFIED);
+
+        $this->patch("/admin/lead-stages/{$stage->id}", ['tracks_turns' => false])->assertSessionHasNoErrors();
+        $this->assertFalse($stage->fresh()->tracks_turns);
+        $this->assertSame('Qualified', $stage->fresh()->label);
+
+        $this->patch("/admin/lead-stages/{$stage->id}", ['tracks_turns' => true])->assertSessionHasNoErrors();
+        $this->assertTrue($stage->fresh()->tracks_turns);
+
+        $this->patch("/admin/lead-stages/{$stage->id}", [])->assertSessionHasErrors(['label', 'color']);
+    }
+
+    public function test_turn_change_is_logged_and_handing_it_over_counts_as_contact(): void
+    {
+        $this->actingAs(User::factory()->admin()->create());
+        $lead = $this->makeLead(['status' => Lead::STATUS_QUALIFIED]);
+        $stageId = $lead->lead_stage_id;
+
+        $this->patch("/admin/leads/{$lead->id}", ['turn' => Lead::TURN_THEIRS])
+            ->assertSessionHasNoErrors()
+            ->assertSessionHas('success', 'Marked as their turn.');
+        $lead->refresh();
+        $this->assertSame(Lead::TURN_THEIRS, $lead->turn);
+        $this->assertSame($stageId, $lead->lead_stage_id);
+        $this->assertNotNull($lead->last_contacted_at);
+        $this->assertSame('Marked as their turn', $lead->activities()->first()->title);
+        $contactedAt = $lead->last_contacted_at;
+
+        $this->travel(3)->days();
+        $this->patch("/admin/leads/{$lead->id}", ['turn' => Lead::TURN_GHOSTED])->assertSessionHasNoErrors();
+        $this->assertSame(Lead::TURN_GHOSTED, $lead->fresh()->turn);
+        $this->assertTrue($contactedAt->equalTo($lead->fresh()->last_contacted_at));
+
+        $this->patch("/admin/leads/{$lead->id}", ['turn' => Lead::TURN_OURS])->assertSessionHasNoErrors();
+        $this->assertTrue($lead->fresh()->last_contacted_at->greaterThan($contactedAt));
+
+        $this->patch("/admin/leads/{$lead->id}", ['turn' => 'maybe'])->assertSessionHasErrors('turn');
+    }
+
+    public function test_logged_contact_activity_updates_last_contacted_at(): void
+    {
+        $admin = User::factory()->admin()->create();
+        $lead = $this->makeLead();
+        $log = fn (array $data) => $this->actingAs($admin)
+            ->post("/admin/leads/{$lead->id}/activities", ['title' => 'Touch point', ...$data])
+            ->assertSessionHasNoErrors();
+
+        $log(['activity_type' => 'note']);
+        $log(['activity_type' => 'call', 'scheduled_at' => now()->addDay()->toISOString()]);
+        $this->assertNull($lead->fresh()->last_contacted_at);
+
+        $completed = now()->subHour()->startOfSecond();
+        $log(['activity_type' => 'email', 'completed_at' => $completed->toISOString()]);
+        $this->assertTrue($completed->equalTo($lead->fresh()->last_contacted_at));
+
+        $log(['activity_type' => 'sms', 'completed_at' => now()->subWeek()->toISOString()]);
+        $this->assertTrue($completed->equalTo($lead->fresh()->last_contacted_at));
+    }
+
+    public function test_lead_can_be_assigned_and_unassigned_from_the_board(): void
+    {
+        $this->actingAs(User::factory()->admin()->create());
+        $rep = User::factory()->create(['name' => 'Dana Rep']);
+        $lead = $this->makeLead();
+        $stageId = $lead->lead_stage_id;
+
+        $this->patch("/admin/leads/{$lead->id}", ['assigned_to_user_id' => $rep->id])
+            ->assertSessionHasNoErrors()
+            ->assertSessionHas('success', 'Assigned to Dana Rep.');
+        $this->assertSame($rep->id, $lead->fresh()->assigned_to_user_id);
+        $this->assertSame($stageId, $lead->fresh()->lead_stage_id);
+        $this->assertSame('Assigned to Dana Rep', $lead->activities()->first()->title);
+
+        $this->patch("/admin/leads/{$lead->id}", ['assigned_to_user_id' => null])
+            ->assertSessionHas('success', 'Unassigned.');
+        $this->assertNull($lead->fresh()->assigned_to_user_id);
+
+        $this->patch("/admin/leads/{$lead->id}", ['assigned_to_user_id' => 999999])->assertSessionHasErrors('assigned_to_user_id');
+        $this->assertSame(2, $lead->activities()->count());
+    }
 }

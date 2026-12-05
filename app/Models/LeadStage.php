@@ -9,11 +9,11 @@ class LeadStage extends Model
 {
     public $timestamps = false;
 
-    protected $fillable = ['funnel', 'label', 'color', 'reporting_status', 'position', 'is_intake', 'archived_at'];
+    protected $fillable = ['funnel', 'label', 'color', 'reporting_status', 'position', 'is_intake', 'tracks_turns', 'archived_at'];
 
     protected function casts(): array
     {
-        return ['is_intake' => 'boolean', 'archived_at' => 'datetime'];
+        return ['is_intake' => 'boolean', 'tracks_turns' => 'boolean', 'archived_at' => 'datetime'];
     }
 
     public static function active(): Builder

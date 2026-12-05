@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use DateTimeInterface;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -46,6 +47,28 @@ class Lead extends Model
         self::FUNNEL_CORNERSTONE => 'Cornerstone / spec homes',
     ];
 
+    /** Who owes the next reply on a lead, shown in columns that track turns. */
+    public const TURN_OURS = 'ours';
+
+    public const TURN_THEIRS = 'theirs';
+
+    public const TURN_GHOSTED = 'ghosted';
+
+    public const TURNS = [self::TURN_OURS, self::TURN_THEIRS, self::TURN_GHOSTED];
+
+    public const TURN_LABELS = [
+        self::TURN_OURS => 'our turn',
+        self::TURN_THEIRS => 'their turn',
+        self::TURN_GHOSTED => 'ghosted',
+    ];
+
+    /** Activity types that count as contact with the lead. */
+    public const CONTACT_ACTIVITY_TYPES = ['call', 'email', 'meeting', 'sms'];
+
+    protected $attributes = [
+        'turn' => self::TURN_OURS,
+    ];
+
     protected $fillable = [
         'first_name',
         'last_name',
@@ -64,12 +87,13 @@ class Lead extends Model
         'estimated_value_cents',
         'next_follow_up_date',
         'assigned_to_user_id',
+        'turn',
+        'last_contacted_at',
         'lost_reason',
         'won_at',
         'lost_at',
         'converted_project_id',
     ];
-
 
     protected static function booted(): void
     {
@@ -107,6 +131,14 @@ class Lead extends Model
         }
     }
 
+    /** Keeps the newest contact time; an older backdated activity never moves it back. */
+    public function recordContact(DateTimeInterface $at): void
+    {
+        if ($this->last_contacted_at === null || $this->last_contacted_at->lt($at)) {
+            $this->last_contacted_at = $at;
+        }
+    }
+
     public function stage(): BelongsTo
     {
         return $this->belongsTo(LeadStage::class, 'lead_stage_id');
@@ -120,6 +152,7 @@ class Lead extends Model
             'next_follow_up_date' => 'date:Y-m-d',
             'won_at' => 'datetime',
             'lost_at' => 'datetime',
+            'last_contacted_at' => 'datetime',
         ];
     }
 

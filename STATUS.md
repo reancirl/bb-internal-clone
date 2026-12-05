@@ -1,6 +1,6 @@
 # Project Status — BuffaloBuilt Internal
 
-**Last updated:** 2026-11-26 (Session 10, FEAT-004) · **Baseline commit:** `f6dafa0`
+**Last updated:** 2026-12-05 (Session 11, FEAT-006 · FEAT-007) · **Baseline commit:** `f6dafa0`
 
 This file is the single source of truth for project state. Read it in full at the start of every
 session. Verify its claims against the code before acting on them.
@@ -61,13 +61,17 @@ the suite now runs on the engine production actually uses. The backlog is High a
 
 | Total | 🔴 Pending | 🟡 In Progress | 🟢 Fixed | 🔵 Verified | ⚪ Deferred | ❌ Won't Fix |
 |---|---|---|---|---|---|---|
-| 57 | 43 | 0 | 1 | 11 | 2 | 0 |
+| 60 | 42 | 0 | 2 | 14 | 2 | 0 |
 
-By priority (not yet 🔵 Verified): **Critical 0** · **High 6** · **Medium 19** · **Low 21**
+By priority (not yet 🔵 Verified): **Critical 0** · **High 6** · **Medium 20** · **Low 20**
 
 ## Current task
 
-None. **FEAT-004** (in-app bug report widget relaying to Planora) is 🔵 Verified and merged to
+None. **FEAT-006** (Qualified and Proposal Sent split into Our turn / Their turn / Ghosted) and
+**FEAT-007** (assign a lead from its card) are 🔵 Verified on branch
+`feat/FEAT-006-lead-turns-and-assign`, waiting for review and merge; the deploy must run
+`php artisan migrate`. **FEAT-005** (custom pipeline columns, `37d8197`) went to `main` without a row;
+it is recorded now. **FEAT-004** (in-app bug report widget relaying to Planora) is 🔵 Verified and merged to
 `main`; after it deploys, set `PLANORA_API_URL` + `INTAKE_KEY` in the server `.env`. Planora's
 auto-accept stays off, so reports wait under Feedback → Pending. **FEAT-003** (HubSpot lead intake) is 🔵 Verified and is on `main`. **FEAT-002** (Cornerstone lead funnel) is 🔵 Verified. **FEAT-001** (SMS lead alerts) sends through RingCentral. The maintainer asked to ship it on 2026-11-19.
 
@@ -146,7 +150,10 @@ Status key: 🔴 Pending · 🟡 In Progress · 🟢 Fixed · 🔵 Verified · �
 | FEAT-002 | Medium | Leads | Spec-home sales need their own board so those leads can be moved off the main pipeline | `leads.funnel` (`general` default, `cornerstone`); same stages; pipeline, analytics, and both dashboards filter by funnel; move keeps the stage. Column drop target follows the pointer, including the column title | — | 🔵 Verified 2026-11-12 · `a13d36c` · `./vendor/bin/phpunit` 298 pass · browser pass on `/admin/leads` | — |
 | FEAT-003 | Medium | Leads | Google Ads and Meta leads are created in HubSpot, and this CRM needs them on the sales board. *2026-11-16: Make was dropped; HubSpot posts the contact-created event itself.* | `POST /api/webhooks/hubspot` verifies the v3 signature, reads the contact, stores `google_ads`, `meta_ads`, or `hubspot`. The HubSpot contact id is the idempotency key | — | 🔵 Verified 2026-11-16 · on `main` · `./vendor/bin/phpunit` 303 pass on the feature branch | — |
 | FEAT-004 | Medium | Feedback | Staff have no way to report a bug from inside the app; SS LawnOps already files reports with Planora from a floating widget | Port the LawnOps widget: floating flag button on every page (login included) → `POST /api/bug-report` → `PlanoraFeedbackRelay` forwards JSON or multipart (≤5 screenshots, 5 MB each) to `PLANORA_API_URL/api/v1/intake/INTAKE_KEY/feedback`; Planora's status and errors pass through; `throttle:api-bug-report` 10 per 10 min per IP. Relay only (D-008) | — | 🔵 Verified 2026-11-26 · browser pass: a report sent from the local widget arrived in Planora's Feedback queue (Pending) · `./vendor/bin/phpunit` 301 pass (10 in `BugReportRelayTest`) · `npm run lint` and `vite build` clean · 2026-11-26 intake key set in local `.env`; a title-less report through local `/api/bug-report` came back as Planora's 422 (a bad key gives 404), so the live path works without creating a card · server `.env` still to be set after deploy | — |
-| BUG-012 | Low | Dashboard | `dashboard.tsx:403-404` reads `lead.submitted_at`, which the `Lead` TS type does not declare, so `tsc --noEmit` fails (the model and props do carry it) | Add `submitted_at: string \| null` to the `Lead` type | — | 🔴 Pending | — |
+| BUG-012 | Low | Dashboard | `dashboard.tsx:403-404` reads `lead.submitted_at`, which the `Lead` TS type does not declare, so `tsc --noEmit` fails (the model and props do carry it) | Add `submitted_at: string \| null` to the `Lead` type | — | 🔵 Verified 2026-12-05 · fixed with FEAT-006, which reads the field · `npx tsc --noEmit` reports only BUG-011 | — |
+| FEAT-005 | Medium | Leads | The pipeline's seven stages were fixed in code; the sales team wants to shape its own columns. *2026-12-05: shipped in `37d8197` on 2026-12-01 without a row; recorded retroactively.* | `lead_stages` per funnel, seeded from `Lead::STATUSES` (`legacy_key`), each with a label, color, and Open/Won/Lost reporting status; add, rename, recolor, reorder, archive (leads move to a chosen column, with an activity), and restore; one intake column per funnel; website and HubSpot intake land in it; all writes take `LeadStage::lockConfiguration()` | — | 🟢 Fixed 2026-12-01 · `37d8197` · 4 cases in `LeadPipelineTest` · `./vendor/bin/phpunit` 323 pass on 2026-12-05 · no browser pass recorded | — |
+| FEAT-006 | Medium | Leads | Qualified and Proposal Sent mix leads that are waiting on us with leads waiting on the client, and nothing shows how long a lead has gone without contact | `leads.turn` (`ours` default, `theirs`, `ghosted`), `leads.last_contacted_at`, `lead_stages.tracks_turns` (on for Qualified and Proposal Sent, switchable per column). A tracked column shows Our turn in collapsible boxes by time since contact (Today, 1–7 days, Over 1–8 weeks), Their turn, and a collapsible Ghosted section | FEAT-005 | 🔵 Verified 2026-12-05 · `feat/FEAT-006-lead-turns-and-assign` · `./vendor/bin/phpunit` 323 pass (4 new cases) · local PostgreSQL migration applied · browser pass on `/admin/leads` | — |
+| FEAT-007 | Medium | Leads | Assigning a lead means opening the edit form | The assignee line on each card is a dropdown (Unassigned + every user); the change applies at once, rolls back on error, and logs an activity | — | 🔵 Verified 2026-12-05 · same branch as FEAT-006 · `test_lead_can_be_assigned_and_unassigned_from_the_board` · browser pass on `/admin/leads` | — |
 
 ---
 
@@ -242,6 +249,39 @@ SMS usually originates from a US or Canadian number, and that account has to be 
 The earlier browser pass on `/settings/profile` still applies; the profile page did not change.
 A real RingCentral send has not been made: the local `.env` is back on `SMS_DRIVER=log` until the
 client id, secret, JWT, and from-number are filled in.
+
+### FEAT-006 + FEAT-007 — Turn split and quick assign on the pipeline · 🔵 Verified
+
+Requested by the client on 2026-12-05: split Qualified and Proposal Sent into "their turn" and "our
+turn", with boxes under Our turn for days up to 7 and weeks 1–8 since contact, a hideable Ghosted
+section in each, and a button to assign a lead to someone.
+
+**Turn.** Set by hand from a "Our turn ▾" picker on cards in tracked columns (D-009). New leads start
+as Our turn. Moving a lead to another column keeps its turn. Each change logs an activity.
+
+**Last contact.** `leads.last_contacted_at` moves forward, never back, when (a) a call, email, meeting,
+or text is logged that is not only scheduled ahead, or (b) the turn is handed to either side. Marking
+a lead Ghosted is not contact. A lead with no contact counts from `submitted_at`, then `created_at`.
+The migration backfills from existing activities.
+
+**Boxes.** `components/leads/turn-sections.tsx`: Today, 1–7 days, then "Over N weeks" where week N is
+days 7N+1 to 7N+7; Over 8 weeks also holds everything older. Only boxes with leads render, oldest
+contact first. Boxes start collapsed, Our turn and Their turn start open, and Ghosted starts collapsed
+and is hidden when empty. Open/closed state is kept per column in `localStorage`. An active search or
+filter opens every section, so matches are never hidden. "Split by turn" in the column menu switches
+any column on or off; tracked columns are a little wider.
+
+**Assign.** The card's assignee line is a dropdown listing Unassigned and every user (the same list as
+the edit form). Updates go through `LeadController@update`, which now flashes "Assigned to X." or
+"Marked as their turn." when the stage did not change.
+
+**Verification.** `./vendor/bin/phpunit` 323 pass, 1932 assertions; four new cases in
+`LeadPipelineTest`. `vendor/bin/pint --test` clean on the changed PHP. `npx tsc --noEmit` reports only
+BUG-011. Headless Chromium on the local dev server: a bucket opened, Dale moved to Their turn, Angela
+was assigned, ghosted (and Ghosted appeared collapsed), then moved back to Our turn and landed in
+Today. No console errors. The three edited TSX files were already 2-space against the 4-space Prettier
+config (DX-002) and were not reformatted; the two `any` ESLint errors in `admin/leads/index.tsx` were
+already on `main`.
 
 ### FEAT-004 — In-app bug report widget (Planora) · 🔵 Verified
 

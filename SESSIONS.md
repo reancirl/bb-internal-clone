@@ -344,3 +344,39 @@ High 7 · Medium 18; the rows give High 6 · Medium 19), so it was corrected.
 **New task IDs.** FEAT-004, BUG-012.
 
 **Recommended next task.** Merge and deploy FEAT-004, set the server `.env` keys. Then BUG-005.
+
+---
+
+## 2026-12-05 · Session 11 · FEAT-006 turn split and FEAT-007 quick assign
+
+**Investigated.** The client's request (split Qualified and Proposal Sent into their turn / our turn,
+day and week boxes since contact, a hideable Ghosted section, and assigning from the board). Read
+the pipeline after `37d8197` (custom columns): `LeadStage`, `LeadStageController`, `LeadController`,
+`admin/leads/index.tsx`, `lead-card.tsx`.
+
+**Changed.** Branch `feat/FEAT-006-lead-turns-and-assign` from `main`. Migration
+`2026_12_05_000001_add_follow_up_turns_to_leads` (`leads.turn`, `leads.last_contacted_at` with a
+backfill from activities, `lead_stages.tracks_turns`). `Lead::recordContact`; `LeadController@update`
+accepts `turn` and logs turn and assignee changes; `storeActivity` records contact inside a
+transaction. New `components/leads/turn-sections.tsx`; assignee and turn dropdowns on `LeadCard`; a
+"Split by turn" item in the column menu. `submitted_at` added to the `Lead` type (closes BUG-012).
+Pint's blank-line fix in `Lead.php`.
+
+**Tested.** `./vendor/bin/phpunit` 323 pass, 1932 assertions. `vendor/bin/pint --test` on the changed PHP.
+`npx tsc --noEmit` (only BUG-011 left). Local PostgreSQL migration applied, which also ran the
+pending `2026_11_16` external-id migration on this machine. Headless Chromium pass on `/admin/leads`;
+it changed three demo leads (Dale → Their turn, Angela → Matt Hensley, back to Our turn) and logged
+activities on them.
+
+**Unfinished.** Review, merge, deploy with `php artisan migrate`. The client has not seen it yet.
+
+**Problems encountered.** `37d8197` (custom columns) went to `main` without a `STATUS.md` row and
+changed what D-006 says: each funnel now has its own editable columns, seeded the same. Recorded as
+FEAT-005 (🟢, no browser pass recorded). D-006 itself was left as it was.
+
+**Decisions.** D-009.
+
+**New task IDs.** FEAT-005 (retroactive), FEAT-006, FEAT-007.
+
+**Recommended next task.** Merge FEAT-006/007 and get the client's feedback on the box ranges. Then
+BUG-005.
