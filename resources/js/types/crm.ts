@@ -15,7 +15,17 @@ export interface LeadStage {
   reporting_status: Lead['status'];
   legacy_key: Lead['status'] | null;
   is_intake: boolean;
+  /** Splits the column into Our turn (grouped by time since contact), Their turn, and Ghosted. */
+  tracks_turns: boolean;
 }
+
+export type LeadTurn = 'ours' | 'theirs' | 'ghosted';
+
+export const LEAD_TURNS: { value: LeadTurn; label: string }[] = [
+  { value: 'ours', label: 'Our turn' },
+  { value: 'theirs', label: 'Their turn' },
+  { value: 'ghosted', label: 'Ghosted' },
+];
 
 export type FunnelStages = Record<LeadFunnel, LeadStage[]>;
 
@@ -43,6 +53,9 @@ export interface Lead {
   estimated_value_cents: number | null;
   next_follow_up_date: string | null;
   assigned_to_user_id: number | null;
+  turn: LeadTurn;
+  last_contacted_at: string | null;
+  submitted_at: string | null;
   lost_reason: string | null;
   won_at: string | null;
   lost_at: string | null;

@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Head, Link, router } from '@inertiajs/react';
-import { Lead, NewLead, CrmUser, LEAD_FUNNELS, type LeadFunnel, type LeadStage, type FunnelStages } from '@/types/crm';
+import { Lead, NewLead, CrmUser, LEAD_FUNNELS, type LeadFunnel, type LeadStage, type FunnelStages, type LeadTurn } from '@/types/crm';
 import { LeadCard } from '@/components/leads/lead-card';
+import { TurnSections } from '@/components/leads/turn-sections';
 import { StageSettings, type ColumnAction } from '@/components/leads/stage-settings';
 import { LeadFormModal } from '@/components/leads/lead-form-modal';
 import {
@@ -21,7 +22,14 @@ import {
 } from '@dnd-kit/core';
 import { arrayMove, rectSortingStrategy, SortableContext, useSortable, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import {
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import AppLayout from '@/layouts/app-layout';
 import { type BreadcrumbItem } from '@/types';
 import { Input } from '@/components/ui/input';
@@ -154,6 +162,31 @@ export default function LeadsIndex({ leads: serverLeads, users, funnel, funnelSt
         },
       },
     );
+  };
+
+  // Assignee and turn changes apply on the board at once and roll back if the server refuses.
+  const patchLead = (lead: Lead, changes: Partial<Lead>, payload: Record<string, string | number | null>, error: string) => {
+    const previous = leads;
+    setLeads((prev) => prev.map((item) => (item.id === lead.id ? { ...item, ...changes } : item)));
+    router.patch(route('admin.leads.update', lead.id), payload, {
+      preserveScroll: true,
+      onError: () => {
+        setLeads(previous);
+        toast.error(error);
+      },
+    });
+  };
+
+  const assignLead = (lead: Lead, userId: number | null) => {
+    if (lead.assigned_to_user_id === userId) return;
+    patchLead(lead, { assigned_to_user_id: userId }, { assigned_to_user_id: userId }, 'Could not assign lead.');
+  };
+
+  const changeTurn = (lead: Lead, turn: LeadTurn) => {
+    if (lead.turn === turn) return;
+    // Handing the turn to either side counts as contact, matching LeadController@update.
+    const contact = turn === 'ghosted' ? {} : { last_contacted_at: new Date().toISOString() };
+    patchLead(lead, { turn, ...contact }, { turn }, 'Could not update the lead.');
   };
 
   // Create when no lead is being edited, update otherwise. The modal closes
@@ -367,6 +400,9 @@ export default function LeadsIndex({ leads: serverLeads, users, funnel, funnelSt
                   isDropTarget={activeDragId !== null && dropTarget === stage.id}
                   onLeadClick={setEditLead}
                   onMoveLead={setMoveLead}
+                  onAssignLead={assignLead}
+                  onTurnChange={changeTurn}
+                  filtersActive={search !== '' || priorityFilter !== 'all' || assignedFilter !== 'all'}
                   reordering={reordering}
                   canArchive={stages.length > 1}
                   onColumnAction={(mode) => setColumnAction({ mode, stage })}
@@ -531,6 +567,9 @@ function KanbanColumn({
   isDropTarget,
   onLeadClick,
   onMoveLead,
+  onAssignLead,
+  onTurnChange,
+  filtersActive,
   onColumnAction,
   canArchive,
   reordering,
@@ -541,6 +580,9 @@ function KanbanColumn({
   isDropTarget: boolean;
   onLeadClick: (lead: Lead) => void;
   onMoveLead: (lead: Lead) => void;
+  onAssignLead: (lead: Lead, userId: number | null) => void;
+  onTurnChange: (lead: Lead, turn: LeadTurn) => void;
+  filtersActive: boolean;
   onColumnAction: (mode: 'rename' | 'color' | 'archive') => void;
   canArchive: boolean;
   reordering: boolean;
@@ -555,6 +597,17 @@ function KanbanColumn({
   const isColumnDrag = typeof active?.id === 'string';
   const hasFixedBackground = stage.reporting_status === 'won' || stage.reporting_status === 'lost';
   const accentColor = stage.color ?? (stage.reporting_status === 'won' ? '#788252' : stage.reporting_status === 'lost' ? '#a95b49' : null);
+  const renderLead = (lead: Lead, withTurn: boolean) => (
+    <LeadCard
+      key={lead.id}
+      lead={lead}
+      users={users}
+      onClick={() => onLeadClick(lead)}
+      onMove={() => onMoveLead(lead)}
+      onAssign={(userId) => onAssignLead(lead, userId)}
+      onTurnChange={withTurn ? (turn) => onTurnChange(lead, turn) : undefined}
+    />
+  );
 
   return (
     <div
@@ -567,7 +620,8 @@ function KanbanColumn({
         transition: isColumnDrag ? transition : undefined,
       }}
       className={cn(
-        'flex shrink-0 flex-col rounded-lg border p-3 transition-all md:h-full md:min-h-0 md:w-56 md:overflow-hidden',
+        'flex shrink-0 flex-col rounded-lg border p-3 transition-all md:h-full md:min-h-0 md:overflow-hidden',
+        stage.tracks_turns ? 'md:w-64' : 'md:w-56',
         stage.reporting_status === 'won'
           ? 'border-[#cbd6cb] bg-[#e9eee8] dark:border-[#39453c] dark:bg-[#202923]'
           : stage.reporting_status === 'lost'
@@ -600,6 +654,18 @@ function KanbanColumn({
             <DropdownMenuItem onSelect={() => onColumnAction('rename')}>Rename</DropdownMenuItem>
             <DropdownMenuItem onSelect={() => onColumnAction('color')}>Change color</DropdownMenuItem>
             <DropdownMenuItem disabled={!canArchive} onSelect={() => onColumnAction('archive')}>Archive</DropdownMenuItem>
+            <DropdownMenuSeparator />
+            <DropdownMenuCheckboxItem
+              checked={stage.tracks_turns}
+              onCheckedChange={(checked) =>
+                router.patch(route('admin.lead-stages.update', stage.id), { tracks_turns: checked === true }, {
+                  preserveScroll: true,
+                  onError: () => toast.error('Could not change this column.'),
+                })
+              }
+            >
+              Split by turn
+            </DropdownMenuCheckboxItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
@@ -623,9 +689,13 @@ function KanbanColumn({
               {isDropTarget ? 'Drop lead here' : 'No leads here'}
             </p>
           )}
-          {leads.map((lead) => (
-            <LeadCard key={lead.id} lead={lead} users={users} onClick={() => onLeadClick(lead)} onMove={() => onMoveLead(lead)} />
-          ))}
+          {stage.tracks_turns ? (
+            leads.length > 0 && (
+              <TurnSections stageId={stage.id} leads={leads} forceOpen={filtersActive} renderLead={(lead) => renderLead(lead, true)} />
+            )
+          ) : (
+            leads.map((lead) => renderLead(lead, false))
+          )}
         </div>
       </SortableContext>
     </div>

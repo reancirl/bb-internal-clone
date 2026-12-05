@@ -114,3 +114,18 @@ pass through this server, so PHP's `upload_max_filesize` (≥ 5M) and `post_max_
 them; a body over `post_max_size` gets the same field error as an oversize screenshot.
 
 **Related.** FEAT-004.
+
+---
+
+## D-009 · 2026-12-05 · Whose turn it is on a lead is set by hand; last contact is recorded
+
+**Why.** Activities do not say whether a call or email went out or came in, so the app cannot tell
+whose turn it is. Guessing would sort leads into the wrong section. The client asked for "how long
+since contact", so that is stored as a time that only moves forward, not worked out on every page load.
+
+**Consequences.** `leads.turn` is `ours`, `theirs`, or `ghosted`, changed from the card. Handing the turn
+to either side counts as contact; ghosting does not. Logging a call, email, meeting, or text counts as
+contact unless it is only scheduled ahead. Moving a lead between columns keeps its turn. Which columns
+split by turn is a column setting (`lead_stages.tracks_turns`), on for Qualified and Proposal Sent.
+
+**Related.** FEAT-006.

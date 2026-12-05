@@ -1,12 +1,21 @@
-import { Lead } from '@/types/crm';
+import { Lead, LEAD_TURNS, type LeadTurn } from '@/types/crm';
 import { PriorityBadge } from './priority-badge';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { cn } from '@/lib/utils';
-import { Mail, Phone, MapPin, DollarSign, Calendar, User } from 'lucide-react';
+import { Mail, Phone, MapPin, DollarSign, Calendar, User, ChevronDown } from 'lucide-react';
 import { format, isPast, parseISO } from 'date-fns';
 import { Button } from '@/components/ui/button';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import { Link } from '@inertiajs/react';
+import type { PointerEvent } from 'react';
 
 interface LeadCardProps {
   lead: Lead;
@@ -14,9 +23,16 @@ interface LeadCardProps {
   /** When provided, clicking the card calls this instead of navigating to the detail page. */
   onClick?: () => void;
   onMove?: () => void;
+  /** When provided, the assignee line becomes a dropdown to reassign the lead. */
+  onAssign?: (userId: number | null) => void;
+  /** When provided (columns that track turns), shows a picker for Our turn / Their turn / Ghosted. */
+  onTurnChange?: (turn: LeadTurn) => void;
 }
 
-export function LeadCard({ lead, users, onClick, onMove }: LeadCardProps) {
+// Keeps a press on a control from starting a card drag.
+const stopDrag = (event: PointerEvent) => event.stopPropagation();
+
+export function LeadCard({ lead, users, onClick, onMove, onAssign, onTurnChange }: LeadCardProps) {
   const { listeners, setNodeRef, transform, transition, isDragging } = useSortable({
     id: lead.id,
   });
@@ -112,16 +128,79 @@ export function LeadCard({ lead, users, onClick, onMove }: LeadCardProps) {
         )}
 
         {/* Assigned User */}
-        {assignedUser && (
-          <div className="text-muted-foreground flex items-center gap-1.5 text-xs">
-            <User className="h-3 w-3" />
-            {assignedUser.name}
-          </div>
+        {onAssign ? (
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                className="text-muted-foreground relative z-20 -ml-2 h-7 max-w-full gap-1.5 px-2 text-xs font-normal"
+                onPointerDown={stopDrag}
+                aria-label={'Assign ' + lead.first_name + ' ' + lead.last_name}
+              >
+                <User className="h-3 w-3 shrink-0" />
+                <span className="truncate">{assignedUser?.name ?? 'Assign'}</span>
+                <ChevronDown className="h-3 w-3 shrink-0" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="start" className="max-h-72 overflow-y-auto" onPointerDown={stopDrag}>
+              <DropdownMenuLabel>Assign to</DropdownMenuLabel>
+              <DropdownMenuRadioGroup
+                value={lead.assigned_to_user_id === null ? 'none' : String(lead.assigned_to_user_id)}
+                onValueChange={(value) => onAssign(value === 'none' ? null : Number(value))}
+              >
+                <DropdownMenuRadioItem value="none">Unassigned</DropdownMenuRadioItem>
+                {users.map((user) => (
+                  <DropdownMenuRadioItem key={user.id} value={String(user.id)}>
+                    {user.name}
+                  </DropdownMenuRadioItem>
+                ))}
+              </DropdownMenuRadioGroup>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        ) : (
+          assignedUser && (
+            <div className="text-muted-foreground flex items-center gap-1.5 text-xs">
+              <User className="h-3 w-3" />
+              {assignedUser.name}
+            </div>
+          )
         )}
-        {onMove && (
-          <Button type="button" variant="outline" size="sm" className="relative z-20 mt-1 h-7" onPointerDown={(event) => event.stopPropagation()} onClick={onMove} aria-label={'Move to another column for ' + lead.first_name + ' ' + lead.last_name}>
-            Move to
-          </Button>
+        {(onMove || onTurnChange) && (
+          <div className="mt-1 flex flex-wrap gap-1.5">
+            {onMove && (
+              <Button type="button" variant="outline" size="sm" className="relative z-20 h-7" onPointerDown={stopDrag} onClick={onMove} aria-label={'Move to another column for ' + lead.first_name + ' ' + lead.last_name}>
+                Move to
+              </Button>
+            )}
+            {onTurnChange && (
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    className="relative z-20 h-7 gap-1"
+                    onPointerDown={stopDrag}
+                    aria-label={'Whose turn for ' + lead.first_name + ' ' + lead.last_name}
+                  >
+                    {LEAD_TURNS.find((turn) => turn.value === lead.turn)?.label ?? 'Our turn'}
+                    <ChevronDown className="h-3 w-3" />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="start" onPointerDown={stopDrag}>
+                  <DropdownMenuRadioGroup value={lead.turn} onValueChange={(value) => onTurnChange(value as LeadTurn)}>
+                    {LEAD_TURNS.map((turn) => (
+                      <DropdownMenuRadioItem key={turn.value} value={turn.value}>
+                        {turn.label}
+                      </DropdownMenuRadioItem>
+                    ))}
+                  </DropdownMenuRadioGroup>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            )}
+          </div>
         )}
       </div>
     </div>

@@ -163,6 +163,7 @@ class LeadController extends Controller
             'estimated_value_cents' => ['sometimes', 'nullable', 'integer', 'min:0'],
             'next_follow_up_date' => ['sometimes', 'nullable', 'date'],
             'assigned_to_user_id' => ['sometimes', 'nullable', 'exists:users,id'],
+            'turn' => ['sometimes', Rule::in(Lead::TURNS)],
             'lost_reason' => ['sometimes', 'nullable', 'string'],
         ]);
 
@@ -176,23 +177,44 @@ class LeadController extends Controller
             unset($data['status'], $data['lead_stage_id']);
             $lead->fill($data);
             $lead->moveToStage($stage);
-            $lead->save();
 
-            if (! $lead->wasChanged('lead_stage_id')) {
-                return 'Lead updated.';
+            // Handing the turn to either side means someone just replied; going quiet does not.
+            if ($lead->isDirty('turn') && $lead->turn !== Lead::TURN_GHOSTED) {
+                $lead->recordContact(now());
             }
 
-            $funnelChanged = $lead->wasChanged('funnel');
-            $destination = $funnelChanged ? Lead::FUNNEL_LABELS[$funnel] : $stage->label;
-            $lead->activities()->create([
+            $lead->save();
+            $message = 'Lead updated.';
+            $log = fn (string $title, ?string $description = null) => $lead->activities()->create([
                 'user_id' => $request->user()->id,
                 'activity_type' => 'note',
-                'title' => ($funnelChanged ? 'Moved to ' : 'Stage changed to ').$destination,
-                'description' => 'Lead moved from '.($previousStage?->label ?? Lead::FUNNEL_LABELS[$previousFunnel]).' to '.$stage->label.'.',
+                'title' => $title,
+                'description' => $description,
                 'completed_at' => now(),
             ]);
 
-            return 'Lead moved to '.$destination.'.';
+            if ($lead->wasChanged('assigned_to_user_id')) {
+                $assignee = $lead->load('assignedTo')->assignedTo;
+                $message = ($assignee ? 'Assigned to '.$assignee->name : 'Unassigned').'.';
+                $log(rtrim($message, '.'));
+            }
+
+            if ($lead->wasChanged('turn')) {
+                $message = 'Marked as '.Lead::TURN_LABELS[$lead->turn].'.';
+                $log(rtrim($message, '.'));
+            }
+
+            if ($lead->wasChanged('lead_stage_id')) {
+                $funnelChanged = $lead->wasChanged('funnel');
+                $destination = $funnelChanged ? Lead::FUNNEL_LABELS[$funnel] : $stage->label;
+                $log(
+                    ($funnelChanged ? 'Moved to ' : 'Stage changed to ').$destination,
+                    'Lead moved from '.($previousStage?->label ?? Lead::FUNNEL_LABELS[$previousFunnel]).' to '.$stage->label.'.',
+                );
+                $message = 'Lead moved to '.$destination.'.';
+            }
+
+            return $message;
         });
 
         return back()->with('success', $message);
@@ -237,10 +259,19 @@ class LeadController extends Controller
             'completed_at' => ['nullable', 'date'],
         ]);
 
-        $lead->activities()->create([
-            ...$data,
-            'user_id' => $request->user()->id,
-        ]);
+        DB::transaction(function () use ($request, $lead, $data) {
+            $activity = $lead->activities()->create([
+                ...$data,
+                'user_id' => $request->user()->id,
+            ]);
+
+            // A call, email, meeting, or text counts as contact unless it is only scheduled ahead.
+            if (in_array($activity->activity_type, Lead::CONTACT_ACTIVITY_TYPES, true)
+                && ($activity->completed_at !== null || $activity->scheduled_at === null)) {
+                $lead->recordContact($activity->completed_at ?? $activity->created_at);
+                $lead->save();
+            }
+        });
 
         return back()->with('success', 'Activity logged.');
     }
