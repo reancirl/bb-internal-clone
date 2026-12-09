@@ -380,3 +380,95 @@ FEAT-005 (🟢, no browser pass recorded). D-006 itself was left as it was.
 
 **Recommended next task.** Merge FEAT-006/007 and get the client's feedback on the box ranges. Then
 BUG-005.
+
+---
+
+## 2026-12-09 · Session 12 · FEAT-008 dev board
+
+**Investigated.** The request: another kanban, for development updates, with To Do, In Progress, For
+Testing, and Done. The maintainer chose dev-task cards (not leads) and admin-only access.
+
+**Changed.** Branch `feat/FEAT-008-dev-board` from `main`. Migration `2026_12_09_000001_create_dev_tasks_table`,
+`DevTask` model with fixed statuses and `moveTo()`, `DevTaskController` (index, store, update, destroy)
+under the admin route group, `pages/admin/dev-board/index.tsx`, `components/dev-board/task-card.tsx`
+and `task-form-modal.tsx` (`useForm`, `useConfirm`, `route()`), `types/dev-board.ts`, and a "Dev Board"
+sidebar item. Cards sort by priority, then age.
+
+**Tested.** `./vendor/bin/phpunit` 331 pass, 1999 assertions (8 new in `DevBoardTest`). Pint clean on
+the new PHP. `tsc --noEmit` reports only BUG-011. ESLint and Prettier clean on the new files. Local
+migration applied. Headless Chromium on `/admin/dev-board`: created a task, dragged it to For Testing,
+opened it, deleted it; no console errors.
+
+**Problems encountered.** The first browser run could not find the card's edit button: spreading
+dnd-kit's `attributes` gave the card `role="button"`, which hides the controls inside it from the
+accessibility tree. The card now takes only the pointer listeners, as `LeadCard` already does.
+`routes/web.php` still has one unused import and `app-sidebar.tsx` still fails Prettier; both were
+like that on `main` (DX-002).
+
+**Decisions.** None.
+
+**New task IDs.** FEAT-008.
+
+**Recommended next task.** Merge and deploy FEAT-008 (`npm run build`, `php artisan migrate`). Then BUG-005.
+
+**Later the same session: admins can add columns (FEAT-008 scope widened).** The maintainer asked to
+allow new columns. The fixed `status` string became a `dev_board_columns` table (label, position,
+`marks_done`), seeded with the four originals; `dev_tasks.dev_board_column_id` replaces `status`
+(restrict on delete). Because FEAT-008 was never merged or deployed, the single migration was
+rewritten in place and re-run locally (`migrate:rollback --step=1` on an empty `dev_tasks`), not
+followed by a second one. New `DevBoardColumnController`: add at a chosen position (renumbers
+positions inside a transaction holding a lock on every column), rename, delete only when empty and
+never the last column. UI: "Add column" in the header, at the end of the board, and "Add column after"
+in each column's menu; rename and delete in the same menu, with delete disabled while the column has
+tasks. A card now counts as done when it has `completed_at`, so any `marks_done` column works.
+`./vendor/bin/phpunit` 336 pass (13 in `DevBoardTest`); Pint, ESLint, Prettier clean on the changed
+files; `tsc` only BUG-011. Browser pass: added Code Review after In Progress, added a task into it,
+delete was disabled, renamed it, dragged the task to Done (stamped), deleted the empty column; no
+console errors.
+
+**Later still: column reorder and color (FEAT-008).** The maintainer asked for column switching and
+color changing, as on the CRM pipeline. `dev_board_columns.color` (seeded with the colors the four
+defaults already showed) and `PATCH /admin/dev-board-columns/order`, which takes every column id once
+and refuses a stale list. Column update takes a label, a color, or both. The CRM palette moved from
+`stage-settings.tsx` to `lib/column-colors.ts` so both boards share it. UI: a grip handle drags a
+column (tasks still drag by the card), Move left / Move right and Change color in the column menu,
+and colored columns get the CRM-style tint. The single migration was again rewritten in place and
+re-run locally. **Mistake:** the rollback ran even though the check before it found one task on the
+local board (not one of the browser-test tasks), so that local task was lost; production was never
+touched. `./vendor/bin/phpunit` 338 pass (15 in `DevBoardTest`); Pint, ESLint, Prettier clean;
+`tsc` only BUG-011. Browser pass: recolored For Testing, moved Done left by the menu, dragged To Do by
+its grip, the order survived a reload; the CRM color dialog still lists 18 swatches; no console errors.
+The local columns were put back in their default order and colors afterwards.
+
+**Last: drag animation (FEAT-008, new FEAT-009).** The maintainer asked that dragging a column look
+like dragging a card, on the dev board and then on the CRM pipeline too. Both boards dropped
+`useSortable` for columns in favour of `useDraggable` (grip as activator) plus `useDroppable` on the
+same element: the column stays in place faded (`opacity-40` on the dev board, `opacity-50` on the
+CRM, matching each board's card), a `ColumnPreview` copy follows the pointer in the `DragOverlay`, and
+the column under the pointer gets the same outline a card drop gets. Column drags now use pointer
+collision like card drags. On the CRM the tint logic moved into `columnSurface()` / `columnAccent()`
+so the preview matches. Browser pass on both boards, with mid-drag screenshots; the local CRM and dev
+board column orders the test changed were put back. `./vendor/bin/phpunit` 338 pass; `tsc` only
+BUG-011; ESLint shows only the two `any` errors already on `main` in `admin/leads/index.tsx`.
+New task ID: FEAT-009.
+
+**Fix: dropped columns snapped back first (FEAT-008, FEAT-009).** The maintainer saw a dropped column
+return to its old place and then jump to the new one. Two causes: `DragOverlay`'s default drop
+animation flew the copy back to the column's original spot, and the CRM kept the server's order until
+the reorder request came back. Column drags now pass `dropAnimation={null}` (tracked with a
+`lastDragKind` state that survives the drop render), and the CRM holds a `pendingOrder` that shows the
+new order at once and is cleared by fresh props or rolled back on a validation error. Card and lead
+drags keep their drop animation. Browser check with the reorder request held for 2 s: both boards
+showed the new order 50 ms after the drop with no copy left behind (To Do moved between For Testing
+and Done on the dev board, as the maintainer described). Local column orders restored afterwards.
+
+**Fix: the reorder toast came late (FEAT-008, FEAT-009).** The new order showed at once, but the
+"Columns reordered." toast waited for the server, because it came from a flash on the response. Both
+reorder endpoints (`LeadStageController@reorder`, `DevBoardColumnController@reorder`) now return
+without a flash, and the boards show the toast themselves at drop time (and on Move left / Move
+right); errors still roll back with an error toast. The CRM "Manage columns" dialog, whose list only
+moves after the server answers, shows the toast in its success callback. `DevBoardTest` now asserts
+no flash. `./vendor/bin/phpunit` 338 pass; Pint clean; `tsc` only BUG-011; ESLint only the two
+existing `any` errors. Browser check with the reorder request held 2 s: on both boards one toast was
+on screen 50 ms after the drop and there was still exactly one after the response. Local column
+orders restored afterwards.
