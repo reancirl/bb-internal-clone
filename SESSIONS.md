@@ -472,3 +472,29 @@ no flash. `./vendor/bin/phpunit` 338 pass; Pint clean; `tsc` only BUG-011; ESLin
 existing `any` errors. Browser check with the reorder request held 2 s: on both boards one toast was
 on screen 50 ms after the drop and there was still exactly one after the response. Local column
 orders restored afterwards.
+
+---
+
+## 2026-12-09 · Session 13 · UX-003 Projects in the sidebar
+
+**Asked.** A new developer could not find Projects in the app; the maintainer asked for a sidebar
+link instead of typing `/projects`.
+
+**Changed.** Branch `dev-kev`. `app-sidebar.tsx`: the Projects item
+(`FolderKanban`) moved out of the commented "Hidden features" list into the Operations group, so
+both roles see it. The other hidden modules stay hidden. Prettier also collapsed the `lucide-react`
+import onto one line; that file already failed `prettier --check` on `main`.
+
+**Tested.** `./vendor/bin/phpunit` 338 pass, 2071 assertions (rebased onto the FEAT-008 merge). `eslint` and `prettier --check` clean on
+`app-sidebar.tsx`. `npx tsc --noEmit` reports only BUG-011. No browser check yet, so the row is 🟢.
+
+**Environment.** This machine was set up from scratch: Composer, `npm ci`, and a local PostgreSQL 17
+with `pdo_pgsql` enabled in `php.ini`, matching the `.env` the developer wrote. `composer run dev`
+does not work on Windows because `pail` needs `pcntl`; run `artisan serve`, `queue:listen`, and
+`npm run dev` separately.
+
+**Unfinished.** Browser check of the sidebar for admin and crew, then merge.
+
+**New task IDs.** UX-003.
+
+**Recommended next task.** BUG-005.
