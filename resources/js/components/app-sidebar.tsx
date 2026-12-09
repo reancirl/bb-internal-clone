@@ -12,23 +12,16 @@ import {
 } from '@/components/ui/sidebar';
 import { type NavItem, type SharedData } from '@/types';
 import { Link, usePage } from '@inertiajs/react';
-import {
-    Kanban,
-    LayoutGrid,
-    ListTodo,
-    PieChart,
-    ShieldCheck,
-    UserPlus,
-} from 'lucide-react';
+import { FolderKanban, Kanban, LayoutGrid, ListTodo, PieChart, ShieldCheck, UserPlus } from 'lucide-react';
 import AppLogo from './app-logo';
 
 const operationsNav: NavItem[] = [
     { title: 'Dashboard', url: '/dashboard', icon: LayoutGrid },
     { title: 'Leads', url: '/leads', icon: UserPlus },
+    { title: 'Projects', url: '/projects', icon: FolderKanban },
     // Hidden features (re-enable when needed):
     // { title: 'Time Card', url: '/time-card', icon: Clock },
     // { title: 'Daily Logs', url: '/daily-logs', icon: NotebookPen },
-    // { title: 'Projects', url: '/projects', icon: FolderKanban },
     // { title: 'Calendar', url: '/calendar', icon: Calendar },
     // { title: 'Jobs', url: '/jobs', icon: Briefcase },
     // { title: 'Price Book', url: '/price-book', icon: Book },
