@@ -12,6 +12,8 @@ use App\Http\Controllers\BudgetController;
 use App\Http\Controllers\ChangeOrderController;
 use App\Http\Controllers\DailyLogController;
 use App\Http\Controllers\DailyLogPhotoController;
+use App\Http\Controllers\DevBoardColumnController;
+use App\Http\Controllers\DevTaskController;
 use App\Http\Controllers\JobController;
 use App\Http\Controllers\LeadController;
 use App\Http\Controllers\LeadStageController;
@@ -161,6 +163,16 @@ Route::middleware(['auth'])->group(function () {
 
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
+
+    // Dev board (development tasks kanban)
+    Route::get('dev-board', [DevTaskController::class, 'index'])->name('dev-tasks.index');
+    Route::post('dev-tasks', [DevTaskController::class, 'store'])->name('dev-tasks.store');
+    Route::patch('dev-tasks/{devTask}', [DevTaskController::class, 'update'])->name('dev-tasks.update');
+    Route::delete('dev-tasks/{devTask}', [DevTaskController::class, 'destroy'])->name('dev-tasks.destroy');
+    Route::post('dev-board-columns', [DevBoardColumnController::class, 'store'])->name('dev-board-columns.store');
+    Route::patch('dev-board-columns/order', [DevBoardColumnController::class, 'reorder'])->name('dev-board-columns.reorder');
+    Route::patch('dev-board-columns/{column}', [DevBoardColumnController::class, 'update'])->name('dev-board-columns.update');
+    Route::delete('dev-board-columns/{column}', [DevBoardColumnController::class, 'destroy'])->name('dev-board-columns.destroy');
 
     // CRM Pipeline (leads kanban, detail, analytics, activities)
     Route::get('leads', [LeadController::class, 'pipeline'])->name('leads.index');

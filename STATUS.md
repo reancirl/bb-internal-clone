@@ -1,6 +1,6 @@
 # Project Status — BuffaloBuilt Internal
 
-**Last updated:** 2026-12-05 (Session 11, FEAT-006 · FEAT-007) · **Baseline commit:** `f6dafa0`
+**Last updated:** 2026-12-09 (Session 12, FEAT-008) · **Baseline commit:** `f6dafa0`
 
 This file is the single source of truth for project state. Read it in full at the start of every
 session. Verify its claims against the code before acting on them.
@@ -61,16 +61,17 @@ the suite now runs on the engine production actually uses. The backlog is High a
 
 | Total | 🔴 Pending | 🟡 In Progress | 🟢 Fixed | 🔵 Verified | ⚪ Deferred | ❌ Won't Fix |
 |---|---|---|---|---|---|---|
-| 60 | 42 | 0 | 2 | 14 | 2 | 0 |
+| 62 | 42 | 0 | 2 | 16 | 2 | 0 |
 
 By priority (not yet 🔵 Verified): **Critical 0** · **High 6** · **Medium 20** · **Low 20**
 
 ## Current task
 
-None. **FEAT-006** (Qualified and Proposal Sent split into Our turn / Their turn / Ghosted) and
-**FEAT-007** (assign a lead from its card) are 🔵 Verified on branch
-`feat/FEAT-006-lead-turns-and-assign`, waiting for review and merge; the deploy must run
-`php artisan migrate`. **FEAT-005** (custom pipeline columns, `37d8197`) went to `main` without a row;
+None. **FEAT-008** (admin Dev Board: To Do, In Progress, For Testing, Done, plus admin-added columns) is 🔵 Verified on branch
+`feat/FEAT-008-dev-board`, waiting for merge; the deploy must run `npm run build` and
+`php artisan migrate`. **FEAT-006** (Qualified and Proposal Sent split into Our turn / Their turn /
+Ghosted) and **FEAT-007** (assign a lead from its card) were merged in `762e0ae` and deployed on
+2026-12-05. **FEAT-005** (custom pipeline columns, `37d8197`) went to `main` without a row;
 it is recorded now. **FEAT-004** (in-app bug report widget relaying to Planora) is 🔵 Verified and merged to
 `main`; after it deploys, set `PLANORA_API_URL` + `INTAKE_KEY` in the server `.env`. Planora's
 auto-accept stays off, so reports wait under Feedback → Pending. **FEAT-003** (HubSpot lead intake) is 🔵 Verified and is on `main`. **FEAT-002** (Cornerstone lead funnel) is 🔵 Verified. **FEAT-001** (SMS lead alerts) sends through RingCentral. The maintainer asked to ship it on 2026-11-19.
@@ -154,6 +155,8 @@ Status key: 🔴 Pending · 🟡 In Progress · 🟢 Fixed · 🔵 Verified · �
 | FEAT-005 | Medium | Leads | The pipeline's seven stages were fixed in code; the sales team wants to shape its own columns. *2026-12-05: shipped in `37d8197` on 2026-12-01 without a row; recorded retroactively.* | `lead_stages` per funnel, seeded from `Lead::STATUSES` (`legacy_key`), each with a label, color, and Open/Won/Lost reporting status; add, rename, recolor, reorder, archive (leads move to a chosen column, with an activity), and restore; one intake column per funnel; website and HubSpot intake land in it; all writes take `LeadStage::lockConfiguration()` | — | 🟢 Fixed 2026-12-01 · `37d8197` · 4 cases in `LeadPipelineTest` · `./vendor/bin/phpunit` 323 pass on 2026-12-05 · no browser pass recorded | — |
 | FEAT-006 | Medium | Leads | Qualified and Proposal Sent mix leads that are waiting on us with leads waiting on the client, and nothing shows how long a lead has gone without contact | `leads.turn` (`ours` default, `theirs`, `ghosted`), `leads.last_contacted_at`, `lead_stages.tracks_turns` (on for Qualified and Proposal Sent, switchable per column). A tracked column shows Our turn in collapsible boxes by time since contact (Today, 1–7 days, Over 1–8 weeks), Their turn, and a collapsible Ghosted section | FEAT-005 | 🔵 Verified 2026-12-05 · `feat/FEAT-006-lead-turns-and-assign` · `./vendor/bin/phpunit` 323 pass (4 new cases) · local PostgreSQL migration applied · browser pass on `/admin/leads` | — |
 | FEAT-007 | Medium | Leads | Assigning a lead means opening the edit form | The assignee line on each card is a dropdown (Unassigned + every user); the change applies at once, rolls back on error, and logs an activity | — | 🔵 Verified 2026-12-05 · same branch as FEAT-006 · `test_lead_can_be_assigned_and_unassigned_from_the_board` · browser pass on `/admin/leads` | — |
+| FEAT-008 | Medium | Dev board | The team has no board for development work; it asked for a kanban with To Do, In Progress, For Testing, and Done. *2026-12-09: scope widened before merge: admins can add columns too, then reorder and recolor them like the CRM pipeline; a dragged column moves like a dragged card (lifted, tilted copy follows the pointer, the original fades, the target column is outlined) and lands in its new place the moment it is dropped, with no snap-back; the "Columns reordered." toast shows at drop time instead of after the server answers.* | `dev_board_columns` (label, color, position, `marks_done`; seeded To Do, In Progress, For Testing, Done with the colors they had) and `dev_tasks` (title, description, column, priority, assignee, creator, due date, `completed_at`); an admin-only `/admin/dev-board` page in the sidebar: drag between columns, create/edit/delete tasks in a dialog, assign from the card, search and assignee filter. Columns: add at a chosen position, rename, recolor from the CRM palette (moved to `lib/column-colors.ts`), reorder by the grip handle or Move left / Move right, delete when empty (one always remains). Entering a `marks_done` column stamps `completed_at`; leaving it clears it | — | 🔵 Verified 2026-12-09 · `feat/FEAT-008-dev-board` · `./vendor/bin/phpunit` 338 pass (15 in `DevBoardTest`) · browser pass on `/admin/dev-board` (tasks; add / rename / delete a column; recolor; reorder by menu and by drag) and the CRM color dialog | — |
+| FEAT-009 | Low | Leads | On the CRM pipeline a dragged column slid its neighbours aside, unlike a dragged lead card; the maintainer asked for the same animation as the cards | Columns use `useDraggable` + `useDroppable` instead of `useSortable`: the column fades (as a dragged lead does), a `ColumnPreview` copy follows the pointer in the `DragOverlay`, and the column under the pointer gets the drop outline. Won/Lost/colored tints moved into `columnSurface()` so the column and its preview match. *2026-12-09: a dropped column snapped back to its old place and jumped once the server answered; the new order now shows at once (`pendingOrder`, rolled back on error) and the column copy has no drop animation. Later the same day: the "Columns reordered." toast moved from a server flash to the client so it shows at drop time.* | FEAT-005 | 🔵 Verified 2026-12-09 · `feat/FEAT-008-dev-board` · `./vendor/bin/phpunit` 338 pass · browser pass on `/admin/leads`: lead drag unchanged, column drag outlined the column under the pointer and saved the new order; with the reorder request held 2 s, the new order was on screen 50 ms after the drop (local order restored afterwards); with the same 2 s hold, one toast showed 50 ms after the drop and none was added after the response | — |
 
 ---
 

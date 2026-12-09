@@ -15,6 +15,7 @@ import { Link, usePage } from '@inertiajs/react';
 import {
     Kanban,
     LayoutGrid,
+    ListTodo,
     PieChart,
     ShieldCheck,
     UserPlus,
@@ -39,6 +40,7 @@ const adminNav: NavItem[] = [
     { title: 'Admin Dashboard', url: '/admin/dashboard', icon: ShieldCheck },
     { title: 'CRM Pipeline', url: '/admin/leads', icon: Kanban },
     { title: 'Pipeline Analytics', url: '/admin/leads/analytics', icon: PieChart },
+    { title: 'Dev Board', url: '/admin/dev-board', icon: ListTodo },
     // Hidden features (re-enable when needed):
     // { title: 'Proposals', url: '/admin/proposals', icon: FileText },
     // { title: 'Sub Bids', url: '/admin/bids', icon: Gavel },

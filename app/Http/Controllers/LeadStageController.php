@@ -74,7 +74,8 @@ class LeadStageController extends Controller
             }
         });
 
-        return back()->with('success', 'Columns reordered.');
+        // No flash: the page shows "Columns reordered." itself the moment the column is dropped.
+        return back();
     }
 
     public function restore(LeadStage $stage): RedirectResponse

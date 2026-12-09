@@ -3,6 +3,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { COLUMN_COLORS } from '@/lib/column-colors';
 import { cn } from '@/lib/utils';
 import { type LeadFunnel, type LeadStage } from '@/types/crm';
 import { closestCenter, DndContext, KeyboardSensor, PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
@@ -11,6 +12,7 @@ import { CSS } from '@dnd-kit/utilities';
 import { router } from '@inertiajs/react';
 import { Check, GripVertical } from 'lucide-react';
 import { useState } from 'react';
+import { toast } from 'sonner';
 
 export type ColumnAction =
     | { mode: 'manage' | 'add' }
@@ -19,26 +21,7 @@ export type ColumnAction =
           stage: LeadStage;
       };
 
-const columnColors = [
-    { label: 'Stone', value: '#8b8177' },
-    { label: 'Clay', value: '#a95b49' },
-    { label: 'Copper', value: '#b16d44' },
-    { label: 'Ochre', value: '#a98445' },
-    { label: 'Olive', value: '#788252' },
-    { label: 'Sage', value: '#748674' },
-    { label: 'Denim', value: '#627985' },
-    { label: 'Plum', value: '#856a7b' },
-    { label: 'Rose', value: '#a67476' },
-    { label: 'Sand', value: '#c3ad8b' },
-    { label: 'Brick', value: '#91463f' },
-    { label: 'Peach', value: '#cb9276' },
-    { label: 'Mustard', value: '#c2a24d' },
-    { label: 'Moss', value: '#5f784d' },
-    { label: 'Muted Teal', value: '#478681' },
-    { label: 'Steel Blue', value: '#5579a3' },
-    { label: 'Lavender', value: '#9383ab' },
-    { label: 'Berry', value: '#995c76' },
-];
+const columnColors = COLUMN_COLORS;
 
 const previousColorNames: Record<string, string> = {
     '#64748b': 'Slate',
@@ -181,7 +164,9 @@ export function StageSettings({
                                             funnel,
                                             stage_ids: arrayMove(ids, ids.indexOf(Number(active.id)), ids.indexOf(Number(over.id))),
                                         },
-                                        options(),
+                                        // The endpoint sends no flash (the board toasts at drop time); this list
+                                        // only updates once the server answers, so toast then.
+                                        options(() => toast.success('Columns reordered.')),
                                     );
                                 }}
                             >
