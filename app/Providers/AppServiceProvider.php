@@ -106,5 +106,11 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('api-bug-report', function (Request $request) {
             return Limit::perMinutes(10, 10)->by($request->ip());
         });
+
+        // Public blog feed (FEAT-010). A static site build reads every post in one burst, so
+        // the budget is generous; it only stops scraping loops.
+        RateLimiter::for('api-blog', function (Request $request) {
+            return Limit::perMinute(300)->by($request->ip());
+        });
     }
 }

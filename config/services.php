@@ -57,6 +57,14 @@ return [
         'intake_url' => env('PLANORA_INTAKE_URL'),
     ],
 
+    // Public static website that shows the blog (FEAT-010). `url` builds post links in the
+    // feeds ({url}/blog/{slug}); `deploy_hook` is the host's build hook, called when published
+    // content changes so the site rebuilds. Both optional: no hook means no rebuild call.
+    'static_site' => [
+        'url' => env('STATIC_SITE_URL'),
+        'deploy_hook' => env('STATIC_SITE_DEPLOY_HOOK'),
+    ],
+
     'slack' => [
         'notifications' => [
             'bot_user_oauth_token' => env('SLACK_BOT_USER_OAUTH_TOKEN'),

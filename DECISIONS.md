@@ -129,3 +129,36 @@ contact unless it is only scheduled ahead. Moving a lead between columns keeps i
 split by turn is a column setting (`lead_stages.tracks_turns`), on for Qualified and Proposal Sent.
 
 **Related.** FEAT-006.
+
+---
+
+## D-010 · 2026-12-10 · The blog lives here and reaches a static website through a read-only feed
+
+**Why.** The maintainer wants a blog without replacing the marketing site, edited by admins only. Serving
+public pages from this app would need SSR (configured but never deployed) and would put the public
+site on the server that holds pricing and customer data. A static site that reads a feed at build
+time keeps the two apart and needs no server of its own.
+
+**Consequences.** Posts, categories, and images are managed in this app. The website reads
+`/api/blog/*` (published posts only, public, throttled) and rebuilds when `RebuildStaticSite` calls
+its deploy hook. Bodies are stored as sanitized HTML, so the site can render them without its own
+sanitizer; images must come from the media library. A static site cannot hold a secret, so its
+contact form needs its own public endpoint (FEAT-012), not the `leads:create` token. Later phases:
+the static site (FEAT-011), AI-drafted posts saved as drafts only (FEAT-013), and a page builder whose
+blocks the site shares (FEAT-014).
+
+**Related.** FEAT-010, FEAT-011, FEAT-012, FEAT-013, FEAT-014.
+
+## D-011 · 2026-12-10 · A renamed post keeps its old addresses as redirects instead of being locked
+
+**Why.** Changing a published post's address broke links and lost its ranking. Locking the address
+after publishing would stop that but also stop fixing a typo or a poor address. Keeping each old
+address and redirecting it costs one small table.
+
+**Consequences.** `blog_slug_redirects` rows point at the post, not at a slug, so any number of renames
+lead to the current address. Old addresses stay reserved for their post. The feed answers an old
+address with 301 and lists all redirects at `/api/blog/redirects`; the static site (FEAT-011) must turn
+that list into permanent redirects. Only addresses a post had while it had been published are kept:
+a draft's address was never public.
+
+**Related.** FEAT-015, FEAT-010, FEAT-011.

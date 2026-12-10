@@ -1,6 +1,6 @@
 # Project Status — BuffaloBuilt Internal
 
-**Last updated:** 2026-12-09 (Session 13, UX-003) · **Baseline commit:** `f6dafa0`
+**Last updated:** 2026-12-10 (Session 14, FEAT-010) · **Baseline commit:** `f6dafa0`
 
 This file is the single source of truth for project state. Read it in full at the start of every
 session. Verify its claims against the code before acting on them.
@@ -61,16 +61,20 @@ the suite now runs on the engine production actually uses. The backlog is High a
 
 | Total | 🔴 Pending | 🟡 In Progress | 🟢 Fixed | 🔵 Verified | ⚪ Deferred | ❌ Won't Fix |
 |---|---|---|---|---|---|---|
-| 63 | 42 | 0 | 3 | 16 | 2 | 0 |
+| 73 | 46 | 0 | 3 | 22 | 2 | 0 |
 
-By priority (not yet 🔵 Verified): **Critical 0** · **High 6** · **Medium 20** · **Low 21**
+By priority (not yet 🔵 Verified): **Critical 0** · **High 6** · **Medium 22** · **Low 23**
 
 ## Current task
 
-None. **UX-003** (Projects back in the sidebar) is 🟢 Fixed on branch `dev-kev`, waiting for a
-browser check and merge. **FEAT-008** (admin Dev Board: To Do, In Progress, For Testing, Done, plus admin-added columns) is 🔵 Verified on branch
-`feat/FEAT-008-dev-board`, waiting for merge; the deploy must run `npm run build` and
-`php artisan migrate`. **FEAT-006** (Qualified and Proposal Sent split into Our turn / Their turn /
+None. **FEAT-010** (blog CMS and feed for the static site), with **FEAT-015** (old post addresses
+redirect), **FEAT-016** (alt text prompts), and **FEAT-017** (WebP images), is 🔵 Verified on branch
+`dev-kev`, waiting for review and merge. **UX-004** and **UX-005** (phone-width overflow) are on the same branch. Its deploy must run `composer install`, `npm run build`, and
+`php artisan migrate` (then `php artisan blog:media-webp` only if images were uploaded before
+FEAT-017); `STATIC_SITE_URL` and `STATIC_SITE_DEPLOY_HOOK` stay empty until the static
+site (FEAT-011) exists. FEAT-011 to FEAT-014 are the planned next phases (D-010). **UX-003**
+(Projects back in the sidebar) was merged in `464a156` (PR #5); its browser check is still open.
+**FEAT-008** (admin Dev Board) was merged in `557cf75`. **FEAT-006** (Qualified and Proposal Sent split into Our turn / Their turn /
 Ghosted) and **FEAT-007** (assign a lead from its card) were merged in `762e0ae` and deployed on
 2026-12-05. **FEAT-005** (custom pipeline columns, `37d8197`) went to `main` without a row;
 it is recorded now. **FEAT-004** (in-app bug report widget relaying to Planora) is 🔵 Verified and merged to
@@ -79,6 +83,10 @@ auto-accept stays off, so reports wait under Feedback → Pending. **FEAT-003** 
 
 ## Next recommended tasks
 
+0. **Merge FEAT-010, then FEAT-011** — the maintainer's current direction. FEAT-011 needs the
+   site's branding, page list, and copy before it starts, and must build its redirects from
+   `/api/blog/redirects` and render the page-level SEO tags (title, description, canonical, Open
+   Graph, Article JSON-LD, sitemap).
 1. **BUG-005** — every 403, 404, and expired session currently shows a raw Laravel error page inside
    Inertia's modal. Widest user-visible effect of anything left.
 2. **BUG-002 · BUG-004** — independent, each roughly an hour.
@@ -159,6 +167,16 @@ Status key: 🔴 Pending · 🟡 In Progress · 🟢 Fixed · 🔵 Verified · �
 | FEAT-008 | Medium | Dev board | The team has no board for development work; it asked for a kanban with To Do, In Progress, For Testing, and Done. *2026-12-09: scope widened before merge: admins can add columns too, then reorder and recolor them like the CRM pipeline; a dragged column moves like a dragged card (lifted, tilted copy follows the pointer, the original fades, the target column is outlined) and lands in its new place the moment it is dropped, with no snap-back; the "Columns reordered." toast shows at drop time instead of after the server answers.* | `dev_board_columns` (label, color, position, `marks_done`; seeded To Do, In Progress, For Testing, Done with the colors they had) and `dev_tasks` (title, description, column, priority, assignee, creator, due date, `completed_at`); an admin-only `/admin/dev-board` page in the sidebar: drag between columns, create/edit/delete tasks in a dialog, assign from the card, search and assignee filter. Columns: add at a chosen position, rename, recolor from the CRM palette (moved to `lib/column-colors.ts`), reorder by the grip handle or Move left / Move right, delete when empty (one always remains). Entering a `marks_done` column stamps `completed_at`; leaving it clears it | — | 🔵 Verified 2026-12-09 · `feat/FEAT-008-dev-board` · `./vendor/bin/phpunit` 338 pass (15 in `DevBoardTest`) · browser pass on `/admin/dev-board` (tasks; add / rename / delete a column; recolor; reorder by menu and by drag) and the CRM color dialog | — |
 | FEAT-009 | Low | Leads | On the CRM pipeline a dragged column slid its neighbours aside, unlike a dragged lead card; the maintainer asked for the same animation as the cards | Columns use `useDraggable` + `useDroppable` instead of `useSortable`: the column fades (as a dragged lead does), a `ColumnPreview` copy follows the pointer in the `DragOverlay`, and the column under the pointer gets the drop outline. Won/Lost/colored tints moved into `columnSurface()` so the column and its preview match. *2026-12-09: a dropped column snapped back to its old place and jumped once the server answered; the new order now shows at once (`pendingOrder`, rolled back on error) and the column copy has no drop animation. Later the same day: the "Columns reordered." toast moved from a server flash to the client so it shows at drop time.* | FEAT-005 | 🔵 Verified 2026-12-09 · `feat/FEAT-008-dev-board` · `./vendor/bin/phpunit` 338 pass · browser pass on `/admin/leads`: lead drag unchanged, column drag outlined the column under the pointer and saved the new order; with the reorder request held 2 s, the new order was on screen 50 ms after the drop (local order restored afterwards); with the same 2 s hold, one toast showed 50 ms after the drop and none was added after the response | — |
 | UX-003 | Low | Navigation | Projects had been hidden from the sidebar (commented out with other modules), so reaching `/projects` meant typing the URL | Restore the Projects item in the Operations group, visible to both roles (everyone may view projects; only admins see "New project") | — | 🟢 Fixed 2026-12-09 · `dev-kev` · `./vendor/bin/phpunit` 338 pass · `eslint` + `prettier --check` clean on `app-sidebar.tsx` · browser check pending | — |
+| FEAT-010 | Medium | Blog | The company wants a blog on its website, written by admins in this app; the static site (FEAT-011) will read it | Admin Blog section: posts (TipTap rich text, sanitized server-side), categories, tags, cover image, SEO fields, draft/publish, preview; media library (resized JPEG renditions, alt text, served publicly by uuid); public JSON feed `/api/blog/*` (published only, throttled) and RSS `/blog/feed.xml`; queued `RebuildStaticSite` calls `STATIC_SITE_DEPLOY_HOOK` when shown content changes (D-010) | — | 🔵 Verified 2026-12-10 · `dev-kev` · `./vendor/bin/phpunit` 360 pass on SQLite and on PostgreSQL 17 (22 in `BlogTest` + `BlogFeedTest`) · `npx tsc --noEmit` only BUG-011 · `eslint` + `prettier --check` clean on the new files · `vite build` · headless Chrome pass on the local server: category added, image uploaded with alt text, post written with toolbar + inline image + cover + category + tags, published, updated, previewed, empty-body publish refused, editor at 390 px wide; no console errors | — |
+| UX-004 | Low | Layout | On phone widths, pages with wide tables widen the whole page instead of scrolling the table inside its card: at 390 px, `/projects` overflows by 412 px, `/trade-partners` by 790 px, `/admin/blog` by 520 px. Found during the FEAT-010 browser pass; the tables already sit in `overflow-x-auto` | `AppContent` now gives the sidebar layout's content column `min-w-0`, so table cards scroll on their own instead of widening the page | `resources/js/components/app-content.tsx` | 🔵 Verified 2026-12-10 · `dev-kev` · headless Chrome at 390 px over all 27 app pages: page-level overflow 0 px everywhere (tables scroll inside their cards); screenshots checked · `./vendor/bin/phpunit` 360 pass · `npx tsc --noEmit` only BUG-011 · `eslint` + `prettier --check` clean | — |
+| UX-005 | Low | Layout | Header button rows that do not wrap widened two pages on phones: at 390 px the project page's Selections/Logs/Photos/Tasks/Budget/POs row overflowed by 270 px, and the Proposals project picker + New Proposal by 4 px. Found while verifying UX-004 | The rows now use `flex-wrap` | `resources/js/pages/projects/show.tsx`, `resources/js/pages/admin/proposals/index.tsx` | 🔵 Verified 2026-12-10 · `dev-kev` · same 390 px headless Chrome sweep as UX-004: both pages 0 px, buttons wrap onto rows (screenshot checked) · `./vendor/bin/phpunit` 360 pass | — |
+| FEAT-011 | Medium | Website | The public website must be a static site that shows the blog | Astro site in its own repository: Home, About, Services, Contact, `/blog`, `/blog/[slug]`, built from the FEAT-010 feed; rebuilt by the deploy hook; Astro so the FEAT-014 blocks can be shared React components | FEAT-010 | 🔴 Pending | — |
+| FEAT-012 | Medium | Leads | A static site cannot hold the `leads:create` token: it would be readable in the browser | Public contact-form endpoint with a honeypot, a strict per-IP limit, and Cloudflare Turnstile, creating the lead through the same path as website intake | FEAT-011 | 🔴 Pending | — |
+| FEAT-013 | Low | Blog | The maintainer wants AI to suggest topics and draft posts later | Admin-triggered and scheduled drafts through the Claude API (PHP SDK, structured outputs), grounded in a brand brief; always saved as drafts for review, never auto-published | FEAT-010 | 🔴 Pending | — |
+| FEAT-014 | Low | Website | Elementor-style editing of website pages, later | Puck page builder in admin; pages stored as JSON and rendered by the static site with the same blocks | FEAT-011 | 🔴 Pending | — |
+| FEAT-015 | Medium | Blog | Changing the address of a published post broke every link to it and lost its search ranking; the feed answered the old address with 404. Found in the SEO review of FEAT-010 | Old addresses of a post that has been public are kept in `blog_slug_redirects` (pointing at the post, so renames chain to the current address). `GET /api/blog/posts/{old}` answers 301 with the new address; `GET /api/blog/redirects` lists them for the site to build permanent redirects. No other post can take an old address (validation and generated slugs); a post can take its own back. The editor warns that the old address will redirect and lists the old ones | `database/migrations/2026_12_10_000002_create_blog_slug_redirects_table.php`, `app/Models/BlogSlugRedirect.php`, `app/Models/BlogPost.php`, `app/Http/Controllers/BlogPostController.php`, `app/Http/Controllers/Api/BlogController.php`, `routes/api.php`, `resources/js/pages/admin/blog/edit.tsx` | 🔵 Verified 2026-12-10 · `dev-kev` · `./vendor/bin/phpunit` 368 pass (`BlogSeoTest`: redirect, draft rename, chained renames and taking back, old address reserved, hidden/deleted post); blog tests also on PostgreSQL 17 · headless Chrome: renamed the sample post, note shown, "Also reachable from" listed, old address answered 301 (sample post restored afterwards) | — |
+| FEAT-016 | Medium | Blog | Alt text was optional and nothing asked for it, so images could reach the site undescribed. Found in the SEO review of FEAT-010 | Picking an image without alt text asks for a description first (saved in the media library; "Use without alt text" still possible). The cover card takes alt text in place. A banner counts undescribed images before publishing. Saving a post and the feed fill blank alt text on library images from the library; alt written in the post is kept. Describing an image used in a published post rebuilds the site | `app/Support/BlogHtml.php` (`fillImageAlts`), `app/Support/BlogFeed.php`, `app/Models/BlogMedia.php`, `app/Http/Controllers/BlogMediaController.php`, `resources/js/components/blog/alt-text-field.tsx`, `resources/js/components/blog/media-picker-dialog.tsx`, `resources/js/pages/admin/blog/edit.tsx` | 🔵 Verified 2026-12-10 · `dev-kev` · `./vendor/bin/phpunit` 368 pass (`BlogSeoTest`: fill on save, fill in the feed, rebuild only for published use) · headless Chrome: uploaded an image in the picker, described it in the new step, inserted with its alt text, no warning shown; no console errors · `npx tsc --noEmit` only BUG-011 · `eslint` + `prettier --check` + `pint` clean | — |
+| FEAT-017 | Low | Blog | Media library images are stored as JPEG only; WebP is about a third smaller, and page speed counts toward ranking. Found in the SEO review of FEAT-010 | Uploads now also store WebP renditions (full and thumb, quality 78), served at `/blog/media/{uuid}/webp` and `/thumb-webp`. The feed gives covers `webp_url` / `webp_thumb_url` (null if not converted) and wraps body images in `<picture>` with a WebP `<source>`, JPEG kept as the `<img>` fallback; RSS carries no bodies, so it is unchanged. `php artisan blog:media-webp` converts images stored earlier (idempotent; queues one rebuild when it converts any). 2026-12-10: the plan said "for feeds and email"; there is no email and RSS has no images, so the fallback is only the `<img>` inside `<picture>` | `database/migrations/2026_12_10_000003_add_webp_to_blog_media_table.php`, `app/Support/BlogMediaStorage.php`, `app/Models/BlogMedia.php`, `app/Http/Controllers/BlogMediaController.php`, `app/Support/BlogFeed.php`, `app/Console/Commands/AddBlogMediaWebp.php`, `routes/web.php` | 🔵 Verified 2026-12-10 · `dev-kev` · `./vendor/bin/phpunit` 371 pass (`BlogWebpTest`: upload stores and serves WebP at the right sizes and deletes it, feed `<picture>` for full and thumb and none for unconverted, backfill once with one rebuild); blog tests also on PostgreSQL 17 · local: migrated, `php artisan blog:media-webp` converted the 2 demo images, `/webp` and `/thumb-webp` serve `image/webp`, the feed shows `<picture>` | — |
 
 ---
 
@@ -254,6 +272,39 @@ SMS usually originates from a US or Canadian number, and that account has to be 
 The earlier browser pass on `/settings/profile` still applies; the profile page did not change.
 A real RingCentral send has not been made: the local `.env` is back on `SMS_DRIVER=log` until the
 client id, secret, JWT, and from-number are filled in.
+
+### FEAT-010 — Blog CMS and feed · 🔵 Verified
+
+Requested 2026-12-10. The maintainer chose a static public site that reads a blog feed from this app,
+admin-only editing, no AI or auto-created posts for now, and no import of old posts (D-010).
+
+**Admin.** Sidebar → Blog (`/admin/blog`): post list with search, status, and category filters;
+Categories dialog (renaming keeps the slug, so site links hold); Media library tab. The editor has a
+TipTap body (H2–H4, lists, quote, links, images from the library), excerpt, cover, category, tags,
+slug, search title and description with a result preview, and Save draft / Publish / Update /
+Unpublish. Preview shows the last saved version. An image used as a cover or in a body cannot be
+deleted.
+
+**Safety.** `BlogHtml::sanitize` (symfony/html-sanitizer 7.4, matching the other Symfony packages and
+PHP 8.2) keeps only the editor's elements, forces `rel="noopener noreferrer"` on links, and drops
+images that are not site-relative, so only library images survive. Bodies store `/blog/media/{uuid}`
+paths; the feed makes them absolute. Uploads are re-encoded as JPEG, which also strips EXIF/GPS.
+
+**Feed.** `GET /api/blog/posts` (`category`, `tag`, `per_page` ≤ 100, validated),
+`/api/blog/posts/{slug}` (with `body_html`), `/api/blog/categories`, and `/blog/feed.xml`; all public,
+published posts only, `throttle:api-blog` (300/min per IP). Post links use `STATIC_SITE_URL`, falling
+back to `APP_URL`. Publishing, editing a published post, unpublishing, deleting a published post,
+and renaming or deleting a category with published posts queue `RebuildStaticSite` after commit
+(unique for 60 s), which POSTs to `STATIC_SITE_DEPLOY_HOOK` when it is set.
+
+**Later additions (same day).** FEAT-015: renamed published posts keep their old addresses as
+redirects (`/api/blog/redirects`, 301 from `/api/blog/posts/{old}`; D-011). FEAT-016: the editor asks
+for alt text, and blank alt text on library images is filled from the library on save and in the
+feed; describing an image used in a published post queues a rebuild.
+
+FEAT-017: images are also stored as WebP and the feed offers both (`<picture>` in bodies).
+
+**Not covered.** No scheduled publishing. The admin screens still show the JPEG versions.
 
 ### FEAT-006 + FEAT-007 — Turn split and quick assign on the pipeline · 🔵 Verified
 
