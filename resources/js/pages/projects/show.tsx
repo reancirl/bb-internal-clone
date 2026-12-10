@@ -207,7 +207,7 @@ export default function ProjectShow({ project, dimensionFields, lines, summary, 
                             {project.address ? ` · ${project.address}` : ''}
                         </p>
                     </div>
-                    <div className="flex gap-2">
+                    <div className="flex flex-wrap gap-2">
                         <Button variant="outline" className="gap-2" asChild>
                             <Link href={`/projects/${project.id}/selections`} prefetch>
                                 <ClipboardList className="h-4 w-4" />
@@ -250,7 +250,7 @@ export default function ProjectShow({ project, dimensionFields, lines, summary, 
                         )}
                     </div>
                     {isAdmin && (
-                        <div className="flex gap-2">
+                        <div className="flex flex-wrap gap-2">
                             <Button variant="outline" className="gap-2" onClick={() => setDetailsOpen(true)}>
                                 <Pencil className="h-4 w-4" />
                                 Edit details

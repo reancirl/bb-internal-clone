@@ -8,6 +8,10 @@ use App\Http\Controllers\Admin\LaborRateController;
 use App\Http\Controllers\Admin\RateController;
 use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\BidRequestController;
+use App\Http\Controllers\BlogCategoryController;
+use App\Http\Controllers\BlogMediaController;
+use App\Http\Controllers\BlogPostController;
+use App\Http\Controllers\BlogRssController;
 use App\Http\Controllers\BudgetController;
 use App\Http\Controllers\ChangeOrderController;
 use App\Http\Controllers\DailyLogController;
@@ -29,12 +33,19 @@ use App\Http\Controllers\TaskPhotoController;
 use App\Http\Controllers\TimeCardController;
 use App\Http\Controllers\TradePartnerController;
 use App\Http\Controllers\VendorController;
+use App\Models\BlogMedia;
 use Illuminate\Support\Facades\Route;
-use Inertia\Inertia;
 
 Route::get('/', function () {
     return redirect()->route(auth()->check() ? 'dashboard' : 'login');
 })->name('home');
+
+// Blog (FEAT-010), public: images used by posts, and the RSS feed. The JSON feed is in api.php.
+Route::get('blog/media/{uuid}/{size?}', [BlogMediaController::class, 'show'])
+    ->whereUuid('uuid')
+    ->whereIn('size', array_keys(BlogMedia::SIZES))
+    ->name('blog.media');
+Route::get('blog/feed.xml', BlogRssController::class)->middleware('throttle:api-blog')->name('blog.feed');
 
 Route::middleware(['auth'])->group(function () {
     Route::get('dashboard', [LeadController::class, 'dashboard'])->name('dashboard');
@@ -173,6 +184,22 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::patch('dev-board-columns/order', [DevBoardColumnController::class, 'reorder'])->name('dev-board-columns.reorder');
     Route::patch('dev-board-columns/{column}', [DevBoardColumnController::class, 'update'])->name('dev-board-columns.update');
     Route::delete('dev-board-columns/{column}', [DevBoardColumnController::class, 'destroy'])->name('dev-board-columns.destroy');
+
+    // Blog CMS (FEAT-010): posts, categories, media library
+    Route::get('blog', [BlogPostController::class, 'index'])->name('blog.posts.index');
+    Route::get('blog/posts/create', [BlogPostController::class, 'create'])->name('blog.posts.create');
+    Route::post('blog/posts', [BlogPostController::class, 'store'])->name('blog.posts.store');
+    Route::get('blog/posts/{post}/edit', [BlogPostController::class, 'edit'])->name('blog.posts.edit');
+    Route::get('blog/posts/{post}/preview', [BlogPostController::class, 'preview'])->name('blog.posts.preview');
+    Route::put('blog/posts/{post}', [BlogPostController::class, 'update'])->name('blog.posts.update');
+    Route::delete('blog/posts/{post}', [BlogPostController::class, 'destroy'])->name('blog.posts.destroy');
+    Route::post('blog/categories', [BlogCategoryController::class, 'store'])->name('blog.categories.store');
+    Route::put('blog/categories/{category}', [BlogCategoryController::class, 'update'])->name('blog.categories.update');
+    Route::delete('blog/categories/{category}', [BlogCategoryController::class, 'destroy'])->name('blog.categories.destroy');
+    Route::get('blog/media', [BlogMediaController::class, 'index'])->name('blog.media.index');
+    Route::post('blog/media', [BlogMediaController::class, 'store'])->name('blog.media.store');
+    Route::patch('blog/media/{media}', [BlogMediaController::class, 'update'])->name('blog.media.update');
+    Route::delete('blog/media/{media}', [BlogMediaController::class, 'destroy'])->name('blog.media.destroy');
 
     // CRM Pipeline (leads kanban, detail, analytics, activities)
     Route::get('leads', [LeadController::class, 'pipeline'])->name('leads.index');

@@ -498,3 +498,81 @@ does not work on Windows because `pail` needs `pcntl`; run `artisan serve`, `que
 **New task IDs.** UX-003.
 
 **Recommended next task.** BUG-005.
+
+---
+
+## 2026-12-10 · Session 14 · FEAT-010 blog CMS and feed
+
+**Asked.** A CMS and blog for the company website, without AI or auto-created posts for now, on the
+`dev-kev` branch. Earlier in the session the maintainer settled the shape: a static website that
+reads a blog feed, admin-only editing, no import of old posts; AI drafting and an Elementor-style page
+builder come later.
+
+**Changed.** `dev-kev` fast-forwarded to `main` (`464a156`). Migration `2026_12_10_000001_create_blog_tables`
+(`blog_categories`, `blog_media`, `blog_posts`). Models `BlogPost`, `BlogCategory`, `BlogMedia`;
+`app/Support/BlogHtml`, `BlogMediaStorage`, `BlogFeed`; job `RebuildStaticSite`; controllers
+`BlogPostController`, `BlogCategoryController`, `BlogMediaController`, `BlogRssController`,
+`Api\BlogController`; `api-blog` limiter; `services.static_site` config and two `.env.example` keys.
+Frontend: `pages/admin/blog/{index,edit,media,preview}.tsx`, `components/blog/*`, `types/blog.ts`,
+`.blog-prose` styles, Blog in the admin sidebar. New packages: `symfony/html-sanitizer` ^7.4 (8.x
+needs PHP 8.4; the project allows 8.2), and TipTap 3 (`@tiptap/react`, `pm`, `starter-kit`,
+`extension-image`, `extensions`). Pint also removed the unused `Inertia` import from `routes/web.php`.
+
+**Tested.** `./vendor/bin/phpunit` 360 pass, 2245 assertions, on SQLite and on a local PostgreSQL 17
+`bb_test` database (22 new cases). `npx tsc --noEmit` reports only BUG-011. ESLint and
+`prettier --check` clean on the new and changed frontend files. `vite build` succeeds. HTTP smoke on the
+local server: the three admin pages render their components; a post published through the real
+endpoint appeared in `/api/blog/posts` with its `<script>` stripped and in the RSS feed; the queue
+ran `RebuildStaticSite`; the post was deleted afterwards. Then a headless Chrome pass (puppeteer-core
+driving the installed Chrome, kept outside the repo): added a category, uploaded an image and set its
+alt text, wrote a post with the toolbar, an inline image, a cover, a category, and tags, published,
+updated, previewed, and checked that an empty body cannot be published. No console errors. It found
+two problems, both fixed: the editor overflowed at 390 px (its grid had no base column size; now
+`grid-cols-[minmax(0,1fr)]`), and a heading as the first block left a gap (`.blog-prose > :first-child`).
+It also found that wide tables widen the page on phones app-wide, which is older than this work: UX-004.
+FEAT-010 moved to 🔵.
+
+UX-004 then fixed in the same session: the sidebar layout's content column was a flex child without
+`min-w-0`, so it grew to its widest table. A 390 px sweep of all 27 app pages afterwards found two
+header button rows that did not wrap (project page, Proposals): UX-005, fixed with `flex-wrap`. Every
+page now has 0 px page-level overflow at 390 px.
+
+Then an SEO review of the blog, at the maintainer's request. Content-side SEO was in place (slugs,
+search title and description with limits, H2–H4 only, dates, image sizes); the page-level tags belong
+to FEAT-011. Two gaps were fixed: FEAT-015, renaming a published post now leaves a redirect (D-011);
+FEAT-016, the editor asks for alt text and blank alt text is filled from the media library. The
+first fill version would have doubled the `alt` attribute, because the sanitizer writes a blank alt
+as a bare `alt`; the exact-output test caught it. The third gap, WebP images, is FEAT-017. The
+browser pass for these renamed the sample post and uploaded "deck-photo.jpg" (now described) to the
+library; the post's address was restored and its test redirects removed in the local database.
+`./vendor/bin/phpunit` 368 pass; blog tests also on PostgreSQL.
+
+Then FEAT-017, WebP: uploads keep WebP renditions next to the JPEGs, the feed offers them (cover URLs,
+`<picture>` around body images), and `php artisan blog:media-webp` backfills older images. On the
+two demo images (a synthetic gradient, so better than real photos will do) full size went from 65 KB
+to 8 KB. `./vendor/bin/phpunit` 371 pass; blog tests also on PostgreSQL. The local database was
+migrated and backfilled.
+
+Then the maintainer asked for a bug sweep. The first pass fixed every open bug across the app, but
+the maintainer wanted only blog and CMS bugs fixed: those non-blog changes were taken out unmerged
+and kept as `../bb-internal-clone-patches/bug-sweep-2026-12-10.patch` (outside the repository) and
+as `git stash` "bug sweep 2026-12-10 (non-blog)"; their task rows are unchanged. The maintainer had
+committed the blog work as `755625a` meanwhile. A review of the blog CMS then found BUG-013 to
+BUG-017. BUG-013 was reproduced first: a 1.3 MB, 24 MP JPEG exhausted 128 MB. The new test draws its
+fixture with a raised limit and uploads under 128M. `./vendor/bin/phpunit` 377 pass on SQLite and
+PostgreSQL. The test upload in the local library was deleted.
+
+**Unfinished.** Review and merge. The browser pass left a sample post ("Getting your deck ready for
+a Wyoming winter"), its image, and the "Decks & Patios" category in the local database.
+Deploy: `composer install`, `npm run build`,
+`php artisan migrate`.
+
+**Problems encountered.** `STATUS.md` still said UX-003 and FEAT-008 were waiting for merge; both are
+on `main` (`464a156`, `557cf75`). Corrected in "Current task".
+
+**Decisions.** D-010, D-011.
+
+**New task IDs.** FEAT-010, FEAT-011, FEAT-012, FEAT-013, FEAT-014, UX-004, UX-005, FEAT-015, FEAT-016, FEAT-017, BUG-013, BUG-014, BUG-015, BUG-016, BUG-017.
+
+**Recommended next task.** Merge FEAT-010, then FEAT-011 once the site's branding,
+page list, and copy are available. Otherwise BUG-005.

@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Api\Admin\RateController;
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\BlogController;
 use App\Http\Controllers\Api\BugReportRelayController;
 use App\Http\Controllers\Api\HubSpotLeadController;
 use App\Http\Controllers\Api\LeadController;
@@ -45,6 +46,15 @@ Route::post('webhooks/hubspot', [HubSpotLeadController::class, 'store'])
 Route::post('bug-report', BugReportRelayController::class)
     ->middleware('throttle:api-bug-report')
     ->name('api.bug-report.store');
+
+// Blog feed for the public static website (FEAT-010). Public and read-only: published posts
+// only. Throttled per IP by 'api-blog'; the site reads it at build time.
+Route::middleware('throttle:api-blog')->prefix('blog')->name('api.blog.')->group(function () {
+    Route::get('posts', [BlogController::class, 'index'])->name('posts.index');
+    Route::get('posts/{slug}', [BlogController::class, 'show'])->name('posts.show');
+    Route::get('categories', [BlogController::class, 'categories'])->name('categories.index');
+    Route::get('redirects', [BlogController::class, 'redirects'])->name('redirects.index');
+});
 
 // Authenticated mobile app routes
 Route::middleware(['auth:sanctum', 'abilities:mobile'])->group(function () {
