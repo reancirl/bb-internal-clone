@@ -61,3 +61,10 @@ export interface BlogPostWithCover extends BlogPost {
 
 export const SEO_TITLE_MAX = 70;
 export const SEO_DESCRIPTION_MAX = 160;
+
+/** The server's real upload limits (BlogMediaStorage::limits), shared on pages with an upload button. */
+export interface BlogUploadLimits {
+    max_file_bytes: number;
+    max_total_bytes: number | null;
+    max_files: number;
+}

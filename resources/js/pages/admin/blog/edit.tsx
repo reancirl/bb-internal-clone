@@ -31,6 +31,7 @@ interface PageProps {
     post: BlogPostWithCover | null;
     categories: BlogCategory[];
     media?: BlogMedia[];
+    mediaTotal?: number;
 }
 
 type PostForm = {
@@ -70,7 +71,7 @@ const parseTags = (text: string) =>
         ),
     );
 
-export default function BlogEdit({ post, categories, media }: PageProps) {
+export default function BlogEdit({ post, categories, media, mediaTotal }: PageProps) {
     const [confirm, confirmDialog] = useConfirm();
     const editor = useRef<RichTextEditorHandle>(null);
     const [pickerFor, setPickerFor] = useState<'cover' | 'body' | null>(null);
@@ -412,6 +413,7 @@ export default function BlogEdit({ post, categories, media }: PageProps) {
                 open={pickerFor !== null}
                 onOpenChange={(open) => !open && setPickerFor(null)}
                 media={media}
+                total={mediaTotal}
                 onSelect={chooseImage}
                 title={pickerFor === 'cover' ? 'Choose a cover image' : 'Insert an image'}
             />

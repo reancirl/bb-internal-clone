@@ -12,13 +12,28 @@ interface MediaPickerDialogProps {
     onOpenChange: (open: boolean) => void;
     /** The page's optional `media` prop: undefined until the picker loads it. */
     media: BlogMedia[] | undefined;
+    /** The page's optional `mediaTotal` prop: how many images the library holds. */
+    total?: number;
     onSelect: (media: BlogMedia) => void;
     title?: string;
 }
 
-const reloadMedia = () => router.reload({ only: ['media'] });
+const PICKER_STEP = 60; // BlogPostController::PICKER_STEP
 
-export function MediaPickerDialog({ open, onOpenChange, media, onSelect, title = 'Choose an image' }: MediaPickerDialogProps) {
+const reloadMedia = () => router.reload({ only: ['media', 'mediaTotal'] });
+
+export function MediaPickerDialog({ open, onOpenChange, media, total, onSelect, title = 'Choose an image' }: MediaPickerDialogProps) {
+    const [loadingMore, setLoadingMore] = useState(false);
+    // The newest images come first; older ones load in steps instead of being out of reach (BUG-015).
+    const remaining = media !== undefined && total !== undefined ? total - media.length : 0;
+    const showMore = () =>
+        router.reload({
+            only: ['media', 'mediaTotal'],
+            data: { media_limit: (media?.length ?? 0) + PICKER_STEP },
+            onStart: () => setLoadingMore(true),
+            onFinish: () => setLoadingMore(false),
+        });
+
     // An image picked without alt text: ask for a description before using it (FEAT-016).
     const [describing, setDescribing] = useState<BlogMedia | null>(null);
 
@@ -98,6 +113,15 @@ export function MediaPickerDialog({ open, onOpenChange, media, onSelect, title =
                                 {!item.alt && <span className="block px-2 pb-1.5 text-[11px] text-amber-700 dark:text-amber-400">No alt text</span>}
                             </button>
                         ))}
+                    </div>
+                )}
+
+                {!describing && remaining > 0 && (
+                    <div className="flex justify-center">
+                        <Button variant="outline" size="sm" disabled={loadingMore} onClick={showMore}>
+                            {loadingMore && <Loader2 className="h-4 w-4 animate-spin" />}
+                            Show more ({remaining} older {remaining === 1 ? 'image' : 'images'})
+                        </Button>
                     </div>
                 )}
             </DialogContent>

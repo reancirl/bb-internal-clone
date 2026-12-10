@@ -19,6 +19,7 @@ class BlogMediaController extends Controller
         $request->validate(['page' => ['nullable', 'integer', 'min:1']]);
 
         return Inertia::render('admin/blog/media', [
+            'uploadLimits' => BlogMediaStorage::limits(),
             'media' => BlogMedia::latest('id')
                 ->paginate(24)
                 ->through(fn (BlogMedia $media) => self::payload($media)),
@@ -27,9 +28,15 @@ class BlogMediaController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
-        $request->validate(BlogMediaStorage::rules());
+        $request->validate(BlogMediaStorage::rules(), BlogMediaStorage::messages());
 
         $files = $request->file('files');
+
+        // Check every file first, so a refused one does not leave the others half-uploaded.
+        foreach ($files as $file) {
+            BlogMediaStorage::assertDecodable($file);
+        }
+
         foreach ($files as $file) {
             BlogMediaStorage::store($file, $request->user());
         }

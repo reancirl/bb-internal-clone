@@ -7,6 +7,7 @@ use App\Models\BlogMedia;
 use App\Models\BlogPost;
 use App\Support\BlogFeed;
 use App\Support\BlogHtml;
+use App\Support\BlogMediaStorage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -21,6 +22,11 @@ use Inertia\Response;
  */
 class BlogPostController extends Controller
 {
+    /** Images the editor's picker loads at a time, and at most. */
+    public const PICKER_STEP = 60;
+
+    private const PICKER_MAX = 2000;
+
     public function index(Request $request): Response
     {
         $filters = $request->validate([
@@ -28,6 +34,7 @@ class BlogPostController extends Controller
             'status' => ['nullable', Rule::in(BlogPost::STATUSES)],
             'category' => ['nullable', 'integer'],
             'per_page' => ['nullable', 'integer', Rule::in([10, 20, 30])],
+            'page' => ['nullable', 'integer', 'min:1'], // BUG-017
         ]);
         $search = trim($filters['search'] ?? '');
         $perPage = (int) ($filters['per_page'] ?? 10);
@@ -66,9 +73,9 @@ class BlogPostController extends Controller
         ]);
     }
 
-    public function create(): Response
+    public function create(Request $request): Response
     {
-        return $this->editor(null);
+        return $this->editor($request, null);
     }
 
     public function store(Request $request): RedirectResponse
@@ -80,9 +87,9 @@ class BlogPostController extends Controller
             ->with('success', $post->isPublished() ? 'Post published.' : 'Draft saved.');
     }
 
-    public function edit(BlogPost $post): Response
+    public function edit(Request $request, BlogPost $post): Response
     {
-        return $this->editor($post);
+        return $this->editor($request, $post);
     }
 
     public function update(Request $request, BlogPost $post): RedirectResponse
@@ -178,8 +185,13 @@ class BlogPostController extends Controller
         }
     }
 
-    private function editor(?BlogPost $post): Response
+    private function editor(Request $request, ?BlogPost $post): Response
     {
+        // The picker shows the newest images and asks for more in steps (BUG-015).
+        $mediaLimit = (int) ($request->validate([
+            'media_limit' => ['nullable', 'integer', 'min:1', 'max:'.self::PICKER_MAX],
+        ])['media_limit'] ?? self::PICKER_STEP);
+
         $post?->load('cover');
 
         return Inertia::render('admin/blog/edit', [
@@ -190,11 +202,13 @@ class BlogPostController extends Controller
                 'old_slugs' => $post->redirects()->latest('id')->pluck('slug'),
             ] : null,
             'categories' => BlogCategory::orderBy('name')->get(['id', 'name']),
-            // Loaded only when the image picker opens (partial reload of `media`).
+            'uploadLimits' => BlogMediaStorage::limits(),
+            // Loaded only when the image picker opens (partial reload of `media` and `mediaTotal`).
             'media' => Inertia::optional(fn () => BlogMedia::latest('id')
-                ->limit(60)
+                ->limit($mediaLimit)
                 ->get()
                 ->map(fn (BlogMedia $media) => BlogMediaController::payload($media))),
+            'mediaTotal' => Inertia::optional(fn () => BlogMedia::count()),
         ]);
     }
 

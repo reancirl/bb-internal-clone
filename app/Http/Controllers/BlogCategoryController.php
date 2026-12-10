@@ -4,17 +4,17 @@ namespace App\Http\Controllers;
 
 use App\Models\BlogCategory;
 use App\Models\BlogPost;
+use Closure;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
-use Illuminate\Validation\Rule;
 
 class BlogCategoryController extends Controller
 {
     public function store(Request $request): RedirectResponse
     {
         $data = $request->validate([
-            'name' => ['required', 'string', 'max:80', Rule::unique('blog_categories', 'name')],
+            'name' => ['required', 'string', 'max:80', $this->uniqueName(null)],
         ]);
 
         BlogCategory::create([
@@ -31,7 +31,7 @@ class BlogCategoryController extends Controller
     public function update(Request $request, BlogCategory $category): RedirectResponse
     {
         $data = $request->validate([
-            'name' => ['required', 'string', 'max:80', Rule::unique('blog_categories', 'name')->ignore($category->id)],
+            'name' => ['required', 'string', 'max:80', $this->uniqueName($category)],
         ]);
 
         $category->update(['name' => $data['name']]);
@@ -60,6 +60,24 @@ class BlogCategoryController extends Controller
         if ($category->posts()->published()->exists()) {
             BlogPost::notifySite();
         }
+    }
+
+    /**
+     * Names are unique ignoring case. Rule::unique compares exactly, which on PostgreSQL let
+     * "Decks" and "decks" both exist (BUG-016).
+     */
+    private function uniqueName(?BlogCategory $except): Closure
+    {
+        return function (string $attribute, mixed $value, Closure $fail) use ($except) {
+            $taken = BlogCategory::query()
+                ->whereRaw('LOWER(name) = ?', [mb_strtolower(trim((string) $value))])
+                ->when($except, fn ($q) => $q->whereKeyNot($except->id))
+                ->exists();
+
+            if ($taken) {
+                $fail('A category with this name already exists.');
+            }
+        };
     }
 
     private function uniqueSlug(string $name): string

@@ -553,6 +553,15 @@ two demo images (a synthetic gradient, so better than real photos will do) full 
 to 8 KB. `./vendor/bin/phpunit` 371 pass; blog tests also on PostgreSQL. The local database was
 migrated and backfilled.
 
+Then the maintainer asked for a bug sweep. The first pass fixed every open bug across the app, but
+the maintainer wanted only blog and CMS bugs fixed: those non-blog changes were taken out unmerged
+and kept as `../bb-internal-clone-patches/bug-sweep-2026-12-10.patch` (outside the repository) and
+as `git stash` "bug sweep 2026-12-10 (non-blog)"; their task rows are unchanged. The maintainer had
+committed the blog work as `755625a` meanwhile. A review of the blog CMS then found BUG-013 to
+BUG-017. BUG-013 was reproduced first: a 1.3 MB, 24 MP JPEG exhausted 128 MB. The new test draws its
+fixture with a raised limit and uploads under 128M. `./vendor/bin/phpunit` 377 pass on SQLite and
+PostgreSQL. The test upload in the local library was deleted.
+
 **Unfinished.** Review and merge. The browser pass left a sample post ("Getting your deck ready for
 a Wyoming winter"), its image, and the "Decks & Patios" category in the local database.
 Deploy: `composer install`, `npm run build`,
@@ -563,7 +572,7 @@ on `main` (`464a156`, `557cf75`). Corrected in "Current task".
 
 **Decisions.** D-010, D-011.
 
-**New task IDs.** FEAT-010, FEAT-011, FEAT-012, FEAT-013, FEAT-014, UX-004, UX-005, FEAT-015, FEAT-016, FEAT-017.
+**New task IDs.** FEAT-010, FEAT-011, FEAT-012, FEAT-013, FEAT-014, UX-004, UX-005, FEAT-015, FEAT-016, FEAT-017, BUG-013, BUG-014, BUG-015, BUG-016, BUG-017.
 
 **Recommended next task.** Merge FEAT-010, then FEAT-011 once the site's branding,
 page list, and copy are available. Otherwise BUG-005.
