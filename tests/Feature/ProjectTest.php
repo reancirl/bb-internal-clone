@@ -23,7 +23,10 @@ class ProjectTest extends TestCase
             ->assertInertia(fn ($page) => $page->has('projects.data', 1)->where('isAdmin', false));
 
         $this->actingAs($crew)->get('/projects/'.$project->id)->assertOk()
-            ->assertInertia(fn ($page) => $page->where('project.name', 'Staebler Residence'));
+            ->assertInertia(fn ($page) => $page->component('projects/show')->where('project.name', 'Staebler Residence'));
+
+        $this->actingAs($crew)->get('/projects/'.$project->id.'/estimate')->assertOk()
+            ->assertInertia(fn ($page) => $page->component('projects/estimate')->where('isAdmin', false));
     }
 
     public function test_takeoff_quantity_is_computed_from_dimensions_with_waste(): void
@@ -37,7 +40,7 @@ class ProjectTest extends TestCase
         ]);
 
         // 166.5 * 2 / 16 = 20.8125, +25% = 26.015625 -> round 26.02
-        $this->actingAs($admin)->get('/projects/'.$project->id)
+        $this->actingAs($admin)->get('/projects/'.$project->id.'/estimate')
             ->assertInertia(fn ($page) => $page
                 ->where('lines.0.base_qty', 20.81)
                 ->where('lines.0.computed_qty', 26.02));
@@ -56,7 +59,7 @@ class ProjectTest extends TestCase
 
         $this->actingAs($admin)->put('/projects/'.$project->id, $payload)->assertRedirect();
 
-        $this->actingAs($admin)->get('/projects/'.$project->id)
+        $this->actingAs($admin)->get('/projects/'.$project->id.'/estimate')
             ->assertInertia(fn ($page) => $page->where('lines.0.computed_qty', 250));
     }
 
@@ -66,7 +69,7 @@ class ProjectTest extends TestCase
         $project = Project::factory()->create();
         TakeoffLine::factory()->for($project)->create(['formula' => 'bogus_var * 2']);
 
-        $this->actingAs($admin)->get('/projects/'.$project->id)
+        $this->actingAs($admin)->get('/projects/'.$project->id.'/estimate')
             ->assertOk()
             ->assertInertia(fn ($page) => $page
                 ->where('lines.0.computed_qty', null)
@@ -179,7 +182,7 @@ class ProjectTest extends TestCase
             'waste_pct' => 0,
         ]);
 
-        $this->actingAs($admin)->get('/projects/'.$project->id)
+        $this->actingAs($admin)->get('/projects/'.$project->id.'/estimate')
             ->assertInertia(fn ($page) => $page
                 ->where('lines.0.unit_price', 10)
                 ->where('lines.0.line_cost', 200)
@@ -205,7 +208,7 @@ class ProjectTest extends TestCase
             'waste_pct' => 0,
         ]);
 
-        $this->actingAs($admin)->get('/projects/'.$project->id)
+        $this->actingAs($admin)->get('/projects/'.$project->id.'/estimate')
             ->assertInertia(fn ($page) => $page
                 ->where('lines.0.unit_price', 5)
                 ->where('lines.0.line_cost', 50)
@@ -222,7 +225,7 @@ class ProjectTest extends TestCase
             'waste_pct' => 0,
         ]);
 
-        $this->actingAs($admin)->get('/projects/'.$project->id)
+        $this->actingAs($admin)->get('/projects/'.$project->id.'/estimate')
             ->assertInertia(fn ($page) => $page
                 ->where('lines.0.line_cost', null)
                 ->where('summary.grand_total', 0)

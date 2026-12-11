@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Head, Link, router } from '@inertiajs/react';
 import { ProjectSelection, SelectionChoice, VendorOption } from '@/types/selections';
 import { useConfirm } from '@/components/buffalobuilt/confirm-dialog';
+import { ProjectTabs } from '@/components/projects/project-tabs';
 import AppLayout from '@/layouts/app-layout';
 import { type BreadcrumbItem } from '@/types';
 import { Badge } from '@/components/ui/badge';
@@ -142,6 +143,7 @@ export default function ProjectSelections({ project, selections, vendors, isAdmi
       {confirmDialog}
 
       <div className="flex flex-1 flex-col gap-4 p-4 md:p-6">
+        <ProjectTabs projectId={project.id} active="selections" />
         {/* Header */}
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex items-center gap-4">

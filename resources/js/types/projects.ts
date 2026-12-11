@@ -4,10 +4,14 @@ export interface ProjectListItem {
     id: number;
     name: string;
     client_name: string | null;
+    address: string | null;
     status: ProjectStatus;
     lines_count: number;
     ordered_count: number;
     on_site_count: number;
+    photos_count: number;
+    cover_thumb_url: string | null;
+    latest_log_date: string | null;
 }
 
 // Dimension columns arrive from Laravel as decimal strings.
@@ -81,3 +85,36 @@ export const STATUS_VARIANT: Record<ProjectStatus, 'secondary' | 'default' | 'ou
     active: 'default',
     complete: 'secondary',
 };
+
+export type PhotoStage = 'before' | 'during' | 'after';
+
+export const PHOTO_STAGES: PhotoStage[] = ['before', 'during', 'after'];
+
+export const STAGE_LABEL: Record<PhotoStage, string> = {
+    before: 'Before',
+    during: 'During',
+    after: 'After',
+};
+
+/** A project photo as the project pages receive it. */
+export interface ProjectPhoto {
+    id: number;
+    thumb_url: string;
+    full_url: string;
+    stage: PhotoStage;
+    caption: string | null;
+    taken_on: string; // YYYY-MM-DD
+    uploader: string | null;
+    log_id: number | null;
+    original_name: string;
+    can_edit: boolean;
+}
+
+/** The project fields every project tab shows in its header. */
+export interface ProjectHeaderInfo {
+    id: number;
+    name: string;
+    client_name: string | null;
+    address?: string | null;
+    status?: ProjectStatus;
+}
