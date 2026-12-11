@@ -1,129 +1,101 @@
 import { useConfirm } from '@/components/buffalobuilt/confirm-dialog';
+import InputError from '@/components/input-error';
+import { PhotoCompare } from '@/components/projects/photo-compare';
+import { PhotoUploadDialog } from '@/components/projects/photo-upload-dialog';
+import { ProjectHeader } from '@/components/projects/project-tabs';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Input } from '@/components/ui/input';
 import AppLayout from '@/layouts/app-layout';
+import { formatDay } from '@/lib/dates';
+import { cn } from '@/lib/utils';
 import { type BreadcrumbItem } from '@/types';
-import { Head, router } from '@inertiajs/react';
-import { Camera, ChevronLeft, ChevronRight, ExternalLink, Trash2, Upload, X } from 'lucide-react';
-import { ChangeEventHandler, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-
-interface Photo {
-    id: number;
-    thumb_url: string;
-    full_url: string;
-    taken_on: string; // YYYY-MM-DD
-    month: string; // YYYY-MM
-    month_label: string; // "August 2026"
-    uploader: string | null;
-    log_id: number;
-    original_name: string;
-    can_delete: boolean;
-}
+import { type PhotoStage, type ProjectHeaderInfo, type ProjectPhoto, STAGE_LABEL } from '@/types/projects';
+import { Head, Link, router, useForm } from '@inertiajs/react';
+import { Camera, ChevronLeft, ChevronRight, Columns2, NotebookPen, Star, Trash2, Upload, X } from 'lucide-react';
+import { type FormEventHandler, useCallback, useEffect, useMemo, useState } from 'react';
 
 interface PageProps {
-    project: { id: number; name: string; client_name: string | null };
-    photos: Photo[];
+    project: ProjectHeaderInfo;
+    photos: ProjectPhoto[];
+    coverPhotoId: number | null;
+    stages: PhotoStage[];
+    canSetCover: boolean;
 }
 
-function formatDate(date: string): string {
-    const [y, m, d] = date.split('-').map(Number);
-    return new Date(y, m - 1, d).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
-}
+type Filter = 'all' | PhotoStage;
 
-export default function ProjectPhotos({ project, photos }: PageProps) {
+export default function ProjectPhotos({ project, photos, coverPhotoId, stages, canSetCover }: PageProps) {
     const breadcrumbs: BreadcrumbItem[] = [
-        { title: 'Dashboard', href: '/dashboard' },
-        { title: 'Projects', href: '/projects' },
-        { title: project.name, href: `/projects/${project.id}` },
-        { title: 'Photos', href: `/projects/${project.id}/photos` },
+        { title: 'Projects', href: route('projects.index') },
+        { title: project.name, href: route('projects.show', project.id) },
+        { title: 'Photos', href: route('projects.photos', project.id) },
     ];
 
-    const [month, setMonth] = useState('all');
-    const [uploader, setUploader] = useState('all');
-    const [viewing, setViewing] = useState<number | null>(null); // index into filtered list
-    const [uploading, setUploading] = useState(false);
-    const fileInput = useRef<HTMLInputElement>(null);
+    const [filter, setFilter] = useState<Filter>('all');
+    const [uploadStage, setUploadStage] = useState<PhotoStage | null>(null);
+    const [comparing, setComparing] = useState(false);
+    const [viewingId, setViewingId] = useState<number | null>(null);
     const [confirm, confirmDialog] = useConfirm();
 
-    const months = useMemo(() => {
-        const seen = new Map<string, string>();
-        for (const p of photos) if (!seen.has(p.month)) seen.set(p.month, p.month_label);
-        return [...seen.entries()]; // already newest-first from the server ordering
+    const byStage = useMemo(() => {
+        const groups: Record<PhotoStage, ProjectPhoto[]> = { before: [], during: [], after: [] };
+        for (const p of photos) groups[p.stage].push(p);
+        return groups;
     }, [photos]);
 
-    const uploaders = useMemo(() => [...new Set(photos.map((p) => p.uploader).filter((u): u is string => u !== null))].sort(), [photos]);
+    const shownStages = useMemo(() => (filter === 'all' ? stages : [filter]), [filter, stages]);
+    // Lightbox order follows the sections on screen.
+    const ordered = useMemo(() => shownStages.flatMap((s) => byStage[s]), [shownStages, byStage]);
+    const viewingIndex = viewingId === null ? -1 : ordered.findIndex((p) => p.id === viewingId);
+    const current = viewingIndex >= 0 ? ordered[viewingIndex] : null;
 
-    const filtered = useMemo(
-        () => photos.filter((p) => (month === 'all' || p.month === month) && (uploader === 'all' || p.uploader === uploader)),
-        [photos, month, uploader],
-    );
-
-    // Filtered photos regrouped for display: one section per month.
-    const sections = useMemo(() => {
-        const bucket = new Map<string, { label: string; items: { photo: Photo; index: number }[] }>();
-        filtered.forEach((photo, index) => {
-            const group = bucket.get(photo.month) ?? { label: photo.month_label, items: [] };
-            group.items.push({ photo, index });
-            bucket.set(photo.month, group);
-        });
-        return [...bucket.values()];
-    }, [filtered]);
-
-    const close = useCallback(() => setViewing(null), []);
+    const close = useCallback(() => setViewingId(null), []);
     const step = useCallback(
         (delta: number) => {
-            setViewing((v) => {
-                if (v === null || filtered.length === 0) return v;
-                return (v + delta + filtered.length) % filtered.length;
-            });
+            if (viewingIndex < 0 || ordered.length === 0) return;
+            setViewingId(ordered[(viewingIndex + delta + ordered.length) % ordered.length].id);
         },
-        [filtered.length],
+        [viewingIndex, ordered],
     );
 
     useEffect(() => {
-        if (viewing === null) return;
+        if (!current) return;
         const onKey = (e: KeyboardEvent) => {
+            if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
             if (e.key === 'Escape') close();
             if (e.key === 'ArrowLeft') step(-1);
             if (e.key === 'ArrowRight') step(1);
         };
         window.addEventListener('keydown', onKey);
         return () => window.removeEventListener('keydown', onKey);
-    }, [viewing, close, step]);
+    }, [current, close, step]);
 
-    const upload: ChangeEventHandler<HTMLInputElement> = (e) => {
-        const files = e.target.files;
-        if (!files || files.length === 0) return;
-        setUploading(true);
-        router.post(
-            `/projects/${project.id}/photos`,
-            { photos: [...files] },
-            {
-                forceFormData: true,
-                preserveScroll: true,
-                onFinish: () => {
-                    setUploading(false);
-                    if (fileInput.current) fileInput.current.value = '';
-                },
-            },
-        );
+    const retag = (photo: ProjectPhoto, stage: PhotoStage) => {
+        if (stage === photo.stage) return;
+        router.patch(route('daily-logs.photos.update', photo.id), { stage }, { preserveScroll: true, preserveState: true });
     };
 
-    const removePhoto = async (photo: Photo) => {
+    const setCover = (photo: ProjectPhoto | null) => {
+        router.patch(route('projects.cover', project.id), { photo_id: photo?.id ?? null }, { preserveScroll: true, preserveState: true });
+    };
+
+    const removePhoto = async (photo: ProjectPhoto) => {
         const ok = await confirm({
             title: 'Delete photo?',
-            description: 'The photo is removed from this project and its daily log. This cannot be undone.',
+            description: photo.log_id
+                ? 'The photo is removed from this project and from its daily log. This cannot be undone.'
+                : 'The photo is removed from this project. This cannot be undone.',
             confirmLabel: 'Delete',
             destructive: true,
         });
         if (ok) {
             close();
-            router.delete(`/daily-log-photos/${photo.id}`, { preserveScroll: true });
+            router.delete(route('daily-logs.photos.destroy', photo.id), { preserveScroll: true });
         }
     };
 
-    const current = viewing !== null ? filtered[viewing] : null;
+    const canCompare = byStage.before.length > 0 && byStage.after.length > 0;
 
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
@@ -131,91 +103,115 @@ export default function ProjectPhotos({ project, photos }: PageProps) {
             {confirmDialog}
 
             <div className="flex flex-1 flex-col gap-4 p-4 md:p-6">
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div>
-                        <h1 className="text-foreground text-2xl font-semibold">Photos</h1>
-                        <p className="text-muted-foreground text-sm">
-                            {project.name}
-                            {project.client_name ? ` · ${project.client_name}` : ''} · {photos.length} {photos.length === 1 ? 'photo' : 'photos'}
-                        </p>
-                    </div>
-                    <div className="flex flex-wrap items-center gap-2">
-                        {months.length > 1 && (
-                            <Select value={month} onValueChange={setMonth}>
-                                <SelectTrigger className="w-40">
-                                    <SelectValue />
-                                </SelectTrigger>
-                                <SelectContent>
-                                    <SelectItem value="all">All months</SelectItem>
-                                    {months.map(([value, label]) => (
-                                        <SelectItem key={value} value={value}>
-                                            {label}
-                                        </SelectItem>
-                                    ))}
-                                </SelectContent>
-                            </Select>
-                        )}
-                        {uploaders.length > 1 && (
-                            <Select value={uploader} onValueChange={setUploader}>
-                                <SelectTrigger className="w-40">
-                                    <SelectValue />
-                                </SelectTrigger>
-                                <SelectContent>
-                                    <SelectItem value="all">Everyone</SelectItem>
-                                    {uploaders.map((u) => (
-                                        <SelectItem key={u} value={u}>
-                                            {u}
-                                        </SelectItem>
-                                    ))}
-                                </SelectContent>
-                            </Select>
-                        )}
-                        <input ref={fileInput} type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple hidden onChange={upload} />
-                        <Button className="gap-2" disabled={uploading} onClick={() => fileInput.current?.click()}>
+                <ProjectHeader
+                    project={project}
+                    active="photos"
+                    actions={
+                        <Button className="gap-2" onClick={() => setUploadStage(filter === 'all' ? 'during' : filter)}>
                             <Upload className="h-4 w-4" />
-                            {uploading ? 'Uploading…' : 'Add photos'}
+                            Add photos
                         </Button>
+                    }
+                />
+
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="bg-muted inline-flex rounded-lg p-1" role="tablist" aria-label="Photo stage">
+                        {(['all', ...stages] as Filter[]).map((f) => (
+                            <button
+                                key={f}
+                                type="button"
+                                role="tab"
+                                aria-selected={filter === f}
+                                onClick={() => setFilter(f)}
+                                className={cn(
+                                    'rounded-md px-3 py-1.5 text-sm font-medium transition-colors',
+                                    filter === f ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground',
+                                )}
+                            >
+                                {f === 'all' ? 'All' : STAGE_LABEL[f]}
+                                <span className="text-muted-foreground ml-1.5 tabular-nums">{f === 'all' ? photos.length : byStage[f].length}</span>
+                            </button>
+                        ))}
                     </div>
+                    <Button
+                        variant={comparing ? 'secondary' : 'outline'}
+                        className="gap-2"
+                        disabled={!canCompare}
+                        title={canCompare ? undefined : 'Add at least one Before and one After photo to compare'}
+                        onClick={() => setComparing((c) => !c)}
+                    >
+                        <Columns2 className="h-4 w-4" />
+                        {comparing ? 'Hide comparison' : 'Compare before & after'}
+                    </Button>
                 </div>
 
-                {filtered.length === 0 ? (
-                    <Card className="text-muted-foreground flex flex-col items-center gap-2 p-10 text-center text-sm">
+                {comparing && canCompare && <PhotoCompare before={byStage.before} after={byStage.after} />}
+
+                {photos.length === 0 ? (
+                    <Card className="text-muted-foreground flex flex-col items-center gap-3 p-10 text-center text-sm">
                         <Camera className="h-8 w-8 opacity-40" />
-                        {photos.length === 0
-                            ? 'No photos yet. Photos added to daily logs appear here automatically — or use Add photos.'
-                            : 'No photos match the current filters.'}
+                        <p>No photos yet. Start with Before photos of the site as it is today.</p>
+                        <Button className="gap-2" onClick={() => setUploadStage('before')}>
+                            <Upload className="h-4 w-4" />
+                            Add before photos
+                        </Button>
                     </Card>
                 ) : (
-                    sections.map((section) => (
-                        <section key={section.label} className="flex flex-col gap-2">
-                            <h2 className="text-muted-foreground text-xs font-semibold tracking-wider uppercase">
-                                {section.label}
-                                <span className="ml-2 font-normal normal-case">
-                                    {section.items.length} {section.items.length === 1 ? 'photo' : 'photos'}
-                                </span>
-                            </h2>
-                            <div className="grid grid-cols-[repeat(auto-fill,minmax(9rem,1fr))] gap-2">
-                                {section.items.map(({ photo, index }) => (
-                                    <button
-                                        key={photo.id}
-                                        type="button"
-                                        onClick={() => setViewing(index)}
-                                        className="focus-visible:ring-ring group relative aspect-square overflow-hidden rounded-md border focus-visible:ring-2 focus-visible:outline-none"
-                                        title={`${formatDate(photo.taken_on)}${photo.uploader ? ` · ${photo.uploader}` : ''}`}
-                                    >
-                                        <img
-                                            src={photo.thumb_url}
-                                            alt={photo.original_name}
-                                            loading="lazy"
-                                            className="h-full w-full object-cover transition-transform group-hover:scale-105"
-                                        />
-                                    </button>
-                                ))}
+                    shownStages.map((stage) => (
+                        <section key={stage} className="flex flex-col gap-2">
+                            <div className="flex items-center justify-between gap-2">
+                                <h2 className="text-sm font-semibold">
+                                    {STAGE_LABEL[stage]}
+                                    <span className="text-muted-foreground ml-2 font-normal">
+                                        {byStage[stage].length} {byStage[stage].length === 1 ? 'photo' : 'photos'}
+                                    </span>
+                                </h2>
+                                <Button variant="ghost" size="sm" className="gap-1.5" onClick={() => setUploadStage(stage)}>
+                                    <Upload className="h-3.5 w-3.5" />
+                                    Add {STAGE_LABEL[stage].toLowerCase()}
+                                </Button>
                             </div>
+                            {byStage[stage].length === 0 ? (
+                                <p className="text-muted-foreground rounded-md border border-dashed p-4 text-center text-sm">
+                                    No {STAGE_LABEL[stage].toLowerCase()} photos yet.
+                                </p>
+                            ) : (
+                                <div className="grid grid-cols-[repeat(auto-fill,minmax(9rem,1fr))] gap-2">
+                                    {byStage[stage].map((photo) => (
+                                        <button
+                                            key={photo.id}
+                                            type="button"
+                                            onClick={() => setViewingId(photo.id)}
+                                            className="focus-visible:ring-ring group relative aspect-square overflow-hidden rounded-md border focus-visible:ring-2 focus-visible:outline-none"
+                                            title={`${formatDay(photo.taken_on)}${photo.uploader ? ` · ${photo.uploader}` : ''}`}
+                                        >
+                                            <img
+                                                src={photo.thumb_url}
+                                                alt={photo.caption ?? photo.original_name}
+                                                loading="lazy"
+                                                className="h-full w-full object-cover transition-transform group-hover:scale-105"
+                                            />
+                                            {photo.id === coverPhotoId && (
+                                                <span className="absolute top-1.5 left-1.5 flex items-center gap-1 rounded bg-black/65 px-1.5 py-0.5 text-[11px] font-medium text-white">
+                                                    <Star className="h-3 w-3 fill-current" />
+                                                    Cover
+                                                </span>
+                                            )}
+                                            {photo.caption && (
+                                                <span className="absolute inset-x-0 bottom-0 truncate bg-black/55 px-1.5 py-0.5 text-left text-[11px] text-white">
+                                                    {photo.caption}
+                                                </span>
+                                            )}
+                                        </button>
+                                    ))}
+                                </div>
+                            )}
                         </section>
                     ))
                 )}
             </div>
+
+            <PhotoUploadDialog projectId={project.id} stage={uploadStage} stages={stages} onClose={() => setUploadStage(null)} />
 
             {current && (
                 <div
@@ -225,22 +221,55 @@ export default function ProjectPhotos({ project, photos }: PageProps) {
                     aria-label="Photo viewer"
                     onClick={close}
                 >
-                    <div className="flex items-center justify-between gap-3 p-3 text-white" onClick={(e) => e.stopPropagation()}>
+                    <div className="flex flex-wrap items-center justify-between gap-3 p-3 text-white" onClick={(e) => e.stopPropagation()}>
                         <p className="min-w-0 truncate text-sm">
-                            {formatDate(current.taken_on)}
+                            {formatDay(current.taken_on)}
                             {current.uploader ? ` · ${current.uploader}` : ''}
                             <span className="ml-2 opacity-60">
-                                {viewing! + 1} / {filtered.length}
+                                {viewingIndex + 1} / {ordered.length}
                             </span>
                         </p>
-                        <div className="flex items-center gap-1">
-                            <Button variant="ghost" size="sm" className="gap-1.5 text-white hover:bg-white/15 hover:text-white" asChild>
-                                <a href={`/daily-logs?project=${project.id}`}>
-                                    <ExternalLink className="h-4 w-4" />
-                                    View log
-                                </a>
-                            </Button>
-                            {current.can_delete && (
+                        <div className="flex flex-wrap items-center gap-1">
+                            {current.can_edit ? (
+                                <div className="flex rounded-md bg-white/10 p-0.5" role="group" aria-label="Stage">
+                                    {stages.map((s) => (
+                                        <button
+                                            key={s}
+                                            type="button"
+                                            onClick={() => retag(current, s)}
+                                            aria-pressed={current.stage === s}
+                                            className={cn(
+                                                'rounded px-2.5 py-1 text-xs font-medium',
+                                                current.stage === s ? 'bg-white text-black' : 'text-white hover:bg-white/15',
+                                            )}
+                                        >
+                                            {STAGE_LABEL[s]}
+                                        </button>
+                                    ))}
+                                </div>
+                            ) : (
+                                <span className="rounded bg-white/10 px-2.5 py-1 text-xs">{STAGE_LABEL[current.stage]}</span>
+                            )}
+                            {canSetCover && (
+                                <Button
+                                    variant="ghost"
+                                    size="sm"
+                                    className="gap-1.5 text-white hover:bg-white/15 hover:text-white"
+                                    onClick={() => setCover(current.id === coverPhotoId ? null : current)}
+                                >
+                                    <Star className={cn('h-4 w-4', current.id === coverPhotoId && 'fill-current')} />
+                                    {current.id === coverPhotoId ? 'Cover photo' : 'Set as cover'}
+                                </Button>
+                            )}
+                            {current.log_id && (
+                                <Button variant="ghost" size="sm" className="gap-1.5 text-white hover:bg-white/15 hover:text-white" asChild>
+                                    <Link href={route('projects.daily-logs', project.id)}>
+                                        <NotebookPen className="h-4 w-4" />
+                                        From a log
+                                    </Link>
+                                </Button>
+                            )}
+                            {current.can_edit && (
                                 <Button
                                     variant="ghost"
                                     size="sm"
@@ -251,14 +280,20 @@ export default function ProjectPhotos({ project, photos }: PageProps) {
                                     Delete
                                 </Button>
                             )}
-                            <Button variant="ghost" size="icon" className="text-white hover:bg-white/15 hover:text-white" onClick={close}>
+                            <Button
+                                variant="ghost"
+                                size="icon"
+                                className="text-white hover:bg-white/15 hover:text-white"
+                                aria-label="Close"
+                                onClick={close}
+                            >
                                 <X className="h-5 w-5" />
                             </Button>
                         </div>
                     </div>
 
                     <div className="relative flex min-h-0 flex-1 items-center justify-center p-3">
-                        {filtered.length > 1 && (
+                        {ordered.length > 1 && (
                             <button
                                 type="button"
                                 className="absolute left-3 z-10 rounded-full bg-white/10 p-2 text-white hover:bg-white/25"
@@ -273,11 +308,11 @@ export default function ProjectPhotos({ project, photos }: PageProps) {
                         )}
                         <img
                             src={current.full_url}
-                            alt={current.original_name}
+                            alt={current.caption ?? current.original_name}
                             className="max-h-full max-w-full rounded object-contain"
                             onClick={(e) => e.stopPropagation()}
                         />
-                        {filtered.length > 1 && (
+                        {ordered.length > 1 && (
                             <button
                                 type="button"
                                 className="absolute right-3 z-10 rounded-full bg-white/10 p-2 text-white hover:bg-white/25"
@@ -291,8 +326,44 @@ export default function ProjectPhotos({ project, photos }: PageProps) {
                             </button>
                         )}
                     </div>
+
+                    <div className="flex justify-center p-3 pt-0" onClick={(e) => e.stopPropagation()}>
+                        {current.can_edit ? (
+                            <CaptionForm key={current.id} photo={current} />
+                        ) : (
+                            current.caption && <p className="text-sm text-white/90">{current.caption}</p>
+                        )}
+                    </div>
                 </div>
             )}
         </AppLayout>
+    );
+}
+
+function CaptionForm({ photo }: { photo: ProjectPhoto }) {
+    const form = useForm({ caption: photo.caption ?? '' });
+
+    const submit: FormEventHandler = (e) => {
+        e.preventDefault();
+        form.patch(route('daily-logs.photos.update', photo.id), { preserveScroll: true, preserveState: true, onSuccess: () => form.setDefaults() });
+    };
+
+    return (
+        <form onSubmit={submit} className="flex w-full max-w-xl items-start gap-2">
+            <div className="flex-1">
+                <Input
+                    value={form.data.caption}
+                    onChange={(e) => form.setData('caption', e.target.value)}
+                    placeholder="Add a caption, e.g. Kitchen, north wall"
+                    maxLength={255}
+                    aria-label="Caption"
+                    className="border-white/20 bg-white/10 text-white placeholder:text-white/50"
+                />
+                <InputError message={form.errors.caption} />
+            </div>
+            <Button type="submit" variant="secondary" disabled={form.processing || !form.isDirty}>
+                Save
+            </Button>
+        </form>
     );
 }

@@ -30,7 +30,6 @@ use App\Http\Controllers\TimeCardController;
 use App\Http\Controllers\TradePartnerController;
 use App\Http\Controllers\VendorController;
 use Illuminate\Support\Facades\Route;
-use Inertia\Inertia;
 
 Route::get('/', function () {
     return redirect()->route(auth()->check() ? 'dashboard' : 'login');
@@ -71,11 +70,15 @@ Route::middleware(['auth'])->group(function () {
     Route::get('projects', [ProjectController::class, 'index'])->name('projects.index');
     Route::get('projects/{project}/export', [ProjectController::class, 'export'])->name('projects.export');
     Route::get('projects/{project}', [ProjectController::class, 'show'])->name('projects.show');
+    Route::get('projects/{project}/estimate', [ProjectController::class, 'estimate'])->name('projects.estimate');
+    Route::get('projects/{project}/daily-logs', [DailyLogController::class, 'forProject'])->name('projects.daily-logs');
     Route::patch('takeoff-lines/{takeoffLine}/toggle', [TakeoffLineController::class, 'toggle'])->name('takeoff-lines.toggle');
 
-    // Photo Gallery — every daily-log photo on a project (everyone views + uploads)
+    // Project photos (before / during / after) — everyone views and uploads;
+    // uploaders and admins re-tag or delete; admins choose the cover
     Route::get('projects/{project}/photos', [ProjectPhotoController::class, 'index'])->name('projects.photos');
     Route::post('projects/{project}/photos', [ProjectPhotoController::class, 'store'])->name('projects.photos.store');
+    Route::patch('projects/{project}/cover', [ProjectPhotoController::class, 'cover'])->middleware('admin')->name('projects.cover');
 
     // Tasks & Punch List — everyone captures and views; creators/admins edit,
     // assignees work their own tasks; admins record punch sign-off
@@ -112,6 +115,7 @@ Route::middleware(['auth'])->group(function () {
     Route::post('daily-logs/{dailyLog}/photos', [DailyLogPhotoController::class, 'store'])->name('daily-logs.photos.store');
     Route::get('daily-log-photos/{photo}', [DailyLogPhotoController::class, 'show'])->name('daily-logs.photos.show');
     Route::get('daily-log-photos/{photo}/thumb', [DailyLogPhotoController::class, 'thumb'])->name('daily-logs.photos.thumb');
+    Route::patch('daily-log-photos/{photo}', [DailyLogPhotoController::class, 'update'])->name('daily-logs.photos.update');
     Route::delete('daily-log-photos/{photo}', [DailyLogPhotoController::class, 'destroy'])->name('daily-logs.photos.destroy');
 
     // Project Budget (bid vs actual) — office only per permissions matrix

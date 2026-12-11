@@ -129,3 +129,21 @@ contact unless it is only scheduled ahead. Moving a lead between columns keeps i
 split by turn is a column setting (`lead_stages.tracks_turns`), on for Qualified and Proposal Sent.
 
 **Related.** FEAT-006.
+
+## D-012 · 2026-12-10 · Photos belong to the project and carry a stage; a daily log is optional
+
+**Why.** The client documents jobs as before and after. Until now every photo had to sit on a daily
+log, so the Photos page made up "Photos added from the project gallery." logs to hold uploads, and
+nothing said whether a picture showed the site before or after the work. That cluttered the logs and
+left no way to show a before/after pair.
+
+**Consequences.** `daily_log_photos` was extended in place rather than copied into a new table, so
+file paths, photo routes and the existing log photos keep working. Every row has a `project_id`, a
+`stage` (`before`, `during`, `after`), a `taken_on` day and an uploader; `daily_log_id` is optional.
+Photos added to a log are "during" photos dated by the log, and moving the log moves them. Deleting a
+log still deletes its photos. Admins and the uploader (or the log's author) can re-tag, caption and
+delete a photo; only admins choose the cover. The model keeps its old name, `DailyLogPhoto`. The
+migration removed the placeholder logs, keeping their photos on the project; `down()` recreates one
+placeholder log per project, uploader and day.
+
+**Related.** FEAT-018, REF-002.

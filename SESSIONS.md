@@ -498,3 +498,53 @@ does not work on Windows because `pail` needs `pcntl`; run `artisan serve`, `que
 **New task IDs.** UX-003.
 
 **Recommended next task.** BUG-005.
+
+## 2026-12-10 · Session 14 · FEAT-018 Projects rebuild, phase 1
+
+**Asked.** The maintainer said the Projects feature should centre on before and after photos, keep
+daily logs on the project, and connect the pieces that hung off the project page as separate buttons.
+They asked for the best approach and then "start phase 1".
+
+**Changed.** Branch `feat/FEAT-018-project-photos-logs` from `main` at `464a156`.
+- Migration `2026_12_10_000001`: `daily_log_photos` gains `project_id`, `stage`, `taken_on`,
+  `uploaded_by_user_id` and `caption`, and `daily_log_id` becomes nullable. The new columns are
+  backfilled from each photo's log. `projects.cover_photo_id` is added. Placeholder
+  "Photos added from the project gallery." logs with nothing else filled in are deleted, and their
+  photos stay on the project.
+- `ProjectController`:
+  - `show` is now the Overview.
+  - The old show became `estimate`.
+  - `index` sends the cover thumbnail, the latest log date and the photo count.
+- `ProjectPhotoController`: `store` takes a stage and creates no log. A new `cover` action was added.
+- `DailyLogPhotoController@update`: re-tag a photo's stage and edit its caption.
+- `DailyLogController@forProject`: the project's Daily Logs tab.
+- Card shapes moved onto the models (`DailyLog::toCard`, `DailyLogPhoto::toCard`).
+- Front end:
+  - Shared `ProjectHeader` and `ProjectTabs` in `components/projects/`, also added to the Tasks, Budget, POs and Selections pages.
+  - New pages: Overview, Photos (stage sections, upload dialog, compare, viewer with re-tag, caption and cover), Daily Logs tab.
+  - Projects list as a card grid.
+  - Log form, card and viewer extracted to `components/daily-logs/`; the log form now uses `useForm`.
+  - `lib/dates.ts`.
+- `budget.tsx` and `selections.tsx` were not Prettier-clean on `main`. Only the two tab lines were added there, so they were not reformatted.
+
+**Tested.**
+- `./vendor/bin/phpunit`: 354 pass, 2240 assertions.
+- `vendor/bin/pint`: it also dropped an unused `Inertia` import from `routes/web.php` that was already on `main`.
+- `npx tsc --noEmit`: only BUG-011. `eslint` and `prettier --check` are clean on the changed files.
+- Locally on PostgreSQL: migrate, then rollback, then migrate. All 8 photos were kept, and the one placeholder log was removed and then restored.
+- The migration test calls its data steps directly. On SQLite, adding `cover_photo_id` rebuilds `projects`, and inside the test transaction that cascades away logs and photos. PostgreSQL alters the table in place.
+- Playwright pass as admin and as crew. The data the browser test created was removed afterwards.
+
+**Found.** BUG-018: a React key warning on the POs page, from an unkeyed fragment. It was already on `main`.
+
+**IDs.** FEAT-018, BUG-018 and D-012 skip FEAT-010 to 017, BUG-013 to 017 and D-010 to 011, which the unmerged blog branch (`dev-kev`, PR #6) already uses.
+
+**Unfinished.**
+- Merge.
+- Deploy: back up the database first, then `migrate --force` and `npm run build`.
+- Phase 2: proposals, sub bids, change orders, schedule and time cards on the project.
+- The project photo files are still orphaned when a project is deleted (ARCH-003).
+
+**New task IDs.** FEAT-018, BUG-018.
+
+**Recommended next task.** Merge FEAT-018, then BUG-005.
