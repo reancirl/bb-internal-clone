@@ -548,3 +548,63 @@ They asked for the best approach and then "start phase 1".
 **New task IDs.** FEAT-018, BUG-018.
 
 **Recommended next task.** Merge FEAT-018, then BUG-005.
+
+## 2026-12-11 · Session 15 · FEAT-019 Dev Board images, comments and side panel
+
+**Asked.** Add three things to the Dev Board, following the project's conventions: task images (pick
+or paste, upload with a new task or at once on an existing one, thumbnails, confirm before removing,
+limits in browser and server), task comments (text and/or images, author-only delete, Ctrl+Enter,
+toasts), and image/comment counts on the cards with the task form in a right-hand panel. Admin only,
+scoped bindings for nested routes, new migrations only, feature tests, no commit.
+
+**Changed.** Built in the FEAT-018 working tree (FEAT-018 was still uncommitted). At the
+maintainer's request, FEAT-018 was then committed on its own branch and FEAT-019 committed on
+`feat/FEAT-019-dev-board-attachments`, branched from it; files holding both tasks were split.
+- Migration `2026_12_11_000001`: `dev_task_comments` and `dev_task_images` (nullable
+  `dev_task_comment_id`).
+- Models `DevTaskComment`, `DevTaskImage`. `DevTask::images()` (own images only), `comments()` (newest
+  first), and a `deleting` hook that deletes comments and images through Eloquent, then the folder.
+- `App\Support\DevTaskImageStorage`: rules, messages naming each file, and storage that removes
+  written files if the request fails part-way.
+- `DevTaskImageController`, `DevTaskCommentController`. `DevTaskController::store` takes `images[]`
+  and runs in a transaction; `destroy` runs in a transaction; `index` loads images and comments.
+- Front end: `task-form-modal.tsx` is now a `Sheet`; new `image-files.ts`, `image-thumbs.tsx`,
+  `task-comments.tsx`; counts on `task-card.tsx`; the board keeps the open task's id and reads the
+  task from fresh props. Panel requests pass `preserveState: true`, because Inertia's non-GET visits
+  otherwise remount the page and the panel would close.
+
+**Tested.**
+- `./vendor/bin/phpunit`: 381 pass, 2448 assertions (27 new in `DevTaskAttachmentsTest`).
+- `vendor/bin/pint` clean on the changed PHP. `pint --test` across the repository still lists 11 older
+  files.
+- `eslint` and `prettier --check` clean on the Dev Board files. `npx tsc --noEmit`: only BUG-011.
+  `vite build` ok.
+- Playwright on local PostgreSQL (migrated, `storage:link` run) with a temporary admin, deleted
+  afterwards: 35 checks passed. The clipboard was simulated with a dispatched `ClipboardEvent`.
+
+**Found.** STATUS said FEAT-008 was waiting for merge; it is on `main` in `557cf75`. Corrected.
+
+**Decisions.** D-013.
+
+**Unfinished.**
+- Merge FEAT-018, then `feat/FEAT-019-dev-board-attachments`.
+- Deploy: `migrate --force`, `npm run build`, check `public/storage`. PHP `upload_max_filesize` must
+  be at least 10M and `post_max_size` above 25M, with matching web server body limits.
+- The board loads every task's comments on each visit. Fine at today's size; load them per task if
+  the board grows.
+
+**New task IDs.** FEAT-019.
+
+**Recommended next task.** Merge FEAT-018 and FEAT-019, then BUG-005.
+
+**Follow-up, same session.** The maintainer asked that clicking an image open it in a popup instead of
+another page. New `components/dev-board/image-viewer.tsx`, a dialog modelled on `LogPhotoViewer`, with
+previous/next and the arrow keys. `ImageThumbs` thumbnails are now buttons that open it, for saved
+images, pending previews and comment images. Pastes inside the viewer stay there. `eslint`,
+`prettier --check` and `tsc` are clean (BUG-011 aside). Playwright: 12 checks passed.
+The temporary admin from the first pass had only been soft-deleted (`User` uses `SoftDeletes`); it
+was restored for this pass and then force-deleted.
+Later: the maintainer saw a broken thumbnail. Image URLs came from the public disk's absolute URL
+(`APP_URL` = `http://localhost`), but the app runs on `127.0.0.1:8000`; the browser checks had passed
+only because they overrode `APP_URL`. `DevTaskImage::url` now returns the path part only
+(`/storage/...`). `DevTaskAttachmentsTest` asserts the relative URL; 42 Dev Board tests pass.

@@ -1,6 +1,6 @@
 # Project Status — BuffaloBuilt Internal
 
-**Last updated:** 2026-12-09 (Session 13, UX-003) · **Baseline commit:** `f6dafa0`
+**Last updated:** 2026-12-11 (Session 15, FEAT-019) · **Baseline commit:** `f6dafa0`
 
 This file is the single source of truth for project state. Read it in full at the start of every
 session. Verify its claims against the code before acting on them.
@@ -61,21 +61,24 @@ the suite now runs on the engine production actually uses. The backlog is High a
 
 | Total | 🔴 Pending | 🟡 In Progress | 🟢 Fixed | 🔵 Verified | ⚪ Deferred | ❌ Won't Fix |
 |---|---|---|---|---|---|---|
-| 65 | 43 | 0 | 2 | 18 | 2 | 0 |
+| 66 | 43 | 0 | 2 | 19 | 2 | 0 |
 
 By priority (not yet 🔵 Verified): **Critical 0** · **High 6** · **Medium 20** · **Low 21**
 
 ## Current task
 
-None. **FEAT-018** (Projects rebuild, phase 1: tabbed project page, Before/During/After photos with
+None. **FEAT-019** (Dev Board task images, comments, card counts, side panel) is 🔵 Verified on
+branch `feat/FEAT-019-dev-board-attachments`, which is stacked on the FEAT-018 branch, waiting for
+merge (merge FEAT-018 first). The deploy must run `php artisan migrate --force` and
+`npm run build`, and `public/storage` must link to `storage/app/public`. **FEAT-018** (Projects rebuild, phase 1: tabbed project page, Before/During/After photos with
 cover and compare, Daily Logs tab, no more placeholder logs) is 🔵 Verified on branch
 `feat/FEAT-018-project-photos-logs`, waiting for merge. Its deploy must run `npm run build` and
 `php artisan migrate --force` (the migration deletes the placeholder gallery logs, so take a database
 backup first). Phase 2 (proposals, sub bids, change orders, schedule and time cards on the project) is
 not yet a task. **UX-003** (Projects back in the sidebar) is merged and was browser-checked during
-FEAT-018. **FEAT-008** (admin Dev Board: To Do, In Progress, For Testing, Done, plus admin-added columns) is 🔵 Verified on branch
-`feat/FEAT-008-dev-board`, waiting for merge; the deploy must run `npm run build` and
-`php artisan migrate`. **FEAT-006** (Qualified and Proposal Sent split into Our turn / Their turn /
+FEAT-018. **FEAT-008** (admin Dev Board: To Do, In Progress, For Testing, Done, plus admin-added columns) is 🔵 Verified and
+merged to `main` in `557cf75` (2026-12-11 correction: this said "waiting for merge"); its deploy
+must run `npm run build` and `php artisan migrate`. **FEAT-006** (Qualified and Proposal Sent split into Our turn / Their turn /
 Ghosted) and **FEAT-007** (assign a lead from its card) were merged in `762e0ae` and deployed on
 2026-12-05. **FEAT-005** (custom pipeline columns, `37d8197`) went to `main` without a row;
 it is recorded now. **FEAT-004** (in-app bug report widget relaying to Planora) is 🔵 Verified and merged to
@@ -166,6 +169,7 @@ Status key: 🔴 Pending · 🟡 In Progress · 🟢 Fixed · 🔵 Verified · �
 | UX-003 | Low | Navigation | Projects had been hidden from the sidebar (commented out with other modules), so reaching `/projects` meant typing the URL | Restore the Projects item in the Operations group, visible to both roles (everyone may view projects; only admins see "New project") | — | 🔵 Verified 2026-12-10 · `dev-kev`, merged in `464a156` · `./vendor/bin/phpunit` 338 pass · `eslint` + `prettier --check` clean on `app-sidebar.tsx` · browser 2026-12-10 (FEAT-018 check): Projects shows in the sidebar for admin and crew | — |
 | FEAT-018 | Medium | Projects | The project page was an estimating sheet with a row of buttons to loosely linked pages. Photos had no before/after meaning, daily logs lived in a separate global feed, and the Photos upload invented "Photos added from the project gallery." logs to hold its pictures. The maintainer asked for a project page built around before/after photos with daily logs on the project (phase 1 of the Projects rebuild) | Tabbed project page: **Overview** (new `projects/show`: before/after pair, details, latest log, open tasks; Edit details and Delete moved here), **Photos**, **Daily Logs** (`projects/{id}/daily-logs`), **Tasks**, **Estimate** (the old page, unchanged, at `projects/{id}/estimate`; new projects land there), **Budget** and **POs** (admin only, as their routes), **Selections**. `daily_log_photos` extended in place: `project_id`, `stage` (before/during/after), `taken_on`, `uploaded_by_user_id`, `caption`; `daily_log_id` now nullable. `projects.cover_photo_id`. Photos tab uploads with a stage and creates no log; stage sections, re-tag and caption (uploader or admin), Set as cover (admin), side-by-side Before/After compare. The migration backfills from each photo's log, moves photos off the placeholder logs and deletes those logs (only when nothing else was filled in). The projects list is a card grid with the cover (else newest After, else newest photo), status, last log date and photo count. Log form, log card and photo viewer extracted to `components/daily-logs/`; date helpers in `lib/dates.ts`. See D-012 | — | 🔵 Verified 2026-12-10 · `feat/FEAT-018-project-photos-logs` · `./vendor/bin/phpunit` 354 pass (15 in `ProjectPhotoGalleryTest`, 8 in `ProjectOverviewTest`) · migrate, rollback, migrate on local PostgreSQL kept all 8 photos · browser pass as admin (list, Overview, upload as Before, re-tag, caption, cover, compare, add a log, every tab) and crew (no Budget/POs tabs, no re-tag/cover/delete on others' photos) | — |
 | BUG-018 | Low | Purchase orders | Each PO row in `purchase-orders.tsx:292` is wrapped in a fragment with no key (the key sits on the inner `<tr>`), so React logs "Each child in a list should have a unique key" on every visit. Found during the FEAT-018 browser check | Replace `<>` with `<Fragment key={po.id}>` | — | 🔴 Pending | — |
+| FEAT-019 | Medium | Dev board | Dev tasks hold only text: no screenshots, no discussion, and the centered dialog is cramped for either. The maintainer asked for task images, task comments, counts on the cards, and a side panel | `dev_task_comments` (task, author, nullable body) and `dev_task_images` (task, nullable comment id, uploader, path, name, size); files kept as uploaded on the `public` disk under `dev-task-images/{task}` (D-013). **Images:** "Add image" (several at once) or paste a screenshot anywhere in the panel; a clipboard that also holds plain text pastes as text. A new task previews them and uploads them with the task; an existing task uploads each batch at once. Clicking a thumbnail (saved, pending or on a comment) opens it full size in a viewer on the same page, with previous/next and the arrow keys; closing it leaves the panel open. *2026-12-11: changed from opening in a new tab, at the maintainer's request. Later the same day: images showed broken locally because their URL came from `APP_URL` (`http://localhost`) while the app ran on `127.0.0.1:8000`; `DevTaskImage::url` is now root-relative (`/storage/...`). Found before merge, so no new ID.* × asks first (pending previews are removed without asking). JPG/PNG/GIF/WebP, 10 MB each, 10 per upload, 25 MB per batch, checked in the browser and in `DevTaskImageStorage::rules()`. **Comments:** "Comments (n)", box on top, newest first, author and time; text, images or both, never blank; own "Image" button; a paste in the box goes to the comment; Ctrl+Enter posts; only the author deletes. Deleting an image, a comment or a task removes the files (after commit). **Board:** cards show image and comment counts (hidden at zero); the task form is a right-hand `Sheet` (36rem, full width on phones) with a scrolling body and pinned footer; presses in a dropdown never close it. Nested routes use scoped bindings (another task's image or comment, or a comment's image on the task route, is a 404) | FEAT-008 | 🔵 Verified 2026-12-11 · `feat/FEAT-019-dev-board-attachments` · `./vendor/bin/phpunit` 381 pass (27 in `DevTaskAttachmentsTest`, 15 in `DevBoardTest`) · `eslint` + `prettier --check` clean on the Dev Board files · `vite build` ok · Playwright pass on local PostgreSQL, 35 checks (panel width and pinned footer on desktop and phone, Select picks keep it open, pick/paste/text-paste, browser-side limits, upload, remove, comments, Ctrl+Enter, comment paste, counts, delete; no console errors) · viewer: Playwright, 12 checks (opens from pending, saved and comment thumbnails; no new tab or navigation; arrows and Next; Escape and outside click close only the viewer) | — |
 
 ---
 

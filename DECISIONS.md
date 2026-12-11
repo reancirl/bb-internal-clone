@@ -147,3 +147,20 @@ migration removed the placeholder logs, keeping their photos on the project; `do
 placeholder log per project, uploader and day.
 
 **Related.** FEAT-018, REF-002.
+
+## D-013 · 2026-12-11 · Dev task images are kept as uploaded, on the public disk
+
+**Why.** Dev task images are mostly screenshots of the app. The photo pipelines (daily logs, task
+photos) re-encode to JPEG and shrink to 1600 px, which blurs text and stops GIFs animating, and they
+serve files through auth-guarded routes on the private disk. The maintainer asked for full-size images
+that open in a new tab, stored on the public disk.
+
+**Consequences.** `DevTaskImageStorage` stores the file as uploaded under
+`dev-task-images/{task}/` with a random name and the extension from its content; there are no
+renditions, and the thumbnails are the same file scaled by CSS. Anyone holding an image's URL can open
+it without signing in, so the names must stay unguessable and these images must not hold secrets the
+public repository's owners would not post. Production needs `php artisan storage:link`. Files are
+deleted after the database commit (model hooks plus `DB::afterCommit`), so a rolled-back delete keeps
+them. Comment images share the table, told apart by `dev_task_comment_id`.
+
+**Related.** FEAT-019, FEAT-008.
