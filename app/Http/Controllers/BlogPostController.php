@@ -3,11 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\BlogCategory;
-use App\Models\BlogMedia;
 use App\Models\BlogPost;
 use App\Support\BlogFeed;
 use App\Support\BlogHtml;
-use App\Support\BlogMediaStorage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -22,10 +20,8 @@ use Inertia\Response;
  */
 class BlogPostController extends Controller
 {
-    /** Images the editor's picker loads at a time, and at most. */
-    public const PICKER_STEP = 60;
-
-    private const PICKER_MAX = 2000;
+    /** Images the editor's picker loads at a time (BlogMediaController::pickerProps). */
+    public const PICKER_STEP = BlogMediaController::PICKER_STEP;
 
     public function index(Request $request): Response
     {
@@ -187,11 +183,6 @@ class BlogPostController extends Controller
 
     private function editor(Request $request, ?BlogPost $post): Response
     {
-        // The picker shows the newest images and asks for more in steps (BUG-015).
-        $mediaLimit = (int) ($request->validate([
-            'media_limit' => ['nullable', 'integer', 'min:1', 'max:'.self::PICKER_MAX],
-        ])['media_limit'] ?? self::PICKER_STEP);
-
         $post?->load('cover');
 
         return Inertia::render('admin/blog/edit', [
@@ -202,13 +193,7 @@ class BlogPostController extends Controller
                 'old_slugs' => $post->redirects()->latest('id')->pluck('slug'),
             ] : null,
             'categories' => BlogCategory::orderBy('name')->get(['id', 'name']),
-            'uploadLimits' => BlogMediaStorage::limits(),
-            // Loaded only when the image picker opens (partial reload of `media` and `mediaTotal`).
-            'media' => Inertia::optional(fn () => BlogMedia::latest('id')
-                ->limit($mediaLimit)
-                ->get()
-                ->map(fn (BlogMedia $media) => BlogMediaController::payload($media))),
-            'mediaTotal' => Inertia::optional(fn () => BlogMedia::count()),
+            ...BlogMediaController::pickerProps($request),
         ]);
     }
 

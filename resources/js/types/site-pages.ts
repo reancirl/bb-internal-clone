@@ -1,0 +1,47 @@
+import type { Data } from '@puckeditor/core';
+
+/** Draft (never published), Published (live matches the draft), Changed (draft ahead of live). */
+export type SitePageStatus = 'draft' | 'published' | 'changed';
+
+export const SITE_PAGE_STATUS_LABEL: Record<SitePageStatus, string> = {
+    draft: 'Draft',
+    published: 'Published',
+    changed: 'Unpublished changes',
+};
+
+export interface SitePageListItem {
+    id: number;
+    path: string;
+    title: string;
+    status: SitePageStatus;
+    published_at: string | null;
+    updated_at: string | null;
+    updated_by: string | null;
+}
+
+export type SiteTone = 'default' | 'muted' | 'ink';
+
+/** An image is a media library item (`media` = its uuid) or a file in the website's /images folder (`src`). */
+export interface SiteImage {
+    media: string;
+    src: string;
+    alt: string;
+}
+
+export interface SitePageRootProps {
+    title: string;
+    seoTitle: string;
+    seoDescription: string;
+}
+
+export type SitePageData = Data<Record<string, Record<string, unknown>>, SitePageRootProps>;
+
+export interface SitePageEditable {
+    id: number;
+    path: string;
+    title: string;
+    data: SitePageData;
+    status: SitePageStatus;
+    published_at: string | null;
+    updated_at: string | null;
+}

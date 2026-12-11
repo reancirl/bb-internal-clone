@@ -27,6 +27,7 @@ use App\Http\Controllers\ProjectPhotoController;
 use App\Http\Controllers\ProposalController;
 use App\Http\Controllers\PurchaseOrderController;
 use App\Http\Controllers\SelectionController;
+use App\Http\Controllers\SitePageController;
 use App\Http\Controllers\TakeoffLineController;
 use App\Http\Controllers\TaskController;
 use App\Http\Controllers\TaskPhotoController;
@@ -200,6 +201,16 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::post('blog/media', [BlogMediaController::class, 'store'])->name('blog.media.store');
     Route::patch('blog/media/{media}', [BlogMediaController::class, 'update'])->name('blog.media.update');
     Route::delete('blog/media/{media}', [BlogMediaController::class, 'destroy'])->name('blog.media.destroy');
+
+    // Website page builder (FEAT-014): drafts here, published pages served by /api/page
+    Route::get('site-pages', [SitePageController::class, 'index'])->name('site-pages.index');
+    Route::post('site-pages', [SitePageController::class, 'store'])->name('site-pages.store');
+    Route::get('site-pages/{sitePage}/edit', [SitePageController::class, 'edit'])->name('site-pages.edit');
+    Route::put('site-pages/{sitePage}', [SitePageController::class, 'update'])->name('site-pages.update');
+    Route::patch('site-pages/{sitePage}/settings', [SitePageController::class, 'updateSettings'])->name('site-pages.settings');
+    Route::post('site-pages/{sitePage}/publish', [SitePageController::class, 'publish'])->name('site-pages.publish');
+    Route::post('site-pages/{sitePage}/unpublish', [SitePageController::class, 'unpublish'])->name('site-pages.unpublish');
+    Route::delete('site-pages/{sitePage}', [SitePageController::class, 'destroy'])->name('site-pages.destroy');
 
     // CRM Pipeline (leads kanban, detail, analytics, activities)
     Route::get('leads', [LeadController::class, 'pipeline'])->name('leads.index');

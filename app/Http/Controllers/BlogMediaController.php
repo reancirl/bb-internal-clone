@@ -14,6 +14,34 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class BlogMediaController extends Controller
 {
+    /** Images an editor's picker loads at a time, and at most (BUG-015). */
+    public const PICKER_STEP = 60;
+
+    private const PICKER_MAX = 2000;
+
+    /**
+     * Props for an editor page that opens the image picker: the upload limits, plus the newest
+     * images and the library's size, loaded only when the picker asks for them (partial reload
+     * of `media` and `mediaTotal`, with `media_limit` growing in steps).
+     *
+     * @return array<string, mixed>
+     */
+    public static function pickerProps(Request $request): array
+    {
+        $limit = (int) ($request->validate([
+            'media_limit' => ['nullable', 'integer', 'min:1', 'max:'.self::PICKER_MAX],
+        ])['media_limit'] ?? self::PICKER_STEP);
+
+        return [
+            'uploadLimits' => BlogMediaStorage::limits(),
+            'media' => Inertia::optional(fn () => BlogMedia::latest('id')
+                ->limit($limit)
+                ->get()
+                ->map(fn (BlogMedia $media) => self::payload($media))),
+            'mediaTotal' => Inertia::optional(fn () => BlogMedia::count()),
+        ];
+    }
+
     public function index(Request $request): Response
     {
         $request->validate(['page' => ['nullable', 'integer', 'min:1']]);
@@ -95,6 +123,7 @@ class BlogMediaController extends Controller
     {
         return [
             'id' => $media->id,
+            'uuid' => $media->uuid,
             'url' => $media->relativeUrl(),
             'thumb_url' => $media->relativeUrl('thumb'),
             'alt' => $media->alt,

@@ -162,3 +162,23 @@ that list into permanent redirects. Only addresses a post had while it had been 
 a draft's address was never public.
 
 **Related.** FEAT-015, FEAT-010, FEAT-011.
+
+## D-012 · 2026-12-11 · Website pages are edited here with Puck and rendered by the site from a feed
+
+**Why.** The maintainer wants Elementor-style editing of buffalobuiltllc.com, with the editor fully
+inside this app. The site already exists as a Next.js site with hand-written pages, so D-010's plan to
+share block components from a new Astro site no longer applies. Puck (MIT, React) gives drag and drop,
+field panels, and phone/tablet/desktop previews with the blocks we define. Free-form layout
+(Elementor's anything-anywhere) was not chosen: fixed blocks keep the site's design, speed, and SEO.
+
+**Consequences.** Pages live in `site_pages` with a draft and a published copy of the Puck JSON;
+saving never changes the live page. `SitePageBlocks` rebuilds every save from its schema, so the site
+only ever receives known blocks and fields, capped strings, safe links, and images from the media
+library or the site's `/images` folder. Every block exists twice: the preview copy in
+`resources/js/components/site-pages/blocks.tsx` (site colours renamed to `site-` tokens so they do
+not clash with the app theme) and the website's copy. A block change must be made on both sides and
+in `SitePageBlocks`. The site asks `/api/page?path=` per address and falls back to its built-in page
+on 404, so pages move over one at a time and unpublishing restores the old page. Publishing calls the
+site's `/api/revalidate` with `STATIC_SITE_REVALIDATE_SECRET` to refresh only the changed addresses.
+
+**Related.** FEAT-014, FEAT-011, D-010.

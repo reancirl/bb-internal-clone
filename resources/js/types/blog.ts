@@ -7,6 +7,8 @@ export const BLOG_STATUS_LABEL: Record<BlogPostStatus, string> = {
 
 export interface BlogMedia {
     id: number;
+    /** Public id used in the image's address; website pages store it (FEAT-014). */
+    uuid: string;
     /** Site-relative URL of the full image (what post bodies store). */
     url: string;
     thumb_url: string;

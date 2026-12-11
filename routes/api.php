@@ -8,6 +8,7 @@ use App\Http\Controllers\Api\BugReportRelayController;
 use App\Http\Controllers\Api\HubSpotLeadController;
 use App\Http\Controllers\Api\LeadController;
 use App\Http\Controllers\Api\PriceBookController;
+use App\Http\Controllers\Api\SitePageController;
 use App\Http\Controllers\Api\TimeCardController;
 use App\Http\Controllers\Api\TradePartnerController;
 use App\Http\Controllers\Api\VendorController;
@@ -54,6 +55,13 @@ Route::middleware('throttle:api-blog')->prefix('blog')->name('api.blog.')->group
     Route::get('posts/{slug}', [BlogController::class, 'show'])->name('posts.show');
     Route::get('categories', [BlogController::class, 'categories'])->name('categories.index');
     Route::get('redirects', [BlogController::class, 'redirects'])->name('redirects.index');
+});
+
+// Website pages from the page builder (FEAT-014). Public and read-only: published pages only.
+// A 404 from /api/page tells the site to show its built-in version of that address.
+Route::middleware('throttle:api-blog')->name('api.')->group(function () {
+    Route::get('pages', [SitePageController::class, 'index'])->name('pages.index');
+    Route::get('page', [SitePageController::class, 'show'])->name('pages.show');
 });
 
 // Authenticated mobile app routes

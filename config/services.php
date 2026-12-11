@@ -63,6 +63,8 @@ return [
     'static_site' => [
         'url' => env('STATIC_SITE_URL'),
         'deploy_hook' => env('STATIC_SITE_DEPLOY_HOOK'),
+        // Shared with the website's /api/revalidate route; page publishes refresh single pages (FEAT-014).
+        'revalidate_secret' => env('STATIC_SITE_REVALIDATE_SECRET'),
     ],
 
     'slack' => [

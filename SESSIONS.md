@@ -576,3 +576,104 @@ on `main` (`464a156`, `557cf75`). Corrected in "Current task".
 
 **Recommended next task.** Merge FEAT-010, then FEAT-011 once the site's branding,
 page list, and copy are available. Otherwise BUG-005.
+
+## 2026-12-11 · Session 15 · FEAT-014 page builder (internal half)
+
+The maintainer asked for Elementor-style editing of the website through the API, before FEAT-011,
+with the editor fully inside this app, starting with the service pages. The website repository is
+`../bb_website_revamp` (Next.js 16, every page hand-written; the service pages share about ten
+section patterns). Built on `feat/FEAT-014-page-builder` from `dev-kev`: `site_pages`, the Puck
+editor at `/admin/site-pages` with ten blocks matching the service page sections, the
+`SitePageBlocks` save gate, the public `/api/pages` and `/api/page?path=` feed, and
+`RevalidateSitePages` (D-012). The blog editor's image picker props moved to
+`BlogMediaController::pickerProps` so both editors share them; media payloads now include `uuid`.
+Puck's default CSS loads a font from Puck's CDN, so the editor imports `no-external.css`.
+
+`./vendor/bin/phpunit` 390 pass on SQLite and PostgreSQL 17. Headless Chrome on the local server
+passed the list, editor preview, field edit, drag-in, save, publish, and phone preview. The first run
+logged "Invalid hook call" while Vite's dev server bundled Puck for the first time; later runs were
+clean. Test pages were removed from the local database.
+
+**Unfinished.** The website half (block components, `/api/revalidate`, service pages reading the
+feed with fallback), the service pages copied into drafts, and a browser check of the image picker
+in the editor. Pint run over the whole tree also reformatted ten unrelated files; those changes were
+reverted.
+
+**Problems encountered.** `STATUS.md` said the BUG-013 to BUG-017 fixes were uncommitted; they are
+`a14cda5`. FEAT-011 described a new Astro site; the site already exists in Next.js. Both corrected.
+
+**Decisions.** D-012.
+
+**New task IDs.** None.
+
+**Recommended next task.** Finish FEAT-014 in `bb_website_revamp`.
+
+**Continued: website half and service page import.** The maintainer asked for the steps proposed:
+import the service pages as drafts, connect the website, test both apps together, and not to commit
+yet. `php artisan site-pages:import` creates drafts from `database/data/site-pages/*.json`, which a
+throwaway script generated from the website's page code. Comparing each page with its built-in
+version found layout variants the blocks lacked, so the schema gained a Comparison block, list styles
+(lines, compact, boxes), FAQ layouts (heading beside or above) and a featured project layout. In
+`bb_website_revamp`: `src/lib/cms.ts`, `src/components/cms/blocks.tsx`, `/api/revalidate`, and the
+nine service pages render published content and fall back to their built-in page.
+
+Checks: `./vendor/bin/phpunit` 391 pass on SQLite and PostgreSQL 17; Pint, Prettier and ESLint clean
+on the changed files; `tsc` only BUG-011; website `tsc`, `eslint`, `next build` clean. With all nine
+pages published, headless Chrome found identical text, images, links, titles and descriptions, and
+equal page heights at 1440 px. A heading edited in the editor and published reached the local
+website in about 4 s and was restored.
+
+**Problems encountered.** `test_the_revalidate_call_reaches_the_website_only_when_configured` read
+the local `.env`, so it failed once `STATIC_SITE_URL` was set for the joint test; it now clears the
+config itself. A restart of `next start` left the old server process on port 3000, so the first
+comparison ran against the old build. Next's data cache kept pre-change pages until
+`/api/revalidate` was called.
+
+**Unfinished.** Image picker browser check in the editor. Nothing is committed in either repository.
+
+**Continued: home page.** The maintainer asked for the home page next. It needed five new blocks
+(hero over a full photo, photo beside text, features with icons, photo cards, customer reviews) and
+options on three (cards that link, a full-width FAQ whose answers allow **bold**, links and bullet
+lists, an outlined second CTA button). Figures the site computes from its home model catalogue stay
+automatic: admins type `{startingPrice}` and similar, and the website fills them in. The home page's
+search title keeps its absolute form (no "| Buffalo Built" suffix). Its draft comes from
+`database/data/site-pages/home.json`.
+
+Checks: `./vendor/bin/phpunit` 392 pass on SQLite and PostgreSQL 17; website `tsc`, `eslint` and
+`next build` clean. The home page and all nine service pages match their built-in versions in text,
+images, links, metadata and section heights, including after a save through the editor.
+
+**Problems encountered.** Laravel's TrimStrings middleware trims every saved field, so a hero
+subtitle that relied on a trailing space lost it on the first editor save; the block now adds the
+space. Headless Chrome keeps the prefetch of `/start-your-build` (redirected to `/` by the site's
+`next.config.ts`) open, so the comparison script now waits for page load instead of an idle
+network; visitors are not affected.
+
+**Unfinished.** Image picker browser check; new editor pages are not yet shown by the website (no
+catch-all route). Nothing is committed in either repository.
+
+## 2026-12-11 · Session 16 · FEAT-014 design check and Elementor-style layer
+
+The maintainer said the website design had changed. A pixel comparison at 1440, 768 and 390 px found
+the builder copies of the ten connected pages drift from the hand-written designs (tablet call to
+action, spacing in the areas, FAQ and project sections). The earlier "pixel equal" claim covered text
+and section heights at desktop width only. All ten pages were unpublished locally, so the website
+shows its own pages again; the hand-written page code was never modified beyond the published-content
+check. Proposed to the maintainer: content-only editing of existing pages, page builder for new pages.
+
+The maintainer then asked for more Elementor-style drag and drop. Added a Section block with column
+layouts whose columns are Puck slots, eleven widgets with style options drawn from the site's fonts,
+sizes and colours, a website `[...slug]` route for pages that exist only in the builder, and
+`config/site_pages.php` so the editor refuses addresses of website pages that do not read builder
+content.
+
+Checks: `./vendor/bin/phpunit` 395 pass on SQLite and PostgreSQL 17; Pint, Prettier, ESLint clean;
+`tsc` only BUG-011; website `tsc`, `eslint`, `next build` clean; headless Chrome drag-and-drop run
+passed and the page rendered on the website.
+
+**Problems encountered.** Puck's select fields store option values as JSON strings, which the
+browser script had to use. `composer` is not on the Git Bash PATH; the dev servers were started with
+the `npx concurrently` line from `composer.json`.
+
+**Unfinished.** The maintainer's choice on content-only editing; image picker browser check; the
+local test page `/fall-open-house`. Nothing is committed in either repository.
