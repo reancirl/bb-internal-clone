@@ -55,7 +55,9 @@ interface DevBoardProps {
     columns: DevColumn[];
 }
 
-type FormState = { task: DevTask | null; columnId: number };
+// The open panel: a task id (null for a new task). The task itself is read from the latest props, so images
+// and comments added while the panel is open show at once.
+type FormState = { taskId: number | null; columnId: number };
 
 export default function DevBoard({ tasks: serverTasks, users, columns: serverColumns }: DevBoardProps) {
     // Local copies so a drop shows at once; replaced whenever the server sends fresh props.
@@ -180,6 +182,7 @@ export default function DevBoard({ tasks: serverTasks, users, columns: serverCol
     const lastColumn = columns[columns.length - 1];
     const activeTask = tasks.find((task) => task.id === activeTaskId);
     const activeColumn = columns.find((column) => column.id === activeColumnId);
+    const openTask = formState?.taskId != null ? tasks.find((task) => task.id === formState.taskId) : undefined;
 
     return (
         <AppLayout breadcrumbs={breadcrumbs} fitViewport>
@@ -195,7 +198,7 @@ export default function DevBoard({ tasks: serverTasks, users, columns: serverCol
                         <Button variant="outline" onClick={() => setColumnDialog({ mode: 'add', afterId: lastColumn?.id ?? null })}>
                             <Plus className="size-4" /> Add column
                         </Button>
-                        <Button onClick={() => columns[0] && setFormState({ task: null, columnId: columns[0].id })}>
+                        <Button onClick={() => columns[0] && setFormState({ taskId: null, columnId: columns[0].id })}>
                             <Plus className="size-4" /> New task
                         </Button>
                     </div>
@@ -257,13 +260,13 @@ export default function DevBoard({ tasks: serverTasks, users, columns: serverCol
                                     overColumnId === column.id && (activeTaskId !== null || (activeColumnId !== null && activeColumnId !== column.id))
                                 }
                                 taskDragging={activeTaskId !== null}
-                                onAddTask={() => setFormState({ task: null, columnId: column.id })}
+                                onAddTask={() => setFormState({ taskId: null, columnId: column.id })}
                                 onAddColumnAfter={() => setColumnDialog({ mode: 'add', afterId: column.id })}
                                 onRename={() => setColumnDialog({ mode: 'rename', column })}
                                 onChangeColor={() => setColumnDialog({ mode: 'color', column })}
                                 onMove={(step) => moveColumn(column, step)}
                                 onDelete={() => deleteColumn(column)}
-                                onOpen={(task) => setFormState({ task, columnId: task.dev_board_column_id })}
+                                onOpen={(task) => setFormState({ taskId: task.id, columnId: task.dev_board_column_id })}
                                 onAssign={(task, userId) => {
                                     if (task.assigned_to_user_id !== userId) {
                                         patchTask(task, { assigned_to_user_id: userId }, 'Could not assign the task.');
@@ -296,10 +299,10 @@ export default function DevBoard({ tasks: serverTasks, users, columns: serverCol
                 </DndContext>
             </div>
 
-            {formState && (
+            {formState && (formState.taskId === null || openTask) && (
                 <TaskFormModal
-                    key={formState.task?.id ?? 'new-' + formState.columnId}
-                    task={formState.task}
+                    key={formState.taskId ?? 'new-' + formState.columnId}
+                    task={openTask ?? null}
                     initialColumnId={formState.columnId}
                     columns={columns}
                     users={users}

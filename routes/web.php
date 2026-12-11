@@ -13,7 +13,9 @@ use App\Http\Controllers\ChangeOrderController;
 use App\Http\Controllers\DailyLogController;
 use App\Http\Controllers\DailyLogPhotoController;
 use App\Http\Controllers\DevBoardColumnController;
+use App\Http\Controllers\DevTaskCommentController;
 use App\Http\Controllers\DevTaskController;
+use App\Http\Controllers\DevTaskImageController;
 use App\Http\Controllers\JobController;
 use App\Http\Controllers\LeadController;
 use App\Http\Controllers\LeadStageController;
@@ -173,6 +175,13 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::post('dev-tasks', [DevTaskController::class, 'store'])->name('dev-tasks.store');
     Route::patch('dev-tasks/{devTask}', [DevTaskController::class, 'update'])->name('dev-tasks.update');
     Route::delete('dev-tasks/{devTask}', [DevTaskController::class, 'destroy'])->name('dev-tasks.destroy');
+    // Scoped bindings: an image or comment from another task is a 404.
+    Route::scopeBindings()->group(function () {
+        Route::post('dev-tasks/{devTask}/images', [DevTaskImageController::class, 'store'])->name('dev-task-images.store');
+        Route::delete('dev-tasks/{devTask}/images/{image}', [DevTaskImageController::class, 'destroy'])->name('dev-task-images.destroy');
+        Route::post('dev-tasks/{devTask}/comments', [DevTaskCommentController::class, 'store'])->name('dev-task-comments.store');
+        Route::delete('dev-tasks/{devTask}/comments/{comment}', [DevTaskCommentController::class, 'destroy'])->name('dev-task-comments.destroy');
+    });
     Route::post('dev-board-columns', [DevBoardColumnController::class, 'store'])->name('dev-board-columns.store');
     Route::patch('dev-board-columns/order', [DevBoardColumnController::class, 'reorder'])->name('dev-board-columns.reorder');
     Route::patch('dev-board-columns/{column}', [DevBoardColumnController::class, 'update'])->name('dev-board-columns.update');
