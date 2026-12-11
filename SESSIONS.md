@@ -608,3 +608,12 @@ Later: the maintainer saw a broken thumbnail. Image URLs came from the public di
 (`APP_URL` = `http://localhost`), but the app runs on `127.0.0.1:8000`; the browser checks had passed
 only because they overrode `APP_URL`. `DevTaskImage::url` now returns the path part only
 (`/storage/...`). `DevTaskAttachmentsTest` asserts the relative URL; 42 Dev Board tests pass.
+
+**UX-004, same session.** The maintainer asked for the CRM pipeline's lead card to open the same way
+as Dev Board tasks; asked to choose, they picked the right-hand panel (not restyling the Dev Board
+cards). The panel scaffolding moved from `task-form-modal.tsx` into a shared
+`components/buffalobuilt/side-panel.tsx`; `LeadFormModal` now renders inside it with its fields and
+behaviour unchanged. `lead-form-modal.tsx` was not Prettier-clean on `HEAD` (2-space indent), so the
+edits kept its style instead of reformatting the file. Playwright: 23 checks passed on local
+PostgreSQL. The test lead was deleted through the panel, and the temporary admin was force-deleted.
+New task ID: UX-004.
