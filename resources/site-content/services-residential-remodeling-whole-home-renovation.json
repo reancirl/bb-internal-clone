@@ -1,0 +1,731 @@
+{
+    "path": "/services/residential-remodeling/whole-home-renovation",
+    "title": "Whole-Home Renovation",
+    "sections": [
+        {
+            "key": "seo",
+            "label": "Search engines",
+            "help": "How the page appears in Google results and when the link is shared.",
+            "fields": [
+                {
+                    "key": "title",
+                    "label": "Search title",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Whole Home Renovation Services | Buffalo Built LLC"
+                },
+                {
+                    "key": "description",
+                    "label": "Search description",
+                    "type": "textarea",
+                    "max": 320,
+                    "default": "Whole home renovation services designed to transform outdated homes through coordinated planning, structural improvements, and quality construction—all managed by one team."
+                }
+            ]
+        },
+        {
+            "key": "hero",
+            "label": "Top of the page",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "Whole Home Renovation Services"
+                },
+                {
+                    "key": "title",
+                    "label": "Title",
+                    "type": "text",
+                    "max": 200,
+                    "default": "Transform Your Home with a Fully Coordinated Renovation"
+                },
+                {
+                    "key": "description",
+                    "label": "Intro",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "Work with a design-build team that manages every phase of your whole home renovation—from planning and layout redesign to construction and final walkthrough. Built for functionality, durability, and long-term performance."
+                },
+                {
+                    "key": "button",
+                    "label": "Gold button",
+                    "type": "button",
+                    "default": {
+                        "label": "Get Your Renovation Estimate",
+                        "href": "/start-your-build"
+                    }
+                },
+                {
+                    "key": "secondary",
+                    "label": "Underlined link",
+                    "type": "button",
+                    "default": {
+                        "label": "Call Now",
+                        "href": "/start-your-build?type=contact"
+                    }
+                },
+                {
+                    "key": "image",
+                    "label": "Photo",
+                    "type": "image",
+                    "default": {
+                        "src": "/images/whole-home-renovation/whole-home-renovation-historic-loft-living-room-sheridan-wy.webp",
+                        "alt": "Industrial chic whole home renovation of a historic loft living room with exposed brick walls by Buffalo Built LLC."
+                    }
+                }
+            ]
+        },
+        {
+            "key": "services",
+            "label": "What the services include",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "What Whole Home Renovation Services Include"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "A full range of renovation services."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 1000,
+                    "default": "Whole home renovation services focus on transforming multiple areas of a home through coordinated upgrades, layout improvements, and structural updates. Unlike isolated remodeling projects, whole home renovations require every part of the project to work together—from floorplans and utilities to finishes and structural performance."
+                },
+                {
+                    "key": "items",
+                    "label": "Services",
+                    "type": "list",
+                    "max": 12,
+                    "itemLabel": "Service",
+                    "fields": [
+                        {
+                            "key": "title",
+                            "label": "Title",
+                            "type": "text",
+                            "max": 120
+                        },
+                        {
+                            "key": "description",
+                            "label": "Text",
+                            "type": "textarea",
+                            "max": 600
+                        }
+                    ],
+                    "default": [
+                        {
+                            "title": "Full Interior Renovations",
+                            "description": "Modernize outdated interiors with coordinated upgrades across multiple living spaces."
+                        },
+                        {
+                            "title": "Layout Reconfiguration",
+                            "description": "Improve functionality and flow through structural and floorplan changes."
+                        },
+                        {
+                            "title": "Kitchen & Bathroom Integration",
+                            "description": "Coordinate kitchens, bathrooms, and living areas into one cohesive renovation plan."
+                        },
+                        {
+                            "title": "Structural & System Upgrades",
+                            "description": "Address framing, insulation, electrical, plumbing, and HVAC improvements during renovation."
+                        },
+                        {
+                            "title": "Finish & Material Upgrades",
+                            "description": "Upgrade flooring, cabinetry, lighting, trim, and finishes throughout the home."
+                        }
+                    ]
+                },
+                {
+                    "key": "link",
+                    "label": "Link under the cards",
+                    "type": "button",
+                    "default": {
+                        "label": "Explore Whole Home Renovation Projects",
+                        "href": "/projects"
+                    }
+                }
+            ]
+        },
+        {
+            "key": "designBuild",
+            "label": "Design-build approach",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Whole Home Renovation Contractors"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "Design-build approach."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 1000,
+                    "default": "Large-scale renovations require careful coordination across every phase of construction."
+                },
+                {
+                    "key": "body",
+                    "label": "Second paragraph",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "As a design-build contractor, we manage your renovation under one team—from concept through completion—ensuring planning, design, and execution remain aligned throughout the project."
+                },
+                {
+                    "key": "items",
+                    "label": "Benefits",
+                    "type": "lines",
+                    "max": 12,
+                    "itemMax": 200,
+                    "default": [
+                        "One Team Throughout",
+                        "Clear Scope & Expectations",
+                        "Better Budget Alignment",
+                        "Fewer Mid-Project Changes",
+                        "3D Design Visualization"
+                    ]
+                },
+                {
+                    "key": "note",
+                    "label": "Closing line",
+                    "type": "textarea",
+                    "max": 400,
+                    "default": "3D visualization tools allow you to review layouts, finishes, and design direction before construction begins."
+                }
+            ]
+        },
+        {
+            "key": "projects",
+            "label": "Recent projects",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Recent Whole Home Renovation Projects"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "A look at recent whole home transformations."
+                },
+                {
+                    "key": "items",
+                    "label": "Projects",
+                    "type": "list",
+                    "help": "Each project shows up to 4 photos.",
+                    "max": 6,
+                    "itemLabel": "Project",
+                    "fields": [
+                        {
+                            "key": "title",
+                            "label": "Title",
+                            "type": "text",
+                            "max": 200
+                        },
+                        {
+                            "key": "description",
+                            "label": "Text",
+                            "type": "textarea",
+                            "max": 1200
+                        },
+                        {
+                            "key": "upgrades",
+                            "label": "Key upgrades",
+                            "type": "lines",
+                            "max": 12,
+                            "itemMax": 200
+                        },
+                        {
+                            "key": "result",
+                            "label": "The result",
+                            "type": "textarea",
+                            "max": 800
+                        },
+                        {
+                            "key": "image1",
+                            "label": "Photo 1",
+                            "type": "image"
+                        },
+                        {
+                            "key": "image2",
+                            "label": "Photo 2",
+                            "type": "image"
+                        },
+                        {
+                            "key": "image3",
+                            "label": "Photo 3",
+                            "type": "image"
+                        },
+                        {
+                            "key": "image4",
+                            "label": "Photo 4",
+                            "type": "image"
+                        }
+                    ],
+                    "default": [
+                        {
+                            "title": "Historic Iron Works Loft: Full-Scale Transformation",
+                            "description": "A complete whole home renovation that transformed a vacant industrial shell into a modern residential loft while preserving the building's historic character.",
+                            "upgrades": [
+                                "Full residential conversion",
+                                "Custom plumbing, electrical & HVAC systems",
+                                "Complete interior build-out",
+                                "Structural and layout improvements"
+                            ],
+                            "result": "A one-of-a-kind living space that blends Sheridan's industrial heritage with modern comfort and everyday functionality.",
+                            "image1": {
+                                "src": "/images/whole-home-renovation/open-concept-kitchen-living-room-remodel-sheridan-wy.webp",
+                                "alt": "Open concept kitchen and living area renovation featuring custom grey cabinets, brick walls, and a vintage gas pump by Buffalo Built LLC."
+                            },
+                            "image2": {
+                                "src": "/images/whole-home-renovation/custom-bathroom-remodel-walk-in-shower-sheridan-wy.webp",
+                                "alt": "Modern industrial bathroom remodel featuring a custom tiled walk-in shower and granite vanity by Buffalo Built LLC."
+                            },
+                            "image3": {
+                                "src": "/images/whole-home-renovation/custom-interior-finishes-corrugated-metal-ceiling-sheridan-wy.webp",
+                                "alt": "Custom interior finishes showcasing modern geometric pendant lights and a rustic corrugated metal ceiling by Buffalo Built LLC."
+                            },
+                            "image4": null
+                        },
+                        {
+                            "title": "Industrial Shop-to-Residential Apartment Conversion",
+                            "description": "A complete whole home renovation that transformed an enclosed shop into a modern apartment with fully integrated living spaces and premium finishes.",
+                            "upgrades": [
+                                "Complete residential build-out",
+                                "Custom kitchen and bathroom installation",
+                                "Full plumbing, electrical & HVAC integration",
+                                "Structural framing and utility upgrades"
+                            ],
+                            "result": "A functional, high-end living space that transforms a former shop into a comfortable home built for everyday living.",
+                            "image1": {
+                                "src": "/images/whole-home-renovation/kitchen-remodel-custom-wood-cabinets-buffalo-wy.webp",
+                                "alt": "Modern rustic kitchen remodel featuring custom natural wood cabinets and granite countertops by Buffalo Built LLC."
+                            },
+                            "image2": {
+                                "src": "/images/whole-home-renovation/bathroom-remodel-custom-wood-trim-buffalo-wy.webp",
+                                "alt": "Modern bathroom remodel featuring a dark vanity, granite countertops, and natural wood door casing by Buffalo Built LLC."
+                            },
+                            "image3": {
+                                "src": "/images/whole-home-renovation/living-room-remodel-custom-interior-woodwork-buffalo-wy.webp",
+                                "alt": "Modern living room remodel showcasing custom natural wood door casing and matching grey plank flooring by Buffalo Built LLC."
+                            },
+                            "image4": {
+                                "src": "/images/whole-home-renovation/custom-staircase-remodel-home-renovation-buffalo-wy.webp",
+                                "alt": "Custom staircase remodel featuring matching wood treads and natural baseboard trim by Buffalo Built LLC."
+                            }
+                        }
+                    ]
+                },
+                {
+                    "key": "link",
+                    "label": "Link under the projects",
+                    "type": "button",
+                    "default": {
+                        "label": "View More Projects",
+                        "href": "/projects"
+                    }
+                }
+            ]
+        },
+        {
+            "key": "process",
+            "label": "Process",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Our Whole Home Renovation Process"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "A clear path from plan to completion."
+                },
+                {
+                    "key": "steps",
+                    "label": "Steps",
+                    "type": "list",
+                    "help": "Steps are numbered in order.",
+                    "max": 8,
+                    "itemLabel": "Step",
+                    "fields": [
+                        {
+                            "key": "title",
+                            "label": "Step name",
+                            "type": "text",
+                            "max": 80
+                        },
+                        {
+                            "key": "description",
+                            "label": "Text",
+                            "type": "textarea",
+                            "max": 400
+                        }
+                    ],
+                    "default": [
+                        {
+                            "title": "Define",
+                            "description": "Clarify goals, functionality needs, and project scope."
+                        },
+                        {
+                            "title": "Design",
+                            "description": "Develop layouts, finishes, and renovation plans with 3D visualization."
+                        },
+                        {
+                            "title": "Prepare",
+                            "description": "Handle engineering, permits, scheduling, and pre-construction planning."
+                        },
+                        {
+                            "title": "Build",
+                            "description": "Execute construction with quality control and consistent project oversight."
+                        },
+                        {
+                            "title": "Deliver",
+                            "description": "Final walkthrough ensures every detail performs as intended."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "why",
+            "label": "Why homeowners choose us",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Why Homeowners Choose Our Whole Home Renovation Services"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "Built for transformation and long-term value."
+                },
+                {
+                    "key": "items",
+                    "label": "Reasons",
+                    "type": "lines",
+                    "max": 12,
+                    "itemMax": 200,
+                    "default": [
+                        "Modernize Older Homes",
+                        "Improve Daily Functionality",
+                        "Create Better Flow",
+                        "Increase Property Value",
+                        "Upgrade Structural Performance",
+                        "One Coordinated Project"
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "cost",
+            "label": "Cost",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "How Much Do Whole Home Renovation Services Cost?"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "Understand your investment."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 1000,
+                    "default": "Whole home renovation costs vary depending on size, scope, structural requirements, and finish selections."
+                },
+                {
+                    "key": "listTitle",
+                    "label": "List heading",
+                    "type": "text",
+                    "max": 80,
+                    "default": "Cost Factors:"
+                },
+                {
+                    "key": "items",
+                    "label": "Cost factors",
+                    "type": "lines",
+                    "max": 12,
+                    "itemMax": 200,
+                    "default": [
+                        "Layout modifications",
+                        "Structural work",
+                        "Kitchen & bathroom renovations",
+                        "Electrical & plumbing upgrades",
+                        "Interior finish selections"
+                    ]
+                },
+                {
+                    "key": "note",
+                    "label": "Closing line",
+                    "type": "textarea",
+                    "max": 400,
+                    "default": "Accurate pricing starts with a consultation where your goals, layout, and renovation priorities are clearly defined."
+                }
+            ]
+        },
+        {
+            "key": "audience",
+            "label": "Who this is for",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Who This Is For"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "Whole home renovation services designed for your situation."
+                },
+                {
+                    "key": "items",
+                    "label": "Audiences",
+                    "type": "list",
+                    "max": 8,
+                    "itemLabel": "Audience",
+                    "fields": [
+                        {
+                            "key": "title",
+                            "label": "Title",
+                            "type": "text",
+                            "max": 120
+                        },
+                        {
+                            "key": "description",
+                            "label": "Text",
+                            "type": "textarea",
+                            "max": 600
+                        }
+                    ],
+                    "default": [
+                        {
+                            "title": "Older Homes",
+                            "description": "Modernize outdated layouts and finishes."
+                        },
+                        {
+                            "title": "New Homeowners",
+                            "description": "Renovate before moving in."
+                        },
+                        {
+                            "title": "Growing Families",
+                            "description": "Reconfigure the home instead of relocating."
+                        },
+                        {
+                            "title": "Long-Term Investors",
+                            "description": "Improve value, functionality, and long-term performance."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "areas",
+            "label": "Areas we serve",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Areas We Serve"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "Serving homeowners across Northern Wyoming."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 1000,
+                    "default": "We provide whole home renovation services throughout Northern Wyoming."
+                },
+                {
+                    "key": "items",
+                    "label": "Towns",
+                    "type": "lines",
+                    "max": 8,
+                    "itemMax": 200,
+                    "default": [
+                        "Buffalo",
+                        "Sheridan",
+                        "Gillette"
+                    ]
+                },
+                {
+                    "key": "link",
+                    "label": "Link under the towns",
+                    "type": "button",
+                    "default": {
+                        "label": "Don't see your town? Contact us",
+                        "href": "/start-your-build"
+                    }
+                }
+            ]
+        },
+        {
+            "key": "faq",
+            "label": "Common questions",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Frequently Asked Questions"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "Common questions about whole home renovations."
+                },
+                {
+                    "key": "items",
+                    "label": "Questions",
+                    "type": "list",
+                    "max": 15,
+                    "itemLabel": "Question",
+                    "fields": [
+                        {
+                            "key": "question",
+                            "label": "Question",
+                            "type": "text",
+                            "max": 200
+                        },
+                        {
+                            "key": "answer",
+                            "label": "Answer",
+                            "type": "textarea",
+                            "max": 1500
+                        }
+                    ],
+                    "default": [
+                        {
+                            "question": "How long does a whole home renovation take?",
+                            "answer": "Most whole home renovations take several months depending on scope and complexity."
+                        },
+                        {
+                            "question": "Can you reconfigure the layout of my home?",
+                            "answer": "Yes. Structural and layout modifications are commonly included in whole home renovations."
+                        },
+                        {
+                            "question": "Can I live in my home during renovation?",
+                            "answer": "In some cases, yes. However, larger renovations may require temporary relocation depending on scope."
+                        },
+                        {
+                            "question": "Will everything match throughout the home?",
+                            "answer": "Yes. Renovations are designed with a cohesive plan to ensure consistency across all spaces."
+                        },
+                        {
+                            "question": "Will a whole home renovation increase value?",
+                            "answer": "Yes. Comprehensive renovations significantly improve both functionality and resale value."
+                        },
+                        {
+                            "question": "Do you handle permits for full renovations?",
+                            "answer": "Yes. All permits, inspections, and approvals are managed as part of the process."
+                        },
+                        {
+                            "question": "Can I preview the renovation before construction begins?",
+                            "answer": "Yes. 3D visualization tools allow you to review layouts and finishes beforehand."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "cta",
+            "label": "Closing call to action",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Start Your Whole Home Renovation"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "textarea",
+                    "max": 400,
+                    "default": "If you're planning a large-scale renovation, the next step is defining your goals and working with a team that can manage the entire project from start to finish."
+                },
+                {
+                    "key": "button",
+                    "label": "Gold button",
+                    "type": "button",
+                    "default": {
+                        "label": "Get Your Renovation Estimate",
+                        "href": "/start-your-build"
+                    }
+                },
+                {
+                    "key": "secondary",
+                    "label": "Underlined link",
+                    "type": "button",
+                    "default": {
+                        "label": "Call Now",
+                        "href": "/start-your-build?type=contact"
+                    }
+                },
+                {
+                    "key": "image",
+                    "label": "Wide photo",
+                    "type": "image",
+                    "default": {
+                        "src": "/images/whole-home-renovation/historic-building-renovation-open-concept-loft-sheridan-wy.webp",
+                        "alt": "Open concept historic building renovation featuring an industrial loft kitchen and vintage decor by Buffalo Built LLC."
+                    }
+                }
+            ]
+        }
+    ]
+}

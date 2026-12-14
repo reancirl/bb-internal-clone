@@ -1,0 +1,243 @@
+{
+    "path": "/services/residential-remodeling",
+    "title": "Residential Remodeling",
+    "sections": [
+        {
+            "key": "seo",
+            "label": "Search engines",
+            "help": "How the page appears in Google results and when the link is shared.",
+            "fields": [
+                {
+                    "key": "title",
+                    "label": "Search title",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Residential Remodeling Services | Buffalo Built LLC"
+                },
+                {
+                    "key": "description",
+                    "label": "Search description",
+                    "type": "textarea",
+                    "max": 320,
+                    "default": "Kitchen, bathroom, addition, and whole-home remodeling in Northern Wyoming — planned, designed, and built by one design-build team."
+                }
+            ]
+        },
+        {
+            "key": "hero",
+            "label": "Top of the page",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 80,
+                    "default": "Residential Remodeling"
+                },
+                {
+                    "key": "title",
+                    "label": "Title",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Considered remodels, start to finish."
+                },
+                {
+                    "key": "description",
+                    "label": "Intro",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "Four remodeling services, one design-build team — every project planned, visualized in 3D, and built under a single accountable roof."
+                }
+            ]
+        },
+        {
+            "key": "services",
+            "label": "The remodeling services",
+            "fields": [
+                {
+                    "key": "cards",
+                    "label": "Services",
+                    "type": "list",
+                    "max": 8,
+                    "itemLabel": "Service",
+                    "fields": [
+                        {
+                            "key": "title",
+                            "label": "Title",
+                            "type": "text",
+                            "max": 100
+                        },
+                        {
+                            "key": "body",
+                            "label": "Text",
+                            "type": "textarea",
+                            "max": 600
+                        },
+                        {
+                            "key": "href",
+                            "label": "Link",
+                            "type": "link"
+                        },
+                        {
+                            "key": "image",
+                            "label": "Photo",
+                            "type": "image"
+                        }
+                    ],
+                    "default": [
+                        {
+                            "title": "Kitchen Remodeling",
+                            "href": "/services/residential-remodeling/kitchen",
+                            "body": "The room that works hardest, rebuilt around how your household actually cooks, gathers, and moves.",
+                            "image": {
+                                "src": "/images/whole-home-renovation/kitchen-remodel-custom-wood-cabinets-buffalo-wy.webp",
+                                "alt": "Modern rustic kitchen remodel featuring custom natural wood cabinets and granite countertops by Buffalo Built LLC."
+                            }
+                        },
+                        {
+                            "title": "Bathroom Remodeling",
+                            "href": "/services/residential-remodeling/bathroom-remodeling",
+                            "body": "Comfort, storage, and moisture-resistant construction — from targeted upgrades to full renovations.",
+                            "image": {
+                                "src": "/images/bathroom-remodeling/buffalo-wy-farmhouse-bathroom-remodel.webp",
+                                "alt": "Modern farmhouse bathroom remodel by Buffalo Built LLC in Buffalo Wyoming, featuring a white apron sink vanity and custom tiled walk-in shower."
+                            }
+                        },
+                        {
+                            "title": "Home Additions",
+                            "href": "/services/residential-remodeling/home-additions",
+                            "body": "Room additions, garages, and second stories engineered to work as one structure with your home.",
+                            "image": {
+                                "src": "/images/home-additions/custom-detached-garage-addition-with-dormers.webp",
+                                "alt": "Completed multi-car garage addition showcasing tan vinyl siding, architectural roof shingles, and dual dormer windows by Buffalo Built LLC in Buffalo Wyoming."
+                            }
+                        },
+                        {
+                            "title": "Whole Home Renovation",
+                            "href": "/services/residential-remodeling/whole-home-renovation",
+                            "body": "Coordinated transformations — layout, systems, and finishes handled as one cohesive plan.",
+                            "image": {
+                                "src": "/images/whole-home-renovation/open-concept-kitchen-living-room-remodel-sheridan-wy.webp",
+                                "alt": "Open concept kitchen and living area renovation featuring custom grey cabinets, brick walls, and a vintage gas pump by Buffalo Built LLC."
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "why",
+            "label": "Why remodel",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "Why Remodel"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "The right home might be the one you own."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "Most remodels start with a frustration — a kitchen that fights you, a bathroom that's worn out, a house one room too small. Remodeling fixes the frustration without giving up the location, the land, or the mortgage rate."
+                },
+                {
+                    "key": "items",
+                    "label": "Checklist",
+                    "type": "lines",
+                    "max": 10,
+                    "itemMax": 200,
+                    "default": [
+                        "Improve how your home functions without the cost and upheaval of moving",
+                        "Modernize outdated spaces with durable, coordinated upgrades",
+                        "Add storage, comfort, and accessibility where daily life needs it",
+                        "Invest in long-term value with construction built to perform for decades"
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "approach",
+            "label": "The design-build approach",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "The Design-Build Approach"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "One team from concept through completion."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "Every remodeling project — kitchen, bathroom, addition, or whole home — runs through the same process: clear scope and expectations, budget alignment before construction, 3D visualization of layouts and finishes, and one crew accountable for the result."
+                },
+                {
+                    "key": "link",
+                    "label": "Link",
+                    "type": "button",
+                    "default": {
+                        "label": "About Design-Build",
+                        "href": "/services/design-build"
+                    }
+                },
+                {
+                    "key": "image",
+                    "label": "Photo",
+                    "type": "image",
+                    "default": {
+                        "src": "/images/whole-home-renovation/custom-staircase-remodel-home-renovation-buffalo-wy.webp",
+                        "alt": "Custom staircase remodel featuring matching wood treads and natural baseboard trim by Buffalo Built LLC."
+                    }
+                }
+            ]
+        },
+        {
+            "key": "cta",
+            "label": "Closing call to action",
+            "fields": [
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Start with the room that bothers you most."
+                },
+                {
+                    "key": "body",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 600,
+                    "default": "Tell us what isn't working — we'll help you scope the fix, whether it's one room or the whole house."
+                },
+                {
+                    "key": "button",
+                    "label": "Button",
+                    "type": "button",
+                    "default": {
+                        "label": "Get Your Remodel Estimate",
+                        "href": "/start-your-build"
+                    }
+                }
+            ]
+        }
+    ]
+}

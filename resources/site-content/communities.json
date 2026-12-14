@@ -1,0 +1,144 @@
+{
+    "path": "/communities",
+    "title": "Communities",
+    "sections": [
+        {
+            "key": "seo",
+            "label": "Search engines",
+            "help": "How the page appears in Google results and when the link is shared.",
+            "fields": [
+                {
+                    "key": "title",
+                    "label": "Search title",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Communities | Buffalo Built LLC"
+                },
+                {
+                    "key": "description",
+                    "label": "Search description",
+                    "type": "textarea",
+                    "max": 320,
+                    "default": "Where Buffalo Built works — Buffalo and Sheridan, Wyoming. Local knowledge, local crews, and buildings made for each place."
+                }
+            ]
+        },
+        {
+            "key": "hero",
+            "label": "Top of the page",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 80,
+                    "default": "Communities"
+                },
+                {
+                    "key": "title",
+                    "label": "Title",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Rooted in Wyoming. Building at the foot of the Big Horns."
+                },
+                {
+                    "key": "description",
+                    "label": "Intro",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "We build where we live. From our home base in Buffalo to Sheridan's historic neighborhoods, every project gets local knowledge and a crew that's invested in the place."
+                }
+            ]
+        },
+        {
+            "key": "where",
+            "label": "Where we build",
+            "help": "The community cards come from the community pages themselves.",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "Where We Build"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Three communities, one standard."
+                }
+            ]
+        },
+        {
+            "key": "why",
+            "label": "Why local matters",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "Why Local Matters"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "A builder from here builds differently."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "Construction is local by nature — the weather, the permits, the suppliers, the land. Working with a team rooted in the region shows up in the finished building."
+                },
+                {
+                    "key": "items",
+                    "label": "Checklist",
+                    "type": "lines",
+                    "max": 10,
+                    "itemMax": 200,
+                    "default": [
+                        "We know the local permitting offices, inspectors, and suppliers by name",
+                        "Structures engineered for the snow loads and wind of each specific area",
+                        "Short travel means responsive crews and honest schedules",
+                        "Our reputation lives here — every project is a neighbor's project"
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "cta",
+            "label": "Closing call to action",
+            "fields": [
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Building somewhere nearby?"
+                },
+                {
+                    "key": "body",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 600,
+                    "default": "We also serve Gillette, Johnson County, and surrounding areas. If your project is outside these communities, reach out — we'll talk through your location."
+                },
+                {
+                    "key": "button",
+                    "label": "Button",
+                    "type": "button",
+                    "default": {
+                        "label": "Start the Conversation",
+                        "href": "/start-your-build"
+                    }
+                }
+            ]
+        }
+    ]
+}

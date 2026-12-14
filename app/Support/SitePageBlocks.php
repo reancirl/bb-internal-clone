@@ -449,7 +449,7 @@ final class SitePageBlocks
     /**
      * @param  array<string, string>  $errors
      */
-    private static function string(mixed $value, int $max, string $key, string $label, array &$errors): string
+    public static function string(mixed $value, int $max, string $key, string $label, array &$errors): string
     {
         if (! is_string($value) && ! is_int($value) && ! is_float($value)) {
             $errors[$key] = "$label must be text.";
@@ -469,7 +469,7 @@ final class SitePageBlocks
     /**
      * @param  array<string, string>  $errors
      */
-    private static function link(mixed $value, string $key, string $label, array &$errors): string
+    public static function link(mixed $value, string $key, string $label, array &$errors): string
     {
         $value = trim(self::string($value, 500, $key, $label, $errors));
 
@@ -488,7 +488,7 @@ final class SitePageBlocks
      *
      * @param  array<string, string>  $errors
      */
-    private static function rich(mixed $value, int $max, string $key, string $label, array &$errors): string
+    public static function rich(mixed $value, int $max, string $key, string $label, array &$errors): string
     {
         $value = self::string($value, $max, $key, $label, $errors);
 
@@ -567,7 +567,7 @@ final class SitePageBlocks
      * @param  array<string, string>  $mediaUuids
      * @return array{media: string, src: string, alt: string}|null
      */
-    private static function image(mixed $value, string $key, string $label, array &$errors, array &$mediaUuids): ?array
+    public static function image(mixed $value, string $key, string $label, array &$errors, array &$mediaUuids): ?array
     {
         if (! is_array($value)) {
             return null;

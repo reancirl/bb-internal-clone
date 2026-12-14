@@ -1,0 +1,82 @@
+{
+    "path": "/cornerstone-estates",
+    "title": "Cornerstone Estates",
+    "sections": [
+        {
+            "key": "seo",
+            "label": "Search engines",
+            "help": "How the page appears in Google results and when the link is shared.",
+            "fields": [
+                { "key": "title", "label": "Search title", "type": "text", "max": 120, "default": "Cornerstone Estates | Buffalo Built LLC" },
+                { "key": "description", "label": "Search description", "type": "textarea", "max": 320, "default": "Cornerstone Estates is a new Buffalo Built community in Buffalo, WY — 37.9 acres, 25 lots, and five home models minutes from downtown." }
+            ]
+        },
+        {
+            "key": "hero",
+            "label": "Top of the page",
+            "fields": [
+                { "key": "image", "label": "Background photo", "type": "image", "default": { "src": "/images/cornerstone-estate/cornerstone-estate-home-dusk-buffalo-wy.webp", "alt": "A Cornerstone Estates home at dusk, Buffalo Built LLC, Buffalo, WY." } },
+                { "key": "eyebrow", "label": "Small gold label", "type": "text", "max": 100, "default": "Introducing · A New Buffalo Built Community" },
+                { "key": "title", "label": "Title", "type": "text", "max": 150, "default": "Cornerstone Estates" },
+                { "key": "tagline", "label": "Italic line under the title", "type": "text", "max": 200, "default": "Designed as a community from the ground up." },
+                { "key": "facts", "label": "Gold facts line", "type": "text", "max": 150, "default": "37.9 Acres · 25 Lots · Buffalo, Wyoming" },
+                { "key": "buttonsLabel", "label": "Label above the buttons", "type": "text", "max": 80, "default": "Explore Cornerstone Estates" },
+                {
+                    "key": "buttons",
+                    "label": "Buttons",
+                    "type": "list",
+                    "max": 4,
+                    "itemLabel": "Button",
+                    "fields": [
+                        { "key": "label", "label": "Label", "type": "text", "max": 60 },
+                        { "key": "href", "label": "Link", "type": "link" }
+                    ],
+                    "default": [
+                        { "label": "The Tie Hack", "href": "/find-a-home/home-models/the-tie-hack" },
+                        { "label": "Inquire Now", "href": "/start-your-build?type=cornerstone" }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "banner",
+            "label": "Gold lots banner",
+            "help": "The number of lots left comes from the website's lot list. Write {lotsLeft} where it should appear.",
+            "fields": [
+                { "key": "lotsLeft", "label": "Text while lots are left", "type": "text", "max": 100, "default": "{lotsLeft} Lots Left" },
+                { "key": "reserveLabel", "label": "Link text while lots are left", "type": "text", "max": 60, "default": "Reserve Yours →" },
+                { "key": "soldOut", "label": "Text when sold out", "type": "text", "max": 100, "default": "Phase 1 Is Sold Out" },
+                { "key": "waitlistLabel", "label": "Link text when sold out", "type": "text", "max": 60, "default": "Join the Waitlist →" },
+                { "key": "href", "label": "Link", "type": "link", "default": "/start-your-build?type=cornerstone" }
+            ]
+        },
+        {
+            "key": "location",
+            "label": "Location",
+            "help": "The map and the drive times below it come from the website's code and are not edited here.",
+            "fields": [
+                { "key": "eyebrow", "label": "Small gold label", "type": "text", "max": 80, "default": "Location" },
+                { "key": "title", "label": "Heading", "type": "text", "max": 150, "default": "Everything you need, close to home." },
+                { "key": "body", "label": "Text", "type": "textarea", "max": 800, "default": "Cornerstone Estates sits minutes from downtown Buffalo, with easy access to schools, healthcare, the Clear Creek Trail System, and the interstate." }
+            ]
+        },
+        {
+            "key": "sizes",
+            "label": "Home models",
+            "help": "The home model cards and filters come from the website's model catalogue and are not edited here.",
+            "fields": [
+                { "key": "eyebrow", "label": "Small gold label", "type": "text", "max": 80, "default": "Buffalo Built Home Models" },
+                { "key": "title", "label": "Heading", "type": "text", "max": 150, "default": "Choose your home size." },
+                { "key": "description", "label": "Text", "type": "textarea", "max": 800, "default": "Buyers can choose an available lot and then choose their home model, with some exceptions. Photos and pricing are being added as they're finalized — The Little Big Horn is the first." }
+            ]
+        },
+        {
+            "key": "cta",
+            "label": "Closing call to action",
+            "fields": [
+                { "key": "title", "label": "Heading", "type": "text", "max": 150, "default": "Ready when you are." },
+                { "key": "button", "label": "Button", "type": "button", "default": { "label": "Choose Your Home", "href": "/start-your-build?type=cornerstone" } }
+            ]
+        }
+    ]
+}

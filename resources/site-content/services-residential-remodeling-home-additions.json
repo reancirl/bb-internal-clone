@@ -1,0 +1,742 @@
+{
+    "path": "/services/residential-remodeling/home-additions",
+    "title": "Home Additions",
+    "sections": [
+        {
+            "key": "seo",
+            "label": "Search engines",
+            "help": "How the page appears in Google results and when the link is shared.",
+            "fields": [
+                {
+                    "key": "title",
+                    "label": "Search title",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Home Addition Services | Buffalo Built LLC"
+                },
+                {
+                    "key": "description",
+                    "label": "Search description",
+                    "type": "textarea",
+                    "max": 320,
+                    "default": "Home addition services designed to expand your living space with seamless integration, structural performance, and long-term value. Work with one team from planning and design through construction."
+                },
+                {
+                    "key": "shareDescription",
+                    "label": "Link preview description",
+                    "type": "textarea",
+                    "help": "Shown when the link is shared on social media or in messages. Leave empty to use the search description.",
+                    "max": 320,
+                    "default": "Home addition services designed to expand your living space with seamless integration, structural performance, and long-term value."
+                }
+            ]
+        },
+        {
+            "key": "hero",
+            "label": "Top of the page",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "Home Addition Services"
+                },
+                {
+                    "key": "title",
+                    "label": "Title",
+                    "type": "text",
+                    "max": 200,
+                    "default": "Add Space to Your Home—Built to Work as One Structure"
+                },
+                {
+                    "key": "description",
+                    "label": "Intro",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "Expand your home with a team that handles planning, design, and construction in-house. Every addition is engineered to integrate seamlessly with your existing structure and perform long-term."
+                },
+                {
+                    "key": "button",
+                    "label": "Gold button",
+                    "type": "button",
+                    "default": {
+                        "label": "Get Your Home Addition Estimate",
+                        "href": "/start-your-build"
+                    }
+                },
+                {
+                    "key": "secondary",
+                    "label": "Underlined link",
+                    "type": "button",
+                    "default": {
+                        "label": "Call Now",
+                        "href": "/start-your-build?type=contact"
+                    }
+                },
+                {
+                    "key": "image",
+                    "label": "Photo",
+                    "type": "image",
+                    "default": {
+                        "src": "/images/home-additions/home-additions-garage-builder-wyoming.webp",
+                        "alt": "Premium residential home addition featuring a detached two-story multi-car garage with roof dormers completed by Buffalo Built LLC."
+                    }
+                }
+            ]
+        },
+        {
+            "key": "services",
+            "label": "What the services include",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "What Home Addition Services Include"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "A full range of home addition services."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 1000,
+                    "default": "Home addition services focus on expanding your existing structure to create more functional living space. Whether you're adding a new room, extending key areas, or building a larger attached structure, the goal is to improve how your home works without starting over."
+                },
+                {
+                    "key": "items",
+                    "label": "Services",
+                    "type": "list",
+                    "max": 12,
+                    "itemLabel": "Service",
+                    "fields": [
+                        {
+                            "key": "title",
+                            "label": "Title",
+                            "type": "text",
+                            "max": 120
+                        },
+                        {
+                            "key": "description",
+                            "label": "Text",
+                            "type": "textarea",
+                            "max": 600
+                        }
+                    ],
+                    "default": [
+                        {
+                            "title": "Room Additions",
+                            "description": "Add bedrooms, offices, or living spaces designed to match your home's layout and flow."
+                        },
+                        {
+                            "title": "Garage & Shop Additions",
+                            "description": "Build functional storage, workshops, or high-clearance structures for practical use."
+                        },
+                        {
+                            "title": "Second Story Additions",
+                            "description": "Expand upward to increase living space while maintaining your existing footprint."
+                        },
+                        {
+                            "title": "Kitchen & Living Space Extensions",
+                            "description": "Extend key areas of your home to improve flow, usability, and daily function."
+                        },
+                        {
+                            "title": "In-Law Suites & Guest Spaces",
+                            "description": "Create independent or semi-private living areas for extended family or guests."
+                        }
+                    ]
+                },
+                {
+                    "key": "link",
+                    "label": "Link under the cards",
+                    "type": "button",
+                    "default": {
+                        "label": "Explore Home Addition Projects",
+                        "href": "/projects"
+                    }
+                }
+            ]
+        },
+        {
+            "key": "designBuild",
+            "label": "Design-build approach",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Home Addition Contractors"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "Design-build approach."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 1000,
+                    "default": "Adding onto a home requires more than construction—it requires careful planning, structural alignment, and controlled execution."
+                },
+                {
+                    "key": "body",
+                    "label": "Second paragraph",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "As a design-build team, we manage your entire project from concept through completion, ensuring every phase is coordinated under one team."
+                },
+                {
+                    "key": "items",
+                    "label": "Benefits",
+                    "type": "lines",
+                    "max": 12,
+                    "itemMax": 200,
+                    "default": [
+                        "Clear Scope & Expectations",
+                        "Structural Integration",
+                        "Better Budget Alignment",
+                        "Fewer Delays & Change Orders",
+                        "3D Design Visualization"
+                    ]
+                },
+                {
+                    "key": "note",
+                    "label": "Closing line",
+                    "type": "textarea",
+                    "max": 400,
+                    "default": "With 3D visualization tools, you can review layouts, elevations, and how the addition connects to your home before construction begins."
+                }
+            ]
+        },
+        {
+            "key": "projects",
+            "label": "Recent projects",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Recent Home Addition Projects"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "A look at recent additions and expansions."
+                },
+                {
+                    "key": "items",
+                    "label": "Projects",
+                    "type": "list",
+                    "help": "Each project shows up to 4 photos.",
+                    "max": 6,
+                    "itemLabel": "Project",
+                    "fields": [
+                        {
+                            "key": "title",
+                            "label": "Title",
+                            "type": "text",
+                            "max": 200
+                        },
+                        {
+                            "key": "description",
+                            "label": "Text",
+                            "type": "textarea",
+                            "max": 1200
+                        },
+                        {
+                            "key": "upgrades",
+                            "label": "Key upgrades",
+                            "type": "lines",
+                            "max": 12,
+                            "itemMax": 200
+                        },
+                        {
+                            "key": "result",
+                            "label": "The result",
+                            "type": "textarea",
+                            "max": 800
+                        },
+                        {
+                            "key": "image1",
+                            "label": "Photo 1",
+                            "type": "image"
+                        },
+                        {
+                            "key": "image2",
+                            "label": "Photo 2",
+                            "type": "image"
+                        },
+                        {
+                            "key": "image3",
+                            "label": "Photo 3",
+                            "type": "image"
+                        },
+                        {
+                            "key": "image4",
+                            "label": "Photo 4",
+                            "type": "image"
+                        }
+                    ],
+                    "default": [
+                        {
+                            "title": "Custom RV Garage & High-Clearance Shop Addition",
+                            "description": "A custom home addition designed to create high-clearance RV storage and expanded workspace while blending seamlessly with the existing home.",
+                            "upgrades": [
+                                "High-clearance RV garage",
+                                "Oversized overhead doors",
+                                "Expanded shop space",
+                                "Engineered structural framing"
+                            ],
+                            "result": "More storage, better functionality, and an addition that looks like it was always part of the home.",
+                            "image1": {
+                                "src": "/images/home-additions/home-garage-addition-roof-framing-buffalo-wy.webp",
+                                "alt": "Construction crew framing a custom house extension and adding dormers to a residential garage addition."
+                            },
+                            "image2": {
+                                "src": "/images/home-additions/custom-detached-garage-addition-with-dormers.webp",
+                                "alt": "Completed multi-car garage addition showcasing tan vinyl siding, architectural roof shingles, dual dormer windows, and attached covered parking structure by Buffalo Built LLC in Buffalo Wyoming."
+                            },
+                            "image3": null,
+                            "image4": null
+                        },
+                        {
+                            "title": "Victorian Wrap-Around Porch & Interior Railing",
+                            "description": "A custom renovation designed to preserve the home's historic character while improving structural integrity and everyday durability.",
+                            "upgrades": [
+                                "Wrap-around porch construction",
+                                "Turret roof integration",
+                                "Custom-milled cedar posts",
+                                "Structural framing improvements"
+                            ],
+                            "result": "A timeless renovation that preserves the home's historic charm while enhancing durability and curb appeal.",
+                            "image1": {
+                                "src": "/images/home-additions/custom-wrap-around-porch-builder-sheridan.webp",
+                                "alt": "Large custom wrap-around covered porch featuring heavy timber posts, wood railings, and integrated stairs built by Buffalo Built LLC in Sheridan Wyoming."
+                            },
+                            "image2": {
+                                "src": "/images/home-additions/second-story-loft-addition-interior.webp",
+                                "alt": "Interior view of a second-story loft addition completed by Buffalo Built LLC in Sheridan Wyoming, featuring vaulted ceilings and modern black metal staircase railings."
+                            },
+                            "image3": null,
+                            "image4": null
+                        },
+                        {
+                            "title": "Home Sauna & High-Security Vault Room Addition",
+                            "description": "A custom interior addition that transformed unused space into a private wellness area and secure storage room with premium finishes.",
+                            "upgrades": [
+                                "Custom infrared sauna",
+                                "Reinforced vault wall system",
+                                "Specialized wall mounting",
+                                "Integrated utility upgrades"
+                            ],
+                            "result": "A private, multifunctional space that adds comfort, security, and long-term value to the home.",
+                            "image1": {
+                                "src": "/images/home-additions/custom-gun-room-vault-addition.webp",
+                                "alt": "Custom home vault room addition featuring a heavy-duty tactical slatwall organizer system built by Buffalo Built LLC in Sheridan Wyoming."
+                            },
+                            "image2": {
+                                "src": "/images/home-additions/custom-home-sauna-addition-sheridan-wy.webp",
+                                "alt": "Built-in indoor home sauna addition with custom wood trim framing and a glass door installed by Buffalo Built LLC in Sheridan Wyoming."
+                            },
+                            "image3": null,
+                            "image4": null
+                        }
+                    ]
+                },
+                {
+                    "key": "link",
+                    "label": "Link under the projects",
+                    "type": "button",
+                    "default": {
+                        "label": "View More Projects",
+                        "href": "/projects"
+                    }
+                }
+            ]
+        },
+        {
+            "key": "process",
+            "label": "Process",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Our Home Addition Process"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "A clear path from plan to completion."
+                },
+                {
+                    "key": "steps",
+                    "label": "Steps",
+                    "type": "list",
+                    "help": "Steps are numbered in order.",
+                    "max": 8,
+                    "itemLabel": "Step",
+                    "fields": [
+                        {
+                            "key": "title",
+                            "label": "Step name",
+                            "type": "text",
+                            "max": 80
+                        },
+                        {
+                            "key": "description",
+                            "label": "Text",
+                            "type": "textarea",
+                            "max": 400
+                        }
+                    ],
+                    "default": [
+                        {
+                            "title": "Define",
+                            "description": "Clarify your space requirements, goals, and budget."
+                        },
+                        {
+                            "title": "Design",
+                            "description": "Develop layout, structure, and integration plans with 3D visualization."
+                        },
+                        {
+                            "title": "Prepare",
+                            "description": "Handle engineering, permits, and pre-construction planning."
+                        },
+                        {
+                            "title": "Build",
+                            "description": "Execute construction with consistent oversight and quality control."
+                        },
+                        {
+                            "title": "Deliver",
+                            "description": "Final walkthrough ensures the addition integrates properly and performs long-term."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "why",
+            "label": "Why homeowners choose us",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Why Homeowners Choose Our Home Addition Services"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "Built for more space and long-term value."
+                },
+                {
+                    "key": "items",
+                    "label": "Reasons",
+                    "type": "lines",
+                    "max": 12,
+                    "itemMax": 200,
+                    "default": [
+                        "Gain More Living Space",
+                        "Avoid Moving",
+                        "Improve Home Functionality",
+                        "Increase Long-Term Value",
+                        "Seamless Structural Integration"
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "cost",
+            "label": "Cost",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "How Much Do Home Addition Services Cost?"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "Understand your investment."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 1000,
+                    "default": "Home addition costs vary depending on size, structure, and project complexity."
+                },
+                {
+                    "key": "listTitle",
+                    "label": "List heading",
+                    "type": "text",
+                    "max": 80,
+                    "default": "Common cost factors include:"
+                },
+                {
+                    "key": "items",
+                    "label": "Cost factors",
+                    "type": "lines",
+                    "max": 12,
+                    "itemMax": 200,
+                    "default": [
+                        "Size and type of addition",
+                        "Foundation and structural work",
+                        "Roofline and exterior integration",
+                        "Electrical, plumbing, and HVAC extensions",
+                        "Interior finishes and materials"
+                    ]
+                },
+                {
+                    "key": "note",
+                    "label": "Closing line",
+                    "type": "textarea",
+                    "max": 400,
+                    "default": "Accurate pricing starts with a consultation where your goals, layout, and structural requirements are clearly defined."
+                }
+            ]
+        },
+        {
+            "key": "audience",
+            "label": "Who this is for",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Who This Is For"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "Home addition services designed for your situation."
+                },
+                {
+                    "key": "items",
+                    "label": "Audiences",
+                    "type": "list",
+                    "max": 8,
+                    "itemLabel": "Audience",
+                    "fields": [
+                        {
+                            "key": "title",
+                            "label": "Title",
+                            "type": "text",
+                            "max": 120
+                        },
+                        {
+                            "key": "description",
+                            "label": "Text",
+                            "type": "textarea",
+                            "max": 600
+                        }
+                    ],
+                    "default": [
+                        {
+                            "title": "Growing Families",
+                            "description": "Need more room without relocating."
+                        },
+                        {
+                            "title": "Homeowners Needing More Function",
+                            "description": "Expand living, work, or storage space."
+                        },
+                        {
+                            "title": "Property Owners",
+                            "description": "Increase long-term usability and value."
+                        },
+                        {
+                            "title": "Multi-Generational Households",
+                            "description": "Create guest, in-law, or private living spaces."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "areas",
+            "label": "Areas we serve",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Areas We Serve"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "Serving homeowners across Northern Wyoming."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 1000,
+                    "default": "We work with homeowners throughout Northern Wyoming on home addition projects ranging from targeted upgrades to complete renovations."
+                },
+                {
+                    "key": "items",
+                    "label": "Towns",
+                    "type": "lines",
+                    "max": 8,
+                    "itemMax": 200,
+                    "default": [
+                        "Buffalo",
+                        "Sheridan",
+                        "Gillette"
+                    ]
+                },
+                {
+                    "key": "link",
+                    "label": "Link under the towns",
+                    "type": "button",
+                    "default": {
+                        "label": "Don't see your town? Contact us",
+                        "href": "/start-your-build"
+                    }
+                }
+            ]
+        },
+        {
+            "key": "faq",
+            "label": "Common questions",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Frequently Asked Questions"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "Common questions about home additions."
+                },
+                {
+                    "key": "items",
+                    "label": "Questions",
+                    "type": "list",
+                    "max": 15,
+                    "itemLabel": "Question",
+                    "fields": [
+                        {
+                            "key": "question",
+                            "label": "Question",
+                            "type": "text",
+                            "max": 200
+                        },
+                        {
+                            "key": "answer",
+                            "label": "Answer",
+                            "type": "textarea",
+                            "max": 1500
+                        }
+                    ],
+                    "default": [
+                        {
+                            "question": "How long does a home addition take?",
+                            "answer": "Timelines vary depending on size and complexity, but most additions take several months from design through completion."
+                        },
+                        {
+                            "question": "Can you match my existing home design?",
+                            "answer": "Yes. Additions are designed to integrate with your home's structure, layout, and finishes."
+                        },
+                        {
+                            "question": "Can I live in my home during construction?",
+                            "answer": "In most cases, yes. We plan projects to minimize disruption whenever possible."
+                        },
+                        {
+                            "question": "Do you handle permits and engineering?",
+                            "answer": "Yes. All permits, approvals, and structural considerations are managed as part of the process."
+                        },
+                        {
+                            "question": "Can I see the addition before construction begins?",
+                            "answer": "Yes. 3D visualization tools allow you to preview layouts and integration before building starts."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "cta",
+            "label": "Closing call to action",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Start Your Home Addition Project"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "textarea",
+                    "max": 400,
+                    "default": "If you're planning to expand your home, the next step is defining your space and working with a team that can execute it from start to finish."
+                },
+                {
+                    "key": "button",
+                    "label": "Gold button",
+                    "type": "button",
+                    "default": {
+                        "label": "Get Your Home Addition Estimate",
+                        "href": "/start-your-build"
+                    }
+                },
+                {
+                    "key": "secondary",
+                    "label": "Underlined link",
+                    "type": "button",
+                    "default": {
+                        "label": "Call Now",
+                        "href": "/start-your-build?type=contact"
+                    }
+                },
+                {
+                    "key": "image",
+                    "label": "Wide photo",
+                    "type": "image",
+                    "default": {
+                        "src": "/images/home-additions/custom-timber-frame-porch-addition-sheridan-wy.webp",
+                        "alt": "Two-story house addition featuring custom timber porch posts, decorative red vertical siding, and a unique turret roof architecture built by Buffalo Built LLC in Sheridan Wyoming."
+                    }
+                }
+            ]
+        }
+    ]
+}

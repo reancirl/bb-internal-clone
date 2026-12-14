@@ -1,0 +1,588 @@
+{
+    "path": "/services/residential-remodeling/kitchen",
+    "title": "Kitchen Remodeling",
+    "sections": [
+        {
+            "key": "seo",
+            "label": "Search engines",
+            "help": "How the page appears in Google results and when the link is shared.",
+            "fields": [
+                {
+                    "key": "title",
+                    "label": "Search title",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Kitchen Remodeling Services | Buffalo Built LLC"
+                },
+                {
+                    "key": "description",
+                    "label": "Search description",
+                    "type": "textarea",
+                    "max": 320,
+                    "default": "Kitchen remodeling services designed for daily function, storage, and long-term performance. Work with one design-build team from layout planning through construction."
+                }
+            ]
+        },
+        {
+            "key": "hero",
+            "label": "Top of the page",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "Kitchen Remodeling Services"
+                },
+                {
+                    "key": "title",
+                    "label": "Title",
+                    "type": "text",
+                    "max": 200,
+                    "default": "Kitchens Made for the Way You Live"
+                },
+                {
+                    "key": "description",
+                    "label": "Intro",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "Work with a kitchen remodeling contractor that handles everything in-house — from layout planning to construction. Every remodel is designed for daily function, storage, and long-term performance."
+                },
+                {
+                    "key": "button",
+                    "label": "Gold button",
+                    "type": "button",
+                    "default": {
+                        "label": "Get Your Kitchen Remodel Estimate",
+                        "href": "/start-your-build"
+                    }
+                },
+                {
+                    "key": "secondary",
+                    "label": "Underlined link",
+                    "type": "button",
+                    "default": {
+                        "label": "See Our Work",
+                        "href": "/projects"
+                    }
+                },
+                {
+                    "key": "image",
+                    "label": "Photo",
+                    "type": "image",
+                    "default": {
+                        "src": "/images/design-build/design-build-custom-kitchen-renovation-buffalo-wy.webp",
+                        "alt": "Luxury custom kitchen design featuring rich wood cabinetry and an expansive granite island by Buffalo Built LLC in Buffalo, WY."
+                    }
+                }
+            ]
+        },
+        {
+            "key": "included",
+            "label": "What the services include",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "What Kitchen Remodeling Services Include"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "Every part of the hardest-working room."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 1000,
+                    "default": "Kitchen remodeling focuses on how the space functions, feels, and performs over time — from targeted upgrades to full renovations, depending on your goals."
+                },
+                {
+                    "key": "items",
+                    "label": "Services",
+                    "type": "list",
+                    "max": 12,
+                    "itemLabel": "Service",
+                    "fields": [
+                        {
+                            "key": "title",
+                            "label": "Title",
+                            "type": "text",
+                            "max": 120
+                        },
+                        {
+                            "key": "description",
+                            "label": "Text",
+                            "type": "textarea",
+                            "max": 600
+                        }
+                    ],
+                    "default": [
+                        {
+                            "title": "Layout & Workflow Optimization",
+                            "description": "Rework how the kitchen moves — cooking, storage, and traffic planned around your daily routine."
+                        },
+                        {
+                            "title": "Custom Cabinetry & Storage",
+                            "description": "Cabinetry, pantries, and built-ins designed for your space rather than bought off the shelf."
+                        },
+                        {
+                            "title": "Countertops & Surfaces",
+                            "description": "Granite, stone, and durable surfaces selected for performance and everyday use."
+                        },
+                        {
+                            "title": "Islands & Gathering Space",
+                            "description": "Islands and open-concept connections that make the kitchen the room people actually live in."
+                        },
+                        {
+                            "title": "Lighting & Electrical",
+                            "description": "Task, ambient, and accent lighting with the electrical capacity a modern kitchen needs."
+                        },
+                        {
+                            "title": "Plumbing & Appliance Integration",
+                            "description": "Fixtures, sinks, and appliance placement coordinated as part of the construction plan."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "approach",
+            "label": "Design-build approach",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Kitchen Remodel Contractors (Design-Build Approach)"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "One team, from layout to last cabinet pull."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 1000,
+                    "default": "Working with a design-build team means more than hiring someone to build — it means a structured plan and clear execution, with every phase from concept through completion under one roof."
+                },
+                {
+                    "key": "listTitle",
+                    "label": "List heading",
+                    "type": "text",
+                    "max": 80,
+                    "default": "What this means for your project"
+                },
+                {
+                    "key": "items",
+                    "label": "Benefits",
+                    "type": "lines",
+                    "max": 12,
+                    "itemMax": 200,
+                    "default": [
+                        "Clear Scope & Expectations",
+                        "Better Budget Alignment",
+                        "Fewer Delays & Change Orders",
+                        "Consistent Quality Throughout",
+                        "3D Design Visualization"
+                    ]
+                },
+                {
+                    "key": "note",
+                    "label": "Closing line",
+                    "type": "textarea",
+                    "max": 400,
+                    "default": "3D visualization tools allow you to review layouts, cabinetry, and finish selections before construction begins."
+                }
+            ]
+        },
+        {
+            "key": "gallery",
+            "label": "Recent kitchen work",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Recent Kitchen Work"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "Kitchens from our recent projects."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 1000,
+                    "default": "Custom cabinetry, granite surfaces, and open-concept connections from kitchens we've built and remodeled across Northern Wyoming."
+                },
+                {
+                    "key": "photos",
+                    "label": "Photos",
+                    "type": "list",
+                    "help": "Three photos to a row.",
+                    "max": 12,
+                    "itemLabel": "Photo",
+                    "fields": [
+                        {
+                            "key": "image",
+                            "label": "Photo",
+                            "type": "image"
+                        }
+                    ],
+                    "default": [
+                        {
+                            "image": {
+                                "src": "/images/design-build/design-build-custom-kitchen-renovation-buffalo-wy.webp",
+                                "alt": "Luxury custom kitchen design featuring rich wood cabinetry and an expansive granite island by Buffalo Built LLC in Buffalo, WY."
+                            }
+                        },
+                        {
+                            "image": {
+                                "src": "/images/whole-home-renovation/kitchen-remodel-custom-wood-cabinets-buffalo-wy.webp",
+                                "alt": "Modern rustic kitchen remodel featuring custom natural wood cabinets and granite countertops by Buffalo Built LLC."
+                            }
+                        },
+                        {
+                            "image": {
+                                "src": "/images/design-build/design-build-open-concept-kitchen-living-room-buffalo-wy.webp",
+                                "alt": "Luxury open concept kitchen and living area featuring custom light wood cabinets and a stone fireplace by Buffalo Built LLC in Buffalo, WY."
+                            }
+                        }
+                    ]
+                },
+                {
+                    "key": "link",
+                    "label": "Link under the photos",
+                    "type": "button",
+                    "default": {
+                        "label": "View More Projects",
+                        "href": "/projects"
+                    }
+                }
+            ]
+        },
+        {
+            "key": "process",
+            "label": "Process",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Our Kitchen Remodeling Process"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "Five steps from frustration to finished."
+                },
+                {
+                    "key": "steps",
+                    "label": "Steps",
+                    "type": "list",
+                    "help": "Steps are numbered in order.",
+                    "max": 8,
+                    "itemLabel": "Step",
+                    "fields": [
+                        {
+                            "key": "title",
+                            "label": "Step name",
+                            "type": "text",
+                            "max": 80
+                        },
+                        {
+                            "key": "description",
+                            "label": "Text",
+                            "type": "textarea",
+                            "max": 400
+                        }
+                    ],
+                    "default": [
+                        {
+                            "title": "Define",
+                            "description": "Clarify goals, layout, and budget."
+                        },
+                        {
+                            "title": "Design",
+                            "description": "Develop plans and 3D walkthroughs of layouts, cabinetry, and finishes."
+                        },
+                        {
+                            "title": "Prepare",
+                            "description": "Handle permits, materials, and pre-construction planning."
+                        },
+                        {
+                            "title": "Build",
+                            "description": "Execute with quality control and minimal disruption to the rest of the home."
+                        },
+                        {
+                            "title": "Deliver",
+                            "description": "Final walkthrough and completion."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "cost",
+            "label": "Cost",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "How Much Do Kitchen Remodeling Services Cost?"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "Priced by scope, not by square foot."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 1000,
+                    "default": "Kitchen remodeling costs vary depending on size, materials, and project complexity. Accurate pricing starts with a consultation where your goals and layout are clearly defined."
+                },
+                {
+                    "key": "listTitle",
+                    "label": "List heading",
+                    "type": "text",
+                    "max": 80,
+                    "default": "Common cost factors"
+                },
+                {
+                    "key": "items",
+                    "label": "Cost factors",
+                    "type": "lines",
+                    "max": 12,
+                    "itemMax": 200,
+                    "default": [
+                        "Layout and structural changes",
+                        "Cabinetry and storage complexity",
+                        "Countertop and surface selections",
+                        "Appliances, fixtures, and lighting",
+                        "Plumbing and electrical updates"
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "audience",
+            "label": "Who this is for",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Who This Is For"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "The households a kitchen remodel fits."
+                },
+                {
+                    "key": "items",
+                    "label": "Audiences",
+                    "type": "list",
+                    "max": 8,
+                    "itemLabel": "Audience",
+                    "fields": [
+                        {
+                            "key": "title",
+                            "label": "Title",
+                            "type": "text",
+                            "max": 120
+                        },
+                        {
+                            "key": "description",
+                            "label": "Text",
+                            "type": "textarea",
+                            "max": 600
+                        }
+                    ],
+                    "default": [
+                        {
+                            "title": "Homeowners",
+                            "description": "Updating outdated kitchens and finishes."
+                        },
+                        {
+                            "title": "Busy Households",
+                            "description": "Improving storage, workflow, and daily function."
+                        },
+                        {
+                            "title": "Entertainers",
+                            "description": "Opening the kitchen to the living spaces around it."
+                        },
+                        {
+                            "title": "Long-Term Investors",
+                            "description": "Making the upgrade that adds the most daily and resale value."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "areas",
+            "label": "Areas we serve",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Areas We Serve"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "Kitchen remodeling across Northern Wyoming."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 1000,
+                    "default": "We work with homeowners throughout the region on kitchen projects ranging from targeted upgrades to complete renovations."
+                },
+                {
+                    "key": "items",
+                    "label": "Towns",
+                    "type": "lines",
+                    "max": 8,
+                    "itemMax": 200,
+                    "default": [
+                        "Buffalo",
+                        "Sheridan",
+                        "Gillette"
+                    ]
+                },
+                {
+                    "key": "link",
+                    "label": "Link under the towns",
+                    "type": "button",
+                    "default": {
+                        "label": "Don't see your town? Contact us",
+                        "href": "/start-your-build"
+                    }
+                }
+            ]
+        },
+        {
+            "key": "faq",
+            "label": "Common questions",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Frequently Asked Questions"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "Kitchen remodeling, answered."
+                },
+                {
+                    "key": "items",
+                    "label": "Questions",
+                    "type": "list",
+                    "max": 15,
+                    "itemLabel": "Question",
+                    "fields": [
+                        {
+                            "key": "question",
+                            "label": "Question",
+                            "type": "text",
+                            "max": 200
+                        },
+                        {
+                            "key": "answer",
+                            "label": "Answer",
+                            "type": "textarea",
+                            "max": 1500
+                        }
+                    ],
+                    "default": [
+                        {
+                            "question": "How long does a kitchen remodel take?",
+                            "answer": "Most kitchen remodels take several weeks to a few months depending on scope, materials, and whether the layout changes."
+                        },
+                        {
+                            "question": "Can I change the layout of my kitchen?",
+                            "answer": "Yes. Layout changes — including opening walls to living spaces — are common and often deliver the biggest improvement in daily function."
+                        },
+                        {
+                            "question": "Can I use my kitchen during the remodel?",
+                            "answer": "Partially, depending on scope. We plan the construction sequence to keep disruption to the rest of the home as low as possible."
+                        },
+                        {
+                            "question": "Can I preview my kitchen design before construction?",
+                            "answer": "Yes. 3D visualization tools let you review layouts, cabinetry, and finishes before building starts."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "cta",
+            "label": "Closing call to action",
+            "fields": [
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "Start Your Kitchen Remodel"
+                },
+                {
+                    "key": "body",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 600,
+                    "default": "If you're planning a kitchen remodel, the next step is defining your goals and working with a team that can execute the project from start to finish."
+                },
+                {
+                    "key": "button",
+                    "label": "Gold button",
+                    "type": "button",
+                    "default": {
+                        "label": "Get Your Kitchen Remodel Estimate",
+                        "href": "/start-your-build"
+                    }
+                }
+            ]
+        }
+    ]
+}

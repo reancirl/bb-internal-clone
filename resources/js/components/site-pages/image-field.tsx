@@ -32,7 +32,9 @@ export function ImageField({
     const [open, setOpen] = useState(false);
     const url = useSiteImageUrl(value);
 
-    const choose = (item: BlogMedia) => onChange({ media: item.uuid, src: '', alt: value?.alt ?? '' });
+    // A new image starts with a blank alt so the library's description is used, never the old
+    // image's description.
+    const choose = (item: BlogMedia) => onChange({ media: item.uuid, src: '', alt: '' });
 
     return (
         <div className="space-y-2">

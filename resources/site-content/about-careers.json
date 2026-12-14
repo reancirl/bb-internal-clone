@@ -1,0 +1,290 @@
+{
+    "path": "/about/careers",
+    "title": "Careers",
+    "sections": [
+        {
+            "key": "seo",
+            "label": "Search engines",
+            "help": "How the page appears in Google results and when the link is shared.",
+            "fields": [
+                {
+                    "key": "title",
+                    "label": "Search title",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Careers at Buffalo Built LLC"
+                },
+                {
+                    "key": "description",
+                    "label": "Search description",
+                    "type": "textarea",
+                    "max": 320,
+                    "default": "Join a Wyoming design-build team that takes the work personally. Buffalo Built hires carpenters, framers, finish crews, and project leads who care about craft."
+                }
+            ]
+        },
+        {
+            "key": "hero",
+            "label": "Top of the page",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 80,
+                    "default": "Careers"
+                },
+                {
+                    "key": "title",
+                    "label": "Title",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Build work you're proud to sign."
+                },
+                {
+                    "key": "intro",
+                    "label": "Intro",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "Buffalo Built is a design-build team in Buffalo, Wyoming. We hire people who sweat the details — carpenters, framers, finish crews, and leads who want their name attached to work that lasts."
+                },
+                {
+                    "key": "button",
+                    "label": "Gold button",
+                    "type": "button",
+                    "default": {
+                        "label": "How to Apply",
+                        "href": "#apply"
+                    }
+                },
+                {
+                    "key": "secondary",
+                    "label": "Underlined link",
+                    "type": "button",
+                    "default": {
+                        "label": "About Buffalo Built",
+                        "href": "/about"
+                    }
+                },
+                {
+                    "key": "image",
+                    "label": "Photo",
+                    "type": "image",
+                    "default": {
+                        "src": "/images/stick-timber-framing/custom-home-framing-roof-trusses-wyoming.webp",
+                        "alt": "Active custom home framing phase showcasing an extensive roof truss system layout by Buffalo Built LLC."
+                    }
+                }
+            ]
+        },
+        {
+            "key": "why",
+            "label": "Why Buffalo Built",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "Why Buffalo Built"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "A crew, not a payroll number."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "We're a small team doing serious work across Northern Wyoming. Every person on site matters, and every project carries all of our names."
+                },
+                {
+                    "key": "items",
+                    "label": "Reasons",
+                    "type": "list",
+                    "max": 8,
+                    "itemLabel": "Reason",
+                    "fields": [
+                        {
+                            "key": "title",
+                            "label": "Title",
+                            "type": "text",
+                            "max": 100
+                        },
+                        {
+                            "key": "body",
+                            "label": "Text",
+                            "type": "textarea",
+                            "max": 600
+                        }
+                    ],
+                    "default": [
+                        {
+                            "title": "Craft Comes First",
+                            "body": "We build things meant to outlast us. If you take pride in tight joints, straight walls, and clean details, you'll fit right in."
+                        },
+                        {
+                            "title": "Varied, Real Work",
+                            "body": "Custom homes, remodels, commercial buildings, timber framing, interior finish — you won't be doing the same task on the same site for years."
+                        },
+                        {
+                            "title": "One Team, Whole Projects",
+                            "body": "As a design-build shop, you see projects from planning through final walkthrough — and learn every phase in between."
+                        },
+                        {
+                            "title": "Wyoming Life",
+                            "body": "Live and work at the foot of the Big Horns. Short commutes, real seasons, and a community that knows your name."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "trades",
+            "label": "Who we hire",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "Who We Hire"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "The trades we build our team around."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "Openings vary with our project schedule, but these are the roles we're always glad to hear from."
+                },
+                {
+                    "key": "items",
+                    "label": "Roles",
+                    "type": "list",
+                    "max": 8,
+                    "itemLabel": "Role",
+                    "fields": [
+                        {
+                            "key": "title",
+                            "label": "Title",
+                            "type": "text",
+                            "max": 100
+                        },
+                        {
+                            "key": "body",
+                            "label": "Text",
+                            "type": "textarea",
+                            "max": 600
+                        }
+                    ],
+                    "default": [
+                        {
+                            "title": "Carpenters & Framers",
+                            "body": "Rough framing, structural work, and timber framing on residential and commercial builds."
+                        },
+                        {
+                            "title": "Finish Carpenters",
+                            "body": "Trim, cabinetry, millwork, and the details that make a space feel complete."
+                        },
+                        {
+                            "title": "Project Leads & Superintendents",
+                            "body": "Coordinating crews, schedules, and quality control across active job sites."
+                        },
+                        {
+                            "title": "Laborers & Apprentices",
+                            "body": "No experience? Bring a strong work ethic and we'll teach you the trade from the ground up."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "expect",
+            "label": "What to expect",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "What to Expect"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Honest work, held to a high standard."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "Construction is demanding. We make sure it's also worth it."
+                },
+                {
+                    "key": "items",
+                    "label": "Checklist",
+                    "type": "lines",
+                    "max": 10,
+                    "itemMax": 200,
+                    "default": [
+                        "Steady, year-round work across residential and commercial projects",
+                        "A crew that holds a high standard — and helps you meet it",
+                        "Exposure to every phase of construction, not just one repetitive task",
+                        "Tools, safety, and processes taken seriously on every site",
+                        "Room to grow from laborer to lead as your skills develop"
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "apply",
+            "label": "How to apply",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 80,
+                    "default": "How to Apply"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Introduce yourself."
+                },
+                {
+                    "key": "body",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "We don't hire from resumes alone — we hire people who show up and care about the work. Tell us who you are, what you've built, and what you want to learn. If there's a fit now or down the road, we'll talk."
+                },
+                {
+                    "key": "button",
+                    "label": "Button",
+                    "type": "button",
+                    "default": {
+                        "label": "Get in Touch",
+                        "href": "/start-your-build?type=careers"
+                    }
+                }
+            ]
+        }
+    ]
+}

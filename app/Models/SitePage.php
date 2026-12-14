@@ -8,9 +8,11 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
- * A website page built from blocks in the page builder (FEAT-014). `draft` is what the editor
- * saves; `published` is what the public API serves. Both hold Puck data:
- * {"root": {"props": {...}}, "content": [{"type": "...", "props": {...}}]}.
+ * A website page edited in the internal app. `draft` is what the editor saves; `published` is
+ * what the public API serves. A builder page (FEAT-014) holds Puck data:
+ * {"root": {"props": {...}}, "content": [{"type": "...", "props": {...}}]}. A content page
+ * (FEAT-018) is one of the website's own pages with its design locked, and holds
+ * {"values": {...}} as defined in resources/site-content.
  */
 class SitePage extends Model
 {
@@ -20,8 +22,13 @@ class SitePage extends Model
 
     public const STATUS_CHANGED = 'changed';
 
+    public const KIND_BUILDER = 'builder';
+
+    public const KIND_CONTENT = 'content';
+
     protected $fillable = [
         'path',
+        'kind',
         'title',
         'draft',
         'updated_by_user_id',
@@ -29,6 +36,7 @@ class SitePage extends Model
 
     protected $attributes = [
         'has_unpublished_changes' => false,
+        'kind' => self::KIND_BUILDER,
     ];
 
     protected function casts(): array
@@ -47,6 +55,12 @@ class SitePage extends Model
     public function scopePublished(Builder $query): void
     {
         $query->whereNotNull('published_at')->whereNotNull('published');
+    }
+
+    /** One of the website's own pages: only its text, photos and links are edited here. */
+    public function isContent(): bool
+    {
+        return $this->kind === self::KIND_CONTENT;
     }
 
     public function isPublished(): bool

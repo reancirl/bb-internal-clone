@@ -677,3 +677,134 @@ the `npx concurrently` line from `composer.json`.
 
 **Unfinished.** The maintainer's choice on content-only editing; image picker browser check; the
 local test page `/fall-open-house`. Nothing is committed in either repository.
+
+## 2026-12-11 · Session 16 (continued) · FEAT-018 content editing with the design locked
+
+The maintainer deleted the test page `/fall-open-house`, asked for all the website's pages to be
+editable, and agreed to content editing with the design locked, starting with `/cornerstone-estates`,
+`/build-a-home`, `/gallery` and `/who-is-jesus`. Opened FEAT-018 rather than widening FEAT-014.
+
+Built: page definitions in `resources/site-content/` (sections, typed fields, today's text as
+defaults), `SiteContent` (definitions, defaults, checks on save, feed with library images resolved),
+a `kind` column on `site_pages`, content pages added by `site-pages:import`, a section-by-section form
+in the admin (no move or delete for these pages), and `kind` in the `/api/page` feed. Website:
+`src/lib/page-content.ts`, `src/content/pages/*.json` (copied from the definitions' defaults), the four
+pages reading their content with unchanged markup, and *italic* plus "> " highlighted paragraphs in
+the shared rich text.
+
+Checks: `./vendor/bin/phpunit` 405 pass on SQLite and PostgreSQL 17; HTML and screenshot comparison of
+the four pages before and after (identical), also with the text served from the internal app; headless
+Chrome edit, refusal, publish and list-item runs.
+
+**Problems encountered.** Vite's dev server did not see the new Inertia page until the app entry was
+touched. The browser test's triple-click did not select a whole field, so its first run published
+mangled text locally; the four pages were reset to their original text and the test now uses
+Ctrl+A. Found but not changed: the site's root title template adds "| Buffalo Built" to page titles
+that already end with it (for example `/gallery`), which predates this work.
+
+**Unfinished.** The other content pages; the image picker browser check. Locally the four pages are
+published with their original text. Nothing is committed in either repository.
+
+## 2026-12-11 · Session 16 (continued) · FEAT-018 phase 2
+
+The maintainer asked to continue with the next batch. Added definitions for `/about`, `/about/team`,
+`/about/careers`, `/how-it-works`, `/services`, `/learn`, `/learn/costs-pricing`,
+`/learn/design-inspiration` and `/learn/home-buying`, written with a small generator in the session
+scratchpad and copied to the website's `src/content/pages`. The website pages now read their content;
+sections repeated across pages (split hero, closing call to action, cards, checklists, underlined
+link) moved to `src/components/cms/content-sections.tsx` with the original markup.
+
+Checks: HTML of all nine pages identical to before, both from the website's own text and from the
+internal app; screenshots identical apart from lazy-loading noise; Team page edit through the form
+reached the website in 5 s; `./vendor/bin/phpunit` 405 pass.
+
+**Problems encountered.** The first HTML comparison found two invisible differences (React's text
+marker between a label and its arrow, and the Careers hash link rendered by Next's `Link` instead of a
+plain anchor); both fixed so the HTML matches byte for byte. One website build failed to download the
+Inter font from Google Fonts and passed on retry.
+
+**Unfinished.** The remaining content pages. Locally all 13 content pages are published with their
+original text. Nothing is committed in either repository.
+
+## 2026-12-11 · Session 16 (continued) · FEAT-018 phase 3
+
+The maintainer asked to continue. Added definitions for the remaining 15 hand-written pages:
+`/services/residential-remodeling`, `/communities`, `/learn/locations`, `/find-a-home` and its
+collections, compare, models and move-in-ready pages, `/projects`, `/projects/by-model`,
+`/accessibility`, `/privacy`, `/terms`, `/learn/tools/cost-calculator` and
+`/learn/tools/budget-estimator`. The calculator pages got all their text, not only headings. The
+three legal pages share `src/components/cms/legal-sections.tsx`. A new `choice` field type keeps
+values the page depends on (case-study filter, feature icon) to a fixed list. Data that lives in the
+website's lib (home models, community profiles, lots, drive times) stays in code.
+
+`/start-your-build` was planned for this batch but the website redirects it to `/`, so it has no text
+to edit.
+
+Checks: HTML of all 15 pages identical to before, including metadata, both from the website's own
+text and from the internal app; screenshots the same height at every width, with small differences
+only where photos load lazily; a Projects edit through the form (title and a case study's filter)
+reached the website in 2.6 s and was then restored; `./vendor/bin/phpunit` 406 pass.
+
+**Problems encountered.** The first comparison showed the legal pages' link-preview descriptions
+changed: they were shorter than the search descriptions, and the shared metadata helper used one for
+both. Added an optional link-preview description field so they match again. Photos inside lists can
+be empty when a library image is deleted, so list photos are skipped instead of breaking the page.
+The website server's child process kept port 3000 after its task was stopped; stopped it by process
+id.
+
+**Unfinished.** Review and commit. Locally all 28 content pages are published with their original
+text. Nothing is committed in either repository.
+
+## 2026-12-14 · Session 17 · FEAT-014 image picker check and FEAT-018 review
+
+The maintainer asked for the two open checks and will commit and push themselves.
+
+**Image picker.** In headless Chrome, chose two media library photos on
+`/services/residential-remodeling` (the design-build photo and the first service card's photo, which
+sits inside a list) and published. The editor previews switched to the library photos and the website
+showed both 1.1 s after publishing; the page was then restored to its original photos and its HTML
+matched the original again.
+
+**Problems encountered.** (1) The website refused to load the library photos: Next.js 16 will not
+fetch images from a private address, and locally the internal app is `127.0.0.1`. `next.config.ts`
+now allows that only when `INTERNAL_API_URL` points at this machine, so production is unchanged.
+(2) The published photos carried the previous photos' alt text; logged and fixed as BUG-018.
+
+**Review.** Opened all 28 content editors: no console errors, no broken photos, nothing differing
+from the original text, every website page loads. Two usability fixes in the form: text boxes grow
+to show their whole text (Terms paragraphs were cut to three lines), and list items show their first
+text beside their number. `./vendor/bin/phpunit` 406 pass; Prettier, ESLint, `vite build`, website
+lint clean.
+
+**Unfinished.** Commit and push, by the maintainer. Both repositories are uncommitted.
+
+## 2026-12-14 · Session 17 (continued) · FEAT-018 phase 4: home and service pages
+
+The maintainer asked that the home page and the nine service pages keep the website's own design
+while all their content becomes editable. Those 10 pages were the page builder's connected pages, so
+they moved to content editing (design locked), like the other 28.
+
+**Done.** 10 definitions in `resources/site-content/` with every text, list, card, project (up to five
+photos, with During/After labels on Stick & Timber), FAQ, button and photo; the home page's FAQ
+answers keep their bold text, links and bullet list. On the website, the sections the service pages
+share live in `src/components/cms/service-sections.tsx` with a prop for each variant the pages use
+(tone, card hover, cost list style, FAQ beside or below the heading); sections only one page uses
+stay in that page. `config/site_pages.php` now reserves the 10 addresses (the `connected` list is
+gone), the builder seed files are removed and `site-pages:import` adds content pages only. The 10
+local builder rows were backed up (scratchpad) and deleted before the change; they held no real edits
+(the home copy held test typing).
+
+**Checks.** HTML of all 10 pages identical to before, metadata included, both from the website's own
+text and when published from the internal app; screenshots at three widths are the same height and
+differ only where photos load lazily. Edited the home title, a FAQ answer with bold text and a project
+photo label in the editor; each reached the website in about 2 s, then restored.
+`./vendor/bin/phpunit` 406 pass; Pint clean; website `tsc`, `next build` clean.
+
+**Problems encountered.** (1) Four service pages had a shorter link-preview description than their
+search description; they got the optional link-preview field. (2) Stick & Timber's project photos
+carry labels; project items got optional label fields. (3) A `git checkout` of the Kitchen page
+discarded its uncommitted builder branch before the rewrite replaced it anyway; nothing else was in
+it. (4) `npx eslint src` on the website fails with 3 older errors in untouched files; logged as BUG-019.
+
+**Unfinished.** Commit and push, by the maintainer. Both repositories are uncommitted; the removed seed
+files show as deleted, not staged.

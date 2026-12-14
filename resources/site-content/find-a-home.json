@@ -1,0 +1,508 @@
+{
+    "path": "/find-a-home",
+    "title": "Find a Home",
+    "sections": [
+        {
+            "key": "seo",
+            "label": "Search engines",
+            "help": "How the page appears in Google results and when the link is shared.",
+            "fields": [
+                {
+                    "key": "title",
+                    "label": "Search title",
+                    "type": "text",
+                    "max": 120,
+                    "default": "New Build Homes in Buffalo, WY | Buffalo Built"
+                },
+                {
+                    "key": "description",
+                    "label": "Search description",
+                    "type": "textarea",
+                    "max": 320,
+                    "default": "Explore new build homes at Cornerstone Estates in Buffalo, Wyoming. Choose from 15 home models ranging from 850 to 2,373 sq ft, starting at $250,000."
+                }
+            ]
+        },
+        {
+            "key": "hero",
+            "label": "Top of the page",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "Introducing · A New Buffalo Built Community"
+                },
+                {
+                    "key": "title",
+                    "label": "Title",
+                    "type": "text",
+                    "max": 100,
+                    "default": "Cornerstone Estates"
+                },
+                {
+                    "key": "subtitle",
+                    "label": "Line under the title",
+                    "type": "text",
+                    "max": 150,
+                    "default": "New Build Homes in Buffalo, Wyoming"
+                },
+                {
+                    "key": "tagline",
+                    "label": "Italic line",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Designed as a community from the ground up."
+                },
+                {
+                    "key": "intro",
+                    "label": "Intro",
+                    "type": "textarea",
+                    "max": 600,
+                    "default": "Single-story new build homes designed for year-round comfort, with in-floor heat, mini-split cooling, quartz countertops, and a 1‑year builder warranty."
+                },
+                {
+                    "key": "scrollLink",
+                    "label": "Underlined link",
+                    "type": "button",
+                    "default": {
+                        "label": "Explore the Homes",
+                        "href": "#home-models"
+                    }
+                },
+                {
+                    "key": "button",
+                    "label": "Gold button",
+                    "type": "button",
+                    "default": {
+                        "label": "Contact Us →",
+                        "href": "/start-your-build?type=contact"
+                    }
+                },
+                {
+                    "key": "development",
+                    "label": "Figure: Development",
+                    "type": "text",
+                    "help": "Starting price, lots left and home sizes come from the home models and the lot count.",
+                    "max": 40,
+                    "default": "37.9 Acres"
+                },
+                {
+                    "key": "image",
+                    "label": "Background photo",
+                    "type": "image",
+                    "default": {
+                        "src": "/images/cornerstone-estate/cornerstone-estate-home-dusk-buffalo-wy.webp",
+                        "alt": "A Cornerstone Estates home at dusk, Buffalo Built LLC, Buffalo, WY."
+                    }
+                }
+            ]
+        },
+        {
+            "key": "models",
+            "label": "Home models",
+            "help": "The number of models, sizes and starting price come from the home models.",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "Home Models"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Different Homes. Different Ways to Live."
+                },
+                {
+                    "key": "image",
+                    "label": "Photo",
+                    "type": "image",
+                    "default": {
+                        "src": "/images/find-a-home/find-a-home-the-big-horn-1600-sq-ft-cornerstone.webp",
+                        "alt": "Exterior rendering of The Big Horn 1,600 sq ft Buffalo Built home model."
+                    }
+                },
+                {
+                    "key": "button",
+                    "label": "Button",
+                    "type": "button",
+                    "default": {
+                        "label": "Explore All Models",
+                        "href": "/cornerstone-estates"
+                    }
+                }
+            ]
+        },
+        {
+            "key": "location",
+            "label": "Location",
+            "help": "The drive times come from the Cornerstone Estates page data.",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "Location"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Close to What Matters."
+                },
+                {
+                    "key": "body",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "Cornerstone Estates is located in Buffalo, Wyoming, bordered by Hamilton St, Williams Ave, Parmelee St, and S. Bypass Rd, with convenient access to downtown, schools, healthcare, and I-25."
+                },
+                {
+                    "key": "image",
+                    "label": "Map",
+                    "type": "image",
+                    "default": {
+                        "src": "/images/cornerstone-estate/cornerstone-estates-map-v2-buffalo-wy.webp",
+                        "alt": "Map of Cornerstone Estates in Buffalo, WY, beside Williams Ave and E Parmelee St, between S Bypass Rd and I-25, near Clear Creek."
+                    }
+                }
+            ]
+        },
+        {
+            "key": "included",
+            "label": "Included at Cornerstone Estates",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "Included at Cornerstone Estates"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Comfort and Performance—Built In."
+                },
+                {
+                    "key": "items",
+                    "label": "Features",
+                    "type": "list",
+                    "max": 9,
+                    "itemLabel": "Feature",
+                    "fields": [
+                        {
+                            "key": "icon",
+                            "label": "Icon",
+                            "type": "choice",
+                            "options": [
+                                {
+                                    "value": "exterior",
+                                    "label": "House outline"
+                                },
+                                {
+                                    "value": "insulation",
+                                    "label": "Insulation grid"
+                                },
+                                {
+                                    "value": "roof",
+                                    "label": "Roof"
+                                },
+                                {
+                                    "value": "heat",
+                                    "label": "Flame (heat)"
+                                },
+                                {
+                                    "value": "cooling",
+                                    "label": "Snowflake (cooling)"
+                                },
+                                {
+                                    "value": "countertop",
+                                    "label": "Countertop"
+                                }
+                            ]
+                        },
+                        {
+                            "key": "title",
+                            "label": "Title",
+                            "type": "text",
+                            "max": 100
+                        },
+                        {
+                            "key": "body",
+                            "label": "Text",
+                            "type": "textarea",
+                            "max": 600
+                        }
+                    ],
+                    "default": [
+                        {
+                            "icon": "exterior",
+                            "title": "EIFS Exterior",
+                            "body": "A durable exterior system built for long-term performance."
+                        },
+                        {
+                            "icon": "insulation",
+                            "title": "R-23 Insulation",
+                            "body": "Added insulation for greater year-round comfort."
+                        },
+                        {
+                            "icon": "roof",
+                            "title": "Class 3 Shingles",
+                            "body": "Durable roofing backed by a 30-year warranty."
+                        },
+                        {
+                            "icon": "heat",
+                            "title": "In-Floor Heat",
+                            "body": "Warm, even comfort built right into the home."
+                        },
+                        {
+                            "icon": "cooling",
+                            "title": "Mini-Split Cooling",
+                            "body": "Efficient cooling when Wyoming temperatures climb."
+                        },
+                        {
+                            "icon": "countertop",
+                            "title": "Quartz Countertops",
+                            "body": "Durable, low-maintenance surfaces made for everyday living."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "testimonials",
+            "label": "Customer experiences",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "Customer Experiences"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "What Our Customers Say."
+                },
+                {
+                    "key": "items",
+                    "label": "Reviews",
+                    "type": "list",
+                    "help": "Quotation marks are added automatically.",
+                    "max": 6,
+                    "itemLabel": "Review",
+                    "fields": [
+                        {
+                            "key": "quote",
+                            "label": "Quote",
+                            "type": "textarea",
+                            "max": 800
+                        },
+                        {
+                            "key": "name",
+                            "label": "Name",
+                            "type": "text",
+                            "max": 80
+                        }
+                    ],
+                    "default": [
+                        {
+                            "quote": "I am impressed with the workmanship from this company. Taylor Hepp installed our new front door. He gave us different options for trim and colors. Every step of the way he was so professional. They are good people who do impeccable work. I highly recommend Buffalo Built.",
+                            "name": "Beth Ann Prince"
+                        },
+                        {
+                            "quote": "Great to work with. Our remodel was a challenge. They were amazing with the solutions that were beautiful - AND ahead of schedule! Highly recommend!",
+                            "name": "Jonie H."
+                        },
+                        {
+                            "quote": "My story is a little unique and had a few challenges along the way. From the start to finish of my housing project Buffalo Built communicated clearly what was going on and how things would be handled. If you're looking for the best builder in the local area then look no further. They don't treat you like just another client. They treat you like family.",
+                            "name": "Eric C."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "ways",
+            "label": "Ways to build",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "Ways to Build"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Choose the Right Path."
+                },
+                {
+                    "key": "cards",
+                    "label": "Cards",
+                    "type": "list",
+                    "max": 6,
+                    "itemLabel": "Card",
+                    "fields": [
+                        {
+                            "key": "title",
+                            "label": "Title",
+                            "type": "text",
+                            "max": 100
+                        },
+                        {
+                            "key": "body",
+                            "label": "Text",
+                            "type": "textarea",
+                            "max": 600
+                        },
+                        {
+                            "key": "cta",
+                            "label": "Link text",
+                            "type": "text",
+                            "max": 60
+                        },
+                        {
+                            "key": "href",
+                            "label": "Link",
+                            "type": "link"
+                        }
+                    ],
+                    "default": [
+                        {
+                            "title": "Find a Home at Cornerstone",
+                            "body": "Explore 15 new home models at Cornerstone Estates in Buffalo, Wyoming.",
+                            "cta": "Explore Home Models",
+                            "href": "/cornerstone-estates"
+                        },
+                        {
+                            "title": "Build Your Home",
+                            "body": "Plan a custom home around your property, priorities, and plans.",
+                            "cta": "Build Your Home",
+                            "href": "/build-a-home"
+                        },
+                        {
+                            "title": "Remodel Your Home",
+                            "body": "Improve the home you already have with Buffalo Built residential remodeling.",
+                            "cta": "Explore Our Remodels",
+                            "href": "/gallery"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "faq",
+            "label": "Common questions",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "Common Questions"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "What to Know Before You Choose a Home."
+                },
+                {
+                    "key": "items",
+                    "label": "Questions",
+                    "type": "list",
+                    "max": 12,
+                    "itemLabel": "Question",
+                    "fields": [
+                        {
+                            "key": "question",
+                            "label": "Question",
+                            "type": "text",
+                            "max": 200
+                        },
+                        {
+                            "key": "answer",
+                            "label": "Answer",
+                            "type": "textarea",
+                            "max": 1500
+                        }
+                    ],
+                    "default": [
+                        {
+                            "question": "What home models are available at Cornerstone Estates?",
+                            "answer": "Choose from 15 Buffalo Built home models ranging from 850 to 2,373 square feet, with different layouts and bedroom options."
+                        },
+                        {
+                            "question": "What happens after I choose a Cornerstone Estates home model?",
+                            "answer": "Contact Buffalo Built to discuss your selected home, available options, timeline, and next steps toward construction."
+                        },
+                        {
+                            "question": "Are there planned community amenities at Cornerstone Estates?",
+                            "answer": "Yes. Future plans include community green space and walking path access."
+                        },
+                        {
+                            "question": "Can Buffalo Built build a custom home?",
+                            "answer": "Yes. If a Cornerstone Estates home model isn't the right fit, Buffalo Built also builds custom homes."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "cta",
+            "label": "Closing call to action",
+            "fields": [
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Find the Right Way Home."
+                },
+                {
+                    "key": "body",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 600,
+                    "default": "Whether you're choosing a home at Cornerstone Estates or planning a custom build, Buffalo Built will help you understand your options and what comes next."
+                },
+                {
+                    "key": "button",
+                    "label": "Button",
+                    "type": "button",
+                    "default": {
+                        "label": "Contact Us",
+                        "href": "/start-your-build?type=contact"
+                    }
+                },
+                {
+                    "key": "secondary",
+                    "label": "Second button",
+                    "type": "button",
+                    "default": {
+                        "label": "Explore Home Models",
+                        "href": "/cornerstone-estates"
+                    }
+                }
+            ]
+        }
+    ]
+}

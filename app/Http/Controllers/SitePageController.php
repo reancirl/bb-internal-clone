@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\SitePage;
+use App\Support\SiteContent;
 use App\Support\SitePageBlocks;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -12,8 +13,9 @@ use Inertia\Inertia;
 use Inertia\Response;
 
 /**
- * Admin page builder for the public website (FEAT-014). Saving stores the draft; publishing
- * copies it to the live version the website reads from /api/pages.
+ * Admin page builder for the public website (FEAT-014), and the content editor for the website's
+ * own pages with their design locked (FEAT-018). Saving stores the draft; publishing copies it to
+ * the live version the website reads from /api/pages.
  */
 class SitePageController extends Controller
 {
@@ -28,6 +30,7 @@ class SitePageController extends Controller
             ->map(fn (SitePage $page) => [
                 'id' => $page->id,
                 'path' => $page->path,
+                'kind' => $page->kind,
                 'title' => $page->title,
                 'status' => $page->status(),
                 'published_at' => $page->published_at?->toIso8601String(),
@@ -61,6 +64,10 @@ class SitePageController extends Controller
 
     public function edit(Request $request, SitePage $sitePage): Response
     {
+        if ($sitePage->isContent()) {
+            return $this->editContent($request, $sitePage);
+        }
+
         return Inertia::render('admin/site-pages/edit', [
             'page' => [
                 'id' => $sitePage->id,
@@ -114,6 +121,7 @@ class SitePageController extends Controller
      */
     public function updateSettings(Request $request, SitePage $sitePage): RedirectResponse
     {
+        abort_if($sitePage->isContent(), 403, 'This page belongs to the website and keeps its address.');
         $request->merge(['path' => self::normalizePath($request->input('path'))]);
         $validated = $request->validate(['path' => $this->pathRules($sitePage)]);
 
@@ -133,6 +141,7 @@ class SitePageController extends Controller
 
     public function destroy(SitePage $sitePage): RedirectResponse
     {
+        abort_if($sitePage->isContent(), 403, 'This page belongs to the website and cannot be deleted. Unpublish it to show the built-in text.');
         DB::transaction(function () use ($sitePage) {
             if ($sitePage->isPublished()) {
                 SitePage::notifySite([$sitePage->path]);
@@ -143,14 +152,43 @@ class SitePageController extends Controller
         return to_route('admin.site-pages.index')->with('success', 'Page deleted.');
     }
 
+    /** The form for one of the website's own pages: its sections and fields, filled with the draft. */
+    private function editContent(Request $request, SitePage $sitePage): Response
+    {
+        $definition = SiteContent::definition($sitePage->path);
+        abort_if($definition === null, 404, 'The website no longer defines this page.');
+
+        return Inertia::render('admin/site-pages/content', [
+            'page' => [
+                'id' => $sitePage->id,
+                'path' => $sitePage->path,
+                'title' => $sitePage->title,
+                'values' => $sitePage->draft['values'] ?? SiteContent::defaults($definition),
+                'status' => $sitePage->status(),
+                'published_at' => $sitePage->published_at?->toIso8601String(),
+                'updated_at' => $sitePage->updated_at?->toIso8601String(),
+            ],
+            'sections' => $definition['sections'],
+            'defaults' => SiteContent::defaults($definition),
+            'siteUrl' => $this->siteUrl(),
+            ...BlogMediaController::pickerProps($request),
+        ]);
+    }
+
     private function saveDraft(Request $request, SitePage $sitePage): void
     {
-        $request->validate(['data' => ['required', 'array']]);
+        if ($sitePage->isContent()) {
+            $definition = SiteContent::definition($sitePage->path);
+            abort_if($definition === null, 404, 'The website no longer defines this page.');
+            $request->validate(['values' => ['required', 'array']]);
+            $sitePage->draft = ['values' => SiteContent::clean($definition, $request->input('values'))];
+        } else {
+            $request->validate(['data' => ['required', 'array']]);
+            $data = SitePageBlocks::clean($request->input('data'));
+            $sitePage->draft = $data;
+            $sitePage->title = $data['root']['props']['title'];
+        }
 
-        $data = SitePageBlocks::clean($request->input('data'));
-
-        $sitePage->draft = $data;
-        $sitePage->title = $data['root']['props']['title'];
         $sitePage->updated_by_user_id = $request->user()->id;
         if ($sitePage->isPublished()) {
             $sitePage->has_unpublished_changes = true;
@@ -176,9 +214,6 @@ class SitePageController extends Controller
     /** True when the website has a hand-written page at this address that does not read builder content. */
     public static function isReserved(string $path): bool
     {
-        if (in_array($path, config('site_pages.connected', []), true)) {
-            return false;
-        }
         if (in_array($path, config('site_pages.reserved', []), true)) {
             return true;
         }

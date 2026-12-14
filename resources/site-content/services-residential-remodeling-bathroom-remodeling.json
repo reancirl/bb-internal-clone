@@ -1,0 +1,665 @@
+{
+    "path": "/services/residential-remodeling/bathroom-remodeling",
+    "title": "Bathroom Remodeling",
+    "sections": [
+        {
+            "key": "seo",
+            "label": "Search engines",
+            "help": "How the page appears in Google results and when the link is shared.",
+            "fields": [
+                {
+                    "key": "title",
+                    "label": "Search title",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Bathroom Remodeling Services | Buffalo Built LLC"
+                },
+                {
+                    "key": "description",
+                    "label": "Search description",
+                    "type": "textarea",
+                    "max": 320,
+                    "default": "Bathroom remodeling services designed for comfort, functionality, and long-term performance. Work with one team from planning and design through construction."
+                },
+                {
+                    "key": "shareDescription",
+                    "label": "Link preview description",
+                    "type": "textarea",
+                    "help": "Shown when the link is shared on social media or in messages. Leave empty to use the search description.",
+                    "max": 320,
+                    "default": "Bathroom remodeling services designed for comfort, functionality, and long-term performance."
+                }
+            ]
+        },
+        {
+            "key": "hero",
+            "label": "Top of the page",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "Bathroom Remodeling Services"
+                },
+                {
+                    "key": "title",
+                    "label": "Title",
+                    "type": "text",
+                    "max": 200,
+                    "default": "Bathroom Remodeling Built for Daily Use"
+                },
+                {
+                    "key": "description",
+                    "label": "Intro",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "Work with a bathroom remodeling contractor that handles everything in-house—from layout planning to construction. Every remodel is designed for comfort, efficiency, and long-term performance."
+                },
+                {
+                    "key": "button",
+                    "label": "Gold button",
+                    "type": "button",
+                    "default": {
+                        "label": "Get Your Bathroom Remodel Estimate",
+                        "href": "/start-your-build"
+                    }
+                },
+                {
+                    "key": "secondary",
+                    "label": "Underlined link",
+                    "type": "button",
+                    "default": {
+                        "label": "Call Now",
+                        "href": "/start-your-build?type=contact"
+                    }
+                },
+                {
+                    "key": "image",
+                    "label": "Photo",
+                    "type": "image",
+                    "default": {
+                        "src": "/images/bathroom-remodeling/buffalo-wy-farmhouse-bathroom-remodel.webp",
+                        "alt": "Modern farmhouse bathroom remodel by Buffalo Built LLC in Buffalo Wyoming, featuring a white apron sink vanity and custom tiled walk-in shower."
+                    }
+                }
+            ]
+        },
+        {
+            "key": "services",
+            "label": "What the services include",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "What Bathroom Remodeling Services Include"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "A full range of bathroom remodeling services."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 1000,
+                    "default": "Bathroom remodeling services focus on improving how your space functions, feels, and performs over time. Projects range from targeted upgrades to full bathroom renovations, depending on your goals."
+                },
+                {
+                    "key": "items",
+                    "label": "Services",
+                    "type": "list",
+                    "max": 12,
+                    "itemLabel": "Service",
+                    "fields": [
+                        {
+                            "key": "title",
+                            "label": "Title",
+                            "type": "text",
+                            "max": 120
+                        },
+                        {
+                            "key": "description",
+                            "label": "Text",
+                            "type": "textarea",
+                            "max": 600
+                        }
+                    ],
+                    "default": [
+                        {
+                            "title": "Layout & Space Optimization",
+                            "description": "Improve flow and usability with layouts designed around your daily routine."
+                        },
+                        {
+                            "title": "Showers, Tubs & Enclosures",
+                            "description": "Custom-built solutions designed for durability and ease of maintenance."
+                        },
+                        {
+                            "title": "Vanities & Storage",
+                            "description": "Functional storage solutions that improve organization and accessibility."
+                        },
+                        {
+                            "title": "Tile, Flooring & Waterproofing",
+                            "description": "Moisture-resistant systems designed for long-term performance."
+                        },
+                        {
+                            "title": "Fixtures, Lighting & Ventilation",
+                            "description": "Upgrade comfort, efficiency, and air quality."
+                        }
+                    ]
+                },
+                {
+                    "key": "link",
+                    "label": "Link under the cards",
+                    "type": "button",
+                    "default": {
+                        "label": "Explore Bathroom Remodeling Projects",
+                        "href": "/projects"
+                    }
+                }
+            ]
+        },
+        {
+            "key": "designBuild",
+            "label": "Design-build approach",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Bathroom Remodel Contractors"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "Design-build approach."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 1000,
+                    "default": "Working with a bathroom remodeling contractor means more than hiring someone to build—it means having a structured plan and clear execution."
+                },
+                {
+                    "key": "body",
+                    "label": "Second paragraph",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "Our design-build approach keeps your entire project under one team, managing every phase from concept through completion."
+                },
+                {
+                    "key": "items",
+                    "label": "Benefits",
+                    "type": "lines",
+                    "max": 12,
+                    "itemMax": 200,
+                    "default": [
+                        "Clear Scope & Expectations",
+                        "Better Budget Alignment",
+                        "Fewer Delays & Change Orders",
+                        "Consistent Quality Throughout",
+                        "3D Design Visualization"
+                    ]
+                },
+                {
+                    "key": "note",
+                    "label": "Closing line",
+                    "type": "textarea",
+                    "max": 400,
+                    "default": "3D visualization tools allow you to review layouts, tile selections, and finishes before construction begins."
+                }
+            ]
+        },
+        {
+            "key": "project",
+            "label": "Featured project",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Recent Bathroom Remodeling Projects"
+                },
+                {
+                    "key": "title",
+                    "label": "Project name",
+                    "type": "text",
+                    "max": 200,
+                    "default": "Custom Bathroom Remodel & Built-In Storage Suite"
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 1200,
+                    "default": "A complete bathroom remodel designed to improve comfort, organization, and everyday functionality. The project included a custom walk-in shower, upgraded vanity, built-in storage, and premium finishes throughout."
+                },
+                {
+                    "key": "photos",
+                    "label": "Photos",
+                    "type": "list",
+                    "max": 6,
+                    "itemLabel": "Photo",
+                    "fields": [
+                        {
+                            "key": "image",
+                            "label": "Photo",
+                            "type": "image"
+                        }
+                    ],
+                    "default": [
+                        {
+                            "image": {
+                                "src": "/images/bathroom-remodeling/buffalo-wy-farmhouse-bathroom-remodel.webp",
+                                "alt": "Modern farmhouse bathroom remodel by Buffalo Built LLC in Buffalo Wyoming, featuring a white apron sink vanity and custom tiled walk-in shower."
+                            }
+                        },
+                        {
+                            "image": {
+                                "src": "/images/bathroom-remodeling/custom-built-in-closet-buffalo-wy.webp",
+                                "alt": "Custom white built-in bedroom closet with shaker style sliding doors and open shelving crafted by Buffalo Built LLC in Buffalo Wyoming."
+                            }
+                        }
+                    ]
+                },
+                {
+                    "key": "upgrades",
+                    "label": "Key upgrades",
+                    "type": "lines",
+                    "max": 12,
+                    "itemMax": 200,
+                    "default": [
+                        "Zero-threshold walk-in shower",
+                        "Custom vanity and sink",
+                        "Built-in storage solutions",
+                        "Premium tile and finish selections",
+                        "Moisture-resistant construction"
+                    ]
+                },
+                {
+                    "key": "result",
+                    "label": "The result",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "A brighter, more functional bathroom designed for long-term performance, improved storage, and everyday comfort."
+                },
+                {
+                    "key": "link",
+                    "label": "Link under the project",
+                    "type": "button",
+                    "default": {
+                        "label": "View More Projects",
+                        "href": "/projects"
+                    }
+                }
+            ]
+        },
+        {
+            "key": "process",
+            "label": "Process",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Our Bathroom Remodeling Process"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "A clear path from plan to completion."
+                },
+                {
+                    "key": "steps",
+                    "label": "Steps",
+                    "type": "list",
+                    "help": "Steps are numbered in order.",
+                    "max": 8,
+                    "itemLabel": "Step",
+                    "fields": [
+                        {
+                            "key": "title",
+                            "label": "Step name",
+                            "type": "text",
+                            "max": 80
+                        },
+                        {
+                            "key": "description",
+                            "label": "Text",
+                            "type": "textarea",
+                            "max": 400
+                        }
+                    ],
+                    "default": [
+                        {
+                            "title": "Define",
+                            "description": "Clarify goals, layout, and budget."
+                        },
+                        {
+                            "title": "Design",
+                            "description": "Develop plans and 3D walkthroughs."
+                        },
+                        {
+                            "title": "Prepare",
+                            "description": "Handle permits and pre-construction."
+                        },
+                        {
+                            "title": "Build",
+                            "description": "Execute with quality control."
+                        },
+                        {
+                            "title": "Deliver",
+                            "description": "Final walkthrough and completion."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "why",
+            "label": "Why homeowners choose us",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Why Homeowners Choose Our Bathroom Remodeling Services"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "Built for daily use and long-term value."
+                },
+                {
+                    "key": "items",
+                    "label": "Reasons",
+                    "type": "lines",
+                    "max": 12,
+                    "itemMax": 200,
+                    "default": [
+                        "Improve Daily Functionality",
+                        "Increase Storage",
+                        "Modernize Outdated Spaces",
+                        "Improve Comfort & Accessibility",
+                        "Invest in Long-Term Value"
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "cost",
+            "label": "Cost",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "How Much Do Bathroom Remodeling Services Cost?"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "Understand your investment."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 1000,
+                    "default": "Bathroom remodeling costs vary depending on size, materials, and project complexity."
+                },
+                {
+                    "key": "listTitle",
+                    "label": "List heading",
+                    "type": "text",
+                    "max": 80,
+                    "default": "Common cost factors include:"
+                },
+                {
+                    "key": "items",
+                    "label": "Cost factors",
+                    "type": "lines",
+                    "max": 12,
+                    "itemMax": 200,
+                    "default": [
+                        "Layout and structural changes",
+                        "Tile, flooring, and waterproofing systems",
+                        "Vanities and storage solutions",
+                        "Fixtures, lighting, and ventilation",
+                        "Plumbing and electrical updates"
+                    ]
+                },
+                {
+                    "key": "note",
+                    "label": "Closing line",
+                    "type": "textarea",
+                    "max": 400,
+                    "default": "Accurate pricing starts with a consultation where your goals and layout are clearly defined."
+                }
+            ]
+        },
+        {
+            "key": "audience",
+            "label": "Who this is for",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Who This Is For"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "Bathroom remodeling services designed for your situation."
+                },
+                {
+                    "key": "items",
+                    "label": "Audiences",
+                    "type": "list",
+                    "max": 8,
+                    "itemLabel": "Audience",
+                    "fields": [
+                        {
+                            "key": "title",
+                            "label": "Title",
+                            "type": "text",
+                            "max": 120
+                        },
+                        {
+                            "key": "description",
+                            "label": "Text",
+                            "type": "textarea",
+                            "max": 600
+                        }
+                    ],
+                    "default": [
+                        {
+                            "title": "Homeowners",
+                            "description": "Updating outdated bathrooms and finishes."
+                        },
+                        {
+                            "title": "Growing Families",
+                            "description": "Improving storage, functionality, and daily use."
+                        },
+                        {
+                            "title": "New Homeowners",
+                            "description": "Renovating spaces to fit their lifestyle."
+                        },
+                        {
+                            "title": "Long-Term Investors",
+                            "description": "Making upgrades designed to add value and performance."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "areas",
+            "label": "Areas we serve",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Areas We Serve"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "Serving homeowners across Northern Wyoming."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 1000,
+                    "default": "We work with homeowners throughout Northern Wyoming on bathroom remodeling projects ranging from targeted upgrades to complete renovations."
+                },
+                {
+                    "key": "items",
+                    "label": "Towns",
+                    "type": "lines",
+                    "max": 8,
+                    "itemMax": 200,
+                    "default": [
+                        "Buffalo",
+                        "Sheridan",
+                        "Gillette"
+                    ]
+                },
+                {
+                    "key": "link",
+                    "label": "Link under the towns",
+                    "type": "button",
+                    "default": {
+                        "label": "Don't see your town? Contact us",
+                        "href": "/start-your-build"
+                    }
+                }
+            ]
+        },
+        {
+            "key": "faq",
+            "label": "Common questions",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Frequently Asked Questions"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "Common questions about bathroom remodeling."
+                },
+                {
+                    "key": "items",
+                    "label": "Questions",
+                    "type": "list",
+                    "max": 15,
+                    "itemLabel": "Question",
+                    "fields": [
+                        {
+                            "key": "question",
+                            "label": "Question",
+                            "type": "text",
+                            "max": 200
+                        },
+                        {
+                            "key": "answer",
+                            "label": "Answer",
+                            "type": "textarea",
+                            "max": 1500
+                        }
+                    ],
+                    "default": [
+                        {
+                            "question": "How long does a bathroom remodel take?",
+                            "answer": "Most bathroom remodels take several weeks depending on scope and materials."
+                        },
+                        {
+                            "question": "Can I change the layout of my bathroom?",
+                            "answer": "Yes. Layout changes can significantly improve function and usability."
+                        },
+                        {
+                            "question": "Do you handle permits?",
+                            "answer": "Yes. All permits and inspections are managed as part of the process."
+                        },
+                        {
+                            "question": "Can I preview my bathroom design before construction?",
+                            "answer": "Yes. 3D visualization tools allow you to preview layouts and finishes before construction begins."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "cta",
+            "label": "Closing call to action",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Start Your Bathroom Remodel"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "textarea",
+                    "max": 400,
+                    "default": "If you're planning a bathroom remodel, the next step is defining your goals and working with a team that can execute the project from start to finish."
+                },
+                {
+                    "key": "button",
+                    "label": "Gold button",
+                    "type": "button",
+                    "default": {
+                        "label": "Get Your Bathroom Remodel Estimate",
+                        "href": "/start-your-build"
+                    }
+                },
+                {
+                    "key": "secondary",
+                    "label": "Underlined link",
+                    "type": "button",
+                    "default": {
+                        "label": "Call Now",
+                        "href": "/start-your-build?type=contact"
+                    }
+                }
+            ]
+        }
+    ]
+}

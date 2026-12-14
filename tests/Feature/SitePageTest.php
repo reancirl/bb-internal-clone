@@ -7,6 +7,7 @@ use App\Models\BlogMedia;
 use App\Models\SitePage;
 use App\Models\User;
 use App\Support\BlogMediaStorage;
+use App\Support\SiteContent;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Http;
@@ -323,13 +324,11 @@ class SitePageTest extends TestCase
 
     public function test_addresses_of_website_pages_that_cannot_be_edited_here_are_refused(): void
     {
-        foreach (['/about', '/blog/some-post', '/find-a-home/home-models/the-outlaw'] as $path) {
+        foreach (['/', '/about', '/services/eifs', '/blog/some-post', '/find-a-home/home-models/the-outlaw'] as $path) {
             $this->actingAs($this->admin)->post(route('admin.site-pages.store'), ['path' => $path, 'title' => 'X'])
                 ->assertSessionHasErrors('path');
         }
 
-        $this->actingAs($this->admin)->post(route('admin.site-pages.store'), ['path' => '/', 'title' => 'Home'])
-            ->assertSessionHasNoErrors();
         $this->actingAs($this->admin)->post(route('admin.site-pages.store'), ['path' => '/fall-open-house', 'title' => 'Open house'])
             ->assertSessionHasNoErrors();
     }
@@ -383,24 +382,26 @@ class SitePageTest extends TestCase
                 ->missing('media'));
     }
 
-    public function test_the_import_command_loads_every_bundled_page_as_a_draft_and_skips_existing_ones(): void
+    public function test_the_import_command_adds_every_website_page_as_a_content_draft_and_skips_existing_ones(): void
     {
-        $files = glob(database_path('data/site-pages/*.json'));
-        $this->assertNotEmpty($files);
+        $total = count(SiteContent::definitions());
 
         $this->artisan('site-pages:import')
-            ->expectsOutputToContain(count($files).' imported, 0 already there, 0 failed.')
+            ->expectsOutputToContain($total.' imported, 0 already there, 0 failed.')
             ->assertSuccessful();
 
-        $this->assertSame(count($files), SitePage::count());
+        $this->assertSame(0, SitePage::where('kind', SitePage::KIND_BUILDER)->count());
+        $this->assertSame($total, SitePage::where('kind', SitePage::KIND_CONTENT)->count());
         $this->assertSame(0, SitePage::published()->count());
 
+        // The home page and the service pages are edited with their design locked (FEAT-018).
         $eifs = SitePage::where('path', '/services/eifs')->firstOrFail();
-        $this->assertSame('Hero', $eifs->draft['content'][0]['type']);
-        $this->assertStringStartsWith('/images/', $eifs->draft['content'][0]['props']['image']['src']);
+        $this->assertTrue($eifs->isContent());
+        $this->assertStringStartsWith('/images/', $eifs->draft['values']['hero']['image']['src']);
+        $this->assertTrue(SitePage::where('path', '/')->firstOrFail()->isContent());
 
         $this->artisan('site-pages:import')
-            ->expectsOutputToContain('0 imported, '.count($files).' already there, 0 failed.')
+            ->expectsOutputToContain('0 imported, '.$total.' already there, 0 failed.')
             ->assertSuccessful();
     }
 }

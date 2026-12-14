@@ -1,0 +1,432 @@
+{
+    "path": "/projects/by-model",
+    "title": "Projects by Model",
+    "sections": [
+        {
+            "key": "seo",
+            "label": "Search engines",
+            "help": "How the page appears in Google results and when the link is shared.",
+            "fields": [
+                {
+                    "key": "title",
+                    "label": "Search title",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Finished Homes & Home Portfolio | Buffalo Built"
+                },
+                {
+                    "key": "description",
+                    "label": "Search description",
+                    "type": "textarea",
+                    "max": 320,
+                    "default": "Explore Buffalo Built home models and finished homes, browse our home portfolio, and see how selected designs take shape as completed homes."
+                }
+            ]
+        },
+        {
+            "key": "hero",
+            "label": "Top of the page",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 80,
+                    "default": "By Model"
+                },
+                {
+                    "key": "title",
+                    "label": "Title",
+                    "type": "text",
+                    "max": 150,
+                    "default": "See Our Home Models Take Shape."
+                },
+                {
+                    "key": "intro",
+                    "label": "Intro",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "Explore the Buffalo Built home portfolio — from compact home designs to larger models — and see how selected designs take shape as finished homes."
+                },
+                {
+                    "key": "button",
+                    "label": "Gold button",
+                    "type": "button",
+                    "default": {
+                        "label": "Explore Our Models ↓",
+                        "href": "#models"
+                    }
+                },
+                {
+                    "key": "secondary",
+                    "label": "Underlined link",
+                    "type": "button",
+                    "default": {
+                        "label": "Browse Home Models",
+                        "href": "/find-a-home/models"
+                    }
+                },
+                {
+                    "key": "strip",
+                    "label": "Photo strip",
+                    "type": "list",
+                    "max": 8,
+                    "itemLabel": "Photo",
+                    "fields": [
+                        {
+                            "key": "label",
+                            "label": "Caption",
+                            "type": "text",
+                            "max": 60
+                        },
+                        {
+                            "key": "image",
+                            "label": "Photo",
+                            "type": "image"
+                        }
+                    ],
+                    "default": [
+                        {
+                            "label": "The Sheep Mountain",
+                            "image": {
+                                "src": "/images/home-models/the-sheep-mountain/the-sheep-mountain-exterior-buffalo-built.webp",
+                                "alt": "Exterior rendering of The Sheep Mountain home model by Buffalo Built LLC."
+                            }
+                        },
+                        {
+                            "label": "The Piney Creek",
+                            "image": {
+                                "src": "/images/projects/the-tie-hack-home-model-buffalo-built-wyoming.webp",
+                                "alt": "The Tie Hack home model by Buffalo Built"
+                            }
+                        },
+                        {
+                            "label": "The Tie Hack",
+                            "image": {
+                                "src": "/images/projects/the-tie-hack-finished-home-landscaped-exterior-buffalo-built.webp",
+                                "alt": "Finished Tie Hack home by Buffalo Built"
+                            }
+                        },
+                        {
+                            "label": "The Cloud Peak",
+                            "image": {
+                                "src": "/images/stick-timber-framing/completed-custom-timber-framing-mountain-home-wyoming.webp",
+                                "alt": "Completed custom timber framed mountain home built by Buffalo Built LLC in Wyoming."
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "models",
+            "label": "Our models",
+            "help": "The model list and its filter come from the home models.",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "Our Models"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Explore by Model."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "Browse Buffalo Built home models by size, from efficient footprints to larger home designs. Models with completed home examples are marked so you can see how each design translates into a finished home."
+                }
+            ]
+        },
+        {
+            "key": "built",
+            "label": "Built from the model",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 80,
+                    "default": "Built From The Model"
+                },
+                {
+                    "key": "title",
+                    "label": "Home name",
+                    "type": "text",
+                    "max": 100,
+                    "default": "The Tie Hack"
+                },
+                {
+                    "key": "detail",
+                    "label": "Line under the name",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Cornerstone Addition · Lot 12"
+                },
+                {
+                    "key": "facts",
+                    "label": "Facts line",
+                    "type": "text",
+                    "max": 150,
+                    "default": "3 Beds · 2 Baths · 1,100 SF Living Area · 200 SF Garage"
+                },
+                {
+                    "key": "body",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "A completed Tie Hack home featuring an efficient single-level layout, open central living space, and practical features designed for everyday living."
+                },
+                {
+                    "key": "link",
+                    "label": "First link",
+                    "type": "button",
+                    "default": {
+                        "label": "See The Finished Home",
+                        "href": "/projects/by-model/the-tie-hack-lot-12"
+                    }
+                },
+                {
+                    "key": "secondary",
+                    "label": "Second link",
+                    "type": "button",
+                    "default": {
+                        "label": "Explore The Tie Hack Model",
+                        "href": "/find-a-home/models"
+                    }
+                },
+                {
+                    "key": "image",
+                    "label": "Large photo",
+                    "type": "image",
+                    "default": {
+                        "src": "/images/projects/the-tie-hack-finished-home-landscaped-exterior-buffalo-built.webp",
+                        "alt": "Finished Tie Hack home by Buffalo Built"
+                    }
+                },
+                {
+                    "key": "photo1",
+                    "label": "Small photo 1",
+                    "type": "image",
+                    "default": {
+                        "src": "/images/projects/the-tie-hack-open-living-kitchen-buffalo-built-wyoming.webp",
+                        "alt": "Open living and kitchen area inside the finished Tie Hack home"
+                    }
+                },
+                {
+                    "key": "photo2",
+                    "label": "Small photo 2",
+                    "type": "image",
+                    "default": {
+                        "src": "/images/projects/the-tie-hack-kitchen-island-buffalo-built-wyoming.webp",
+                        "alt": "Kitchen with island and dark cabinetry in the finished Tie Hack home"
+                    }
+                },
+                {
+                    "key": "galleryLabel",
+                    "label": "Gallery tile: small gold label",
+                    "type": "text",
+                    "max": 40,
+                    "default": "Gallery"
+                },
+                {
+                    "key": "galleryText",
+                    "label": "Gallery tile: text",
+                    "type": "text",
+                    "help": "The gallery tile links to the same page as the first link.",
+                    "max": 80,
+                    "default": "View gallery photos"
+                }
+            ]
+        },
+        {
+            "key": "compare",
+            "label": "Ready to compare",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "Ready to Compare?"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Found a Model You Like?"
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "Head to Home Models to compare layouts, specifications, available options, and other details designed to help you choose the right home."
+                },
+                {
+                    "key": "button",
+                    "label": "Button",
+                    "type": "button",
+                    "default": {
+                        "label": "Compare Home Models →",
+                        "href": "/find-a-home/compare"
+                    }
+                }
+            ]
+        },
+        {
+            "key": "more",
+            "label": "More projects",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "More Buffalo Built Projects"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Explore Our Work Your Way."
+                },
+                {
+                    "key": "cards",
+                    "label": "Cards",
+                    "type": "list",
+                    "max": 6,
+                    "itemLabel": "Card",
+                    "fields": [
+                        {
+                            "key": "title",
+                            "label": "Title",
+                            "type": "text",
+                            "max": 100
+                        },
+                        {
+                            "key": "body",
+                            "label": "Text",
+                            "type": "textarea",
+                            "max": 400
+                        },
+                        {
+                            "key": "cta",
+                            "label": "Link text",
+                            "type": "text",
+                            "max": 60
+                        },
+                        {
+                            "key": "href",
+                            "label": "Link",
+                            "type": "link"
+                        },
+                        {
+                            "key": "image",
+                            "label": "Photo",
+                            "type": "image"
+                        },
+                        {
+                            "key": "image2",
+                            "label": "Second photo (optional, shown side by side)",
+                            "type": "image"
+                        }
+                    ],
+                    "default": [
+                        {
+                            "title": "Featured Homes",
+                            "body": "Explore completed homes and residential projects.",
+                            "cta": "Explore Featured Homes",
+                            "href": "/projects#featured-homes",
+                            "image": {
+                                "src": "/images/design-build/design-build-custom-log-home-buffalo-wy.webp",
+                                "alt": "Completed design build rustic log home featuring a timber framed wrap-around porch by Buffalo Built LLC in Buffalo, WY."
+                            },
+                            "image2": null
+                        },
+                        {
+                            "title": "Before & After",
+                            "body": "See how existing spaces have been transformed.",
+                            "cta": "See Transformations",
+                            "href": "/projects#before-after",
+                            "image": {
+                                "src": "/images/commercial-construction/medical-office-renovation-before-tenant-improvements-buffalo-wy.webp",
+                                "alt": "Medical office interior before tenant improvement renovation by Buffalo Built LLC in Buffalo, WY."
+                            },
+                            "image2": {
+                                "src": "/images/commercial-construction/medical-clinic-construction-healthcare-remodel-buffalo-wy.webp",
+                                "alt": "Completed interior renovation of the Big Horn Pediatrics medical clinic by Buffalo Built LLC."
+                            }
+                        },
+                        {
+                            "title": "Case Studies",
+                            "body": "Go behind selected builds and see the work involved.",
+                            "cta": "Explore Case Studies",
+                            "href": "/projects#case-studies",
+                            "image": {
+                                "src": "/images/stick-timber-framing/custom-home-framing-roof-trusses-wyoming.webp",
+                                "alt": "Custom home framing with roof trusses set by Buffalo Built LLC in Wyoming."
+                            },
+                            "image2": null
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "cta",
+            "label": "Closing call to action",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 80,
+                    "default": "Ready to Build?"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Ready to Make a Model Your Own?"
+                },
+                {
+                    "key": "body",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 600,
+                    "default": "Start with a Buffalo Built home model and talk with our team about the home, location, and options that work for you."
+                },
+                {
+                    "key": "button",
+                    "label": "Button",
+                    "type": "button",
+                    "default": {
+                        "label": "Contact Us →",
+                        "href": "/start-your-build?type=contact"
+                    }
+                },
+                {
+                    "key": "secondary",
+                    "label": "Second button",
+                    "type": "button",
+                    "default": {
+                        "label": "Contact Our Team",
+                        "href": "/start-your-build"
+                    }
+                }
+            ]
+        }
+    ]
+}

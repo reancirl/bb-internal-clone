@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\SitePageController as AdminSitePageController;
 use App\Models\SitePage;
+use App\Support\SiteContent;
 use App\Support\SitePageBlocks;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -21,9 +22,10 @@ class SitePageController extends Controller
     {
         $pages = SitePage::published()
             ->orderBy('path')
-            ->get(['path', 'title', 'published_at'])
+            ->get(['path', 'kind', 'title', 'published_at'])
             ->map(fn (SitePage $page) => [
                 'path' => $page->path,
+                'kind' => $page->kind,
                 'title' => $page->title,
                 'updated_at' => $page->published_at?->toIso8601String(),
             ]);
@@ -41,8 +43,23 @@ class SitePageController extends Controller
 
         $page = SitePage::published()->where('path', $validated['path'])->firstOrFail();
 
+        // A content page (FEAT-018) sends its field values; the website keeps its own layout.
+        if ($page->isContent()) {
+            $definition = SiteContent::definition($page->path);
+            abort_if($definition === null, 404);
+
+            return response()->json(['data' => [
+                'path' => $page->path,
+                'kind' => SitePage::KIND_CONTENT,
+                'updated_at' => $page->published_at?->toIso8601String(),
+                'title' => $page->title,
+                'values' => SiteContent::forFeed($definition, $page->published['values'] ?? []),
+            ]]);
+        }
+
         return response()->json(['data' => [
             'path' => $page->path,
+            'kind' => SitePage::KIND_BUILDER,
             'updated_at' => $page->published_at?->toIso8601String(),
             ...SitePageBlocks::forFeed($page->published),
         ]]);

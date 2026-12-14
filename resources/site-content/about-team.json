@@ -1,0 +1,216 @@
+{
+    "path": "/about/team",
+    "title": "Our Team",
+    "sections": [
+        {
+            "key": "seo",
+            "label": "Search engines",
+            "help": "How the page appears in Google results and when the link is shared.",
+            "fields": [
+                {
+                    "key": "title",
+                    "label": "Search title",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Our Team | Buffalo Built LLC"
+                },
+                {
+                    "key": "description",
+                    "label": "Search description",
+                    "type": "textarea",
+                    "max": 320,
+                    "default": "Meet the builders behind Buffalo Built — a Wyoming design-build crew of carpenters, framers, finish specialists, and project leads working as one team."
+                }
+            ]
+        },
+        {
+            "key": "hero",
+            "label": "Top of the page",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 80,
+                    "default": "Our Team"
+                },
+                {
+                    "key": "title",
+                    "label": "Title",
+                    "type": "text",
+                    "max": 150,
+                    "default": "The people behind the work."
+                },
+                {
+                    "key": "intro",
+                    "label": "Intro",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "Buffalo Built is a working crew, not a brokerage. The people who plan your project, frame it, and finish it are the same team — builders based in Buffalo, Wyoming who take the work personally."
+                },
+                {
+                    "key": "button",
+                    "label": "Gold button",
+                    "type": "button",
+                    "default": {
+                        "label": "Work With Us",
+                        "href": "/start-your-build"
+                    }
+                },
+                {
+                    "key": "secondary",
+                    "label": "Underlined link",
+                    "type": "button",
+                    "default": {
+                        "label": "Join the Team",
+                        "href": "/about/careers"
+                    }
+                },
+                {
+                    "key": "image",
+                    "label": "Photo",
+                    "type": "image",
+                    "default": {
+                        "src": "/images/stick-timber-framing/residential-framing-contractors-custom-home-wyoming.webp",
+                        "alt": "Residential stick framing phase of an expansive custom home and multi-bay garage project by Buffalo Built LLC."
+                    }
+                }
+            ]
+        },
+        {
+            "key": "crews",
+            "label": "How the team is built",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "How the Team Is Built"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "One team, four disciplines."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "Design-build only works when planning and execution live under the same roof. Our team is organized around the phases of a build — not around departments."
+                },
+                {
+                    "key": "items",
+                    "label": "Disciplines",
+                    "type": "list",
+                    "max": 8,
+                    "itemLabel": "Discipline",
+                    "fields": [
+                        {
+                            "key": "title",
+                            "label": "Title",
+                            "type": "text",
+                            "max": 100
+                        },
+                        {
+                            "key": "body",
+                            "label": "Text",
+                            "type": "textarea",
+                            "max": 600
+                        }
+                    ],
+                    "default": [
+                        {
+                            "title": "Planning & Design",
+                            "body": "The front end of every project — scoping, budgeting, 3D visualization, permits, and engineering coordination. The people who make sure the build starts with clarity."
+                        },
+                        {
+                            "title": "Framing & Structural",
+                            "body": "Stick framing, timber framing, and structural work — the phase everything else depends on, executed for Wyoming snow loads and wind."
+                        },
+                        {
+                            "title": "Finish & Interiors",
+                            "body": "Trim, cabinetry, millwork, and the final details. The difference between a finished house and a crafted one."
+                        },
+                        {
+                            "title": "Project Leadership",
+                            "body": "Superintendents and leads who keep crews coordinated, schedules honest, and quality consistent from walkthrough to walkthrough."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "beliefs",
+            "label": "How we work together",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "How We Work Together"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Small crew. High standard."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "In a town the size of Buffalo, reputation is everything. We run our team the way we run our builds — on accountability."
+                },
+                {
+                    "key": "items",
+                    "label": "Checklist",
+                    "type": "lines",
+                    "max": 10,
+                    "itemMax": 200,
+                    "default": [
+                        "Every project carries all of our names — so every detail matters.",
+                        "The person who plans the work should know the person swinging the hammer.",
+                        "Good crews are built the same way good buildings are: deliberately, over time.",
+                        "We'd rather explain a realistic timeline than apologize for a broken one."
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "cta",
+            "label": "Closing call to action",
+            "fields": [
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Think you'd fit on this crew?"
+                },
+                {
+                    "key": "body",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 600,
+                    "default": "We're always glad to hear from carpenters, framers, finish specialists, and leads who hold a high standard."
+                },
+                {
+                    "key": "button",
+                    "label": "Button",
+                    "type": "button",
+                    "default": {
+                        "label": "See Careers",
+                        "href": "/about/careers"
+                    }
+                }
+            ]
+        }
+    ]
+}

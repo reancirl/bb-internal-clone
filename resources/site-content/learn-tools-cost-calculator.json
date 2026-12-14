@@ -1,0 +1,241 @@
+{
+    "path": "/learn/tools/cost-calculator",
+    "title": "Cost Calculator",
+    "sections": [
+        {
+            "key": "seo",
+            "label": "Search engines",
+            "help": "How the page appears in Google results and when the link is shared.",
+            "fields": [
+                {
+                    "key": "title",
+                    "label": "Search title",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Cost Calculator | Buffalo Built LLC"
+                },
+                {
+                    "key": "description",
+                    "label": "Search description",
+                    "type": "textarea",
+                    "max": 320,
+                    "default": "How project costs get calculated at Buffalo Built — the inputs that matter, why online calculators mislead, and the three-step path to a number that holds."
+                }
+            ]
+        },
+        {
+            "key": "hero",
+            "label": "Top of the page",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 80,
+                    "default": "Tools · Interactive Version in Development"
+                },
+                {
+                    "key": "title",
+                    "label": "Title",
+                    "type": "text",
+                    "max": 150,
+                    "default": "A number you can trust beats a number in seconds."
+                },
+                {
+                    "key": "description",
+                    "label": "Intro",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "An interactive calculator is on the way. Until it ships, here's how project costs are actually calculated — and the fastest path to a real figure."
+                }
+            ]
+        },
+        {
+            "key": "answer",
+            "label": "The straight answer",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "The Straight Answer"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Why we won't give you a fake number."
+                },
+                {
+                    "key": "body",
+                    "label": "Text",
+                    "type": "paragraphs",
+                    "max": 3000,
+                    "default": "Online cost calculators average national data that has little to do with building in Northern Wyoming — our snow loads, our site conditions, our material logistics. The number they produce is precise-looking and wrong, and it becomes the anchor every real conversation then has to fight.\n\nWhen our calculator ships, it will be built on the same factor logic our estimates use. Until then, we'd rather show you how the calculation works than hand you a number we don't believe."
+                }
+            ]
+        },
+        {
+            "key": "inputs",
+            "label": "The inputs that matter",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "The Inputs That Matter"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "What a real calculation needs."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "These four inputs are what our estimating process is built on — and what any honest number has to account for."
+                },
+                {
+                    "key": "cards",
+                    "label": "Cards",
+                    "type": "list",
+                    "max": 8,
+                    "itemLabel": "Card",
+                    "fields": [
+                        {
+                            "key": "title",
+                            "label": "Title",
+                            "type": "text",
+                            "max": 100
+                        },
+                        {
+                            "key": "body",
+                            "label": "Text",
+                            "type": "textarea",
+                            "max": 600
+                        }
+                    ],
+                    "default": [
+                        {
+                            "title": "What you're building",
+                            "body": "New home, addition, remodel, or commercial — each carries its own factor set, listed on its service page."
+                        },
+                        {
+                            "title": "Where it sits",
+                            "body": "In-town lot or rural parcel, flat ground or slope, existing utilities or new runs — site is a cost input, not a footnote."
+                        },
+                        {
+                            "title": "Structure & systems",
+                            "body": "Spans, snow loads, foundations, and the plumbing, electrical, and HVAC scope behind the walls."
+                        },
+                        {
+                            "title": "Finish level",
+                            "body": "The same floor plan can land in very different places depending on cabinetry, flooring, tile, and trim selections."
+                        }
+                    ]
+                },
+                {
+                    "key": "link",
+                    "label": "Link below the cards",
+                    "type": "button",
+                    "default": {
+                        "label": "See the Full Cost-Factor Breakdown",
+                        "href": "/learn/costs-pricing"
+                    }
+                }
+            ]
+        },
+        {
+            "key": "steps",
+            "label": "The real calculator",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "The Real Calculator"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Three steps to a number that holds."
+                },
+                {
+                    "key": "items",
+                    "label": "Steps",
+                    "type": "list",
+                    "help": "Steps are numbered automatically.",
+                    "max": 6,
+                    "itemLabel": "Step",
+                    "fields": [
+                        {
+                            "key": "title",
+                            "label": "Title",
+                            "type": "text",
+                            "max": 100
+                        },
+                        {
+                            "key": "body",
+                            "label": "Text",
+                            "type": "textarea",
+                            "max": 600
+                        }
+                    ],
+                    "default": [
+                        {
+                            "title": "Tell us the scope",
+                            "body": "Project type, location, and goals — the form takes a few minutes."
+                        },
+                        {
+                            "title": "Walk it through with us",
+                            "body": "A consultation pins down the factors that actually move your number."
+                        },
+                        {
+                            "title": "Get a defined estimate",
+                            "body": "A figure tied to a written scope — one that holds because it's built on decisions, not averages."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "cta",
+            "label": "Closing call to action",
+            "fields": [
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Run the real calculation."
+                },
+                {
+                    "key": "body",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 600,
+                    "default": "A few minutes on the form, one conversation, and you have a figure tied to your actual project."
+                },
+                {
+                    "key": "button",
+                    "label": "Button",
+                    "type": "button",
+                    "default": {
+                        "label": "Start My Estimate",
+                        "href": "/start-your-build"
+                    }
+                }
+            ]
+        }
+    ]
+}

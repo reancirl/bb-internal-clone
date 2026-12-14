@@ -1,0 +1,158 @@
+{
+    "path": "/build-a-home",
+    "title": "Build a Home",
+    "sections": [
+        {
+            "key": "seo",
+            "label": "Search engines",
+            "help": "How the page appears in Google results and when the link is shared.",
+            "fields": [
+                { "key": "title", "label": "Search title", "type": "text", "max": 120, "default": "Home Builder in Wyoming | Buffalo Built" },
+                { "key": "description", "label": "Search description", "type": "textarea", "max": 320, "default": "Buffalo Built is a Wyoming home builder offering new home models, custom home construction, and residential remodeling. Explore your options and start planning your project." }
+            ]
+        },
+        {
+            "key": "hero",
+            "label": "Top of the page",
+            "fields": [
+                { "key": "image", "label": "Background photo", "type": "image", "default": { "src": "/images/build-a-home/build-a-home-crew-framing-wyoming.webp", "alt": "Buffalo Built crew framing a new home in Wyoming." } },
+                { "key": "eyebrow", "label": "Small gold label", "type": "text", "max": 80, "default": "Build A Home" },
+                { "key": "title", "label": "Title", "type": "text", "max": 150, "default": "Build With Buffalo Built." },
+                { "key": "intro", "label": "Intro", "type": "textarea", "max": 800, "default": "Buffalo Built is a Wyoming home builder offering home models, custom home construction, and residential remodeling. We bring planning, design, and construction together to keep the process clear from start to finish." },
+                { "key": "button", "label": "Gold button", "type": "button", "default": { "label": "Contact Us →", "href": "/start-your-build?type=contact" } },
+                { "key": "secondary", "label": "Underlined link", "type": "button", "help": "#what-we-build scrolls down to the next section.", "default": { "label": "See What We Build", "href": "#what-we-build" } }
+            ]
+        },
+        {
+            "key": "build",
+            "label": "What we build",
+            "fields": [
+                { "key": "eyebrow", "label": "Small gold label", "type": "text", "max": 80, "default": "What We Build" },
+                { "key": "title", "label": "Heading", "type": "text", "max": 150, "default": "Different Homes. Different Ways to Build." },
+                { "key": "description", "label": "Text", "type": "textarea", "max": 800, "default": "From home models at Cornerstone Estates to custom homes and residential renovations, Buffalo Built offers different ways to build around your plans, priorities, and needs." },
+                {
+                    "key": "cards",
+                    "label": "Cards",
+                    "type": "list",
+                    "max": 6,
+                    "itemLabel": "Card",
+                    "fields": [
+                        { "key": "image", "label": "Photo", "type": "image" },
+                        { "key": "title", "label": "Title", "type": "text", "max": 100 },
+                        { "key": "body", "label": "Text", "type": "textarea", "max": 400 },
+                        { "key": "facts", "label": "Bullet points", "type": "lines", "max": 8, "itemMax": 80 },
+                        { "key": "link", "label": "Link", "type": "button" }
+                    ],
+                    "default": [
+                        {
+                            "image": { "src": "/images/home-models/the-little-big-horn/the-little-big-horn-exterior-buffalo-built.webp", "alt": "Exterior rendering of The Little Big Horn 850 sq ft Buffalo Built home model." },
+                            "title": "Home Models",
+                            "body": "Explore Buffalo Built home models available at Cornerstone Estates.",
+                            "facts": ["15 Home Models", "850–2,373 sq ft", "2–4 Bedrooms", "Garage Options Available"],
+                            "link": { "label": "Explore Home Models", "href": "/cornerstone-estates" }
+                        },
+                        {
+                            "image": { "src": "/images/build-a-home/build-a-home-custom-home-exterior-buffalo-wy.webp", "alt": "Custom home exterior built by Buffalo Built in Buffalo, Wyoming." },
+                            "title": "Custom Home Building",
+                            "body": "Ground-up custom home construction based on your property, priorities, and plans.",
+                            "facts": ["Planning & Design", "Stick & Timber Framing", "EIFS & Exterior Systems", "Interior Finishes"],
+                            "link": { "label": "Start a Custom Build", "href": "/start-your-build?type=build" }
+                        },
+                        {
+                            "image": { "src": "/images/build-a-home/build-a-home-residential-kitchen-remodel-buffalo-wy.webp", "alt": "Residential kitchen remodel in Buffalo, Wyoming with wood cabinetry and new finishes." },
+                            "title": "Residential Remodeling",
+                            "body": "Improve the home you already have with remodeling services ranging from individual spaces to larger renovations.",
+                            "facts": ["Kitchen Remodeling", "Bathroom Remodeling", "Home Additions", "Whole-Home Renovations"],
+                            "link": { "label": "View Remodeling Projects", "href": "/gallery" }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "values",
+            "label": "How we build (values)",
+            "fields": [
+                { "key": "eyebrow", "label": "Small gold label", "type": "text", "max": 80, "default": "How We Build" },
+                { "key": "title", "label": "Heading", "type": "text", "max": 150, "default": "The Values Behind the Work." },
+                { "key": "body", "label": "Text", "type": "textarea", "max": 800, "default": "How we build matters just as much as what we build. These values guide how we serve our clients, work together, and approach every project entrusted to us." },
+                {
+                    "key": "items",
+                    "label": "Values",
+                    "type": "list",
+                    "max": 8,
+                    "itemLabel": "Value",
+                    "fields": [
+                        { "key": "title", "label": "Title", "type": "text", "max": 100 },
+                        { "key": "body", "label": "Text", "type": "textarea", "max": 600 }
+                    ],
+                    "default": [
+                        { "title": "One Accountable Team", "body": "We take ownership of the work from planning through completion, keeping design and construction connected and responsibility clear." },
+                        { "title": "Built for Wyoming", "body": "We build with the place we call home in mind—considering Wyoming’s conditions and making practical decisions for the environment our work has to stand up to." },
+                        { "title": "Clear Communication", "body": "We believe in being straightforward with the people we serve. Clear expectations, realistic timelines, and regular updates keep you informed throughout the project." },
+                        { "title": "Built to Last", "body": "We take pride in doing the work well. Materials, methods, and details are considered for how they will perform over time—not simply how they look on completion day." }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "process",
+            "label": "Our process",
+            "fields": [
+                { "key": "eyebrow", "label": "Small gold label", "type": "text", "max": 80, "default": "Our Process" },
+                { "key": "title", "label": "Heading", "type": "text", "max": 150, "default": "From Planning to Completion." },
+                { "key": "description", "label": "Text", "type": "textarea", "max": 800, "default": "The details depend on the type of project, but Buffalo Built keeps each step clear from the first conversation through completion." },
+                {
+                    "key": "steps",
+                    "label": "Steps",
+                    "type": "list",
+                    "max": 5,
+                    "itemLabel": "Step",
+                    "help": "Steps are numbered automatically. The layout fits five in a row.",
+                    "fields": [
+                        { "key": "title", "label": "Title", "type": "text", "max": 60 },
+                        { "key": "body", "label": "Text", "type": "textarea", "max": 400 }
+                    ],
+                    "default": [
+                        { "title": "Define", "body": "Start with your goals, needs, budget, and the type of project you're considering." },
+                        { "title": "Plan", "body": "Choose the right path forward and work through the decisions needed before construction." },
+                        { "title": "Prepare", "body": "Finalize project details, permits, scheduling, and pre-construction requirements." },
+                        { "title": "Build", "body": "Move into construction with Buffalo Built coordinating the work and keeping you informed along the way." },
+                        { "title": "Deliver", "body": "Complete the final walkthrough, address the remaining details, and prepare your project for handoff." }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "areas",
+            "label": "Areas we serve",
+            "fields": [
+                { "key": "eyebrow", "label": "Small gold label", "type": "text", "max": 80, "default": "Areas We Serve" },
+                { "key": "title", "label": "Heading", "type": "text", "max": 150, "default": "Building Across Northeast Wyoming." },
+                { "key": "places", "label": "Places line", "type": "text", "max": 200, "default": "Buffalo, WY · Sheridan, WY · Gillette, WY · Surrounding Areas" }
+            ]
+        },
+        {
+            "key": "people",
+            "label": "The people behind the work",
+            "fields": [
+                { "key": "image", "label": "Background photo", "type": "image", "default": { "src": "/images/build-a-home/build-a-home-construction-team-buffalo-wy.webp", "alt": "Buffalo Built construction team working on a home in Buffalo, Wyoming." } },
+                { "key": "eyebrow", "label": "Small gold label", "type": "text", "max": 80, "default": "The People Behind the Work" },
+                { "key": "title", "label": "Heading", "type": "text", "max": 150, "default": "Built From Hands-On Experience." },
+                { "key": "body", "label": "Text", "type": "paragraphs", "max": 4000, "default": "Buffalo Built is made up of people with different backgrounds, skills, and experiences. Some grew up in Buffalo. Others came here and chose to make Wyoming home.\n\nBeyond the jobsite, our team members are parents, neighbors, and active members of their churches and communities. Faith, family, and service are important to many of us, shaping how we work together and how we serve the people who trust us with their projects.\n\nEach person brings different skills, experience, and responsibilities to the work, but the commitment is shared: work hard, do the job well, and build something we can stand behind.\n\nFor Buffalo Built, that sense of purpose goes deeper than the work itself. It shapes why we build, how we serve, and who we strive to be." },
+                { "key": "link", "label": "Link", "type": "button", "default": { "label": "Why We Build With Purpose", "href": "/who-is-jesus" } },
+                { "key": "tagline", "label": "Italic closing line", "type": "text", "max": 150, "default": "Built for home. Grounded in purpose." }
+            ]
+        },
+        {
+            "key": "cta",
+            "label": "Closing call to action",
+            "fields": [
+                { "key": "eyebrow", "label": "Small gold label", "type": "text", "max": 80, "default": "Ready to Build?" },
+                { "key": "title", "label": "Heading", "type": "text", "max": 150, "default": "Let's Build Something That Lasts." },
+                { "key": "body", "label": "Text", "type": "textarea", "max": 600, "default": "Whether you're choosing a home model, planning a custom build, or improving the home you already have, we're ready to help you take the next step." },
+                { "key": "button", "label": "Button", "type": "button", "default": { "label": "Contact Us", "href": "/start-your-build?type=contact" } }
+            ]
+        }
+    ]
+}

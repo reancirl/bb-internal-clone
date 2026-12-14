@@ -1,0 +1,345 @@
+{
+    "path": "/terms",
+    "title": "Terms and Conditions",
+    "sections": [
+        {
+            "key": "seo",
+            "label": "Search engines",
+            "help": "How the page appears in Google results and when the link is shared.",
+            "fields": [
+                {
+                    "key": "title",
+                    "label": "Search title",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Terms and Conditions | Buffalo Built LLC"
+                },
+                {
+                    "key": "description",
+                    "label": "Search description",
+                    "type": "textarea",
+                    "max": 320,
+                    "default": "Terms for Buffalo Built LLC and our text-message program, including how to opt in, how to opt out, and the law that governs these terms."
+                },
+                {
+                    "key": "shareDescription",
+                    "label": "Link preview description",
+                    "type": "textarea",
+                    "help": "Shown when the link is shared on social media or in messages. Leave empty to use the search description.",
+                    "max": 320,
+                    "default": "Terms for Buffalo Built LLC and our text-message program."
+                }
+            ]
+        },
+        {
+            "key": "hero",
+            "label": "Top of the page",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 80,
+                    "default": "Terms and Conditions"
+                },
+                {
+                    "key": "title",
+                    "label": "Title",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Terms for our services and text messages."
+                },
+                {
+                    "key": "intro",
+                    "label": "Intro",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "These terms apply to Buffalo Built LLC and to the text messages we send people who have opted in."
+                },
+                {
+                    "key": "dateLabel",
+                    "label": "Date label",
+                    "type": "text",
+                    "max": 40,
+                    "default": "Effective"
+                },
+                {
+                    "key": "date",
+                    "label": "Date",
+                    "type": "text",
+                    "help": "Change it whenever the text below changes.",
+                    "max": 40,
+                    "default": "November 10, 2026"
+                }
+            ]
+        },
+        {
+            "key": "summary",
+            "label": "The short version",
+            "fields": [
+                {
+                    "key": "heading",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 80,
+                    "default": "The short version"
+                },
+                {
+                    "key": "items",
+                    "label": "Checklist",
+                    "type": "lines",
+                    "max": 8,
+                    "itemMax": 300,
+                    "default": [
+                        "These terms cover Buffalo Built LLC and our text-message program.",
+                        "Consent to receive texts is not required to purchase our services.",
+                        "Reply STOP to opt out. Reply HELP for help. Message and data rates may apply.",
+                        "Wyoming law governs these terms. Disputes belong in the courts serving Johnson County."
+                    ]
+                },
+                {
+                    "key": "noteLead",
+                    "label": "Note: text before the link",
+                    "type": "text",
+                    "max": 300,
+                    "default": "The full detail follows. For how we handle personal information, see our"
+                },
+                {
+                    "key": "noteLink",
+                    "label": "Note: link",
+                    "type": "button",
+                    "default": {
+                        "label": "Privacy Policy",
+                        "href": "/privacy"
+                    }
+                },
+                {
+                    "key": "noteTail",
+                    "label": "Note: text after the link",
+                    "type": "text",
+                    "max": 300,
+                    "default": "."
+                }
+            ]
+        },
+        {
+            "key": "sections",
+            "label": "The sections",
+            "fields": [
+                {
+                    "key": "items",
+                    "label": "Sections",
+                    "type": "list",
+                    "help": "Sections are numbered automatically. Leave a part empty to leave it out.",
+                    "max": 20,
+                    "itemLabel": "Section",
+                    "fields": [
+                        {
+                            "key": "heading",
+                            "label": "Heading",
+                            "type": "text",
+                            "max": 150
+                        },
+                        {
+                            "key": "body",
+                            "label": "Paragraphs",
+                            "type": "textarea",
+                            "max": 4000,
+                            "help": "Leave a blank line between paragraphs."
+                        },
+                        {
+                            "key": "listIntro",
+                            "label": "Line before the list",
+                            "type": "textarea",
+                            "max": 800
+                        },
+                        {
+                            "key": "list",
+                            "label": "Check-marked list",
+                            "type": "lines",
+                            "max": 12,
+                            "itemMax": 400
+                        },
+                        {
+                            "key": "closing",
+                            "label": "Paragraph after the list",
+                            "type": "textarea",
+                            "max": 1500
+                        },
+                        {
+                            "key": "linkLead",
+                            "label": "Linked line: text before the link",
+                            "type": "text",
+                            "max": 300
+                        },
+                        {
+                            "key": "link",
+                            "label": "Linked line: link",
+                            "type": "button"
+                        },
+                        {
+                            "key": "linkTail",
+                            "label": "Linked line: text after the link",
+                            "type": "text",
+                            "max": 300
+                        }
+                    ],
+                    "default": [
+                        {
+                            "heading": "Program name and description",
+                            "body": "These Terms and Conditions apply to Buffalo Built LLC and to our text and SMS messaging program.\n\nThe Buffalo Built SMS program sends informational text messages to customers and other people who have opted in. Messages may include appointment reminders, service and scheduling updates, billing and account notifications, and customer care.",
+                            "listIntro": "",
+                            "list": [],
+                            "closing": "",
+                            "linkLead": "",
+                            "link": {
+                                "label": "",
+                                "href": ""
+                            },
+                            "linkTail": ""
+                        },
+                        {
+                            "heading": "How to opt in",
+                            "body": "You may opt in by providing your mobile phone number to us and consenting to receive text messages. This may happen when you request a quote, become a customer, or otherwise agree to receive texts from us about our services.\n\nSubmitting a form on this website is not, by itself, consent to receive text messages. We text you only after you have agreed to receive texts.\n\nMessaging frequency may vary. Message and data rates may apply.",
+                            "listIntro": "",
+                            "list": [],
+                            "closing": "",
+                            "linkLead": "",
+                            "link": {
+                                "label": "",
+                                "href": ""
+                            },
+                            "linkTail": ""
+                        },
+                        {
+                            "heading": "How to opt out and get help",
+                            "body": "To opt out at any time, text STOP. After you text STOP, you will receive a confirmation message, and you will not receive further text messages from that program unless you opt in again.\n\nFor assistance, text HELP, or contact us using the details at the bottom of this page. You can also visit https://www.buffalobuiltllc.com/.",
+                            "listIntro": "",
+                            "list": [],
+                            "closing": "",
+                            "linkLead": "",
+                            "link": {
+                                "label": "",
+                                "href": ""
+                            },
+                            "linkTail": ""
+                        },
+                        {
+                            "heading": "Carrier liability",
+                            "body": "Mobile carriers are not liable for delayed or undelivered messages.",
+                            "listIntro": "",
+                            "list": [],
+                            "closing": "",
+                            "linkLead": "",
+                            "link": {
+                                "label": "",
+                                "href": ""
+                            },
+                            "linkTail": ""
+                        },
+                        {
+                            "heading": "Consent is not required to purchase",
+                            "body": "Consent to receive text messages is not a condition of purchasing any goods or services from us.",
+                            "listIntro": "",
+                            "list": [],
+                            "closing": "",
+                            "linkLead": "",
+                            "link": {
+                                "label": "",
+                                "href": ""
+                            },
+                            "linkTail": ""
+                        },
+                        {
+                            "heading": "Privacy policy",
+                            "body": "Our Privacy Policy is part of these Terms and Conditions.",
+                            "listIntro": "",
+                            "list": [],
+                            "closing": "",
+                            "linkLead": "It is published on the",
+                            "link": {
+                                "label": "Privacy Policy",
+                                "href": "/privacy"
+                            },
+                            "linkTail": "page of this website."
+                        },
+                        {
+                            "heading": "Use of services",
+                            "body": "You agree to use our services, including our text messaging program, only for lawful purposes and only with a mobile number that you own or are authorized to use. You are responsible for providing accurate contact information and for any charges from your mobile carrier.",
+                            "listIntro": "",
+                            "list": [],
+                            "closing": "",
+                            "linkLead": "",
+                            "link": {
+                                "label": "",
+                                "href": ""
+                            },
+                            "linkTail": ""
+                        },
+                        {
+                            "heading": "Limitation of liability",
+                            "body": "To the fullest extent permitted by law, we are not liable for delayed, undelivered, or failed text messages, or for any indirect, incidental, or consequential damages arising from your use of our services or messaging program. Our liability related to these Terms and Conditions is limited to the amount you paid us for the related services, if any.",
+                            "listIntro": "",
+                            "list": [],
+                            "closing": "",
+                            "linkLead": "",
+                            "link": {
+                                "label": "",
+                                "href": ""
+                            },
+                            "linkTail": ""
+                        },
+                        {
+                            "heading": "Governing law",
+                            "body": "These Terms and Conditions are governed by the laws of the State of Wyoming, without regard to conflict-of-law rules. Any dispute arising from these terms belongs in the state or federal courts serving Johnson County, Wyoming.",
+                            "listIntro": "",
+                            "list": [],
+                            "closing": "",
+                            "linkLead": "",
+                            "link": {
+                                "label": "",
+                                "href": ""
+                            },
+                            "linkTail": ""
+                        },
+                        {
+                            "heading": "Changes to these terms",
+                            "body": "We may update these Terms and Conditions from time to time. When we do, we will update the effective date at the top of this page. The current version is this page.",
+                            "listIntro": "",
+                            "list": [],
+                            "closing": "",
+                            "linkLead": "",
+                            "link": {
+                                "label": "",
+                                "href": ""
+                            },
+                            "linkTail": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "contact",
+            "label": "Contact",
+            "help": "The address, phone and email below the text come from the site settings in code.",
+            "fields": [
+                {
+                    "key": "heading",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 100,
+                    "default": "Contact"
+                },
+                {
+                    "key": "body",
+                    "label": "Text",
+                    "type": "textarea",
+                    "help": "Leave a blank line between paragraphs.",
+                    "max": 1500,
+                    "default": "Questions about these Terms and Conditions, or about our text messaging program, may be sent to Buffalo Built LLC."
+                }
+            ]
+        }
+    ]
+}

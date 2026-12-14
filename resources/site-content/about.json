@@ -1,0 +1,476 @@
+{
+    "path": "/about",
+    "title": "About",
+    "sections": [
+        {
+            "key": "seo",
+            "label": "Search engines",
+            "help": "How the page appears in Google results and when the link is shared.",
+            "fields": [
+                {
+                    "key": "title",
+                    "label": "Search title",
+                    "type": "text",
+                    "max": 120,
+                    "default": "About Buffalo Built LLC"
+                },
+                {
+                    "key": "description",
+                    "label": "Search description",
+                    "type": "textarea",
+                    "max": 320,
+                    "default": "Buffalo Built LLC is a Wyoming design-build contractor managing planning, design, and construction under one team — from custom homes and remodels to commercial construction."
+                }
+            ]
+        },
+        {
+            "key": "hero",
+            "label": "Top of the page",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 80,
+                    "default": "About Buffalo Built"
+                },
+                {
+                    "key": "title",
+                    "label": "Title",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Built in Wyoming. Built to stay that way."
+                },
+                {
+                    "key": "intro",
+                    "label": "Intro",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "Buffalo Built LLC is a design-build contractor based in Buffalo, Wyoming. We manage planning, design, and construction under one accountable team — for homeowners and businesses across Northern Wyoming who want their project done once, and done right."
+                },
+                {
+                    "key": "button",
+                    "label": "Gold button",
+                    "type": "button",
+                    "default": {
+                        "label": "Start Your Project",
+                        "href": "/start-your-build"
+                    }
+                },
+                {
+                    "key": "secondary",
+                    "label": "Underlined link",
+                    "type": "button",
+                    "default": {
+                        "label": "See Our Work",
+                        "href": "/projects"
+                    }
+                },
+                {
+                    "key": "image",
+                    "label": "Photo",
+                    "type": "image",
+                    "default": {
+                        "src": "/images/stick-timber-framing/completed-custom-timber-framing-mountain-home-wyoming.webp",
+                        "alt": "Completed mountain home with custom timber framing accents and matching detached garage by Buffalo Built LLC in Wyoming."
+                    }
+                }
+            ]
+        },
+        {
+            "key": "story",
+            "label": "Our story",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "Our Story"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "One team, from the first sketch to the last nail."
+                },
+                {
+                    "key": "body",
+                    "label": "Text",
+                    "type": "paragraphs",
+                    "max": 4000,
+                    "default": "Most construction problems aren't building problems — they're coordination problems. Separate designers, engineers, and contractors mean gaps in communication, late cost surprises, and nobody fully accountable for the outcome.\n\nBuffalo Built was formed around a different model: design-build. One team carries your project from concept through completion — planning, design, permitting, construction, and final walkthrough. Decisions happen earlier, budgets stay aligned, and quality is consistent because the people who planned the work are the people standing on the site.\n\nToday that approach covers everything from custom homes, remodels, and additions to commercial buildings, structural framing, and interior finish work — all across Northern Wyoming."
+                }
+            ]
+        },
+        {
+            "key": "values",
+            "label": "What we stand for",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "What We Stand For"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "The standards behind every build."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "These aren't slogans — they're how we run projects, choose materials, and treat the people we build for."
+                },
+                {
+                    "key": "items",
+                    "label": "Values",
+                    "type": "list",
+                    "max": 8,
+                    "itemLabel": "Value",
+                    "fields": [
+                        {
+                            "key": "title",
+                            "label": "Title",
+                            "type": "text",
+                            "max": 100
+                        },
+                        {
+                            "key": "body",
+                            "label": "Text",
+                            "type": "textarea",
+                            "max": 600
+                        }
+                    ],
+                    "default": [
+                        {
+                            "title": "One Accountable Team",
+                            "body": "Planning, design, and construction stay under one roof — no handoffs, no finger-pointing, one point of contact from concept through completion."
+                        },
+                        {
+                            "title": "Built for Wyoming",
+                            "body": "Every structure is engineered for the conditions it will live in — snow loads, high winds, and hard winters — not just for the day it's photographed."
+                        },
+                        {
+                            "title": "Clear Communication",
+                            "body": "Defined scope, realistic timelines, and transparent updates at every phase. You always know where your project stands."
+                        },
+                        {
+                            "title": "Long-Term Performance",
+                            "body": "We measure our work in decades, not walkthroughs. Materials, methods, and details are chosen for how they hold up over time."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "build",
+            "label": "What we build",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "What We Build"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Residential and commercial, under one roof."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "From a bathroom remodel to a ground-up commercial facility, the process is the same: one team, clear scope, quality execution."
+                },
+                {
+                    "key": "cards",
+                    "label": "Cards",
+                    "type": "list",
+                    "max": 9,
+                    "itemLabel": "Card",
+                    "fields": [
+                        {
+                            "key": "title",
+                            "label": "Title",
+                            "type": "text",
+                            "max": 100
+                        },
+                        {
+                            "key": "body",
+                            "label": "Text",
+                            "type": "textarea",
+                            "max": 600
+                        },
+                        {
+                            "key": "href",
+                            "label": "Link",
+                            "type": "link"
+                        }
+                    ],
+                    "default": [
+                        {
+                            "title": "Custom Homes & Design-Build",
+                            "href": "/services/design-build",
+                            "body": "Ground-up custom homes delivered through one coordinated process, from planning and 3D visualization through final walkthrough."
+                        },
+                        {
+                            "title": "Residential Remodeling",
+                            "href": "/services/residential-remodeling",
+                            "body": "Kitchens, bathrooms, additions, and whole-home renovations designed for how you actually live."
+                        },
+                        {
+                            "title": "Commercial Construction",
+                            "href": "/services/commercial-construction",
+                            "body": "Tenant improvements, build-outs, and ground-up commercial projects built around operational goals."
+                        },
+                        {
+                            "title": "Stick & Timber Framing",
+                            "href": "/services/stick-timber-framing",
+                            "body": "Structural framing executed with precision — the phase that everything else depends on."
+                        },
+                        {
+                            "title": "EIFS & Exteriors",
+                            "href": "/services/eifs",
+                            "body": "High-performance exterior insulation and finish systems built for energy efficiency and weather protection."
+                        },
+                        {
+                            "title": "Interior Finishes",
+                            "href": "/services/interior-finishes",
+                            "body": "Finish carpentry, cabinetry, trim, and custom millwork that bring every space together."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "process",
+            "label": "How we work",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "How We Work"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "A process built on clarity."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "Every project — residential or commercial — moves through the same five phases, so nothing is left to chance."
+                },
+                {
+                    "key": "steps",
+                    "label": "Steps",
+                    "type": "list",
+                    "help": "Steps are numbered automatically. The layout fits five in a row.",
+                    "max": 5,
+                    "itemLabel": "Step",
+                    "fields": [
+                        {
+                            "key": "title",
+                            "label": "Title",
+                            "type": "text",
+                            "max": 100
+                        },
+                        {
+                            "key": "body",
+                            "label": "Text",
+                            "type": "textarea",
+                            "max": 600
+                        }
+                    ],
+                    "default": [
+                        {
+                            "title": "Define",
+                            "body": "Clarify goals, scope, and budget before anything is drawn."
+                        },
+                        {
+                            "title": "Design",
+                            "body": "Develop layouts and 3D visualizations so decisions happen early."
+                        },
+                        {
+                            "title": "Prepare",
+                            "body": "Handle engineering, permits, and pre-construction planning."
+                        },
+                        {
+                            "title": "Build",
+                            "body": "Execute with active oversight and consistent quality control."
+                        },
+                        {
+                            "title": "Deliver",
+                            "body": "Final walkthrough — and a build that performs long after we leave."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "people",
+            "label": "The people behind the work",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "The People Behind the Work"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Craftsmen first."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "Buffalo Built is a team of builders, framers, and finish carpenters who take the work personally — because in a community this size, every project has our name on it."
+                },
+                {
+                    "key": "cardTitle",
+                    "label": "Card title",
+                    "type": "text",
+                    "max": 100,
+                    "default": "Meet the Team"
+                },
+                {
+                    "key": "cardBody",
+                    "label": "Card text",
+                    "type": "textarea",
+                    "max": 400,
+                    "default": "The builders and project leads behind Buffalo Built."
+                },
+                {
+                    "key": "cardHref",
+                    "label": "Card link",
+                    "type": "link",
+                    "default": "/about/team"
+                }
+            ]
+        },
+        {
+            "key": "areas",
+            "label": "Areas we serve",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "Areas We Serve"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Rooted in Buffalo, building across Northern Wyoming."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "We work with homeowners and businesses throughout the region. Outside these areas? Reach out — we'll talk through your project."
+                },
+                {
+                    "key": "places",
+                    "label": "Places",
+                    "type": "lines",
+                    "max": 10,
+                    "itemMax": 100,
+                    "default": [
+                        "Buffalo, WY",
+                        "Sheridan, WY",
+                        "Gillette, WY",
+                        "Johnson County & surrounding areas"
+                    ]
+                },
+                {
+                    "key": "links",
+                    "label": "Links",
+                    "type": "list",
+                    "max": 4,
+                    "itemLabel": "Link",
+                    "fields": [
+                        {
+                            "key": "label",
+                            "label": "Text",
+                            "type": "text",
+                            "max": 80
+                        },
+                        {
+                            "key": "href",
+                            "label": "Link",
+                            "type": "link"
+                        }
+                    ],
+                    "default": [
+                        {
+                            "label": "Explore our communities",
+                            "href": "/communities"
+                        },
+                        {
+                            "label": "Don't see your town? Contact us",
+                            "href": "/start-your-build"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "cta",
+            "label": "Closing call to action",
+            "fields": [
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Let's build something that lasts."
+                },
+                {
+                    "key": "body",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 600,
+                    "default": "Whether it's a remodel, a custom home, or a commercial project, it starts with a conversation about your goals."
+                },
+                {
+                    "key": "button",
+                    "label": "Button",
+                    "type": "button",
+                    "default": {
+                        "label": "Start Your Project",
+                        "href": "/start-your-build"
+                    }
+                }
+            ]
+        }
+    ]
+}

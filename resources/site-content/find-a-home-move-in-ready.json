@@ -1,0 +1,227 @@
+{
+    "path": "/find-a-home/move-in-ready",
+    "title": "Move-In Ready Homes",
+    "sections": [
+        {
+            "key": "seo",
+            "label": "Search engines",
+            "help": "How the page appears in Google results and when the link is shared.",
+            "fields": [
+                {
+                    "key": "title",
+                    "label": "Search title",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Move-In Ready Homes | Buffalo Built LLC"
+                },
+                {
+                    "key": "description",
+                    "label": "Search description",
+                    "type": "textarea",
+                    "max": 320,
+                    "default": "Completed and near-completion Buffalo Built homes, listed as they become available across Northern Wyoming. Get notified when a home is released."
+                }
+            ]
+        },
+        {
+            "key": "hero",
+            "label": "Top of the page",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 80,
+                    "default": "Move-In Ready"
+                },
+                {
+                    "key": "title",
+                    "label": "Title",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Ready when you are."
+                },
+                {
+                    "key": "description",
+                    "label": "Intro",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "Completed and near-completion homes, listed here as they become available across our Northern Wyoming communities."
+                }
+            ]
+        },
+        {
+            "key": "availability",
+            "label": "Current availability",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "Current Availability"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "No homes are listed right now."
+                },
+                {
+                    "key": "body",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "Move-in ready homes are released here as construction schedules allow, and they tend to go quickly. Leave your details and we'll notify you the moment one is available — or start a build on your own timeline below."
+                },
+                {
+                    "key": "button",
+                    "label": "Gold button",
+                    "type": "button",
+                    "default": {
+                        "label": "Notify Me First",
+                        "href": "/start-your-build?type=move-in-ready"
+                    }
+                },
+                {
+                    "key": "secondary",
+                    "label": "Second button",
+                    "type": "button",
+                    "default": {
+                        "label": "Explore the Models",
+                        "href": "/find-a-home/models"
+                    }
+                }
+            ]
+        },
+        {
+            "key": "how",
+            "label": "How it works",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "How It Works"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Same builder, shorter wait."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "Move-in ready doesn't mean spec-grade. It means a Buffalo Built home whose timeline happens to fit yours."
+                },
+                {
+                    "key": "cards",
+                    "label": "Cards",
+                    "type": "list",
+                    "max": 6,
+                    "itemLabel": "Card",
+                    "fields": [
+                        {
+                            "key": "title",
+                            "label": "Title",
+                            "type": "text",
+                            "max": 100
+                        },
+                        {
+                            "key": "body",
+                            "label": "Text",
+                            "type": "textarea",
+                            "max": 600
+                        }
+                    ],
+                    "default": [
+                        {
+                            "title": "Built to the same standard",
+                            "body": "A move-in ready home gets the identical process as a custom build — engineered structure, quality control, final walkthrough."
+                        },
+                        {
+                            "title": "Released as they complete",
+                            "body": "When a home finishes ahead of a buyer, it's listed here — completed or in its final construction phase."
+                        },
+                        {
+                            "title": "Faster to keys",
+                            "body": "Skip the design and construction timeline. Tour it, confirm it fits, and move in on closing — not in a year."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "meanwhile",
+            "label": "While you wait",
+            "help": "The two model cards come from the home models.",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "While You Wait"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "The homes these will be."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "Move-in ready listings come from the same lineup — get to know the models now so you can move fast when one releases."
+                },
+                {
+                    "key": "link",
+                    "label": "Link",
+                    "type": "button",
+                    "default": {
+                        "label": "See All Four Models",
+                        "href": "/find-a-home/models"
+                    }
+                }
+            ]
+        },
+        {
+            "key": "cta",
+            "label": "Closing call to action",
+            "fields": [
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Be first through the door."
+                },
+                {
+                    "key": "body",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 600,
+                    "default": "Tell us what you're looking for and we'll reach out the moment a matching home is released."
+                },
+                {
+                    "key": "button",
+                    "label": "Button",
+                    "type": "button",
+                    "default": {
+                        "label": "Get Notified",
+                        "href": "/start-your-build?type=move-in-ready"
+                    }
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,38 @@
+{
+    "path": "/gallery",
+    "title": "Gallery",
+    "sections": [
+        {
+            "key": "seo",
+            "label": "Search engines",
+            "help": "How the page appears in Google results and when the link is shared.",
+            "fields": [
+                { "key": "title", "label": "Search title", "type": "text", "max": 120, "default": "Home Gallery & Completed Projects | Buffalo Built" },
+                { "key": "description", "label": "Search description", "type": "textarea", "max": 320, "default": "Explore completed custom homes, remodels, home additions, and commercial construction projects by Buffalo Built in Buffalo, Sheridan, and across Wyoming." }
+            ]
+        },
+        {
+            "key": "hero",
+            "label": "Top of the page",
+            "fields": [
+                { "key": "image", "label": "Background photo", "type": "image", "default": { "src": "/images/gallery/custom-log-home-covered-porch-buffalo-wy.webp", "alt": "Covered porch on a custom log home with timber posts and stone accents in Buffalo, Wyoming." } },
+                { "key": "eyebrow", "label": "Small gold label", "type": "text", "max": 80, "default": "Gallery" },
+                { "key": "title", "label": "Title", "type": "text", "max": 150, "default": "See What We've Built." },
+                { "key": "intro", "label": "Intro", "type": "textarea", "max": 600, "default": "Explore custom homes, renovations, home additions, and commercial construction projects completed by Buffalo Built across Buffalo, Sheridan, and surrounding Wyoming communities." },
+                { "key": "button", "label": "Gold button", "type": "button", "default": { "label": "Contact Us →", "href": "/start-your-build?type=contact" } },
+                { "key": "phone", "label": "Phone button", "type": "button", "help": "Keep the address as tel: followed by the number.", "default": { "label": "+1 307-217-4025", "href": "tel:+13072174025" } }
+            ]
+        },
+        {
+            "key": "cta",
+            "label": "Closing call to action",
+            "help": "The photo collections above it come from the website's gallery and are not edited here.",
+            "fields": [
+                { "key": "eyebrow", "label": "Small gold label", "type": "text", "max": 80, "default": "Ready to Build Your Home?" },
+                { "key": "title", "label": "Heading", "type": "text", "max": 150, "default": "Let's Talk About Your Vision." },
+                { "key": "body", "label": "Text", "type": "textarea", "max": 600, "default": "From new homes and custom builds to residential remodels, every project starts with an idea and a conversation about what comes next." },
+                { "key": "button", "label": "Button", "type": "button", "default": { "label": "Contact Us", "href": "/start-your-build?type=contact" } }
+            ]
+        }
+    ]
+}

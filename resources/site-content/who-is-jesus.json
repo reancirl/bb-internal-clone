@@ -1,0 +1,84 @@
+{
+    "path": "/who-is-jesus",
+    "title": "Who Is Jesus?",
+    "sections": [
+        {
+            "key": "seo",
+            "label": "Search engines",
+            "help": "How the page appears in Google results and when the link is shared.",
+            "fields": [
+                { "key": "title", "label": "Search title", "type": "text", "max": 120, "default": "Who Is Jesus? | Buffalo Built" },
+                { "key": "description", "label": "Search description", "type": "textarea", "max": 320, "default": "Who is Jesus, what did He claim about Himself, and why does it matter? Learn why we believe Jesus Christ is the Son of God and Savior of the world." }
+            ]
+        },
+        {
+            "key": "hero",
+            "label": "The most important question (top of the page)",
+            "fields": [
+                { "key": "image", "label": "Background photo", "type": "image", "help": "Also the picture shown when the link is shared.", "default": { "src": "/images/faith/who-is-jesus-cross-overlooking-mountains.webp", "alt": "Wooden cross overlooking a mountain landscape at sunset." } },
+                { "key": "eyebrow", "label": "Small gold label", "type": "text", "max": 80, "default": "The Most Important Question" },
+                { "key": "title", "label": "Title", "type": "text", "max": 150, "default": "Who Is Jesus?" },
+                { "key": "body", "label": "Text", "type": "paragraphs", "max": 4000, "default": "Without a doubt, this is the most important question anyone will ever ponder, and the way you answer it has eternal implications. Who do you say Jesus is? Is He just a good man, a good prophet, or a good moral teacher? Is He a cultural revolutionary or a rebel? For over 2,000 years, this question has been asked.\n\nUltimately, you must decide whether what Jesus said about Himself is true. C. S. Lewis wrote in *Mere Christianity*, “A man who was merely a man and said the sort of things Jesus said would not be a great moral teacher.” Lewis goes on to argue that Jesus must be either a liar, a lunatic, or Lord. Let's now look at what Jesus said about Himself and ask: Is this man crazy? Is He lying? Or is He telling the truth?" }
+            ]
+        },
+        {
+            "key": "identity",
+            "label": "His identity",
+            "fields": [
+                { "key": "eyebrow", "label": "Small gold label", "type": "text", "max": 80, "default": "His Identity" },
+                { "key": "title", "label": "Heading", "type": "text", "max": 150, "default": "Who Did Jesus Claim to Be?" },
+                { "key": "body", "label": "Text", "type": "paragraphs", "max": 6000, "default": "Jesus claimed to have existed even before He came to earth (John 8:58) and that He came down from heaven (John 6:38). He claims a unique unity with God the Father in John 10:30: “I and the Father are one.” Later, in John 14:6, Jesus says, “I am the way, and the truth, and the life.” He goes on to say that no one comes to the Father except through Him.\n\nThis last statement is one of Jesus' most controversial claims. He says He is the only way to the Father. Now, this is where you must ask yourself: Is Jesus telling the truth, or is He a confused, misguided, or even malicious man who has set out to deceive as many people as He can?" }
+            ]
+        },
+        {
+            "key": "purpose",
+            "label": "His purpose",
+            "fields": [
+                { "key": "eyebrow", "label": "Small gold label", "type": "text", "max": 80, "default": "His Purpose" },
+                { "key": "title", "label": "Heading", "type": "text", "max": 150, "default": "Why Did Jesus Come?" },
+                { "key": "body", "label": "Text", "type": "paragraphs", "max": 6000, "default": "Jesus also made remarkable claims about why He came to earth and what He came to accomplish. In John 12:47, Jesus says He came to save the world, and in Luke 19:10, He says He came to seek and save the lost. We also read that Jesus came to give His life as a ransom for many (Mark 10:45) and that no one takes His life from Him, but He willingly lays it down of His own accord (John 10:17–18).\n\nThese extraordinary claims bring us to a question we must answer: Was Jesus telling the truth?\n\nIf Jesus sincerely believed He was equal with God and the Savior of the world, but He was mistaken, then He was profoundly misguided about His own identity. We could not simply accept Him as a trustworthy moral teacher while dismissing these extraordinary claims.\n\nIf Jesus knew He was not equal with God and knew He was not the Savior of the world, but deliberately claimed otherwise, then He was a liar. We could not accept Him as a trustworthy moral teacher while overlooking such deliberate deception.\n\n> Or Jesus is who He claimed to be. He is one with God the Father, the Savior of the world, and the only way to the Father. If His claims are true, then we ought to trust what He said!" },
+                { "key": "image", "label": "Photo beside the text", "type": "image", "default": { "src": "/images/faith/who-is-jesus-cross-on-open-bible.webp", "alt": "Wooden cross resting on the pages of an open Bible." } }
+            ]
+        },
+        {
+            "key": "resurrection",
+            "label": "The resurrection",
+            "fields": [
+                { "key": "eyebrow", "label": "Small gold label", "type": "text", "max": 80, "default": "The Resurrection" },
+                { "key": "title", "label": "Heading", "type": "text", "max": 150, "default": "Why Do We Believe His Claims?" },
+                { "key": "body", "label": "Text", "type": "paragraphs", "max": 8000, "default": "Why do we believe Jesus truly is the Son of God and the Savior of the world?\n\n> Because He rose from the dead, just as He said He would.\n\nIn several passages, we read that Jesus told His disciples He was going to suffer, be killed, and rise from the grave on the third day (Matthew 16:21; 17:22–23; 20:17–19). His followers did not fully understand what He meant, but after His resurrection, they understood what Jesus had been telling them all along.\n\n> And this is the message we pass on to you!\n\nJesus Christ—Christ is not His last name but His title, meaning Messiah or Anointed One—was born of a virgin. As He grew into adulthood, He “increased in wisdom and in stature and in favor with God and man” (Luke 2:52).\n\nHe lived a wholly blameless and sinless life. He devoted His life to teaching the crowds the truth about who God is, what it means to live a life pleasing to God, and warning them against the hypocritical, false teachings of the religious leaders of His day.\n\nThose same religious leaders hated Him not because of the miracles He performed but because of the words He spoke. They hated Him for claiming He was God in the flesh and the long-awaited Messiah and Savior. These same leaders had Him nailed to a cross to silence Him.\n\n> But this was exactly what He intended to happen!" },
+                { "key": "image", "label": "Photo beside the text", "type": "image", "default": { "src": "/images/faith/who-is-jesus-three-crosses-on-hill.webp", "alt": "Three crosses on a hill with sunlight shining behind the center cross." } }
+            ]
+        },
+        {
+            "key": "cross",
+            "label": "The cross",
+            "fields": [
+                { "key": "eyebrow", "label": "Small gold label", "type": "text", "max": 80, "default": "The Cross" },
+                { "key": "title", "label": "Heading", "type": "text", "max": 150, "default": "Why Did Jesus Have to Die?" },
+                { "key": "body", "label": "Text", "type": "paragraphs", "max": 10000, "default": "You see, you and I stand guilty of breaking God's law and deserve punishment for being lawbreakers. We have all lied, cheated, selfishly disobeyed our parents, and coveted something that was not ours.\n\nJesus taught a deeper understanding of God's standard of goodness. He taught that someone who looks at another person with lust has already committed adultery in the heart, and that anger and contempt toward another person also violate the heart of God's command against murder (Matthew 5:21–28).\n\nThe Bible tells us that if we have broken even one of God's laws, we are guilty of breaking them all (James 2:10).\n\nYou might be thinking at this moment, “The whole world is guilty of breaking God's law!”\n\n> And to that, the Bible says, YOU'RE EXACTLY RIGHT!\n\nThere is no one who is perfectly good and blameless before God.\n\nThe Bible tells us that the sinless, spotless Lamb of God—Jesus—was crucified on our behalf. Second Corinthians 5:21 tells us that “God made Jesus, who knew no sin, to be sin for our sake so that, in Him, we might become the righteousness of God.”\n\nJesus took upon Himself the wrath of the Father and the punishment that you and I deserve because of our sin, not His own. He did this willingly, out of His great love for us—and not just His love for us, but the Father's love for us as well.\n\nRomans 5:8 tells us that “God shows His love for us in that while we were still sinners, Christ died for us.”\n\nJesus paid the penalty for the sin we have committed so that we can be reconciled to and forgiven by a holy God. His death is sufficient to rescue you and me from the penalty of our sin. We are called to repent of our sin and place our full trust and faith in Jesus Christ and Him alone.\n\nRomans 10:9 tells us that if we confess with our mouths that Jesus is Lord and believe in our hearts that God raised Him from the dead, we will be saved." },
+                { "key": "image", "label": "Photo beside the text", "type": "image", "default": { "src": "/images/faith/who-is-jesus-cross-at-sunset.webp", "alt": "Wooden cross silhouetted against a glowing sunset." } }
+            ]
+        },
+        {
+            "key": "response",
+            "label": "Your response",
+            "fields": [
+                { "key": "eyebrow", "label": "Small gold label", "type": "text", "max": 80, "default": "Your Response" },
+                { "key": "title", "label": "Heading", "type": "text", "max": 150, "default": "What Will You Do with Jesus?" },
+                { "key": "body", "label": "Text", "type": "paragraphs", "max": 6000, "default": "Our plea to you today is that if you have not confessed Jesus as Lord and believed in your heart that God raised Him from the dead, do not wait.\n\nTomorrow is not promised. None of us knows when we will die and stand face-to-face with Almighty God.\n\nToday, turn from your sin and place your trust and faith in Jesus Christ and what He has done for you. God promises to give His people new hearts that desire to do His will and please Him. He makes them new creations and gives them the Holy Spirit to dwell within them, helping and guiding them as they grow in righteousness.\n\n> You must answer the question: Who is Jesus?" }
+            ]
+        },
+        {
+            "key": "next",
+            "label": "Where to go from here",
+            "help": "The prayer request form below the text is part of the website and is not edited here.",
+            "fields": [
+                { "key": "eyebrow", "label": "Small gold label", "type": "text", "max": 80, "default": "Where to Go From Here" },
+                { "key": "title", "label": "Heading", "type": "text", "max": 150, "default": "Reach Out" },
+                { "key": "body", "label": "Text", "type": "textarea", "max": 800, "default": "If you have questions or would like to discuss anything you have read, please do not hesitate to reach out." },
+                { "key": "note", "label": "Small print at the bottom", "type": "text", "max": 300, "default": "Scripture quotations are from the World English Bible (public domain)." }
+            ]
+        }
+    ]
+}

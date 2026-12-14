@@ -1,0 +1,319 @@
+{
+    "path": "/learn/costs-pricing",
+    "title": "Costs & Pricing",
+    "sections": [
+        {
+            "key": "seo",
+            "label": "Search engines",
+            "help": "How the page appears in Google results and when the link is shared.",
+            "fields": [
+                {
+                    "key": "title",
+                    "label": "Search title",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Costs & Pricing | Buffalo Built LLC"
+                },
+                {
+                    "key": "description",
+                    "label": "Search description",
+                    "type": "textarea",
+                    "max": 320,
+                    "default": "What actually drives construction costs in Northern Wyoming — remodel, addition, custom home, and commercial cost factors explained by the team that builds them."
+                }
+            ]
+        },
+        {
+            "key": "hero",
+            "label": "Top of the page",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 80,
+                    "default": "Costs & Pricing"
+                },
+                {
+                    "key": "title",
+                    "label": "Title",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Understand the numbers."
+                },
+                {
+                    "key": "description",
+                    "label": "Intro",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "Honest answers about what construction costs in Northern Wyoming — what drives the number, what controls it, and why accurate pricing starts with a defined scope."
+                }
+            ]
+        },
+        {
+            "key": "answer",
+            "label": "The straight answer",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "The Straight Answer"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Why we don't quote per-square-foot prices."
+                },
+                {
+                    "key": "body",
+                    "label": "Text",
+                    "type": "paragraphs",
+                    "max": 4000,
+                    "default": "Any builder can hand you a per-square-foot number. The problem is that the same square foot can cost wildly different amounts depending on structure, site, systems, and finishes — so the number is either padded to be safe or optimistic to win the job.\n\nWe work the other way around: define the scope first — what you're building, on what site, to what finish level — and price that. Every service page on this site lists the factors that move its number, and a consultation turns those factors into a real figure for your project."
+                }
+            ]
+        },
+        {
+            "key": "factors",
+            "label": "Cost factors by project type",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "Cost Factors by Project Type"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "What moves the number."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "The factors below are the ones we walk through in every consultation — they're what your quote is actually made of."
+                },
+                {
+                    "key": "cards",
+                    "label": "Project types",
+                    "type": "list",
+                    "max": 9,
+                    "itemLabel": "Project type",
+                    "fields": [
+                        {
+                            "key": "title",
+                            "label": "Title",
+                            "type": "text",
+                            "max": 100
+                        },
+                        {
+                            "key": "factors",
+                            "label": "Factors",
+                            "type": "lines",
+                            "max": 10,
+                            "itemMax": 150
+                        },
+                        {
+                            "key": "href",
+                            "label": "Link",
+                            "type": "link"
+                        }
+                    ],
+                    "default": [
+                        {
+                            "title": "Bathroom Remodeling",
+                            "href": "/services/residential-remodeling/bathroom-remodeling",
+                            "factors": [
+                                "Layout and structural changes",
+                                "Tile, flooring, and waterproofing systems",
+                                "Vanities and storage solutions",
+                                "Fixtures, lighting, and ventilation",
+                                "Plumbing and electrical updates"
+                            ]
+                        },
+                        {
+                            "title": "Home Additions",
+                            "href": "/services/residential-remodeling/home-additions",
+                            "factors": [
+                                "Size and type of addition",
+                                "Foundation and structural work",
+                                "Roofline and exterior integration",
+                                "Electrical, plumbing, and HVAC extensions",
+                                "Interior finishes and materials"
+                            ]
+                        },
+                        {
+                            "title": "Whole Home Renovation",
+                            "href": "/services/residential-remodeling/whole-home-renovation",
+                            "factors": [
+                                "Layout modifications",
+                                "Structural work",
+                                "Kitchen and bathroom renovations",
+                                "Electrical and plumbing upgrades",
+                                "Interior finish selections"
+                            ]
+                        },
+                        {
+                            "title": "Custom Homes & Design-Build",
+                            "href": "/services/design-build",
+                            "factors": [
+                                "Project size and scope",
+                                "Design requirements",
+                                "Structural complexity",
+                                "Material and finish selections",
+                                "Site and permitting requirements"
+                            ]
+                        },
+                        {
+                            "title": "Commercial Construction",
+                            "href": "/services/commercial-construction",
+                            "factors": [
+                                "Project size and square footage",
+                                "Structural and engineering requirements",
+                                "Interior build-out complexity",
+                                "Electrical, plumbing, and HVAC systems",
+                                "Material and finish selections"
+                            ]
+                        },
+                        {
+                            "title": "Framing, EIFS & Finishes",
+                            "href": "/services",
+                            "factors": [
+                                "Building size and framing method",
+                                "Roof structure and engineering requirements",
+                                "Insulation thickness and wall condition",
+                                "Finish carpentry and trim complexity",
+                                "Cabinetry, flooring, and painting scope"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "models",
+            "label": "Home model prices",
+            "help": "The price table comes from the website's model catalogue and is not edited here.",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "A Real Reference Point"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Our home models, priced as ranges."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "For new homes, the model lineup is the most concrete pricing reference we can publish — real plans with real ranges, refined to a firm number once your site and selections are defined."
+                }
+            ]
+        },
+        {
+            "key": "principles",
+            "label": "Controlling the number",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "Controlling the Number"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "How design-build protects a budget."
+                },
+                {
+                    "key": "items",
+                    "label": "Points",
+                    "type": "list",
+                    "max": 8,
+                    "itemLabel": "Point",
+                    "fields": [
+                        {
+                            "key": "title",
+                            "label": "Title",
+                            "type": "text",
+                            "max": 100
+                        },
+                        {
+                            "key": "body",
+                            "label": "Text",
+                            "type": "textarea",
+                            "max": 600
+                        }
+                    ],
+                    "default": [
+                        {
+                            "title": "Costs are discovered early, not late",
+                            "body": "Because design and construction live under one roof, budget alignment happens in the design phase — before decisions get expensive to reverse."
+                        },
+                        {
+                            "title": "The estimate follows the scope",
+                            "body": "A number without a defined scope is a guess. We define what's being built first; the pricing that follows actually holds."
+                        },
+                        {
+                            "title": "You see it before you pay for it",
+                            "body": "3D visualization lets you test layouts and finishes before construction — changing a rendering costs nothing, changing framing doesn't."
+                        },
+                        {
+                            "title": "Fewer surprises by design",
+                            "body": "One team means fewer coordination gaps, fewer change orders, and fewer mid-project discoveries that show up as invoices."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "cta",
+            "label": "Closing call to action",
+            "fields": [
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Want a number that means something?"
+                },
+                {
+                    "key": "body",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 600,
+                    "default": "Accurate pricing starts with a consultation where your goals, site, and scope are clearly defined. That's free."
+                },
+                {
+                    "key": "button",
+                    "label": "Button",
+                    "type": "button",
+                    "default": {
+                        "label": "Get a Real Estimate",
+                        "href": "/start-your-build"
+                    }
+                }
+            ]
+        }
+    ]
+}

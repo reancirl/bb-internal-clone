@@ -1,0 +1,834 @@
+{
+    "path": "/services/eifs",
+    "title": "EIFS Installation",
+    "sections": [
+        {
+            "key": "seo",
+            "label": "Search engines",
+            "help": "How the page appears in Google results and when the link is shared.",
+            "fields": [
+                {
+                    "key": "title",
+                    "label": "Search title",
+                    "type": "text",
+                    "max": 120,
+                    "default": "EIFS Installation Services | Buffalo Built LLC"
+                },
+                {
+                    "key": "description",
+                    "label": "Search description",
+                    "type": "textarea",
+                    "max": 320,
+                    "default": "EIFS installation services for high-performance exterior wall systems — insulation, moisture management, and durable finishes managed by one team from planning through installation."
+                }
+            ]
+        },
+        {
+            "key": "hero",
+            "label": "Top of the page",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "EIFS Installation Services"
+                },
+                {
+                    "key": "title",
+                    "label": "Title",
+                    "type": "text",
+                    "max": 200,
+                    "default": "High-Performance Exterior Wall Systems Built to Last"
+                },
+                {
+                    "key": "description",
+                    "label": "Intro",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "Improve your building's energy efficiency, weather protection, and exterior appearance with professionally installed Exterior Insulation and Finish Systems (EIFS). Our team manages every phase — from planning and preparation to installation and final detailing — delivering exterior systems built for long-term performance."
+                },
+                {
+                    "key": "button",
+                    "label": "Gold button",
+                    "type": "button",
+                    "default": {
+                        "label": "Contact Us",
+                        "href": "/start-your-build?type=contact"
+                    }
+                },
+                {
+                    "key": "secondary",
+                    "label": "Underlined link",
+                    "type": "button",
+                    "default": {
+                        "label": "Start Your Project",
+                        "href": "/start-your-build"
+                    }
+                },
+                {
+                    "key": "image",
+                    "label": "Photo",
+                    "type": "image",
+                    "default": {
+                        "src": "/images/design-build/design-build-modern-custom-home-buffalo-wy.webp",
+                        "alt": "Completed design build modern two story custom home with stucco and stone veneer finishes by Buffalo Built LLC in Buffalo, WY."
+                    }
+                }
+            ]
+        },
+        {
+            "key": "whatIs",
+            "label": "What is EIFS",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "What Is EIFS?"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "More than stucco — a complete wall system."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 1000,
+                    "default": "Exterior Insulation and Finish Systems (EIFS) are multi-layer exterior wall systems designed to improve insulation, moisture management, and architectural flexibility. Unlike traditional stucco, EIFS incorporates continuous insulation beneath the finish, helping improve building performance while creating a clean, modern exterior. Properly installed EIFS offers long-term durability, energy efficiency, and design flexibility for both residential and commercial construction."
+                }
+            ]
+        },
+        {
+            "key": "benefits",
+            "label": "Why choose EIFS",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Why Choose EIFS?"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "Six reasons it earns its place."
+                },
+                {
+                    "key": "items",
+                    "label": "Reasons",
+                    "type": "list",
+                    "max": 12,
+                    "itemLabel": "Reason",
+                    "fields": [
+                        {
+                            "key": "title",
+                            "label": "Title",
+                            "type": "text",
+                            "max": 120
+                        },
+                        {
+                            "key": "description",
+                            "label": "Text",
+                            "type": "textarea",
+                            "max": 600
+                        }
+                    ],
+                    "default": [
+                        {
+                            "title": "Continuous Insulation",
+                            "description": "Improve thermal performance and reduce energy loss throughout the building envelope."
+                        },
+                        {
+                            "title": "Moisture Management",
+                            "description": "Proper installation helps direct water away from the wall assembly and protects the structure."
+                        },
+                        {
+                            "title": "Design Flexibility",
+                            "description": "Choose from a wide range of colors, textures, and architectural details to complement your project."
+                        },
+                        {
+                            "title": "Durable Exterior Finish",
+                            "description": "Engineered to withstand changing weather conditions while maintaining its appearance."
+                        },
+                        {
+                            "title": "Low Maintenance",
+                            "description": "Quality materials and professional installation help reduce long-term maintenance requirements."
+                        },
+                        {
+                            "title": "Improved Curb Appeal",
+                            "description": "Create a clean, modern exterior that enhances the appearance and value of your property."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "services",
+            "label": "Installation services",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "EIFS Installation Services"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "From new systems to remediation."
+                },
+                {
+                    "key": "items",
+                    "label": "Services",
+                    "type": "list",
+                    "max": 12,
+                    "itemLabel": "Service",
+                    "fields": [
+                        {
+                            "key": "title",
+                            "label": "Title",
+                            "type": "text",
+                            "max": 120
+                        },
+                        {
+                            "key": "description",
+                            "label": "Text",
+                            "type": "textarea",
+                            "max": 600
+                        }
+                    ],
+                    "default": [
+                        {
+                            "title": "New EIFS Installation",
+                            "description": "Complete EIFS systems for new residential and commercial construction projects."
+                        },
+                        {
+                            "title": "EIFS Replacement",
+                            "description": "Replace aging or damaged exterior systems with modern, energy-efficient wall assemblies."
+                        },
+                        {
+                            "title": "EIFS Repairs",
+                            "description": "Repair cracks, impact damage, and localized deterioration while maintaining system integrity."
+                        },
+                        {
+                            "title": "Exterior Finish Upgrades",
+                            "description": "Refresh building exteriors with updated textures, colors, and architectural finishes."
+                        },
+                        {
+                            "title": "Moisture Remediation",
+                            "description": "Address moisture-related issues and restore the long-term performance of exterior wall systems."
+                        }
+                    ]
+                },
+                {
+                    "key": "link",
+                    "label": "Link under the cards",
+                    "type": "button",
+                    "default": {
+                        "label": "Explore Our Exterior Projects",
+                        "href": "/projects"
+                    }
+                }
+            ]
+        },
+        {
+            "key": "buildingTypes",
+            "label": "Where EIFS works best",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Where EIFS Works Best"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "Suitable for a variety of building types."
+                },
+                {
+                    "key": "items",
+                    "label": "Building types",
+                    "type": "list",
+                    "max": 12,
+                    "itemLabel": "Building type",
+                    "fields": [
+                        {
+                            "key": "title",
+                            "label": "Title",
+                            "type": "text",
+                            "max": 120
+                        },
+                        {
+                            "key": "description",
+                            "label": "Text",
+                            "type": "textarea",
+                            "max": 600
+                        }
+                    ],
+                    "default": [
+                        {
+                            "title": "Residential Homes",
+                            "description": "Improve curb appeal, insulation, and exterior durability."
+                        },
+                        {
+                            "title": "Commercial Buildings",
+                            "description": "Create professional, energy-efficient building exteriors."
+                        },
+                        {
+                            "title": "Office Buildings",
+                            "description": "Modernize workspaces with durable, low-maintenance finishes."
+                        },
+                        {
+                            "title": "Retail Spaces",
+                            "description": "Enhance customer-facing buildings with attractive, long-lasting exterior systems."
+                        },
+                        {
+                            "title": "Multi-Family Housing",
+                            "description": "Provide consistent appearance and thermal performance across multiple units."
+                        },
+                        {
+                            "title": "Schools & Institutional Buildings",
+                            "description": "Exterior systems designed for durability and long-term building performance."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "installation",
+            "label": "Why installation matters",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Why Proper EIFS Installation Matters"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "The system is only as good as the install."
+                },
+                {
+                    "key": "body",
+                    "label": "Text",
+                    "type": "paragraphs",
+                    "max": 3000,
+                    "default": "The performance of an EIFS system depends on proper planning and installation. Every project requires careful attention to substrate preparation, moisture management, flashing details, reinforcement, and finish application.\n\nOur team follows proven installation practices to help ensure your exterior system performs as intended while delivering a clean, professional appearance built to last."
+                }
+            ]
+        },
+        {
+            "key": "projects",
+            "label": "Recent projects",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Recent EIFS Projects"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "Recent exterior system installations."
+                },
+                {
+                    "key": "items",
+                    "label": "Projects",
+                    "type": "list",
+                    "help": "Photos are optional; each project shows up to three.",
+                    "max": 6,
+                    "itemLabel": "Project",
+                    "fields": [
+                        {
+                            "key": "title",
+                            "label": "Title",
+                            "type": "text",
+                            "max": 200
+                        },
+                        {
+                            "key": "description",
+                            "label": "Text",
+                            "type": "textarea",
+                            "max": 1200
+                        },
+                        {
+                            "key": "upgrades",
+                            "label": "Key upgrades",
+                            "type": "lines",
+                            "max": 12,
+                            "itemMax": 200
+                        },
+                        {
+                            "key": "result",
+                            "label": "The result",
+                            "type": "textarea",
+                            "max": 800
+                        },
+                        {
+                            "key": "image1",
+                            "label": "Photo 1",
+                            "type": "image"
+                        },
+                        {
+                            "key": "image2",
+                            "label": "Photo 2",
+                            "type": "image"
+                        },
+                        {
+                            "key": "image3",
+                            "label": "Photo 3",
+                            "type": "image"
+                        }
+                    ],
+                    "default": [
+                        {
+                            "title": "Custom Multi-Story EIFS & Synthetic Stucco Installation",
+                            "description": "A multi-layered exterior cladding and insulation installation engineered to provide maximum thermal efficiency, absolute moisture management, and a premium modern architectural aesthetic.",
+                            "upgrades": [
+                                "Advanced Substrate Preparation",
+                                "Multi-Story Staging & Capabilities",
+                                "Textured Synthetic Stucco Finish",
+                                "Multi-Material Architectural Accents"
+                            ],
+                            "result": "A stunning, low-maintenance exterior envelope that showcases a flawless transition between light tan synthetic stucco and deep, rustic stone veneer accents — exceptional curb appeal, structural durability, and lasting protection against severe regional weather.",
+                            "image1": null,
+                            "image2": null,
+                            "image3": null
+                        },
+                        {
+                            "title": "Custom Single-Story EIFS & Stone Facade Installation",
+                            "description": "A flawless exterior renovation combining a high-performance moisture management system with a striking modern architectural finish that blends premium synthetic stucco and rugged stone masonry.",
+                            "upgrades": [
+                                "Advanced Substrate Preparation",
+                                "Textured Synthetic Stucco Finish",
+                                "Hand-Troweled Craftsmanship",
+                                "Multi-Material Architectural Accents"
+                            ],
+                            "result": "An energy-efficient, low-maintenance exterior envelope that stands up beautifully to Wyoming's harsh seasonal climate while delivering exceptional, high-end curb appeal.",
+                            "image1": null,
+                            "image2": null,
+                            "image3": null
+                        },
+                        {
+                            "title": "Expansive Custom Estate EIFS & Continuous Insulation Installation",
+                            "description": "A comprehensive exterior cladding project showcasing a multi-phase insulation and synthetic stucco system engineered for maximum energy efficiency, structural weatherproofing, and a striking modern aesthetic.",
+                            "upgrades": [
+                                "Premium Kingspan GreenGuard Substrate",
+                                "Continuous Rigid Foam Insulation Blanket",
+                                "Advanced Multi-Story Staging",
+                                "Textured Synthetic Stucco Finish"
+                            ],
+                            "result": "An airtight, highly energy-efficient exterior envelope that complements the estate's heavy timber accents — maximum interior climate control, drastically lower utility costs, and commanding modern curb appeal built to endure Wyoming's extreme seasonal elements.",
+                            "image1": null,
+                            "image2": null,
+                            "image3": null
+                        }
+                    ]
+                },
+                {
+                    "key": "link",
+                    "label": "Link under the projects",
+                    "type": "button",
+                    "default": {
+                        "label": "View More Projects",
+                        "href": "/projects"
+                    }
+                }
+            ]
+        },
+        {
+            "key": "process",
+            "label": "Process",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Our EIFS Installation Process"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "Five steps to a performing envelope."
+                },
+                {
+                    "key": "steps",
+                    "label": "Steps",
+                    "type": "list",
+                    "help": "Steps are numbered in order.",
+                    "max": 8,
+                    "itemLabel": "Step",
+                    "fields": [
+                        {
+                            "key": "title",
+                            "label": "Step name",
+                            "type": "text",
+                            "max": 80
+                        },
+                        {
+                            "key": "description",
+                            "label": "Text",
+                            "type": "textarea",
+                            "max": 400
+                        }
+                    ],
+                    "default": [
+                        {
+                            "title": "Evaluate",
+                            "description": "Assess the existing building and determine the appropriate wall system."
+                        },
+                        {
+                            "title": "Plan",
+                            "description": "Develop the installation strategy, material selections, and project scope."
+                        },
+                        {
+                            "title": "Prepare",
+                            "description": "Prepare substrates and moisture management components before installation."
+                        },
+                        {
+                            "title": "Install",
+                            "description": "Install insulation boards, reinforcing mesh, base coats, and finish coats with precision."
+                        },
+                        {
+                            "title": "Inspect",
+                            "description": "Complete a final inspection to verify quality, detailing, and overall system performance."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "why",
+            "label": "Why choose Buffalo Built",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Why Choose Buffalo Built?"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "The team behind the system."
+                },
+                {
+                    "key": "items",
+                    "label": "Reasons",
+                    "type": "list",
+                    "max": 12,
+                    "itemLabel": "Reason",
+                    "fields": [
+                        {
+                            "key": "title",
+                            "label": "Title",
+                            "type": "text",
+                            "max": 120
+                        },
+                        {
+                            "key": "description",
+                            "label": "Text",
+                            "type": "textarea",
+                            "max": 600
+                        }
+                    ],
+                    "default": [
+                        {
+                            "title": "One Team From Start to Finish",
+                            "description": "Planning, coordination, and installation remain under one accountable team."
+                        },
+                        {
+                            "title": "Residential & Commercial Experience",
+                            "description": "Experience working on projects of varying sizes and complexity."
+                        },
+                        {
+                            "title": "Quality Craftsmanship",
+                            "description": "Professional workmanship focused on long-term performance."
+                        },
+                        {
+                            "title": "Built for Performance",
+                            "description": "Exterior systems designed for durability, efficiency, and lasting value."
+                        },
+                        {
+                            "title": "Clear Communication",
+                            "description": "Defined scope, realistic timelines, and transparent project updates."
+                        },
+                        {
+                            "title": "Long-Term Value",
+                            "description": "Solutions designed to perform well for years to come."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "cost",
+            "label": "Cost",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "How Much Do EIFS Installation Services Cost?"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "Priced by the building, not the brochure."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 1000,
+                    "default": "EIFS installation costs vary depending on building size, existing wall conditions, finish selections, and overall project complexity. Accurate pricing begins with a consultation to evaluate your building, project goals, and installation requirements."
+                },
+                {
+                    "key": "listTitle",
+                    "label": "List heading",
+                    "type": "text",
+                    "max": 80,
+                    "default": "Common cost factors"
+                },
+                {
+                    "key": "items",
+                    "label": "Cost factors",
+                    "type": "lines",
+                    "max": 12,
+                    "itemMax": 200,
+                    "default": [
+                        "Building size and accessibility",
+                        "New installation or replacement",
+                        "Existing wall condition",
+                        "Insulation thickness",
+                        "Architectural details and finish selections",
+                        "Repair requirements"
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "audience",
+            "label": "Who this is for",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Who This Is For"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "Built for owners who think long-term."
+                },
+                {
+                    "key": "items",
+                    "label": "Audiences",
+                    "type": "list",
+                    "max": 8,
+                    "itemLabel": "Audience",
+                    "fields": [
+                        {
+                            "key": "title",
+                            "label": "Title",
+                            "type": "text",
+                            "max": 120
+                        },
+                        {
+                            "key": "description",
+                            "label": "Text",
+                            "type": "textarea",
+                            "max": 600
+                        }
+                    ],
+                    "default": [
+                        {
+                            "title": "Homeowners",
+                            "description": "Improve energy efficiency and update your home's exterior."
+                        },
+                        {
+                            "title": "Business Owners",
+                            "description": "Modernize commercial properties with durable exterior wall systems."
+                        },
+                        {
+                            "title": "Property Managers",
+                            "description": "Reduce maintenance while improving long-term building performance."
+                        },
+                        {
+                            "title": "Developers",
+                            "description": "Specify high-performance exterior systems for new construction projects."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "areas",
+            "label": "Areas we serve",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Areas We Serve"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "Northern Wyoming and surrounding communities."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 1000,
+                    "default": "If your project is outside these areas, contact our team to discuss your location."
+                },
+                {
+                    "key": "items",
+                    "label": "Towns",
+                    "type": "lines",
+                    "max": 8,
+                    "itemMax": 200,
+                    "default": [
+                        "Buffalo",
+                        "Sheridan",
+                        "Surrounding communities"
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "faq",
+            "label": "Common questions",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Frequently Asked Questions"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "EIFS, answered."
+                },
+                {
+                    "key": "items",
+                    "label": "Questions",
+                    "type": "list",
+                    "max": 15,
+                    "itemLabel": "Question",
+                    "fields": [
+                        {
+                            "key": "question",
+                            "label": "Question",
+                            "type": "text",
+                            "max": 200
+                        },
+                        {
+                            "key": "answer",
+                            "label": "Answer",
+                            "type": "textarea",
+                            "max": 1500
+                        }
+                    ],
+                    "default": [
+                        {
+                            "question": "What is EIFS?",
+                            "answer": "EIFS (Exterior Insulation and Finish System) is a multi-layer exterior wall system that combines insulation, moisture management, and decorative finishes."
+                        },
+                        {
+                            "question": "Is EIFS the same as stucco?",
+                            "answer": "No. While EIFS has a similar appearance, it includes continuous insulation and a multi-layer wall assembly that differs from traditional stucco."
+                        },
+                        {
+                            "question": "Can EIFS be repaired?",
+                            "answer": "Yes. Many types of damage can be repaired without replacing the entire system, depending on the condition of the wall."
+                        },
+                        {
+                            "question": "Is EIFS energy efficient?",
+                            "answer": "Yes. The continuous insulation used in EIFS helps improve thermal performance and reduce energy loss."
+                        },
+                        {
+                            "question": "Is EIFS suitable for residential and commercial buildings?",
+                            "answer": "Yes. EIFS is widely used on both residential and commercial construction projects."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "cta",
+            "label": "Closing call to action",
+            "fields": [
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "Upgrade Your Exterior with EIFS"
+                },
+                {
+                    "key": "body",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 600,
+                    "default": "Whether you're planning new construction or updating an existing building, professionally installed EIFS can improve energy efficiency, protect your structure, and create a durable exterior designed to perform for years to come."
+                },
+                {
+                    "key": "button",
+                    "label": "Gold button",
+                    "type": "button",
+                    "default": {
+                        "label": "Contact Us",
+                        "href": "/start-your-build?type=contact"
+                    }
+                }
+            ]
+        }
+    ]
+}

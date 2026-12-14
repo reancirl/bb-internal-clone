@@ -10,7 +10,7 @@ import { type BreadcrumbItem } from '@/types';
 import { SITE_PAGE_STATUS_LABEL, type SitePageListItem, type SitePageStatus } from '@/types/site-pages';
 import { Head, Link, useForm } from '@inertiajs/react';
 import { format, parseISO } from 'date-fns';
-import { ExternalLink, LayoutTemplate, Plus } from 'lucide-react';
+import { ExternalLink, LayoutTemplate, Lock, Plus } from 'lucide-react';
 import { type FormEvent, useState } from 'react';
 
 interface PageProps {
@@ -43,8 +43,8 @@ export default function SitePagesIndex({ pages, siteUrl }: PageProps) {
                     <div>
                         <h1 className="text-foreground text-2xl font-semibold">Website Pages</h1>
                         <p className="text-muted-foreground max-w-2xl text-sm">
-                            Build website pages from blocks. A published page replaces the website's built-in version of that address; unpublish it to
-                            bring the built-in version back.
+                            Build new website pages from blocks, or edit the words, photos and links of the website's own pages (marked{' '}
+                            <Lock className="inline h-3 w-3" /> design locked). Unpublish a page to bring back the website's built-in version.
                         </p>
                     </div>
                     <Button className="gap-2" onClick={() => setCreating(true)}>
@@ -80,7 +80,14 @@ export default function SitePagesIndex({ pages, siteUrl }: PageProps) {
                                                     <span className="group-hover:text-primary block truncate font-medium group-hover:underline">
                                                         {page.title}
                                                     </span>
-                                                    <span className="text-muted-foreground block truncate text-xs">{page.path}</span>
+                                                    <span className="text-muted-foreground flex items-center gap-1 truncate text-xs">
+                                                        {page.path}
+                                                        {page.kind === 'content' && (
+                                                            <span className="inline-flex items-center gap-0.5" title="Text, photos and links only">
+                                                                · <Lock className="h-3 w-3" /> design locked
+                                                            </span>
+                                                        )}
+                                                    </span>
                                                 </Link>
                                             </td>
                                             <td className="px-6 py-3">
