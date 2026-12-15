@@ -141,8 +141,8 @@ export default function SiteContentEdit({ page, sections, defaults, siteUrl }: P
 
                         <div className="max-w-3xl space-y-6">
                             <p className="text-muted-foreground text-sm">
-                                Change the words, photos and links of this page. Saving keeps a draft; the website changes when you publish. A field
-                                left empty shows the original text.
+                                Change the words, photos and links of this page. Saving keeps a draft; the website changes when you publish. Empty
+                                text and lists stay empty after publishing. Use original restores the starting content.
                             </p>
                             {sections.map((section) => (
                                 <Card key={section.key} id={`section-${section.key}`} className="scroll-mt-24 gap-0 p-6">

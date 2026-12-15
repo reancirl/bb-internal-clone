@@ -30,6 +30,19 @@ use Illuminate\Database\Eloquent\Model;
  */
 class HomeModel extends Model
 {
+    protected static function booted(): void
+    {
+        static::updated(function (HomeModel $model) {
+            if (! $model->wasChanged('slug')) {
+                return;
+            }
+            HomeModelSlugRedirect::where('home_model_id', $model->id)->where('slug', $model->slug)->delete();
+            HomeModelSlugRedirect::updateOrCreate(
+                ['slug' => $model->getOriginal('slug')], ['home_model_id' => $model->id],
+            );
+        });
+    }
+
     protected $fillable = [
         'slug', 'name', 'collection', 'sqft', 'beds', 'baths', 'garage', 'price_from_cents',
         'description', 'features', 'image', 'floor_plan', 'gallery', 'built_label', 'hidden', 'sort_order',

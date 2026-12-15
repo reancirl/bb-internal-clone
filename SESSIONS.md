@@ -854,3 +854,46 @@ website-wide lint still reports the older site-header effect and zoom-pane ref e
 The map's related lint error was resolved as part of its model-prop integration. All changed model
 files pass targeted checks. Models still warn that changing a slug breaks old links; no model slug
 history was added. Source control still contains the maintainer's earlier website content changes.
+
+
+## 2026-12-15 · Session 19 · Fix the six prioritized CMS gaps (BUG-020–BUG-025)
+
+The maintainer requested all six high/medium fixes and asked whether every page is editable.
+At the start, internal home-model work had been committed as ad09164; the website retained its
+uncommitted integration work. Existing changes were preserved.
+
+**Implemented.** Draft and published SitePage snapshots now block deletion of referenced library
+photos, including nested fields. Library alt changes refresh every affected published page, in
+batches capped at the website API limit of 20. Page edits use a site-pages data tag so publication,
+unpublication and alt changes also update the sitemap. The website distinguishes deliberately empty
+text/lists from missing or malformed fields; editor help matches that behaviour. Required layout
+image slots retain their original image when cleared.
+
+Model slug history has its own migration/table, reserves old addresses against other models and
+follows the current record through chained renames, reclaim and deletion. Website canonical model
+routes and aliases issue permanent redirects. Published builder pages enter the sitemap and leave
+on unpublish. Detailed model metadata/FAQs derive current specifications; unchanged imported model
+descriptions adapt to changed facts, garage features are conditional and legacy garage prose uses
+current facts. Existing detailed-page layouts were retained.
+
+**Verification.** Full PHP suite: 427 tests, 2,831 assertions, SQLite, pass. Website test:cms: 10 pass.
+Both production builds pass; changed PHP Pint, admin lint and website integration lint pass.
+CmsWebsiteCheck.mjs: 20 actual local admin/website checks pass, with review fixtures restored.
+The first integration pass caught one remaining Piney Creek exterior-description slot; it was
+corrected, the website rebuilt, and all six no-garage detail checks then passed. An isolated SQLite
+database and ports 8100/3100 were used; no normal local database or .env file was changed.
+Browser discovery again returned no available browsers, so no visual acceptance is claimed.
+
+The existing HomeModelWebsiteCheck.mjs was rerun after the fixes: another 29 model/catalogue HTTP
+checks passed and restored their fixtures, for 49 integration checks in this session.
+
+**Coverage.** Audited every website page route against 38 content definitions. CMS-COVERAGE.md lists
+all 38 forms and the remaining code-managed parts: main gallery collections, community/location
+details, completed-project story/photos, shared navigation/footer/contacts, map artwork/drive times
+and calculator/form behaviour. Model records and supported new builder pages are editable, but
+existing layouts and all editorial/functional elements are not universally editable.
+
+**Remaining.** Desktop/tablet/phone and staff acceptance, review/commit/merge, migration and matching
+website deployment. Workflow enhancements such as revision history, model drafts/approvals and
+refresh-delivery status remain separate work. Existing unrelated internal TypeScript and website
+header/zoom lint issues remain documented. No commit, push or deployment was made by this session.

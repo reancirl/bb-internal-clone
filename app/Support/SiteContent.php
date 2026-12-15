@@ -11,7 +11,7 @@ use Illuminate\Validation\ValidationException;
  * (FEAT-018). Each page's fields are defined in resources/site-content/*.json: sections of
  * fields, each with a type, a length cap and the text the website shows today as its default.
  * The website keeps its layout in code and reads only these values, falling back to its own
- * text for any field left empty.
+ * defaults for missing fields or an unavailable feed. Explicitly empty text and lists stay empty.
  *
  * Field types: text (one line), textarea (plain text), paragraphs (blank lines separate
  * paragraphs; "> " starts a highlighted one; *italic*, **bold**, [text](link)), link, button

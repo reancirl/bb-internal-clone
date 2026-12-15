@@ -1,6 +1,6 @@
 # Project Status — BuffaloBuilt Internal
 
-**Last updated:** 2026-12-14 (Session 18, FEAT-020 home-model integration) · **Baseline commit:** `f6dafa0`
+**Last updated:** 2026-12-15 (Session 19, CMS fixes BUG-020–BUG-025) · **Baseline commit:** `f6dafa0`
 
 This file is the single source of truth for project state. Read it in full at the start of every
 session. Verify its claims against the code before acting on them.
@@ -61,11 +61,13 @@ the suite now runs on the engine production actually uses. The backlog is High a
 
 | Total | 🔴 Pending | 🟡 In Progress | 🟢 Fixed | 🔵 Verified | ⚪ Deferred | ❌ Won't Fix |
 |---|---|---|---|---|---|---|
-| 82 | 46 | 3 | 5 | 26 | 2 | 0 |
+| 88 | 46 | 3 | 11 | 26 | 2 | 0 |
 
-By priority (not yet 🔵 Verified): **Critical 0** · **High 6** · **Medium 25** · **Low 25**
+By priority (not yet 🔵 Verified): **Critical 0** · **High 7** · **Medium 30** · **Low 25**
 
 ## Current task
+
+🟢 **BUG-020–BUG-025** (six prioritized CMS gaps) are fixed locally on 2026-12-15. Covered: page-image deletion protection, intentional text/list clearing, shared-image description refresh, model-address history/redirects, builder sitemap inclusion and record-derived model wording. Verification: 427 backend tests, 10 website tests, 20 actual local CMS HTTP checks, both builds and targeted lint/style pass. Browser discovery returned no browsers, so desktop/tablet/phone acceptance remains open. See `CMS-COVERAGE.md`: 38 page editors do not make every page element editable. Internal home-model code was committed by the maintainer as `ad09164`; these fixes and the website changes are still uncommitted. No normal local database was changed and nothing was deployed in this session. A new redirect-table migration and matching website release are required. Older entries below describe their dated handoff states.
 
 🟡 **FEAT-020** (home models and Cornerstone lot counts as admin records), continued from Claude's
 unfinished local changes on `feat/FEAT-014-page-builder` in both repositories. Acceptance: one model
@@ -122,26 +124,28 @@ auto-accept stays off, so reports wait under Feedback → Pending. **FEAT-003** 
 
 ## Next recommended tasks
 
-0. **Review FEAT-020 locally** — finish the visual checks in `HOME-MODELS-HANDOFF.md`, review the
-   accumulated changes in both repositories, then merge/deploy together. Home-model changes remain
-   uncommitted; do not treat them as already shipped. Bootstrap requires the home-model migration
+0. **Accept and release CMS fixes BUG-020–BUG-025** — complete the visual checks, review both repositories, run the redirect migration and release together; the implemented fixes are still local. See `CMS-COVERAGE.md`.
+
+1. **Review FEAT-020 locally** — finish the visual checks in `HOME-MODELS-HANDOFF.md`, review the
+   accumulated changes in both repositories, then merge/deploy together. Internal model code is
+   committed as `ad09164`; the website and subsequent fixes are still local. Bootstrap requires the home-model migration
    and `php artisan home-models:import`; matching refresh secrets and a queue worker are required.
 
-1. **Finish FEAT-014 and FEAT-018** — the maintainer's current direction (2026-12-11): the image picker
+2. **Finish FEAT-014 and FEAT-018** — the maintainer's current direction (2026-12-11): the image picker
    check, the review of the 28 content pages and phase 4 (home and service pages, 38 in all) are done
    (2026-12-14); left: the maintainer commits both repositories. Merge FEAT-010 (`dev-kev`) first or with
    it. Deploy needs `php artisan migrate`, `php artisan site-pages:import`, `STATIC_SITE_URL` and
    `STATIC_SITE_REVALIDATE_SECRET` here, and `INTERNAL_API_URL` and `SITE_REVALIDATE_SECRET` (the same
    secret) on the website.
-2. **Merge FEAT-010, then FEAT-011** in the existing Next.js site (`bb_website_revamp`). It must build its redirects from
+3. **Merge FEAT-010, then FEAT-011** in the existing Next.js site (`bb_website_revamp`). It must build its redirects from
    `/api/blog/redirects` and render the page-level SEO tags (title, description, canonical, Open
    Graph, Article JSON-LD, sitemap).
-3. **BUG-005** — every 403, 404, and expired session currently shows a raw Laravel error page inside
+4. **BUG-005** — every 403, 404, and expired session currently shows a raw Laravel error page inside
    Inertia's modal. Widest user-visible effect of anything left.
-4. **BUG-002 · BUG-004** — independent, each roughly an hour.
-5. **PERF-001** — now safe to rewrite the report query in SQL, since CI runs on PostgreSQL.
-6. **TEST-001** then **REF-001** — the API must be tested before it is refactored.
-7. **ARCH-001 · ARCH-002** — unblocked by BUG-001; fold the repeated numbering and status-machine
+5. **BUG-002 · BUG-004** — independent, each roughly an hour.
+6. **PERF-001** — now safe to rewrite the report query in SQL, since CI runs on PostgreSQL.
+7. **TEST-001** then **REF-001** — the API must be tested before it is refactored.
+8. **ARCH-001 · ARCH-002** — unblocked by BUG-001; fold the repeated numbering and status-machine
    patterns into traits while the shape is fresh.
 
 ---
@@ -217,6 +221,12 @@ Status key: 🔴 Pending · 🟡 In Progress · 🟢 Fixed · 🔵 Verified · �
 | BUG-017 | Low | Blog | The admin post list did not validate its `page` query parameter (project rule: validate every query parameter). Found in a review of the blog CMS | `page` validated as an integer ≥ 1 | `app/Http/Controllers/BlogPostController.php` | 🔵 Verified 2026-12-10 · `dev-kev` · `BlogCmsFixesTest::test_the_post_list_validates_its_page_number` | — |
 | BUG-019 | Low | Website | `npx eslint src` in `bb_website_revamp` fails with 3 errors in files no recent task touched: setState called directly in an effect (`cornerstone-location-map.tsx:212`, `site-header.tsx:34`) and a ref read during render (`zoom-pane.tsx:155`). Found while checking FEAT-018 phase 4 | Move the state updates out of the effects and read the ref in an effect or handler, then keep `eslint src` clean in CI | `src/components/cornerstone-location-map.tsx`, `src/components/site-header.tsx`, `src/components/zoom-pane.tsx` (website) | 🔴 Pending | — |
 | BUG-018 | Low | Website | Choosing a new image in a page's image field kept the previous image's alt text, so a replaced photo went to the website described as the old one (a deck photo published as "Custom staircase remodel…"). Found in the FEAT-014 image picker browser check | A newly chosen image starts with a blank alt, so the media library's description is used until one is typed | `resources/js/components/site-pages/image-field.tsx` | 🟢 Fixed 2026-12-14 · `feat/FEAT-014-page-builder` · UI only, no JS tests (TEST-004); headless Chrome: after the fix both photos published with their library descriptions · `./vendor/bin/phpunit` 406 pass | — |
+| BUG-020 | High | Media | Images used only by website pages could be deleted | Check draft and published page snapshots before deleting shared media | — | 🟢 Fixed 2026-12-15 · 427 backend tests pass; website regression 10 pass; 20 local CMS HTTP checks pass; both builds pass; visual acceptance pending · see CMS-COVERAGE.md | — |
+| BUG-021 | Medium | Page content | Empty text and lists restored the original website content | Respect intentional empty strings/arrays; reserve fallback for missing or malformed values; keep explicit Use original | — | 🟢 Fixed 2026-12-15 · 427 backend tests pass; website regression 10 pass; 20 local CMS HTTP checks pass; both builds pass; visual acceptance pending · see CMS-COVERAGE.md | — |
+| BUG-022 | Medium | Media | Library alt-text changes did not refresh published website pages | Find all published pages using the image and refresh paths/site-pages tag in batches of at most 20 | — | 🟢 Fixed 2026-12-15 · 427 backend tests pass; website regression 10 pass; 20 local CMS HTTP checks pass; both builds pass; visual acceptance pending · see CMS-COVERAGE.md | — |
+| BUG-023 | Medium | Home models | Renaming a model broke its previous web addresses | Store reserved address history against the model; feed current targets; issue permanent website redirects; support reclaim and deletion | — | 🟢 Fixed 2026-12-15 · 427 backend tests pass; website regression 10 pass; 20 local CMS HTTP checks pass; both builds pass; visual acceptance pending · see CMS-COVERAGE.md | — |
+| BUG-024 | Medium | Website SEO | New published builder pages were absent from the sitemap | Read published builder-page feed with site-pages cache tag; include valid unique paths and remove unpublished entries | — | 🟢 Fixed 2026-12-15 · 427 backend tests pass; website regression 10 pass; 20 local CMS HTTP checks pass; both builds pass; visual acceptance pending · see CMS-COVERAGE.md | — |
+| BUG-025 | Medium | Home models | Static descriptions, metadata and FAQs could contradict edited model specifications | Use record-derived factual metadata/FAQs; refresh unchanged imported descriptions and guard garage claims in detail-page copy | — | 🟢 Fixed 2026-12-15 · 427 backend tests pass; website regression 10 pass; 20 local CMS HTTP checks pass; both builds pass; visual acceptance pending · see CMS-COVERAGE.md | — |
 | FEAT-005 | Medium | Leads | The pipeline's seven stages were fixed in code; the sales team wants to shape its own columns. *2026-12-05: shipped in `37d8197` on 2026-12-01 without a row; recorded retroactively.* | `lead_stages` per funnel, seeded from `Lead::STATUSES` (`legacy_key`), each with a label, color, and Open/Won/Lost reporting status; add, rename, recolor, reorder, archive (leads move to a chosen column, with an activity), and restore; one intake column per funnel; website and HubSpot intake land in it; all writes take `LeadStage::lockConfiguration()` | — | 🟢 Fixed 2026-12-01 · `37d8197` · 4 cases in `LeadPipelineTest` · `./vendor/bin/phpunit` 323 pass on 2026-12-05 · no browser pass recorded | — |
 | FEAT-006 | Medium | Leads | Qualified and Proposal Sent mix leads that are waiting on us with leads waiting on the client, and nothing shows how long a lead has gone without contact | `leads.turn` (`ours` default, `theirs`, `ghosted`), `leads.last_contacted_at`, `lead_stages.tracks_turns` (on for Qualified and Proposal Sent, switchable per column). A tracked column shows Our turn in collapsible boxes by time since contact (Today, 1–7 days, Over 1–8 weeks), Their turn, and a collapsible Ghosted section | FEAT-005 | 🔵 Verified 2026-12-05 · `feat/FEAT-006-lead-turns-and-assign` · `./vendor/bin/phpunit` 323 pass (4 new cases) · local PostgreSQL migration applied · browser pass on `/admin/leads` | — |
 | FEAT-007 | Medium | Leads | Assigning a lead means opening the edit form | The assignee line on each card is a dropdown (Unassigned + every user); the change applies at once, rolls back on error, and logs an activity | — | 🔵 Verified 2026-12-05 · same branch as FEAT-006 · `test_lead_can_be_assigned_and_unassigned_from_the_board` · browser pass on `/admin/leads` | — |

@@ -43,7 +43,8 @@ class HomeModelRequest extends FormRequest
 
         return [
             'name' => ['required', 'string', 'max:100'],
-            'slug' => ['required', 'string', 'max:100', 'regex:/^[a-z0-9]+(?:-[a-z0-9]+)*$/', Rule::notIn(['the-tie-hack-lot-12']), Rule::unique('home_models', 'slug')->ignore($model)],
+            'slug' => ['required', 'string', 'max:100', 'regex:/^[a-z0-9]+(?:-[a-z0-9]+)*$/', Rule::notIn(['the-tie-hack-lot-12']), Rule::unique('home_models', 'slug')->ignore($model),
+                Rule::unique('home_model_slug_redirects', 'slug')->where(fn ($query) => $query->where('home_model_id', '!=', $model?->id ?? 0))],
             'collection' => ['nullable', 'string', 'max:60'],
             'sqft' => ['required', 'integer', 'min:100', 'max:20000'],
             'beds' => ['nullable', 'integer', 'min:0', 'max:20'],

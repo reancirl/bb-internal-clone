@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\BlogMedia;
 use App\Models\BlogPost;
+use App\Models\SitePage;
 use App\Support\BlogMediaStorage;
 use App\Support\HomeModels;
 use Illuminate\Http\RedirectResponse;
@@ -87,6 +88,12 @@ class BlogMediaController extends Controller
         if ($media->wasChanged('alt') && $media->isUsedByHomeModel()) {
             HomeModels::notifySite();
         }
+        if ($media->wasChanged('alt')) {
+            $paths = $media->sitePages(publishedOnly: true)->pluck('path')->all();
+            if ($paths !== []) {
+                SitePage::notifySite($paths);
+            }
+        }
 
         return back()->with('success', 'Image details saved.');
     }
@@ -98,6 +105,9 @@ class BlogMediaController extends Controller
         }
         if ($media->isUsedByHomeModel()) {
             return back()->with('error', 'This image is used by a home model. Remove it from the home model first.');
+        }
+        if ($media->sitePages()->exists()) {
+            return back()->with('error', 'This image is used by a website page. Remove it from the page draft and published version first.');
         }
 
         $media->delete(); // model hook removes the files

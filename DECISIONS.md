@@ -200,6 +200,16 @@ illustrations and completed-project history remain page content. Defaults preser
 photos/captions in both the import and website fallback. The import does not overwrite staff edits.
 Models publish on save; draft publishing remains specific to site pages.
 
+**15 December follow-up (BUG-020–BUG-025).** Model address history now points to the current model
+record and reserves old slugs against other models. Reclaiming one's own address removes that alias;
+deletion cascades history. Intentional empty page text/lists are distinct from missing or invalid
+data; Use original explicitly restores defaults. Required fixed-layout image slots retain image
+fallbacks. Page publish/unpublish and shared-image alt changes refresh the `site-pages` tag, including
+the published builder-page list used by the sitemap. Draft and published snapshots both protect
+media deletion. Factual model FAQs and metadata are generated from current records; staff-authored
+descriptions remain editable, and unchanged imported copy is replaced with current specifications
+when those specifications change.
+
 **Numbering.** D-013 is already used on origin/main for Dev Board image storage, so this decision
 uses D-014. The home-model feature is FEAT-020; FEAT-019 is already assigned to Dev Board attachments.
 

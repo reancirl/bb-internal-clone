@@ -5,6 +5,7 @@ namespace App\Support;
 use App\Jobs\RevalidateSitePages;
 use App\Models\BlogMedia;
 use App\Models\HomeModel;
+use App\Models\HomeModelSlugRedirect;
 use App\Models\SiteSetting;
 use Illuminate\Support\Collection;
 
@@ -36,6 +37,8 @@ class HomeModels
         return [
             'models' => $models->map(fn (HomeModel $model) => self::forFeed($model, $media))->values()->all(),
             'lots' => SiteSetting::cornerstoneLots(),
+            'redirects' => HomeModelSlugRedirect::with('homeModel:id,slug')->orderBy('slug')->get()
+                ->map(fn ($redirect) => ['slug' => $redirect->slug, 'target' => $redirect->homeModel->slug])->all(),
         ];
     }
 

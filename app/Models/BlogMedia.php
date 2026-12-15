@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Facades\Storage;
@@ -91,6 +92,20 @@ class BlogMedia extends Model
                 ->orWhereRaw('CAST(floor_plan AS TEXT) LIKE ?', [$needle])
                 ->orWhereRaw('CAST(gallery AS TEXT) LIKE ?', [$needle]))
             ->exists();
+    }
+
+    /** Pages keep separate draft and published snapshots; both must protect their photos. */
+    public function sitePages(bool $publishedOnly = false): Builder
+    {
+        $needle = '%"'.$this->uuid.'"%';
+
+        return SitePage::query()->when($publishedOnly, fn ($query) => $query->published())
+            ->where(function ($query) use ($publishedOnly, $needle) {
+                $query->whereRaw('CAST(published AS TEXT) LIKE ?', [$needle]);
+                if (! $publishedOnly) {
+                    $query->orWhereRaw('CAST(draft AS TEXT) LIKE ?', [$needle]);
+                }
+            });
     }
 
     /**

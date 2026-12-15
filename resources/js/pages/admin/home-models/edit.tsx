@@ -76,7 +76,7 @@ export default function HomeModelEdit({ model, collections, siteUrl }: PageProps
         if (model && data.slug !== model.slug) {
             const ok = await confirm({
                 title: 'Change the web address?',
-                description: `Links to the old address (${model.slug}) will stop working. Search engines take time to find the new one.`,
+                description: `Links to the old address (${model.slug}) will redirect to the new address after the website refreshes.`,
                 confirmLabel: 'Change address',
             });
             if (!ok) return;

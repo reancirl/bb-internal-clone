@@ -111,7 +111,9 @@ class SitePage extends Model
      */
     public static function notifySite(array $paths): void
     {
-        RevalidateSitePages::dispatch(array_values(array_unique($paths)))->afterCommit();
+        foreach (array_chunk(array_values(array_unique($paths)), 20) as $batch) {
+            RevalidateSitePages::dispatch($batch, ['site-pages'])->afterCommit();
+        }
     }
 
     /**

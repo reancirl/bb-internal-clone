@@ -62,7 +62,7 @@ class HomeModelController extends Controller
 
     public function update(HomeModelRequest $request, HomeModel $homeModel): RedirectResponse
     {
-        $homeModel->update($request->modelData());
+        DB::transaction(fn () => $homeModel->update($request->modelData()));
         HomeModels::notifySite();
 
         return back()->with('success', 'Saved. A website refresh has been requested.');
