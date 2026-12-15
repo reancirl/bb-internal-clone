@@ -12,7 +12,7 @@ import {
 } from '@/components/ui/sidebar';
 import { type NavItem, type SharedData } from '@/types';
 import { Link, usePage } from '@inertiajs/react';
-import { FolderKanban, Kanban, LayoutGrid, LayoutTemplate, ListTodo, Newspaper, PieChart, ShieldCheck, UserPlus } from 'lucide-react';
+import { FolderKanban, House, Kanban, LayoutGrid, LayoutTemplate, ListTodo, Newspaper, PieChart, ShieldCheck, UserPlus } from 'lucide-react';
 import AppLogo from './app-logo';
 
 const operationsNav: NavItem[] = [
@@ -36,6 +36,7 @@ const adminNav: NavItem[] = [
     { title: 'Dev Board', url: '/admin/dev-board', icon: ListTodo },
     { title: 'Blog', url: '/admin/blog', icon: Newspaper },
     { title: 'Website Pages', url: '/admin/site-pages', icon: LayoutTemplate },
+    { title: 'Home Models', url: '/admin/home-models', icon: House },
     // Hidden features (re-enable when needed):
     // { title: 'Proposals', url: '/admin/proposals', icon: FileText },
     // { title: 'Sub Bids', url: '/admin/bids', icon: Gavel },

@@ -81,6 +81,18 @@ class BlogMedia extends Model
             ->exists();
     }
 
+    /** A home model's photo, floor plan or gallery uses this image (FEAT-020); always live. */
+    public function isUsedByHomeModel(): bool
+    {
+        $needle = '%"'.$this->uuid.'"%';
+
+        return HomeModel::query()
+            ->where(fn ($q) => $q->whereRaw('CAST(image AS TEXT) LIKE ?', [$needle])
+                ->orWhereRaw('CAST(floor_plan AS TEXT) LIKE ?', [$needle])
+                ->orWhereRaw('CAST(gallery AS TEXT) LIKE ?', [$needle]))
+            ->exists();
+    }
+
     /**
      * @return BelongsTo<User, $this>
      */

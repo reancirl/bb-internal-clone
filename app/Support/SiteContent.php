@@ -360,7 +360,7 @@ final class SiteContent
      * @param  Collection<string, BlogMedia>  $media
      * @return array{src: string, alt: string}|null
      */
-    private static function resolveImage(mixed $image, Collection $media): ?array
+    public static function resolveImage(mixed $image, Collection $media): ?array
     {
         if (! is_array($image)) {
             return null;

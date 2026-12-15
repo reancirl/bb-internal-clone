@@ -808,3 +808,49 @@ it. (4) `npx eslint src` on the website fails with 3 older errors in untouched f
 
 **Unfinished.** Commit and push, by the maintainer. Both repositories are uncommitted; the removed seed
 files show as deleted, not staged.
+
+## 2026-12-14 · Session 18 · Continue the home-model records handoff (FEAT-020)
+
+The maintainer asked to inspect Claude's unfinished changes, fix inconsistencies, and continue.
+Both repositories were already on `feat/FEAT-014-page-builder`. Internal home-model management,
+import, API and tag refresh existed as uncommitted/untracked files; the website feed helper existed,
+but actual pages still used hard-coded catalogues. Internal page/content work was already committed
+as `ba0f0f4` and `a1a0149`, contradicting the older current-task summary.
+
+**Done.** Connected Home, Find a Home, Cornerstone, model lists, compare, collections, pricing,
+budget estimator, related-model links, sitemap, builder figures and all detail pages to shared
+records. Kept the six detailed layouts and bound repeated facts to their record. Their existing
+description, main photo, floor plan, feature titles and gallery captions were carried into seed
+records and the built-in fallback. Hidden models stay directly reachable; empty feeds remain empty;
+invalid feeds fall back as a whole. Old prototype model detail URLs now 404; actual model aliases
+redirect to canonical pages. Added editable gallery captions, accurate refresh messages, decimal
+price handling, PostgreSQL-compatible image-use checks, reserved-project-address validation and
+guarded refresh-body validation. The lot map gets server catalogue props and subscribes to pointer
+capabilities without a cascading effect. FEAT-019/D-013 were already taken on origin/main, so this
+work is FEAT-020/D-014. See `HOME-MODELS-HANDOFF.md` for scope and release prerequisites.
+
+**Verification.** `php vendor/phpunit/phpunit/phpunit`: 421 tests, 2,802 assertions, SQLite, pass;
+15 tests/95 assertions in HomeModelTest. Targeted Pint, admin ESLint/Prettier and website model
+integration ESLint pass. Internal `npm run build` passes. Website production build passes with
+TypeScript and 72 prerendered pages. `npm run test:models`: 5 pass. Isolated production previews on
+8100/3100 and a separate SQLite review database: 29 HTTP checks through actual session-authenticated
+admin routes, including edits on all six detailed pages, collections/budget estimator, new model
+figures, hidden direct links, lot updates, aliases and refresh authorization; review edits restored.
+Stopped the review API and confirmed Home, Tie Hack and Compare return 200 using fallback data,
+for 32 integration checks in total. Normal local data and normal website build output were retained.
+
+**Problems resolved.** The first full suite found that Laravel converts blank feature rows to null;
+adjusted cleaning to skip those while still rejecting invalid numeric/string lists. The HTTP check
+needed the installed Inertia release's xxh128 asset version. Windows sandbox restrictions required
+approved execution for Node test/build child processes and writes to the sibling website project.
+No approval rejection occurred. Browser discovery returned no browsers, so screenshot comparison
+and actual admin-screen interaction were not possible. An isolated Next build uses
+`NEXT_DIST_DIR=.next-cms-review`; generated tsconfig additions were removed afterward.
+
+**Still open.** Desktop/tablet/phone visual checks and staff usability acceptance; production setup
+and validation; review/commit/merge in both repositories. No commit, push or deployment made.
+Internal TypeScript still reports the known `contract_price_cents` error key in lead conversion;
+website-wide lint still reports the older site-header effect and zoom-pane ref errors (BUG-019).
+The map's related lint error was resolved as part of its model-prop integration. All changed model
+files pass targeted checks. Models still warn that changing a slug breaks old links; no model slug
+history was added. Source control still contains the maintainer's earlier website content changes.

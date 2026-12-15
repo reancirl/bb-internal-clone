@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\BlogMedia;
 use App\Models\BlogPost;
 use App\Support\BlogMediaStorage;
+use App\Support\HomeModels;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -83,6 +84,9 @@ class BlogMediaController extends Controller
         if ($media->wasChanged('alt') && $media->isInUse(publishedOnly: true)) {
             BlogPost::notifySite();
         }
+        if ($media->wasChanged('alt') && $media->isUsedByHomeModel()) {
+            HomeModels::notifySite();
+        }
 
         return back()->with('success', 'Image details saved.');
     }
@@ -91,6 +95,9 @@ class BlogMediaController extends Controller
     {
         if ($media->isInUse()) {
             return back()->with('error', 'This image is used in a post. Remove it from the post first.');
+        }
+        if ($media->isUsedByHomeModel()) {
+            return back()->with('error', 'This image is used by a home model. Remove it from the home model first.');
         }
 
         $media->delete(); // model hook removes the files

@@ -19,7 +19,7 @@
                     "label": "Search description",
                     "type": "textarea",
                     "max": 320,
-                    "default": "Buffalo Built home models organized by tier — Entry, Starter, Primary, and Premium. Start from your budget and find the plan that fits."
+                    "default": "Buffalo Built home models organized by collection. Start from your budget and find the plan that fits."
                 }
             ]
         },
@@ -57,56 +57,56 @@
             "fields": [
                 {
                     "key": "entryTitle",
-                    "label": "Entry tier: heading",
+                    "label": "The Dens: heading",
                     "type": "text",
                     "max": 150,
-                    "default": "The Entry Collection"
+                    "default": "The Dens"
                 },
                 {
                     "key": "entryText",
-                    "label": "Entry tier: text",
+                    "label": "The Dens: text",
                     "type": "textarea",
                     "max": 600,
                     "default": "Efficient footprints and practical layouts — the most attainable path to a well-built Wyoming home. Ideal for first homes, downsizing, or a mountain getaway."
                 },
                 {
                     "key": "starterTitle",
-                    "label": "Starter tier: heading",
+                    "label": "The Cabins: heading",
                     "type": "text",
                     "max": 150,
-                    "default": "The Starter Collection"
+                    "default": "The Cabins"
                 },
                 {
                     "key": "starterText",
-                    "label": "Starter tier: text",
+                    "label": "The Cabins: text",
                     "type": "textarea",
                     "max": 600,
                     "default": "Balanced plans with room to grow — designed for first-time builders and smaller households who want space that adapts over time."
                 },
                 {
                     "key": "primaryTitle",
-                    "label": "Primary tier: heading",
+                    "label": "The Cottages: heading",
                     "type": "text",
                     "max": 150,
-                    "default": "The Primary Collection"
+                    "default": "The Cottages"
                 },
                 {
                     "key": "primaryText",
-                    "label": "Primary tier: text",
+                    "label": "The Cottages: text",
                     "type": "textarea",
                     "max": 600,
                     "default": "More space and better flow for households in their prime years — layouts that support busy daily living without wasted square footage."
                 },
                 {
                     "key": "premiumTitle",
-                    "label": "Premium tier: heading",
+                    "label": "The Lodges: heading",
                     "type": "text",
                     "max": 150,
-                    "default": "The Premium Collection"
+                    "default": "The Lodges"
                 },
                 {
                     "key": "premiumText",
-                    "label": "Premium tier: text",
+                    "label": "The Lodges: text",
                     "type": "textarea",
                     "max": 600,
                     "default": "Generational homes with space, flexibility, and craftsmanship meant to last — for those building the place the family gathers for decades."

@@ -18,6 +18,7 @@ use App\Http\Controllers\DailyLogController;
 use App\Http\Controllers\DailyLogPhotoController;
 use App\Http\Controllers\DevBoardColumnController;
 use App\Http\Controllers\DevTaskController;
+use App\Http\Controllers\HomeModelController;
 use App\Http\Controllers\JobController;
 use App\Http\Controllers\LeadController;
 use App\Http\Controllers\LeadStageController;
@@ -211,6 +212,16 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::post('site-pages/{sitePage}/publish', [SitePageController::class, 'publish'])->name('site-pages.publish');
     Route::post('site-pages/{sitePage}/unpublish', [SitePageController::class, 'unpublish'])->name('site-pages.unpublish');
     Route::delete('site-pages/{sitePage}', [SitePageController::class, 'destroy'])->name('site-pages.destroy');
+
+    // Website home models and Cornerstone lot counts (FEAT-020), served by /api/home-models
+    Route::get('home-models', [HomeModelController::class, 'index'])->name('home-models.index');
+    Route::get('home-models/create', [HomeModelController::class, 'create'])->name('home-models.create');
+    Route::post('home-models', [HomeModelController::class, 'store'])->name('home-models.store');
+    Route::put('home-models/lots', [HomeModelController::class, 'updateLots'])->name('home-models.lots');
+    Route::get('home-models/{homeModel}/edit', [HomeModelController::class, 'edit'])->name('home-models.edit');
+    Route::put('home-models/{homeModel}', [HomeModelController::class, 'update'])->name('home-models.update');
+    Route::post('home-models/{homeModel}/move', [HomeModelController::class, 'move'])->name('home-models.move');
+    Route::delete('home-models/{homeModel}', [HomeModelController::class, 'destroy'])->name('home-models.destroy');
 
     // CRM Pipeline (leads kanban, detail, analytics, activities)
     Route::get('leads', [LeadController::class, 'pipeline'])->name('leads.index');

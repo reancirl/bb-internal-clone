@@ -19,7 +19,7 @@
                     "label": "Search description",
                     "type": "textarea",
                     "max": 320,
-                    "default": "Compare all four Buffalo Built home models side-by-side — tier, price range, square footage, and who each plan is designed for."
+                    "default": "Compare Buffalo Built home models side-by-side — tier, price range, square footage, and who each plan is designed for."
                 }
             ]
         },

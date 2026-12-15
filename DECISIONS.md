@@ -182,3 +182,25 @@ on 404, so pages move over one at a time and unpublishing restores the old page.
 site's `/api/revalidate` with `STATIC_SITE_REVALIDATE_SECRET` to refresh only the changed addresses.
 
 **Related.** FEAT-014, FEAT-011, D-010.
+
+## D-014 · 2026-12-14 · Repeated home-model data lives in admin records
+
+**Why.** Prices, dimensions, bedroom/bathroom counts and photos appeared in several website code
+files. Claude's unfinished handoff added the admin/API scaffold but had not connected consumers.
+Model records now supply the active catalogue, model detail pages, shared figures and sitemap.
+Cornerstone lot counts are separate settings for now; they are not linked to individual sales.
+
+**Consequences.** Money stays in integer cents internally and goes to the website in dollars,
+including cents. Saves queue a refresh of the `home-models` tag. Hidden models are excluded from
+listings and aggregate figures but keep their public detail URLs. An empty valid catalogue is
+authoritative; unavailable or malformed feeds use the built-in catalogue, which can be older.
+The six existing detailed page layouts retain their presentation and share the record feed and
+presentation helpers; their repeated facts are record-bound. Editorial text, finish-option
+illustrations and completed-project history remain page content. Defaults preserve existing detail
+photos/captions in both the import and website fallback. The import does not overwrite staff edits.
+Models publish on save; draft publishing remains specific to site pages.
+
+**Numbering.** D-013 is already used on origin/main for Dev Board image storage, so this decision
+uses D-014. The home-model feature is FEAT-020; FEAT-019 is already assigned to Dev Board attachments.
+
+**Related.** FEAT-020, FEAT-014, D-012, `HOME-MODELS-HANDOFF.md`.

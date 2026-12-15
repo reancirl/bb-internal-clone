@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\Admin\RateController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\BlogController;
 use App\Http\Controllers\Api\BugReportRelayController;
+use App\Http\Controllers\Api\HomeModelController;
 use App\Http\Controllers\Api\HubSpotLeadController;
 use App\Http\Controllers\Api\LeadController;
 use App\Http\Controllers\Api\PriceBookController;
@@ -63,6 +64,9 @@ Route::middleware('throttle:api-blog')->name('api.')->group(function () {
     Route::get('pages', [SitePageController::class, 'index'])->name('pages.index');
     Route::get('page', [SitePageController::class, 'show'])->name('pages.show');
 });
+
+// Home models and Cornerstone lot counts for the website (FEAT-020). Public and read-only.
+Route::get('home-models', HomeModelController::class)->middleware('throttle:api-blog')->name('api.home-models.index');
 
 // Authenticated mobile app routes
 Route::middleware(['auth:sanctum', 'abilities:mobile'])->group(function () {

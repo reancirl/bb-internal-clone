@@ -1,6 +1,6 @@
 # Project Status — BuffaloBuilt Internal
 
-**Last updated:** 2026-12-14 (Session 17, FEAT-018 phase 4) · **Baseline commit:** `f6dafa0`
+**Last updated:** 2026-12-14 (Session 18, FEAT-020 home-model integration) · **Baseline commit:** `f6dafa0`
 
 This file is the single source of truth for project state. Read it in full at the start of every
 session. Verify its claims against the code before acting on them.
@@ -61,11 +61,24 @@ the suite now runs on the engine production actually uses. The backlog is High a
 
 | Total | 🔴 Pending | 🟡 In Progress | 🟢 Fixed | 🔵 Verified | ⚪ Deferred | ❌ Won't Fix |
 |---|---|---|---|---|---|---|
-| 81 | 46 | 2 | 5 | 26 | 2 | 0 |
+| 82 | 46 | 3 | 5 | 26 | 2 | 0 |
 
-By priority (not yet 🔵 Verified): **Critical 0** · **High 6** · **Medium 24** · **Low 25**
+By priority (not yet 🔵 Verified): **Critical 0** · **High 6** · **Medium 25** · **Low 25**
 
 ## Current task
+
+🟡 **FEAT-020** (home models and Cornerstone lot counts as admin records), continued from Claude's
+unfinished local changes on `feat/FEAT-014-page-builder` in both repositories. Acceptance: one model
+record supplies every active model listing, price, figure and detail page; admin edits refresh the
+website; hidden models remain reachable directly; failures use the built-in catalogue; existing
+page layouts are retained. The admin/API scaffold existed but website consumers were not connected.
+The local integration is now implemented, including all six detailed model pages, collections,
+comparison, pricing, budget estimator, map, sitemap and builder figures. Backend and HTTP checks
+are recorded in `HOME-MODELS-HANDOFF.md`. Visual desktop/tablet/mobile checks remain open because
+the browser connection was unavailable. No normal local database, production deployment, commit or
+push was made. The earlier `FEAT-019` labels in the unfinished code were changed to `FEAT-020`:
+`origin/main` already uses FEAT-019 for Dev Board attachments. Earlier session notes below describe
+the prior handoff state; internal page/content code is already committed as `ba0f0f4` and `a1a0149`.
 
 🟡 **FEAT-014** (website page builder) on branch `feat/FEAT-014-page-builder`, cut from `dev-kev`.
 Both halves are built and were tested together locally, uncommitted in both repositories (the
@@ -109,21 +122,26 @@ auto-accept stays off, so reports wait under Feedback → Pending. **FEAT-003** 
 
 ## Next recommended tasks
 
-0. **Finish FEAT-014 and FEAT-018** — the maintainer's current direction (2026-12-11): the image picker
+0. **Review FEAT-020 locally** — finish the visual checks in `HOME-MODELS-HANDOFF.md`, review the
+   accumulated changes in both repositories, then merge/deploy together. Home-model changes remain
+   uncommitted; do not treat them as already shipped. Bootstrap requires the home-model migration
+   and `php artisan home-models:import`; matching refresh secrets and a queue worker are required.
+
+1. **Finish FEAT-014 and FEAT-018** — the maintainer's current direction (2026-12-11): the image picker
    check, the review of the 28 content pages and phase 4 (home and service pages, 38 in all) are done
    (2026-12-14); left: the maintainer commits both repositories. Merge FEAT-010 (`dev-kev`) first or with
    it. Deploy needs `php artisan migrate`, `php artisan site-pages:import`, `STATIC_SITE_URL` and
    `STATIC_SITE_REVALIDATE_SECRET` here, and `INTERNAL_API_URL` and `SITE_REVALIDATE_SECRET` (the same
    secret) on the website.
-1. **Merge FEAT-010, then FEAT-011** in the existing Next.js site (`bb_website_revamp`). It must build its redirects from
+2. **Merge FEAT-010, then FEAT-011** in the existing Next.js site (`bb_website_revamp`). It must build its redirects from
    `/api/blog/redirects` and render the page-level SEO tags (title, description, canonical, Open
    Graph, Article JSON-LD, sitemap).
-2. **BUG-005** — every 403, 404, and expired session currently shows a raw Laravel error page inside
+3. **BUG-005** — every 403, 404, and expired session currently shows a raw Laravel error page inside
    Inertia's modal. Widest user-visible effect of anything left.
-3. **BUG-002 · BUG-004** — independent, each roughly an hour.
-4. **PERF-001** — now safe to rewrite the report query in SQL, since CI runs on PostgreSQL.
-5. **TEST-001** then **REF-001** — the API must be tested before it is refactored.
-6. **ARCH-001 · ARCH-002** — unblocked by BUG-001; fold the repeated numbering and status-machine
+4. **BUG-002 · BUG-004** — independent, each roughly an hour.
+5. **PERF-001** — now safe to rewrite the report query in SQL, since CI runs on PostgreSQL.
+6. **TEST-001** then **REF-001** — the API must be tested before it is refactored.
+7. **ARCH-001 · ARCH-002** — unblocked by BUG-001; fold the repeated numbering and status-machine
    patterns into traits while the shape is fresh.
 
 ---
@@ -216,6 +234,7 @@ Status key: 🔴 Pending · 🟡 In Progress · 🟢 Fixed · 🔵 Verified · �
 | FEAT-016 | Medium | Blog | Alt text was optional and nothing asked for it, so images could reach the site undescribed. Found in the SEO review of FEAT-010 | Picking an image without alt text asks for a description first (saved in the media library; "Use without alt text" still possible). The cover card takes alt text in place. A banner counts undescribed images before publishing. Saving a post and the feed fill blank alt text on library images from the library; alt written in the post is kept. Describing an image used in a published post rebuilds the site | `app/Support/BlogHtml.php` (`fillImageAlts`), `app/Support/BlogFeed.php`, `app/Models/BlogMedia.php`, `app/Http/Controllers/BlogMediaController.php`, `resources/js/components/blog/alt-text-field.tsx`, `resources/js/components/blog/media-picker-dialog.tsx`, `resources/js/pages/admin/blog/edit.tsx` | 🔵 Verified 2026-12-10 · `dev-kev` · `./vendor/bin/phpunit` 368 pass (`BlogSeoTest`: fill on save, fill in the feed, rebuild only for published use) · headless Chrome: uploaded an image in the picker, described it in the new step, inserted with its alt text, no warning shown; no console errors · `npx tsc --noEmit` only BUG-011 · `eslint` + `prettier --check` + `pint` clean | — |
 | FEAT-017 | Low | Blog | Media library images are stored as JPEG only; WebP is about a third smaller, and page speed counts toward ranking. Found in the SEO review of FEAT-010 | Uploads now also store WebP renditions (full and thumb, quality 78), served at `/blog/media/{uuid}/webp` and `/thumb-webp`. The feed gives covers `webp_url` / `webp_thumb_url` (null if not converted) and wraps body images in `<picture>` with a WebP `<source>`, JPEG kept as the `<img>` fallback; RSS carries no bodies, so it is unchanged. `php artisan blog:media-webp` converts images stored earlier (idempotent; queues one rebuild when it converts any). 2026-12-10: the plan said "for feeds and email"; there is no email and RSS has no images, so the fallback is only the `<img>` inside `<picture>` | `database/migrations/2026_12_10_000003_add_webp_to_blog_media_table.php`, `app/Support/BlogMediaStorage.php`, `app/Models/BlogMedia.php`, `app/Http/Controllers/BlogMediaController.php`, `app/Support/BlogFeed.php`, `app/Console/Commands/AddBlogMediaWebp.php`, `routes/web.php` | 🔵 Verified 2026-12-10 · `dev-kev` · `./vendor/bin/phpunit` 371 pass (`BlogWebpTest`: upload stores and serves WebP at the right sizes and deletes it, feed `<picture>` for full and thumb and none for unconverted, backfill once with one rebuild); blog tests also on PostgreSQL 17 · local: migrated, `php artisan blog:media-webp` converted the 2 demo images, `/webp` and `/thumb-webp` serve `image/webp`, the feed shows `<picture>` | — |
 | FEAT-018 | Medium | Website | The website's own pages (about 40 hand-written pages) cannot be edited from the admin, and rebuilding them in the page builder changed their design on phone and tablet (Session 16) | Edit only their words, photos and links in a form, with the layout kept in the website's code: one definition per page in `resources/site-content/*.json` (sections, typed fields, length caps, today's text as defaults), `SiteContent` checks every save like `SitePageBlocks` (safe links, library or `/images/` photos), `site_pages.kind` = `content`, `/api/page` sends `{kind: content, values}`; on the website each page reads `src/content/pages/<page>.json` and lays the published values over it, any empty field or failure showing its own text | FEAT-014 | 🟡 In Progress · 2026-12-11 phase 1: `/cornerstone-estates`, `/build-a-home`, `/gallery`, `/who-is-jesus`; form at `/admin/site-pages/{id}/edit` (sections, "Use original", lists with add/move/remove, image picker, publish/unpublish; no move or delete) · `./vendor/bin/phpunit` 405 pass on SQLite and on PostgreSQL 17 (10 in `SiteContentTest`) · Pint, Prettier, ESLint clean, `vite build` · website `tsc`, `eslint`, `next build` clean · rendered HTML of all four pages identical to before (only a React comment marker and trailing spaces differ), also when the text comes from the internal app; screenshots at 1440/768/390 px pixel-identical except the lazily loaded photo grids, which differ between two runs of the unchanged site too · headless Chrome: unsafe link refused with its field named, gallery title edited and published reached the website in 1.2 s, a list item added and saved. **Phase 2 (2026-12-11):** nine more pages (About, Team, Careers, How It Works, Services, Learn and three Learn guides); shared website sections in `src/components/cms/content-sections.tsx` with the pages' original markup · `./vendor/bin/phpunit` 405 pass, `SiteContentTest` + `SitePageTest` also on PostgreSQL 17 · website `tsc`, `eslint`, `next build` clean · rendered HTML of all nine identical to before, also when served from the internal app; screenshots at 1440/768/390 px identical except lazily loaded photos, which differ more between two runs of the same build · headless Chrome: Team heading edited and a checklist line added through the form reached the website in 5 s, then restored. **Phase 3 (2026-12-11):** the remaining 15 pages (`/services/residential-remodeling`, `/communities`, `/learn/locations`, the five `/find-a-home` overview pages, `/projects`, `/projects/by-model`, `/accessibility`, `/privacy`, `/terms` and both `/learn/tools` pages, all their text, not just headings); new `choice` field type (fixed options, used for the case-study filter and the Cornerstone feature icons); legal pages share `src/components/cms/legal-sections.tsx`; optional link-preview description for the three legal pages; data from the website's lib (home models, community profiles, lot count, drive times) stays in code. `/start-your-build` left out: the website redirects it to `/` · `./vendor/bin/phpunit` 406 pass (11 in `SiteContentTest`, new: choice field accepts only its options) · Pint, Prettier, ESLint clean · website `tsc`, `eslint`, `next build` clean · rendered HTML of all 15 identical to before including metadata, also when served from the internal app; screenshots at 1440/768/390 px same heights, small differences only on lazily loaded photos · headless Chrome: Projects title and a case study's filter changed through the form reached the website in 2.6 s and the project moved to the "Remodel" filter, then restored. **Review (2026-12-14):** all 28 editors open in headless Chrome with no console errors, no broken photos and nothing differing from the original text, and every website page returns 200; long text boxes now grow to show their whole text (up to 16 lines) and list items show their first text beside their number (`Section 3 · Who we are`) · `./vendor/bin/phpunit` 406 pass, Prettier, ESLint, `vite build` clean. **Phase 4 (2026-12-14):** the maintainer asked for the home page and the nine service pages to keep the website's own design with all their content editable, so they move from the page builder to content editing: 10 new definitions (every heading, text, list, card, project with up to five photos and labels, FAQ, button and photo; home FAQ answers keep **bold**, links and lists; figures from the home-model catalogue and drive times stay in code), website service sections shared in `src/components/cms/service-sections.tsx`, the 10 addresses moved from `connected` to `reserved` in `config/site_pages.php` (the `connected` list is gone), the builder seed files in `database/data/site-pages/` removed and `site-pages:import` now adds content pages only; the 10 local builder rows were backed up and deleted · `./vendor/bin/phpunit` 406 pass (import test rewritten, `/` and `/services/eifs` now refused for builder pages) · Pint clean · website `tsc`, `next build` clean, `eslint` clean on the changed files (`eslint src` has 3 older errors, BUG-019) · rendered HTML of all 10 identical to before including metadata, from the website's own text and when published from the internal app; screenshots at 1440/768/390 px same heights, differences only where photos load lazily · headless Chrome: home title and a FAQ answer with bold text, and a Stick & Timber project photo label, edited and published, reached the website in about 2 s, then restored. **Left:** commit, by the maintainer; record pages (home models, communities, projects detail pages) as records, not page text | — |
+| FEAT-020 | Medium | Website CMS | Repeated home-model data is hard-coded across the website; Claude left admin/API scaffolding unfinished | Model records, lot settings, shared public feed, tag refresh, connected catalogue/figures/detail pages, complete fallback (D-014) | FEAT-014 | 🟡 In Progress 2026-12-14 · implementation complete locally; backend suite and both builds pass; 5 website feed tests and 32 local HTTP checks pass; desktop/tablet/mobile visual and admin-screen acceptance remain open; uncommitted in both repositories · see HOME-MODELS-HANDOFF.md | — |
 
 ---
 
