@@ -1,0 +1,273 @@
+{
+    "path": "/learn/home-buying",
+    "title": "Home Buying Guide",
+    "sections": [
+        {
+            "key": "seo",
+            "label": "Search engines",
+            "help": "How the page appears in Google results and when the link is shared.",
+            "fields": [
+                {
+                    "key": "title",
+                    "label": "Search title",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Home Buying Guide | Buffalo Built LLC"
+                },
+                {
+                    "key": "description",
+                    "label": "Search description",
+                    "type": "textarea",
+                    "max": 320,
+                    "default": "The paths to a home in Northern Wyoming — building from a model, going fully custom, or renovating — and how to prepare before your first builder conversation."
+                }
+            ]
+        },
+        {
+            "key": "hero",
+            "label": "Top of the page",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 80,
+                    "default": "Home Buying"
+                },
+                {
+                    "key": "title",
+                    "label": "Title",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Move forward with clarity."
+                },
+                {
+                    "key": "description",
+                    "label": "Intro",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "There's more than one path to a home in Northern Wyoming. This guide lays out the options, what to prepare, and how the money side works."
+                }
+            ]
+        },
+        {
+            "key": "paths",
+            "label": "The four paths",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "The Four Paths"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Which door you walk through."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "All four end at the same place — a well-built home — but they differ in speed, freedom, and how defined the costs are at the start."
+                },
+                {
+                    "key": "cards",
+                    "label": "Paths",
+                    "type": "list",
+                    "max": 8,
+                    "itemLabel": "Path",
+                    "fields": [
+                        {
+                            "key": "title",
+                            "label": "Title",
+                            "type": "text",
+                            "max": 100
+                        },
+                        {
+                            "key": "body",
+                            "label": "Text",
+                            "type": "textarea",
+                            "max": 600
+                        },
+                        {
+                            "key": "href",
+                            "label": "Link",
+                            "type": "link"
+                        }
+                    ],
+                    "default": [
+                        {
+                            "title": "Start From a Model",
+                            "href": "/find-a-home/models",
+                            "body": "The most defined path: a proven plan with a published price range, adapted to your site. Best when you want certainty about scope and budget from day one."
+                        },
+                        {
+                            "title": "Build Fully Custom",
+                            "href": "/services/design-build",
+                            "body": "A ground-up home designed around your land and your life. More decisions, more freedom — carried by one design-build team so it stays coordinated."
+                        },
+                        {
+                            "title": "Buy Move-In Ready",
+                            "href": "/find-a-home/move-in-ready",
+                            "body": "Occasionally a completed home is available now. The fastest path to keys — when the timing lines up."
+                        },
+                        {
+                            "title": "Renovate What You Have",
+                            "href": "/services/residential-remodeling",
+                            "body": "Sometimes the right home is the one you own, reconfigured. Additions and whole-home renovations often beat moving."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "prepare",
+            "label": "Before you talk to a builder",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "Before You Talk to a Builder"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Four things worth settling first."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "None of these require expertise — but arriving with them makes your first consultation twice as useful."
+                },
+                {
+                    "key": "items",
+                    "label": "Points",
+                    "type": "list",
+                    "max": 8,
+                    "itemLabel": "Point",
+                    "fields": [
+                        {
+                            "key": "title",
+                            "label": "Title",
+                            "type": "text",
+                            "max": 100
+                        },
+                        {
+                            "key": "body",
+                            "label": "Text",
+                            "type": "textarea",
+                            "max": 600
+                        }
+                    ],
+                    "default": [
+                        {
+                            "title": "Know your range, not your number",
+                            "body": "Before floor plans, settle the envelope you're comfortable in — a range is enough to design honestly against."
+                        },
+                        {
+                            "title": "Understand your land situation",
+                            "body": "Owning land, buying land, and choosing between lots each change the plan. Access, utilities, and terrain matter as much as the address."
+                        },
+                        {
+                            "title": "List needs before wants",
+                            "body": "Bedrooms, workspaces, storage, accessibility — the needs set the plan; the wants get prioritized against the budget."
+                        },
+                        {
+                            "title": "Be realistic about timeline",
+                            "body": "Design, permitting, and construction each take real time. Knowing your move-in constraint early lets the schedule be planned, not promised."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "money",
+            "label": "The money side",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "The Money Side"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "How financing a build works."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "Financing comes from your lender, not your builder — but the builder's job is to make the lender's side easy. Here's what to know going in."
+                },
+                {
+                    "key": "link",
+                    "label": "Link",
+                    "type": "button",
+                    "default": {
+                        "label": "Read the Costs & Pricing Guide",
+                        "href": "/learn/costs-pricing"
+                    }
+                },
+                {
+                    "key": "items",
+                    "label": "Checklist",
+                    "type": "lines",
+                    "max": 10,
+                    "itemMax": 300,
+                    "default": [
+                        "Construction financing works differently than a standard mortgage — lenders typically release funds in draws as phases complete.",
+                        "A defined scope and a clear builder contract make lender conversations dramatically easier — it's what they'll ask for first.",
+                        "Our published model price ranges give you a concrete number to bring to a lender before design even starts.",
+                        "We work with your lender's draw and inspection process as part of managing the project."
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "cta",
+            "label": "Closing call to action",
+            "fields": [
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Not sure which path is yours?"
+                },
+                {
+                    "key": "body",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 600,
+                    "default": "That's a normal place to start. One conversation about your situation usually makes the right path obvious."
+                },
+                {
+                    "key": "button",
+                    "label": "Button",
+                    "type": "button",
+                    "default": {
+                        "label": "Talk It Through",
+                        "href": "/start-your-build"
+                    }
+                }
+            ]
+        }
+    ]
+}

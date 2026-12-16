@@ -1,0 +1,768 @@
+{
+    "path": "/projects/by-model/the-tie-hack-lot-12",
+    "title": "The Tie Hack — Completed Home",
+    "sections": [
+        {
+            "key": "seo",
+            "label": "Seo",
+            "fields": [
+                {
+                    "key": "title",
+                    "label": "Title",
+                    "type": "text",
+                    "max": 500,
+                    "default": "The Tie Hack Completed Home | Buffalo Built"
+                },
+                {
+                    "key": "description",
+                    "label": "Description",
+                    "type": "textarea",
+                    "max": 8000,
+                    "default": "Explore the completed Tie Hack home at Cornerstone Addition, featuring 3 bedrooms, 2 bathrooms, 1,100 SF of living space, finished interiors, and an attached garage."
+                }
+            ]
+        },
+        {
+            "key": "copy",
+            "label": "Copy",
+            "fields": [
+                {
+                    "key": "text1",
+                    "label": "Projects",
+                    "type": "text",
+                    "max": 500,
+                    "default": "Projects"
+                },
+                {
+                    "key": "text2",
+                    "label": "By Model",
+                    "type": "text",
+                    "max": 500,
+                    "default": "By Model"
+                },
+                {
+                    "key": "text3",
+                    "label": "The Tie Hack",
+                    "type": "text",
+                    "max": 500,
+                    "default": "The Tie Hack"
+                },
+                {
+                    "key": "text4",
+                    "label": "By Model · Completed Home",
+                    "type": "text",
+                    "max": 500,
+                    "default": " By Model · Completed Home "
+                },
+                {
+                    "key": "text5",
+                    "label": "The Tie Hack",
+                    "type": "text",
+                    "max": 500,
+                    "default": " The Tie Hack "
+                },
+                {
+                    "key": "text6",
+                    "label": "Cornerstone Addition · Lot 12",
+                    "type": "text",
+                    "max": 500,
+                    "default": " Cornerstone Addition · Lot 12 "
+                },
+                {
+                    "key": "text7",
+                    "label": "A completed Tie Hack home featuring a compact single-level layout, open living spaces",
+                    "type": "text",
+                    "max": 500,
+                    "default": " A completed Tie Hack home featuring a compact single-level layout, open living spaces, and practical details designed for everyday living. "
+                },
+                {
+                    "key": "text8",
+                    "label": "3 Beds · 2 Baths · 1,100 SF Living Area · 200 SF Garage",
+                    "type": "text",
+                    "max": 500,
+                    "default": " 3 Beds · 2 Baths · 1,100 SF Living Area · 200 SF Garage "
+                },
+                {
+                    "key": "text9",
+                    "label": "Contact Us →",
+                    "type": "text",
+                    "max": 500,
+                    "default": " Contact Us → "
+                },
+                {
+                    "key": "text10",
+                    "label": "View Home Gallery",
+                    "type": "text",
+                    "max": 500,
+                    "default": " View Home Gallery "
+                },
+                {
+                    "key": "text11",
+                    "label": "Gallery",
+                    "type": "text",
+                    "max": 500,
+                    "default": "Gallery"
+                },
+                {
+                    "key": "text12",
+                    "label": "View gallery photos",
+                    "type": "text",
+                    "max": 500,
+                    "default": " View gallery photos "
+                },
+                {
+                    "key": "text13",
+                    "label": "The Home",
+                    "type": "text",
+                    "max": 500,
+                    "default": "The Home"
+                },
+                {
+                    "key": "text14",
+                    "label": "Designed for Comfortable, Everyday Living.",
+                    "type": "text",
+                    "max": 500,
+                    "default": "Designed for Comfortable, Everyday Living."
+                },
+                {
+                    "key": "text15",
+                    "label": "The Tie Hack at Cornerstone Addition brings three bedrooms, two bathrooms, and open c",
+                    "type": "textarea",
+                    "max": 8000,
+                    "default": " The Tie Hack at Cornerstone Addition brings three bedrooms, two bathrooms, and open central living spaces into an efficient single-level footprint. The kitchen, dining, and living areas come together at the heart of the home, with utility space, storage, and an attached garage completing the layout. "
+                },
+                {
+                    "key": "text16",
+                    "label": "Built with Wyoming conditions in mind, this completed home incorporates in-floor heat",
+                    "type": "textarea",
+                    "max": 8000,
+                    "default": " Built with Wyoming conditions in mind, this completed home incorporates in-floor heat, spray foam insulation, multi-zone heating and cooling, and durable interior finishes. "
+                },
+                {
+                    "key": "text17",
+                    "label": "Home Specifications",
+                    "type": "text",
+                    "max": 500,
+                    "default": "Home Specifications"
+                },
+                {
+                    "key": "text18",
+                    "label": "The Tie Hack at a Glance.",
+                    "type": "text",
+                    "max": 500,
+                    "default": "The Tie Hack at a Glance."
+                },
+                {
+                    "key": "text19",
+                    "label": "Selected Home Features",
+                    "type": "text",
+                    "max": 500,
+                    "default": "Selected Home Features"
+                },
+                {
+                    "key": "text20",
+                    "label": "Specifications and features shown reflect this completed Tie Hack home at Cornerstone",
+                    "type": "text",
+                    "max": 500,
+                    "default": " Specifications and features shown reflect this completed Tie Hack home at Cornerstone Addition. "
+                },
+                {
+                    "key": "text21",
+                    "label": "Floor Plan",
+                    "type": "text",
+                    "max": 500,
+                    "default": "Floor Plan"
+                },
+                {
+                    "key": "text22",
+                    "label": "Inside The Tie Hack.",
+                    "type": "text",
+                    "max": 500,
+                    "default": "Inside The Tie Hack."
+                },
+                {
+                    "key": "text23",
+                    "label": "Make It Yours",
+                    "type": "text",
+                    "max": 500,
+                    "default": "Make It Yours"
+                },
+                {
+                    "key": "text24",
+                    "label": "See How You Can Personalize The Tie Hack.",
+                    "type": "text",
+                    "max": 500,
+                    "default": "See How You Can Personalize The Tie Hack."
+                },
+                {
+                    "key": "text25",
+                    "label": "The Tie Hack floor plan, plus a look at the cabinetry, appliance, countertop, and flo",
+                    "type": "text",
+                    "max": 500,
+                    "default": "The Tie Hack floor plan, plus a look at the cabinetry, appliance, countertop, and flooring options available for your home."
+                },
+                {
+                    "key": "text26",
+                    "label": "Floor Plan Preview",
+                    "type": "text",
+                    "max": 500,
+                    "default": " Floor Plan Preview "
+                },
+                {
+                    "key": "text27",
+                    "label": "Personalization Visual / 3D Visualization",
+                    "type": "text",
+                    "max": 500,
+                    "default": " Personalization Visual / 3D Visualization "
+                },
+                {
+                    "key": "text28",
+                    "label": "Inside The Tie Hack",
+                    "type": "text",
+                    "max": 500,
+                    "default": "Inside The Tie Hack"
+                },
+                {
+                    "key": "text29",
+                    "label": "Take a Look Inside.",
+                    "type": "text",
+                    "max": 500,
+                    "default": "Take a Look Inside."
+                },
+                {
+                    "key": "text30",
+                    "label": "Explore the completed Tie Hack — from the open central living area to the bedrooms, b",
+                    "type": "text",
+                    "max": 500,
+                    "default": "Explore the completed Tie Hack — from the open central living area to the bedrooms, bathrooms, storage, and garage."
+                },
+                {
+                    "key": "text31",
+                    "label": "Explore More Home Models",
+                    "type": "text",
+                    "max": 500,
+                    "default": "Explore More Home Models"
+                },
+                {
+                    "key": "text32",
+                    "label": "Find Another Model That Fits.",
+                    "type": "text",
+                    "max": 500,
+                    "default": "Find Another Model That Fits."
+                },
+                {
+                    "key": "text33",
+                    "label": "Not every home starts with the same needs. Explore more Buffalo Built models and comp",
+                    "type": "text",
+                    "max": 500,
+                    "default": "Not every home starts with the same needs. Explore more Buffalo Built models and compare different sizes and layouts."
+                },
+                {
+                    "key": "text34",
+                    "label": "Explore Model",
+                    "type": "text",
+                    "max": 500,
+                    "default": " Explore Model "
+                },
+                {
+                    "key": "text35",
+                    "label": "View All Home Models",
+                    "type": "text",
+                    "max": 500,
+                    "default": " View All Home Models "
+                },
+                {
+                    "key": "text36",
+                    "label": "See Finished Homes",
+                    "type": "text",
+                    "max": 500,
+                    "default": " See Finished Homes "
+                },
+                {
+                    "key": "text37",
+                    "label": "See It in Person",
+                    "type": "text",
+                    "max": 500,
+                    "default": "See It in Person"
+                },
+                {
+                    "key": "text38",
+                    "label": "Make The Tie Hack Your Starting Point.",
+                    "type": "text",
+                    "max": 500,
+                    "default": " Make The Tie Hack Your Starting Point. "
+                },
+                {
+                    "key": "text39",
+                    "label": "Walk through the completed home, or talk with Buffalo Built about the home, location,",
+                    "type": "text",
+                    "max": 500,
+                    "default": " Walk through the completed home, or talk with Buffalo Built about the home, location, and options that fit your plans. "
+                },
+                {
+                    "key": "text40",
+                    "label": "Schedule a Tour →",
+                    "type": "text",
+                    "max": 500,
+                    "default": " Schedule a Tour → "
+                },
+                {
+                    "key": "text41",
+                    "label": "Browse Home Models",
+                    "type": "text",
+                    "max": 500,
+                    "default": " Browse Home Models "
+                }
+            ]
+        },
+        {
+            "key": "photos",
+            "label": "Photos",
+            "fields": [
+                {
+                    "key": "image1",
+                    "label": "Image1",
+                    "type": "image",
+                    "default": {
+                        "src": "/images/home-models/the-tie-hack/the-tie-hack-1100-sq-ft-home-model-render-cornerstone.webp",
+                        "alt": "Exterior rendering of The Tie Hack 1,100 sq ft Buffalo Built home model"
+                    }
+                },
+                {
+                    "key": "image2",
+                    "label": "Open living and kitchen area inside the finished Tie Hack completed home",
+                    "type": "image",
+                    "max": 8000,
+                    "default": {
+                        "src": "/images/projects/the-tie-hack-open-living-kitchen-buffalo-built-wyoming.webp",
+                        "alt": "Open living and kitchen area inside the finished Tie Hack completed home"
+                    }
+                },
+                {
+                    "key": "image3",
+                    "label": "Kitchen with island and dark cabinetry in the finished Tie Hack completed home",
+                    "type": "image",
+                    "max": 8000,
+                    "default": {
+                        "src": "/images/projects/the-tie-hack-kitchen-island-buffalo-built-wyoming.webp",
+                        "alt": "Kitchen with island and dark cabinetry in the finished Tie Hack completed home"
+                    }
+                },
+                {
+                    "key": "image4",
+                    "label": "Floor plan of The Tie Hack home model by Buffalo Built",
+                    "type": "image",
+                    "max": 8000,
+                    "default": {
+                        "src": "/images/projects/the-tie-hack-floor-plan-buffalo-built-wyoming.webp",
+                        "alt": "Floor plan of The Tie Hack home model by Buffalo Built"
+                    }
+                },
+                {
+                    "key": "image5",
+                    "label": "Floor plan of The Tie Hack home model by Buffalo Built",
+                    "type": "image",
+                    "max": 8000,
+                    "default": {
+                        "src": "/images/projects/the-tie-hack-floor-plan-buffalo-built-wyoming.webp",
+                        "alt": "Floor plan of The Tie Hack home model by Buffalo Built"
+                    }
+                },
+                {
+                    "key": "image6",
+                    "label": "Home kitchen showing cabinetry, appliances, countertops, and flooring personalization options",
+                    "type": "image",
+                    "max": 8000,
+                    "default": {
+                        "src": "/images/projects/buffalo-built-home-personalization-options.webp",
+                        "alt": "Home kitchen showing cabinetry, appliances, countertops, and flooring personalization options"
+                    }
+                }
+            ]
+        },
+        {
+            "key": "records",
+            "label": "Records",
+            "fields": [
+                {
+                    "key": "specs",
+                    "label": "Specs",
+                    "type": "list",
+                    "max": 100,
+                    "fields": [
+                        {
+                            "key": "0",
+                            "label": "0",
+                            "type": "text",
+                            "max": 500,
+                            "default": ""
+                        },
+                        {
+                            "key": "1",
+                            "label": "1",
+                            "type": "text",
+                            "max": 500,
+                            "default": ""
+                        }
+                    ],
+                    "default": [
+                        [
+                            "Home Model",
+                            "The Tie Hack"
+                        ],
+                        [
+                            "Community",
+                            "Cornerstone Addition"
+                        ],
+                        [
+                            "Lot",
+                            "Lot 12"
+                        ],
+                        [
+                            "Living Area",
+                            "1,100 SF"
+                        ],
+                        [
+                            "Garage",
+                            "200 SF"
+                        ],
+                        [
+                            "Total Area",
+                            "1,300 SF"
+                        ],
+                        [
+                            "Bedrooms",
+                            "3"
+                        ],
+                        [
+                            "Bathrooms",
+                            "2"
+                        ],
+                        [
+                            "Stories",
+                            "1"
+                        ],
+                        [
+                            "Construction",
+                            "Stick Framing"
+                        ],
+                        [
+                            "Foundation",
+                            "Monolithic Insulated Slab"
+                        ],
+                        [
+                            "Exterior",
+                            "EIFS with Stonework"
+                        ],
+                        [
+                            "Heating",
+                            "In-Floor Heat"
+                        ],
+                        [
+                            "Garage Type",
+                            "Attached, Heated Garage"
+                        ]
+                    ]
+                },
+                {
+                    "key": "features",
+                    "label": "Features",
+                    "type": "lines",
+                    "max": 100,
+                    "itemMax": 4000,
+                    "default": [
+                        "Spray foam insulation",
+                        "Multi-zone heating and cooling",
+                        "Luxury vinyl plank flooring",
+                        "Soft-close cabinetry",
+                        "Stone countertops",
+                        "Built-in shelving and closet organizers",
+                        "Kitchen appliances"
+                    ]
+                },
+                {
+                    "key": "gallery",
+                    "label": "Gallery",
+                    "type": "list",
+                    "max": 100,
+                    "fields": [
+                        {
+                            "key": "caption",
+                            "label": "Caption",
+                            "type": "text",
+                            "max": 500,
+                            "default": ""
+                        },
+                        {
+                            "key": "width",
+                            "label": "Width",
+                            "type": "number",
+                            "min": 1,
+                            "max": 100000000,
+                            "default": null
+                        },
+                        {
+                            "key": "height",
+                            "label": "Height",
+                            "type": "number",
+                            "min": 1,
+                            "max": 100000000,
+                            "default": null
+                        },
+                        {
+                            "key": "image",
+                            "label": "Image",
+                            "type": "image",
+                            "default": null
+                        }
+                    ],
+                    "default": [
+                        {
+                            "caption": "Exterior",
+                            "width": 1536,
+                            "height": 1024,
+                            "image": {
+                                "src": "/images/home-models/the-tie-hack/the-tie-hack-1100-sq-ft-home-model-render-cornerstone.webp",
+                                "alt": "Exterior rendering of The Tie Hack 1,100 sq ft Buffalo Built home model"
+                            }
+                        },
+                        {
+                            "caption": "Open Living & Kitchen Area",
+                            "width": 1200,
+                            "height": 900,
+                            "image": {
+                                "src": "/images/projects/the-tie-hack-open-living-kitchen-buffalo-built-wyoming.webp",
+                                "alt": "Open living and kitchen area inside the finished Tie Hack completed home"
+                            }
+                        },
+                        {
+                            "caption": "Kitchen & Island",
+                            "width": 800,
+                            "height": 1067,
+                            "image": {
+                                "src": "/images/projects/the-tie-hack-kitchen-island-buffalo-built-wyoming.webp",
+                                "alt": "Kitchen with island and dark cabinetry in the finished Tie Hack completed home"
+                            }
+                        },
+                        {
+                            "caption": "Kitchen Cabinetry & Appliances",
+                            "width": 1200,
+                            "height": 800,
+                            "image": {
+                                "src": "/images/projects/the-tie-hack-kitchen-cabinetry-appliances-buffalo-built-wyoming.webp",
+                                "alt": "Dark kitchen cabinetry and appliances in the finished Tie Hack completed home"
+                            }
+                        },
+                        {
+                            "caption": "Kitchen Island & Open Living Area",
+                            "width": 1200,
+                            "height": 900,
+                            "image": {
+                                "src": "/images/projects/the-tie-hack-kitchen-island-open-living-buffalo-built-wyoming.webp",
+                                "alt": "Kitchen island overlooking the open living area in the finished Tie Hack completed home"
+                            }
+                        },
+                        {
+                            "caption": "Front Entry",
+                            "width": 1200,
+                            "height": 900,
+                            "image": {
+                                "src": "/images/projects/the-tie-hack-entryway-buffalo-built-wyoming.webp",
+                                "alt": "Entryway inside the finished Tie Hack completed home"
+                            }
+                        },
+                        {
+                            "caption": "Primary Bedroom",
+                            "width": 1200,
+                            "height": 900,
+                            "image": {
+                                "src": "/images/projects/the-tie-hack-master-bedroom-buffalo-built-wyoming.webp",
+                                "alt": "Primary bedroom with two windows in the finished Tie Hack completed home"
+                            }
+                        },
+                        {
+                            "caption": "Primary Closet",
+                            "width": 800,
+                            "height": 1067,
+                            "image": {
+                                "src": "/images/projects/the-tie-hack-master-bedroom-closet-buffalo-built-wyoming.webp",
+                                "alt": "Primary bedroom closet with built-in shelving in the finished Tie Hack completed home"
+                            }
+                        },
+                        {
+                            "caption": "Bedroom 2",
+                            "width": 1200,
+                            "height": 900,
+                            "image": {
+                                "src": "/images/projects/the-tie-hack-bedroom-2-window-buffalo-built-wyoming.webp",
+                                "alt": "Bedroom 2 with large window in the finished Tie Hack completed home"
+                            }
+                        },
+                        {
+                            "caption": "Bedroom 2",
+                            "width": 1200,
+                            "height": 900,
+                            "image": {
+                                "src": "/images/projects/the-tie-hack-bedroom-2-closet-buffalo-built-wyoming.webp",
+                                "alt": "Bedroom 2 with window in the finished Tie Hack completed home"
+                            }
+                        },
+                        {
+                            "caption": "Bedroom 3",
+                            "width": 1200,
+                            "height": 900,
+                            "image": {
+                                "src": "/images/projects/the-tie-hack-bedroom-3-window-buffalo-built-wyoming.webp",
+                                "alt": "Bedroom 3 with double-door closet in the finished Tie Hack completed home"
+                            }
+                        },
+                        {
+                            "caption": "Bedroom 3",
+                            "width": 1200,
+                            "height": 900,
+                            "image": {
+                                "src": "/images/projects/the-tie-hack-bedroom-3-closet-view-buffalo-built-wyoming.webp",
+                                "alt": "Bedroom 3 with double-door closet in the finished Tie Hack completed home"
+                            }
+                        },
+                        {
+                            "caption": "Bedroom 3",
+                            "width": 800,
+                            "height": 1067,
+                            "image": {
+                                "src": "/images/projects/the-tie-hack-bedroom-3-closet-buffalo-built-wyoming.webp",
+                                "alt": "Bedroom 3 closet in the finished Tie Hack completed home"
+                            }
+                        },
+                        {
+                            "caption": "Bathroom 1",
+                            "width": 800,
+                            "height": 1067,
+                            "image": {
+                                "src": "/images/projects/the-tie-hack-bathroom-1-shower-vanity-buffalo-built-wyoming.webp",
+                                "alt": "Bathroom with walk-in shower and vanity in the finished Tie Hack completed home"
+                            }
+                        },
+                        {
+                            "caption": "Bathroom 1",
+                            "width": 800,
+                            "height": 1067,
+                            "image": {
+                                "src": "/images/projects/the-tie-hack-bathroom-1-vanity-buffalo-built-wyoming.webp",
+                                "alt": "Bathroom vanity with illuminated mirror in the finished Tie Hack completed home"
+                            }
+                        },
+                        {
+                            "caption": "Bathroom 2",
+                            "width": 800,
+                            "height": 1067,
+                            "image": {
+                                "src": "/images/projects/the-tie-hack-bathroom-2-vanity-buffalo-built-wyoming.webp",
+                                "alt": "Bathroom 2 vanity with illuminated mirror in the finished Tie Hack completed home"
+                            }
+                        },
+                        {
+                            "caption": "Bathroom 2",
+                            "width": 800,
+                            "height": 1067,
+                            "image": {
+                                "src": "/images/projects/the-tie-hack-bathroom-2-tub-shower-buffalo-built-wyoming.webp",
+                                "alt": "Bathroom 2 with tub and shower in the finished Tie Hack completed home"
+                            }
+                        },
+                        {
+                            "caption": "Garage",
+                            "width": 1200,
+                            "height": 900,
+                            "image": {
+                                "src": "/images/projects/the-tie-hack-attached-garage-buffalo-built-wyoming.webp",
+                                "alt": "Attached garage in the finished Tie Hack completed home"
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "options",
+            "label": "Options",
+            "fields": [
+                {
+                    "key": "showPersonalization",
+                    "label": "Show Personalization",
+                    "type": "toggle",
+                    "default": false
+                }
+            ]
+        },
+        {
+            "key": "links",
+            "label": "Page links",
+            "fields": [
+                {
+                    "key": "link1",
+                    "label": "/projects",
+                    "type": "link",
+                    "max": 8000,
+                    "default": "/projects"
+                },
+                {
+                    "key": "link2",
+                    "label": "/projects/by-model",
+                    "type": "link",
+                    "max": 8000,
+                    "default": "/projects/by-model"
+                },
+                {
+                    "key": "link3",
+                    "label": "/start-your-build?type=contact",
+                    "type": "link",
+                    "max": 8000,
+                    "default": "/start-your-build?type=contact"
+                },
+                {
+                    "key": "link4",
+                    "label": "#gallery",
+                    "type": "link",
+                    "max": 8000,
+                    "default": "#gallery"
+                },
+                {
+                    "key": "link5",
+                    "label": "#gallery",
+                    "type": "link",
+                    "max": 8000,
+                    "default": "#gallery"
+                },
+                {
+                    "key": "link6",
+                    "label": "/cornerstone-estates#home-models",
+                    "type": "link",
+                    "max": 8000,
+                    "default": "/cornerstone-estates#home-models"
+                },
+                {
+                    "key": "link7",
+                    "label": "/projects/by-model",
+                    "type": "link",
+                    "max": 8000,
+                    "default": "/projects/by-model"
+                },
+                {
+                    "key": "link8",
+                    "label": "/start-your-build?type=tour",
+                    "type": "link",
+                    "max": 8000,
+                    "default": "/start-your-build?type=tour"
+                },
+                {
+                    "key": "link9",
+                    "label": "/cornerstone-estates#home-models",
+                    "type": "link",
+                    "max": 8000,
+                    "default": "/cornerstone-estates#home-models"
+                }
+            ]
+        }
+    ]
+}

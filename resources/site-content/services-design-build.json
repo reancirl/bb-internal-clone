@@ -1,0 +1,781 @@
+{
+    "path": "/services/design-build",
+    "title": "Design-Build Services",
+    "sections": [
+        {
+            "key": "seo",
+            "label": "Search engines",
+            "help": "How the page appears in Google results and when the link is shared.",
+            "fields": [
+                {
+                    "key": "title",
+                    "label": "Search title",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Design-Build Services | Buffalo Built LLC"
+                },
+                {
+                    "key": "description",
+                    "label": "Search description",
+                    "type": "textarea",
+                    "max": 320,
+                    "default": "Design-build services that bring planning, design, and construction together under one team—creating a more efficient process from concept to completion."
+                }
+            ]
+        },
+        {
+            "key": "hero",
+            "label": "Top of the page",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "Design-Build Services"
+                },
+                {
+                    "key": "title",
+                    "label": "Title",
+                    "type": "text",
+                    "max": 200,
+                    "default": "One Team. One Process. Better Building Outcomes."
+                },
+                {
+                    "key": "description",
+                    "label": "Intro",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "Our design-build approach combines planning, design, and construction under one accountable team—creating a more efficient process with better coordination, clearer communication, and stronger project outcomes."
+                },
+                {
+                    "key": "button",
+                    "label": "Gold button",
+                    "type": "button",
+                    "default": {
+                        "label": "Start Your Project",
+                        "href": "/start-your-build"
+                    }
+                },
+                {
+                    "key": "secondary",
+                    "label": "Underlined link",
+                    "type": "button",
+                    "default": {
+                        "label": "Contact Us",
+                        "href": "/start-your-build?type=contact"
+                    }
+                },
+                {
+                    "key": "image",
+                    "label": "Photo",
+                    "type": "image",
+                    "default": {
+                        "src": "/images/design-build/design-build-custom-homes-construction-wyoming.webp",
+                        "alt": "Active framing phase of a residential design build custom home project by Buffalo Built LLC."
+                    }
+                }
+            ]
+        },
+        {
+            "key": "whatIs",
+            "label": "What is design-build",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "What Are Design-Build Services?"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "A better way to build."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 1000,
+                    "default": "Design-build is a project delivery method that combines planning, design, and construction into one coordinated process. Instead of managing separate architects, designers, engineers, and contractors, you work with one team from concept through completion. This creates a more streamlined experience—allowing decisions to happen earlier, reducing delays, and improving accountability across the project."
+                }
+            ]
+        },
+        {
+            "key": "why",
+            "label": "Why choose design-build",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Why Choose a Design-Build Approach?"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "Traditional construction separates planning and construction."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 1000,
+                    "default": "Design-build removes those barriers."
+                },
+                {
+                    "key": "items",
+                    "label": "Benefits",
+                    "type": "lines",
+                    "max": 12,
+                    "itemMax": 200,
+                    "default": [
+                        "One Accountable Team",
+                        "Earlier Budget Alignment",
+                        "Fewer Delays & Revisions",
+                        "Better Communication",
+                        "More Predictable Outcomes"
+                    ]
+                },
+                {
+                    "key": "note",
+                    "label": "Closing line",
+                    "type": "textarea",
+                    "max": 400,
+                    "default": "The result is a more predictable process and stronger project execution."
+                }
+            ]
+        },
+        {
+            "key": "services",
+            "label": "Services we provide",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Design-Build Services We Provide"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "A full range of design-build services."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 1000,
+                    "default": "Our design-build approach works across residential, commercial, and specialty construction projects."
+                },
+                {
+                    "key": "items",
+                    "label": "Services",
+                    "type": "list",
+                    "max": 12,
+                    "itemLabel": "Service",
+                    "fields": [
+                        {
+                            "key": "title",
+                            "label": "Title",
+                            "type": "text",
+                            "max": 120
+                        },
+                        {
+                            "key": "description",
+                            "label": "Text",
+                            "type": "textarea",
+                            "max": 600
+                        }
+                    ],
+                    "default": [
+                        {
+                            "title": "Residential Design-Build",
+                            "description": "Integrated planning and construction for remodels, additions, and custom residential projects."
+                        },
+                        {
+                            "title": "Commercial Design-Build",
+                            "description": "Coordinated commercial construction and build-out services designed around operational goals."
+                        },
+                        {
+                            "title": "Renovation & Transformation Projects",
+                            "description": "Large-scale renovation projects managed through one unified team."
+                        },
+                        {
+                            "title": "Ground-Up Construction",
+                            "description": "Complete project delivery from planning and site preparation through final construction."
+                        },
+                        {
+                            "title": "Project Planning & Visualization",
+                            "description": "3D walkthroughs and planning tools to help guide decisions before construction begins."
+                        }
+                    ]
+                },
+                {
+                    "key": "link",
+                    "label": "Link under the cards",
+                    "type": "button",
+                    "default": {
+                        "label": "Explore Our Services",
+                        "href": "/services"
+                    }
+                }
+            ]
+        },
+        {
+            "key": "projects",
+            "label": "Recent projects",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Recent Design-Build Projects"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "A look at recent design-build work."
+                },
+                {
+                    "key": "items",
+                    "label": "Projects",
+                    "type": "list",
+                    "help": "Each project shows up to three photos.",
+                    "max": 6,
+                    "itemLabel": "Project",
+                    "fields": [
+                        {
+                            "key": "title",
+                            "label": "Title",
+                            "type": "text",
+                            "max": 200
+                        },
+                        {
+                            "key": "description",
+                            "label": "Text",
+                            "type": "textarea",
+                            "max": 1200
+                        },
+                        {
+                            "key": "upgrades",
+                            "label": "Key upgrades",
+                            "type": "lines",
+                            "max": 12,
+                            "itemMax": 200
+                        },
+                        {
+                            "key": "result",
+                            "label": "The result",
+                            "type": "textarea",
+                            "max": 800
+                        },
+                        {
+                            "key": "image1",
+                            "label": "Photo 1",
+                            "type": "image"
+                        },
+                        {
+                            "key": "image2",
+                            "label": "Photo 2",
+                            "type": "image"
+                        },
+                        {
+                            "key": "image3",
+                            "label": "Photo 3",
+                            "type": "image"
+                        }
+                    ],
+                    "default": [
+                        {
+                            "title": "Custom Residential Build & Timber Framing – Laramie, WY",
+                            "description": "A complete design-build custom home project delivered from framing through final construction. Our team managed the entire build process, including structural framing, engineered roof trusses, exterior finishes, and site development.",
+                            "upgrades": [
+                                "Custom stick framing and roof truss installation",
+                                "Timber porch columns with stone base details",
+                                "High-performance weatherization systems",
+                                "Full concrete driveway and site improvements"
+                            ],
+                            "result": "A modern mountain home engineered for Wyoming snow loads, combining long-term durability with premium craftsmanship and curb appeal.",
+                            "image1": {
+                                "src": "/images/design-build/design-build-custom-homes-construction-laramie-wy.webp",
+                                "alt": "Expansive custom home construction site showing completed structural framing and house wrap by Buffalo Built LLC."
+                            },
+                            "image2": {
+                                "src": "/images/design-build/roof-truss-framing-custom-home-laramie-wy.webp",
+                                "alt": "Complex engineered roof truss framing during the construction of a custom residential home by Buffalo Built LLC in Laramie, WY."
+                            },
+                            "image3": {
+                                "src": "/images/design-build/completed-design-build-custom-home-laramie-wy.webp",
+                                "alt": "Completed luxury custom home featuring stone pillars, dark wood garage doors, and custom timber accents by Buffalo Built LLC in Laramie, WY."
+                            }
+                        },
+                        {
+                            "title": "Log Home Addition, Garage & Luxury Custom Interior – Buffalo, WY",
+                            "description": "A comprehensive design-build expansion that increased both the footprint and functionality of this classic Wyoming log home. The project included a multi-car garage addition, structural improvements, and premium interior finishes throughout the property.",
+                            "upgrades": [
+                                "Multi-car attached garage",
+                                "Wrap-around covered porch",
+                                "Custom hardwood cabinetry and millwork",
+                                "Luxury primary bathroom suite",
+                                "Gourmet chef’s kitchen",
+                                "Custom storage and organization systems"
+                            ],
+                            "result": "A beautifully expanded log home that blends rustic Wyoming character with modern comfort, luxury finishes, and enhanced multi-generational living space.",
+                            "image1": {
+                                "src": "/images/design-build/design-build-custom-log-home-buffalo-wy.webp",
+                                "alt": "Completed design build rustic log home featuring a timber framed wrap-around porch by Buffalo Built LLC in Buffalo, WY."
+                            },
+                            "image2": {
+                                "src": "/images/design-build/design-build-custom-kitchen-renovation-buffalo-wy.webp",
+                                "alt": "Luxury custom kitchen design featuring rich wood cabinetry and an expansive granite island by Buffalo Built LLC in Buffalo, WY."
+                            },
+                            "image3": {
+                                "src": "/images/design-build/design-build-open-concept-living-room-buffalo-wy.webp",
+                                "alt": "Luxury open concept kitchen and living area featuring custom craftsman trim work by Buffalo Built LLC in Buffalo, WY."
+                            }
+                        },
+                        {
+                            "title": "Multi-Level Custom Home Design-Build & Framing – Buffalo, WY",
+                            "description": "A complete design-build custom home project delivered from site preparation through final interior finishes. The project combined structural framing, exterior finishes, and custom interior spaces into one coordinated building process.",
+                            "upgrades": [
+                                "Multi-level custom home construction",
+                                "Premium stucco and stone exterior finishes",
+                                "Open-concept kitchen and living areas",
+                                "Custom maple cabinetry and millwork",
+                                "Luxury primary bathroom suite",
+                                "Energy-efficient building systems"
+                            ],
+                            "result": "A mountain-modern custom home designed for Wyoming conditions, combining long-term durability, functional living space, and standout curb appeal.",
+                            "image1": {
+                                "src": "/images/design-build/design-build-modern-custom-home-buffalo-wy.webp",
+                                "alt": "Completed design build modern two story custom home with stucco and stone veneer finishes by Buffalo Built LLC in Buffalo, WY."
+                            },
+                            "image2": {
+                                "src": "/images/design-build/design-build-open-concept-kitchen-living-room-buffalo-wy.webp",
+                                "alt": "Luxury open concept kitchen and living area featuring custom light wood cabinets and a stone fireplace by Buffalo Built LLC in Buffalo, WY."
+                            },
+                            "image3": {
+                                "src": "/images/design-build/design-build-open-concept-kitchen-living-room-buffalo-wy.webp",
+                                "alt": "Modern bathroom interior featuring custom tile bathtub surround and sliding glass doors by Buffalo Built LLC."
+                            }
+                        }
+                    ]
+                },
+                {
+                    "key": "link",
+                    "label": "Link under the projects",
+                    "type": "button",
+                    "default": {
+                        "label": "View More Projects",
+                        "href": "/projects"
+                    }
+                }
+            ]
+        },
+        {
+            "key": "process",
+            "label": "Process",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Our Design-Build Process"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "Clarity and alignment from the beginning."
+                },
+                {
+                    "key": "steps",
+                    "label": "Steps",
+                    "type": "list",
+                    "help": "Steps are numbered in order.",
+                    "max": 8,
+                    "itemLabel": "Step",
+                    "fields": [
+                        {
+                            "key": "title",
+                            "label": "Step name",
+                            "type": "text",
+                            "max": 80
+                        },
+                        {
+                            "key": "description",
+                            "label": "Text",
+                            "type": "textarea",
+                            "max": 400
+                        }
+                    ],
+                    "default": [
+                        {
+                            "title": "Discover",
+                            "description": "Understand goals, priorities, and project requirements."
+                        },
+                        {
+                            "title": "Plan",
+                            "description": "Develop scope, budgets, and early design direction."
+                        },
+                        {
+                            "title": "Design",
+                            "description": "Build layouts, visualize options, and finalize decisions."
+                        },
+                        {
+                            "title": "Build",
+                            "description": "Execute construction with active oversight and coordination."
+                        },
+                        {
+                            "title": "Deliver",
+                            "description": "Complete final walkthrough and ensure long-term project performance."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "comparison",
+            "label": "Comparison",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Design-Build vs. Traditional Construction"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "How the approaches compare."
+                },
+                {
+                    "key": "leftTitle",
+                    "label": "Left column heading",
+                    "type": "text",
+                    "max": 80,
+                    "default": "Traditional Construction"
+                },
+                {
+                    "key": "leftItems",
+                    "label": "Left column points",
+                    "type": "lines",
+                    "max": 10,
+                    "itemMax": 200,
+                    "default": [
+                        "Separate teams",
+                        "More coordination gaps",
+                        "Later cost discovery",
+                        "Higher risk of delays"
+                    ]
+                },
+                {
+                    "key": "rightTitle",
+                    "label": "Right column heading (dark)",
+                    "type": "text",
+                    "max": 80,
+                    "default": "Design-Build"
+                },
+                {
+                    "key": "rightItems",
+                    "label": "Right column points",
+                    "type": "lines",
+                    "max": 10,
+                    "itemMax": 200,
+                    "default": [
+                        "One team",
+                        "Fewer handoffs",
+                        "Earlier cost planning",
+                        "Streamlined communication"
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "cost",
+            "label": "Cost",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "How Much Do Design-Build Services Cost?"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "Understand your investment."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 1000,
+                    "default": "Design-build project costs vary depending on scope, complexity, and project requirements."
+                },
+                {
+                    "key": "listTitle",
+                    "label": "List heading",
+                    "type": "text",
+                    "max": 80,
+                    "default": "Cost factors:"
+                },
+                {
+                    "key": "items",
+                    "label": "Cost factors",
+                    "type": "lines",
+                    "max": 12,
+                    "itemMax": 200,
+                    "default": [
+                        "Project size and scope",
+                        "Design requirements",
+                        "Structural complexity",
+                        "Material and finish selections",
+                        "Site and permitting requirements"
+                    ]
+                },
+                {
+                    "key": "note",
+                    "label": "Closing line",
+                    "type": "textarea",
+                    "max": 400,
+                    "default": "Accurate pricing starts with defining goals and developing a clear project plan."
+                }
+            ]
+        },
+        {
+            "key": "audience",
+            "label": "Who this is for",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Who This Is For"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "Design-build services designed for your situation."
+                },
+                {
+                    "key": "items",
+                    "label": "Audiences",
+                    "type": "list",
+                    "max": 8,
+                    "itemLabel": "Audience",
+                    "fields": [
+                        {
+                            "key": "title",
+                            "label": "Title",
+                            "type": "text",
+                            "max": 120
+                        },
+                        {
+                            "key": "description",
+                            "label": "Text",
+                            "type": "textarea",
+                            "max": 600
+                        }
+                    ],
+                    "default": [
+                        {
+                            "title": "Homeowners",
+                            "description": "Planning a remodel, addition, or new build."
+                        },
+                        {
+                            "title": "Business Owners",
+                            "description": "Planning commercial construction or improvements."
+                        },
+                        {
+                            "title": "Property Owners",
+                            "description": "Looking for one team to manage the full project."
+                        },
+                        {
+                            "title": "Clients Who Want Clarity",
+                            "description": "Need guidance from planning through construction."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "areas",
+            "label": "Areas we serve",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Areas We Serve"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "Serving clients across Northern Wyoming."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 1000,
+                    "default": "We provide design-build services throughout Northern Wyoming."
+                },
+                {
+                    "key": "items",
+                    "label": "Towns",
+                    "type": "lines",
+                    "max": 8,
+                    "itemMax": 200,
+                    "default": [
+                        "Buffalo",
+                        "Sheridan",
+                        "Gillette"
+                    ]
+                },
+                {
+                    "key": "link",
+                    "label": "Link under the towns",
+                    "type": "button",
+                    "default": {
+                        "label": "Don't see your town? Contact us",
+                        "href": "/start-your-build"
+                    }
+                }
+            ]
+        },
+        {
+            "key": "faq",
+            "label": "Common questions",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Frequently Asked Questions"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "Common questions about design-build services."
+                },
+                {
+                    "key": "items",
+                    "label": "Questions",
+                    "type": "list",
+                    "max": 15,
+                    "itemLabel": "Question",
+                    "fields": [
+                        {
+                            "key": "question",
+                            "label": "Question",
+                            "type": "text",
+                            "max": 200
+                        },
+                        {
+                            "key": "answer",
+                            "label": "Answer",
+                            "type": "textarea",
+                            "max": 1500
+                        }
+                    ],
+                    "default": [
+                        {
+                            "question": "What is the difference between design-build and traditional construction?",
+                            "answer": "Design-build combines planning, design, and construction under one team."
+                        },
+                        {
+                            "question": "Does design-build save time?",
+                            "answer": "Projects often move more efficiently because planning and construction remain aligned."
+                        },
+                        {
+                            "question": "Can design-build work for remodels?",
+                            "answer": "Yes. The process works for remodeling, additions, and new construction."
+                        },
+                        {
+                            "question": "Can I review designs before construction starts?",
+                            "answer": "Yes. Visualization and planning tools allow decisions to happen before construction begins."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "cta",
+            "label": "Closing call to action",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Start Your Design-Build Project"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "textarea",
+                    "max": 400,
+                    "default": "If you want a clearer path from idea to completion, design-build gives you one team, one process, and better project control."
+                },
+                {
+                    "key": "button",
+                    "label": "Gold button",
+                    "type": "button",
+                    "default": {
+                        "label": "Start Your Project",
+                        "href": "/start-your-build"
+                    }
+                },
+                {
+                    "key": "secondary",
+                    "label": "Underlined link",
+                    "type": "button",
+                    "default": {
+                        "label": "Contact Us",
+                        "href": "/start-your-build?type=contact"
+                    }
+                },
+                {
+                    "key": "image",
+                    "label": "Wide photo",
+                    "type": "image",
+                    "default": {
+                        "src": "/images/design-build/design-build-custom-homes-services-wyoming.webp",
+                        "alt": "Completed luxury custom timber porch representing expert design build residential construction services by Buffalo Built LLC."
+                    }
+                }
+            ]
+        }
+    ]
+}

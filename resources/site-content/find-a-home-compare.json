@@ -1,0 +1,180 @@
+{
+    "path": "/find-a-home/compare",
+    "title": "Compare Homes",
+    "sections": [
+        {
+            "key": "seo",
+            "label": "Search engines",
+            "help": "How the page appears in Google results and when the link is shared.",
+            "fields": [
+                {
+                    "key": "title",
+                    "label": "Search title",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Compare Homes | Buffalo Built LLC"
+                },
+                {
+                    "key": "description",
+                    "label": "Search description",
+                    "type": "textarea",
+                    "max": 320,
+                    "default": "Compare Buffalo Built home models side-by-side — tier, price range, square footage, and who each plan is designed for."
+                }
+            ]
+        },
+        {
+            "key": "hero",
+            "label": "Top of the page",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 80,
+                    "default": "Compare Homes"
+                },
+                {
+                    "key": "title",
+                    "label": "Title",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Four models, side-by-side."
+                },
+                {
+                    "key": "description",
+                    "label": "Intro",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "The whole lineup in one view — so the trade-offs between size, price, and purpose are easy to weigh."
+                }
+            ]
+        },
+        {
+            "key": "table",
+            "label": "The comparison table",
+            "help": "Names, tiers, prices and sizes come from the home models.",
+            "fields": [
+                {
+                    "key": "steadfast-cabin",
+                    "label": "\"Best for\": Steadfast Cabin",
+                    "type": "text",
+                    "max": 200,
+                    "default": "First homes, downsizing, or a practical mountain getaway"
+                },
+                {
+                    "key": "cornerstone-cottage",
+                    "label": "\"Best for\": Cornerstone Cottage",
+                    "type": "text",
+                    "max": 200,
+                    "default": "First-time builders and smaller households with room to grow"
+                },
+                {
+                    "key": "providence-ranch",
+                    "label": "\"Best for\": Providence Ranch",
+                    "type": "text",
+                    "max": 200,
+                    "default": "Households that need more space and everyday flow"
+                },
+                {
+                    "key": "legacy-lodge",
+                    "label": "\"Best for\": Legacy Lodge",
+                    "type": "text",
+                    "max": 200,
+                    "default": "Multi-generational living and homes built to hand down"
+                },
+                {
+                    "key": "note",
+                    "label": "Note under the table",
+                    "type": "textarea",
+                    "max": 600,
+                    "default": "Pricing shown as configurable ranges — final numbers depend on site, layout, and finish selections. Full specifications arrive with the models' release."
+                }
+            ]
+        },
+        {
+            "key": "choose",
+            "label": "How to choose",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "How to Choose"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Three questions that settle it."
+                },
+                {
+                    "key": "cards",
+                    "label": "Cards",
+                    "type": "list",
+                    "max": 6,
+                    "itemLabel": "Card",
+                    "fields": [
+                        {
+                            "key": "title",
+                            "label": "Title",
+                            "type": "text",
+                            "max": 100
+                        },
+                        {
+                            "key": "body",
+                            "label": "Text",
+                            "type": "textarea",
+                            "max": 600
+                        }
+                    ],
+                    "default": [
+                        {
+                            "title": "Start with the land",
+                            "body": "Your site shapes the right plan more than anything else — slope, access, views, and utilities all steer the choice."
+                        },
+                        {
+                            "title": "Buy the layout, not the square feet",
+                            "body": "A well-planned smaller home often lives larger than a bigger one with wasted space. Flow beats footage."
+                        },
+                        {
+                            "title": "Think in decades",
+                            "body": "Kids, parents, work-from-home, resale — the right model fits the life you'll have, not just the one you have today."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "cta",
+            "label": "Closing call to action",
+            "fields": [
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Still weighing it? Walk through it with us."
+                },
+                {
+                    "key": "body",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 600,
+                    "default": "Tell us about your site and your household — we'll help you land on the right starting point, model or custom."
+                },
+                {
+                    "key": "button",
+                    "label": "Button",
+                    "type": "button",
+                    "default": {
+                        "label": "Start the Conversation",
+                        "href": "/start-your-build"
+                    }
+                }
+            ]
+        }
+    ]
+}

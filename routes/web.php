@@ -8,14 +8,20 @@ use App\Http\Controllers\Admin\LaborRateController;
 use App\Http\Controllers\Admin\RateController;
 use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\BidRequestController;
+use App\Http\Controllers\BlogCategoryController;
+use App\Http\Controllers\BlogMediaController;
+use App\Http\Controllers\BlogPostController;
+use App\Http\Controllers\BlogRssController;
 use App\Http\Controllers\BudgetController;
 use App\Http\Controllers\ChangeOrderController;
+use App\Http\Controllers\CmsController;
 use App\Http\Controllers\DailyLogController;
 use App\Http\Controllers\DailyLogPhotoController;
 use App\Http\Controllers\DevBoardColumnController;
 use App\Http\Controllers\DevTaskCommentController;
 use App\Http\Controllers\DevTaskController;
 use App\Http\Controllers\DevTaskImageController;
+use App\Http\Controllers\HomeModelController;
 use App\Http\Controllers\JobController;
 use App\Http\Controllers\LeadController;
 use App\Http\Controllers\LeadStageController;
@@ -25,17 +31,26 @@ use App\Http\Controllers\ProjectPhotoController;
 use App\Http\Controllers\ProposalController;
 use App\Http\Controllers\PurchaseOrderController;
 use App\Http\Controllers\SelectionController;
+use App\Http\Controllers\SitePageController;
 use App\Http\Controllers\TakeoffLineController;
 use App\Http\Controllers\TaskController;
 use App\Http\Controllers\TaskPhotoController;
 use App\Http\Controllers\TimeCardController;
 use App\Http\Controllers\TradePartnerController;
 use App\Http\Controllers\VendorController;
+use App\Models\BlogMedia;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return redirect()->route(auth()->check() ? 'dashboard' : 'login');
 })->name('home');
+
+// Blog (FEAT-010), public: images used by posts, and the RSS feed. The JSON feed is in api.php.
+Route::get('blog/media/{uuid}/{size?}', [BlogMediaController::class, 'show'])
+    ->whereUuid('uuid')
+    ->whereIn('size', array_keys(BlogMedia::SIZES))
+    ->name('blog.media');
+Route::get('blog/feed.xml', BlogRssController::class)->middleware('throttle:api-blog')->name('blog.feed');
 
 Route::middleware(['auth'])->group(function () {
     Route::get('dashboard', [LeadController::class, 'dashboard'])->name('dashboard');
@@ -186,6 +201,51 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::patch('dev-board-columns/order', [DevBoardColumnController::class, 'reorder'])->name('dev-board-columns.reorder');
     Route::patch('dev-board-columns/{column}', [DevBoardColumnController::class, 'update'])->name('dev-board-columns.update');
     Route::delete('dev-board-columns/{column}', [DevBoardColumnController::class, 'destroy'])->name('dev-board-columns.destroy');
+
+    // Blog CMS (FEAT-010): posts, categories, media library
+    Route::get('blog', [BlogPostController::class, 'index'])->name('blog.posts.index');
+    Route::get('blog/posts/create', [BlogPostController::class, 'create'])->name('blog.posts.create');
+    Route::post('blog/posts', [BlogPostController::class, 'store'])->name('blog.posts.store');
+    Route::get('blog/posts/{post}/edit', [BlogPostController::class, 'edit'])->name('blog.posts.edit');
+    Route::get('blog/posts/{post}/preview', [BlogPostController::class, 'preview'])->name('blog.posts.preview');
+    Route::put('blog/posts/{post}', [BlogPostController::class, 'update'])->name('blog.posts.update');
+    Route::delete('blog/posts/{post}', [BlogPostController::class, 'destroy'])->name('blog.posts.destroy');
+    Route::post('blog/categories', [BlogCategoryController::class, 'store'])->name('blog.categories.store');
+    Route::put('blog/categories/{category}', [BlogCategoryController::class, 'update'])->name('blog.categories.update');
+    Route::delete('blog/categories/{category}', [BlogCategoryController::class, 'destroy'])->name('blog.categories.destroy');
+    Route::get('blog/media', [BlogMediaController::class, 'index'])->name('blog.media.index');
+    Route::post('blog/media', [BlogMediaController::class, 'store'])->name('blog.media.store');
+    Route::patch('blog/media/{media}', [BlogMediaController::class, 'update'])->name('blog.media.update');
+    Route::delete('blog/media/{media}', [BlogMediaController::class, 'destroy'])->name('blog.media.destroy');
+
+    // Website page builder (FEAT-014): drafts here, published pages served by /api/page
+    Route::get('site-pages', [SitePageController::class, 'index'])->name('site-pages.index');
+    Route::post('site-pages', [SitePageController::class, 'store'])->name('site-pages.store');
+    Route::get('site-pages/{sitePage}/edit', [SitePageController::class, 'edit'])->name('site-pages.edit');
+    Route::put('site-pages/{sitePage}', [SitePageController::class, 'update'])->name('site-pages.update');
+    Route::patch('site-pages/{sitePage}/settings', [SitePageController::class, 'updateSettings'])->name('site-pages.settings');
+    Route::post('site-pages/{sitePage}/publish', [SitePageController::class, 'publish'])->name('site-pages.publish');
+    Route::post('site-pages/{sitePage}/unpublish', [SitePageController::class, 'unpublish'])->name('site-pages.unpublish');
+    Route::delete('site-pages/{sitePage}', [SitePageController::class, 'destroy'])->name('site-pages.destroy');
+
+    Route::get('cms/activity', [CmsController::class, 'activity'])->name('cms.activity');
+    Route::get('cms/revisions', [CmsController::class, 'revisions'])->name('cms.revisions');
+    Route::post('cms/revisions/{revision}/restore', [CmsController::class, 'restore'])->name('cms.restore');
+    Route::post('cms/refreshes/{refresh}/retry', [CmsController::class, 'retry'])->name('cms.retry');
+    Route::get('website-settings', [CmsController::class, 'settings'])->name('website-settings');
+
+    // Website home models and Cornerstone lot counts (FEAT-020), served by /api/home-models
+    Route::get('home-models', [HomeModelController::class, 'index'])->name('home-models.index');
+    Route::get('home-models/create', [HomeModelController::class, 'create'])->name('home-models.create');
+    Route::post('home-models', [HomeModelController::class, 'store'])->name('home-models.store');
+    Route::put('home-models/lots', [HomeModelController::class, 'updateLots'])->name('home-models.lots');
+    Route::get('home-models/{homeModel}/edit', [HomeModelController::class, 'edit'])->name('home-models.edit');
+    Route::put('home-models/{homeModel}', [HomeModelController::class, 'update'])->name('home-models.update');
+    Route::post('home-models/{homeModel}/submit', [HomeModelController::class, 'submit'])->name('home-models.submit');
+    Route::post('home-models/{homeModel}/publish', [HomeModelController::class, 'publish'])->name('home-models.publish');
+    Route::post('home-models/{homeModel}/unpublish', [HomeModelController::class, 'unpublish'])->name('home-models.unpublish');
+    Route::post('home-models/{homeModel}/move', [HomeModelController::class, 'move'])->name('home-models.move');
+    Route::delete('home-models/{homeModel}', [HomeModelController::class, 'destroy'])->name('home-models.destroy');
 
     // CRM Pipeline (leads kanban, detail, analytics, activities)
     Route::get('leads', [LeadController::class, 'pipeline'])->name('leads.index');

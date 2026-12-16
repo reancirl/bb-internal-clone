@@ -3,10 +3,13 @@
 use App\Http\Controllers\Api\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Api\Admin\RateController;
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\BlogController;
 use App\Http\Controllers\Api\BugReportRelayController;
+use App\Http\Controllers\Api\HomeModelController;
 use App\Http\Controllers\Api\HubSpotLeadController;
 use App\Http\Controllers\Api\LeadController;
 use App\Http\Controllers\Api\PriceBookController;
+use App\Http\Controllers\Api\SitePageController;
 use App\Http\Controllers\Api\TimeCardController;
 use App\Http\Controllers\Api\TradePartnerController;
 use App\Http\Controllers\Api\VendorController;
@@ -45,6 +48,25 @@ Route::post('webhooks/hubspot', [HubSpotLeadController::class, 'store'])
 Route::post('bug-report', BugReportRelayController::class)
     ->middleware('throttle:api-bug-report')
     ->name('api.bug-report.store');
+
+// Blog feed for the public static website (FEAT-010). Public and read-only: published posts
+// only. Throttled per IP by 'api-blog'; the site reads it at build time.
+Route::middleware('throttle:api-blog')->prefix('blog')->name('api.blog.')->group(function () {
+    Route::get('posts', [BlogController::class, 'index'])->name('posts.index');
+    Route::get('posts/{slug}', [BlogController::class, 'show'])->name('posts.show');
+    Route::get('categories', [BlogController::class, 'categories'])->name('categories.index');
+    Route::get('redirects', [BlogController::class, 'redirects'])->name('redirects.index');
+});
+
+// Website pages from the page builder (FEAT-014). Public and read-only: published pages only.
+// A 404 from /api/page tells the site to show its built-in version of that address.
+Route::middleware('throttle:api-blog')->name('api.')->group(function () {
+    Route::get('pages', [SitePageController::class, 'index'])->name('pages.index');
+    Route::get('page', [SitePageController::class, 'show'])->name('pages.show');
+});
+
+// Home models and Cornerstone lot counts for the website (FEAT-020). Public and read-only.
+Route::get('home-models', HomeModelController::class)->middleware('throttle:api-blog')->name('api.home-models.index');
 
 // Authenticated mobile app routes
 Route::middleware(['auth:sanctum', 'abilities:mobile'])->group(function () {

@@ -1,0 +1,274 @@
+{
+    "path": "/learn/design-inspiration",
+    "title": "Design & Inspiration",
+    "sections": [
+        {
+            "key": "seo",
+            "label": "Search engines",
+            "help": "How the page appears in Google results and when the link is shared.",
+            "fields": [
+                {
+                    "key": "title",
+                    "label": "Search title",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Design & Inspiration | Buffalo Built LLC"
+                },
+                {
+                    "key": "description",
+                    "label": "Search description",
+                    "type": "textarea",
+                    "max": 320,
+                    "default": "Design directions from the Buffalo Built portfolio — mountain modern, historic conversions, modern farmhouse, and rustic timber — with the materials that make them last."
+                }
+            ]
+        },
+        {
+            "key": "hero",
+            "label": "Top of the page",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 80,
+                    "default": "Design & Inspiration"
+                },
+                {
+                    "key": "title",
+                    "label": "Title",
+                    "type": "text",
+                    "max": 150,
+                    "default": "From the portfolio, not a mood board."
+                },
+                {
+                    "key": "description",
+                    "label": "Intro",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "Every direction on this page comes from a project we actually built. Use them as starting points — your site and your life shape the rest."
+                }
+            ]
+        },
+        {
+            "key": "styles",
+            "label": "Design directions",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "Design Directions"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Four ways our clients build."
+                },
+                {
+                    "key": "cards",
+                    "label": "Styles",
+                    "type": "list",
+                    "max": 8,
+                    "itemLabel": "Style",
+                    "fields": [
+                        {
+                            "key": "title",
+                            "label": "Title",
+                            "type": "text",
+                            "max": 100
+                        },
+                        {
+                            "key": "body",
+                            "label": "Text",
+                            "type": "textarea",
+                            "max": 600
+                        },
+                        {
+                            "key": "image",
+                            "label": "Photo",
+                            "type": "image"
+                        }
+                    ],
+                    "default": [
+                        {
+                            "title": "Mountain Modern",
+                            "body": "Clean lines, stone and stucco exteriors, open-concept living anchored by a fireplace. Contemporary comfort that still belongs to the landscape.",
+                            "image": {
+                                "src": "/images/design-build/design-build-modern-custom-home-buffalo-wy.webp",
+                                "alt": "Completed design build modern two story custom home with stucco and stone veneer finishes by Buffalo Built LLC in Buffalo, WY."
+                            }
+                        },
+                        {
+                            "title": "Historic & Industrial",
+                            "body": "Exposed brick, corrugated metal ceilings, and modern systems inside century-old shells — the conversions that keep Sheridan's character alive.",
+                            "image": {
+                                "src": "/images/whole-home-renovation/whole-home-renovation-historic-loft-living-room-sheridan-wy.webp",
+                                "alt": "Industrial chic whole home renovation of a historic loft living room with exposed brick walls by Buffalo Built LLC."
+                            }
+                        },
+                        {
+                            "title": "Modern Farmhouse",
+                            "body": "Board-and-batten siding, timber porch details, apron sinks, and shaker cabinetry — familiar forms executed with contemporary precision.",
+                            "image": {
+                                "src": "/images/stick-timber-framing/custom-home-framing-completed-board-batten-buffalo-wyoming.webp",
+                                "alt": "Completed modern farmhouse custom home with white board and batten siding built by Buffalo Built LLC in Wyoming."
+                            }
+                        },
+                        {
+                            "title": "Rustic Log & Timber",
+                            "body": "Log profiles, heavy timber porches, and rich wood interiors — classic Wyoming character built with modern structure behind it.",
+                            "image": {
+                                "src": "/images/design-build/design-build-custom-log-home-buffalo-wy.webp",
+                                "alt": "Completed design build rustic log home featuring a timber framed wrap-around porch by Buffalo Built LLC in Buffalo, WY."
+                            }
+                        }
+                    ]
+                },
+                {
+                    "key": "link",
+                    "label": "Link below the cards",
+                    "type": "button",
+                    "default": {
+                        "label": "See the Projects Behind These",
+                        "href": "/projects"
+                    }
+                }
+            ]
+        },
+        {
+            "key": "materials",
+            "label": "Materials we return to",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "Materials We Return To"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Chosen for decades, not seasons."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "Trends come and go — these are the materials that keep showing up in our work because they keep performing."
+                },
+                {
+                    "key": "items",
+                    "label": "Materials",
+                    "type": "list",
+                    "max": 8,
+                    "itemLabel": "Material",
+                    "fields": [
+                        {
+                            "key": "title",
+                            "label": "Title",
+                            "type": "text",
+                            "max": 100
+                        },
+                        {
+                            "key": "body",
+                            "label": "Text",
+                            "type": "textarea",
+                            "max": 600
+                        }
+                    ],
+                    "default": [
+                        {
+                            "title": "Heavy Timber",
+                            "body": "Porch posts, exposed beams, and structural accents that age into character."
+                        },
+                        {
+                            "title": "Stone & Granite",
+                            "body": "Fireplace surrounds, exterior bases, and countertops chosen for permanence."
+                        },
+                        {
+                            "title": "Custom Millwork",
+                            "body": "Cabinetry, trim, and built-ins made for the space rather than bought for it."
+                        },
+                        {
+                            "title": "Durable Exteriors",
+                            "body": "Board-and-batten, metal roofing, log lap, and EIFS — finishes that shrug off Wyoming weather."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "visualize",
+            "label": "See it before it's built",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "See It Before It's Built"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Inspiration becomes a 3D walkthrough."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "You don't have to commit to a direction from photos. In the design phase, layouts, tile selections, and finishes are reviewed in 3D before construction begins — so the style you choose is one you've already walked through."
+                },
+                {
+                    "key": "image",
+                    "label": "Photo",
+                    "type": "image",
+                    "default": {
+                        "src": "/images/design-build/design-build-custom-kitchen-renovation-buffalo-wy.webp",
+                        "alt": "Luxury custom kitchen design featuring rich wood cabinetry and an expansive granite island by Buffalo Built LLC in Buffalo, WY."
+                    }
+                }
+            ]
+        },
+        {
+            "key": "cta",
+            "label": "Closing call to action",
+            "fields": [
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Bring us the pictures in your head."
+                },
+                {
+                    "key": "body",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 600,
+                    "default": "Saved photos, a style name, or just a feeling — the design phase exists to turn it into something buildable."
+                },
+                {
+                    "key": "button",
+                    "label": "Button",
+                    "type": "button",
+                    "default": {
+                        "label": "Start Designing",
+                        "href": "/start-your-build"
+                    }
+                }
+            ]
+        }
+    ]
+}

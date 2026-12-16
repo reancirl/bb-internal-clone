@@ -1,0 +1,243 @@
+{
+    "path": "/learn",
+    "title": "Learn",
+    "sections": [
+        {
+            "key": "seo",
+            "label": "Search engines",
+            "help": "How the page appears in Google results and when the link is shared.",
+            "fields": [
+                {
+                    "key": "title",
+                    "label": "Search title",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Learn | Buffalo Built LLC"
+                },
+                {
+                    "key": "description",
+                    "label": "Search description",
+                    "type": "textarea",
+                    "max": 320,
+                    "default": "Guides for building and remodeling in Northern Wyoming — costs and pricing, home buying, design direction, and location-by-location building knowledge."
+                }
+            ]
+        },
+        {
+            "key": "hero",
+            "label": "Top of the page",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 80,
+                    "default": "Learn"
+                },
+                {
+                    "key": "title",
+                    "label": "Title",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Build knowledge, before you build."
+                },
+                {
+                    "key": "intro",
+                    "label": "Intro",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "The best projects start with informed owners. These guides cover the questions we answer every week — costs, process, design, and what building in Northern Wyoming actually involves."
+                },
+                {
+                    "key": "button",
+                    "label": "Gold button",
+                    "type": "button",
+                    "default": {
+                        "label": "Start With Costs",
+                        "href": "/learn/costs-pricing"
+                    }
+                },
+                {
+                    "key": "secondary",
+                    "label": "Underlined link",
+                    "type": "button",
+                    "default": {
+                        "label": "How Our Process Works",
+                        "href": "/how-it-works"
+                    }
+                },
+                {
+                    "key": "image",
+                    "label": "Photo",
+                    "type": "image",
+                    "default": {
+                        "src": "/images/design-build/design-build-open-concept-kitchen-living-room-buffalo-wy.webp",
+                        "alt": "Luxury open concept kitchen and living area featuring custom light wood cabinets and a stone fireplace by Buffalo Built LLC in Buffalo, WY."
+                    }
+                }
+            ]
+        },
+        {
+            "key": "guides",
+            "label": "The guides",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "The Guides"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Four places to start."
+                },
+                {
+                    "key": "cards",
+                    "label": "Guides",
+                    "type": "list",
+                    "max": 8,
+                    "itemLabel": "Guide",
+                    "fields": [
+                        {
+                            "key": "title",
+                            "label": "Title",
+                            "type": "text",
+                            "max": 100
+                        },
+                        {
+                            "key": "body",
+                            "label": "Text",
+                            "type": "textarea",
+                            "max": 600
+                        },
+                        {
+                            "key": "href",
+                            "label": "Link",
+                            "type": "link"
+                        }
+                    ],
+                    "default": [
+                        {
+                            "title": "Costs & Pricing",
+                            "href": "/learn/costs-pricing",
+                            "body": "What actually drives the cost of a build or remodel — factor by factor, project type by project type."
+                        },
+                        {
+                            "title": "Home Buying",
+                            "href": "/learn/home-buying",
+                            "body": "The paths to a home in Northern Wyoming — building custom, starting from a model, or renovating — and how to prepare for each."
+                        },
+                        {
+                            "title": "Design & Inspiration",
+                            "href": "/learn/design-inspiration",
+                            "body": "The design directions from our real portfolio — mountain modern, historic conversions, farmhouse — and the materials we return to."
+                        },
+                        {
+                            "title": "Locations",
+                            "href": "/learn/locations",
+                            "body": "What building looks like in Buffalo and Sheridan — climate, sites, and local realities."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "tools",
+            "label": "Planning tools",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "Planning Tools · In Development"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Numbers you can play with."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "Two interactive tools are on the way. Until they launch, the costs guide covers the same ground — and a consultation gets you real numbers."
+                },
+                {
+                    "key": "cards",
+                    "label": "Tools",
+                    "type": "list",
+                    "max": 4,
+                    "itemLabel": "Tool",
+                    "fields": [
+                        {
+                            "key": "title",
+                            "label": "Title",
+                            "type": "text",
+                            "max": 100
+                        },
+                        {
+                            "key": "body",
+                            "label": "Text",
+                            "type": "textarea",
+                            "max": 600
+                        },
+                        {
+                            "key": "href",
+                            "label": "Link",
+                            "type": "link"
+                        }
+                    ],
+                    "default": [
+                        {
+                            "title": "Cost Calculator",
+                            "href": "/learn/tools/cost-calculator",
+                            "body": "Ballpark your project from a few inputs."
+                        },
+                        {
+                            "title": "Budget Estimator",
+                            "href": "/learn/tools/budget-estimator",
+                            "body": "Plan your envelope before you plan the build."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "cta",
+            "label": "Closing call to action",
+            "fields": [
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "The fastest way to learn is to ask."
+                },
+                {
+                    "key": "body",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 600,
+                    "default": "Guides cover the general case. Your site, budget, and goals are specific — and a conversation about them costs nothing."
+                },
+                {
+                    "key": "button",
+                    "label": "Button",
+                    "type": "button",
+                    "default": {
+                        "label": "Ask About Your Project",
+                        "href": "/start-your-build"
+                    }
+                }
+            ]
+        }
+    ]
+}

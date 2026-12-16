@@ -1,0 +1,179 @@
+{
+    "path": "/learn/locations",
+    "title": "Building by Location",
+    "sections": [
+        {
+            "key": "seo",
+            "label": "Search engines",
+            "help": "How the page appears in Google results and when the link is shared.",
+            "fields": [
+                {
+                    "key": "title",
+                    "label": "Search title",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Building by Location | Buffalo Built LLC"
+                },
+                {
+                    "key": "description",
+                    "label": "Search description",
+                    "type": "textarea",
+                    "max": 320,
+                    "default": "Location-by-location guides to building in Northern Wyoming — Buffalo and Sheridan. Climate, sites, and what changes from place to place."
+                }
+            ]
+        },
+        {
+            "key": "hero",
+            "label": "Top of the page",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 80,
+                    "default": "Locations"
+                },
+                {
+                    "key": "title",
+                    "label": "Title",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Building a home in Northern Wyoming."
+                },
+                {
+                    "key": "description",
+                    "label": "Intro",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "The same house is a different project in different places. These guides cover what changes between Buffalo and Sheridan."
+                }
+            ]
+        },
+        {
+            "key": "guides",
+            "label": "Location guides",
+            "help": "The guide cards come from the community pages themselves.",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "Location Guides"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Pick your ground."
+                }
+            ]
+        },
+        {
+            "key": "changes",
+            "label": "What changes by location",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "What Changes by Location"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Four things your address decides."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "Floor plans travel; everything around them doesn't. This is why we plan every project from the site up."
+                },
+                {
+                    "key": "cards",
+                    "label": "Cards",
+                    "type": "list",
+                    "max": 8,
+                    "itemLabel": "Card",
+                    "fields": [
+                        {
+                            "key": "title",
+                            "label": "Title",
+                            "type": "text",
+                            "max": 100
+                        },
+                        {
+                            "key": "body",
+                            "label": "Text",
+                            "type": "textarea",
+                            "max": 600
+                        }
+                    ],
+                    "default": [
+                        {
+                            "title": "Climate & Engineering",
+                            "body": "Snow loads, wind exposure, and freeze-thaw cycles vary between the mountain edge, the foothills, and the basin — and the structure has to match."
+                        },
+                        {
+                            "title": "Permits & Approvals",
+                            "body": "In-town lots, county land, and historic districts each come with their own approval paths. Knowing them up front keeps schedules honest."
+                        },
+                        {
+                            "title": "Site & Access",
+                            "body": "Utilities, driveways, drainage, and winter access shape rural builds far more than floor plans do."
+                        },
+                        {
+                            "title": "What's Being Built",
+                            "body": "Renovation-heavy historic neighborhoods, new construction on town edges, shops and agricultural buildings on open land — location steers the project type."
+                        }
+                    ]
+                },
+                {
+                    "key": "link",
+                    "label": "Link below the cards",
+                    "type": "button",
+                    "default": {
+                        "label": "Explore Our Communities",
+                        "href": "/communities"
+                    }
+                }
+            ]
+        },
+        {
+            "key": "cta",
+            "label": "Closing call to action",
+            "fields": [
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Building outside these areas?"
+                },
+                {
+                    "key": "body",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 600,
+                    "default": "We also work in Gillette, Johnson County, and surrounding areas — tell us where your project is and we'll talk it through."
+                },
+                {
+                    "key": "button",
+                    "label": "Button",
+                    "type": "button",
+                    "default": {
+                        "label": "Ask About Your Location",
+                        "href": "/start-your-build"
+                    }
+                }
+            ]
+        }
+    ]
+}

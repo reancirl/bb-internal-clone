@@ -1,0 +1,307 @@
+{
+    "path": "/how-it-works",
+    "title": "How It Works",
+    "sections": [
+        {
+            "key": "seo",
+            "label": "Search engines",
+            "help": "How the page appears in Google results and when the link is shared.",
+            "fields": [
+                {
+                    "key": "title",
+                    "label": "Search title",
+                    "type": "text",
+                    "max": 120,
+                    "default": "How It Works | Buffalo Built LLC"
+                },
+                {
+                    "key": "description",
+                    "label": "Search description",
+                    "type": "textarea",
+                    "max": 320,
+                    "default": "Buffalo Built's five-phase design-build process — Define, Design, Prepare, Build, Deliver. One team from first conversation to final walkthrough."
+                }
+            ]
+        },
+        {
+            "key": "hero",
+            "label": "Top of the page",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 80,
+                    "default": "How It Works"
+                },
+                {
+                    "key": "title",
+                    "label": "Title",
+                    "type": "text",
+                    "max": 150,
+                    "default": "One process, from first idea to final walkthrough."
+                },
+                {
+                    "key": "intro",
+                    "label": "Intro",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "Every Buffalo Built project — model home, custom build, remodel, or commercial — moves through the same five phases, with one team accountable for all of them. Here's what actually happens."
+                },
+                {
+                    "key": "button",
+                    "label": "Gold button",
+                    "type": "button",
+                    "default": {
+                        "label": "Start Phase One",
+                        "href": "/start-your-build"
+                    }
+                },
+                {
+                    "key": "secondary",
+                    "label": "Underlined link",
+                    "type": "button",
+                    "default": {
+                        "label": "Why Design-Build",
+                        "href": "/services/design-build"
+                    }
+                },
+                {
+                    "key": "image",
+                    "label": "Photo",
+                    "type": "image",
+                    "default": {
+                        "src": "/images/design-build/design-build-custom-homes-construction-wyoming.webp",
+                        "alt": "Active framing phase of a residential design build custom home project by Buffalo Built LLC."
+                    }
+                }
+            ]
+        },
+        {
+            "key": "phases",
+            "label": "The phases",
+            "fields": [
+                {
+                    "key": "items",
+                    "label": "Phases",
+                    "type": "list",
+                    "help": "Phases are numbered automatically.",
+                    "max": 8,
+                    "itemLabel": "Phase",
+                    "fields": [
+                        {
+                            "key": "title",
+                            "label": "Title",
+                            "type": "text",
+                            "max": 100
+                        },
+                        {
+                            "key": "body",
+                            "label": "Text",
+                            "type": "textarea",
+                            "max": 600
+                        },
+                        {
+                            "key": "points",
+                            "label": "Check marks",
+                            "type": "lines",
+                            "max": 8,
+                            "itemMax": 200
+                        }
+                    ],
+                    "default": [
+                        {
+                            "title": "Define",
+                            "body": "Every good build starts with clarity, not drawings. We sit down with you — and walk the site where possible — to pin down what you're building, why, and what it needs to cost.",
+                            "points": [
+                                "Goals, priorities, and scope in plain terms",
+                                "A realistic budget range before design begins",
+                                "Site and structural realities on the table early"
+                            ]
+                        },
+                        {
+                            "title": "Design",
+                            "body": "The plan takes shape with our design team — and you see it before anyone builds it. 3D visualization lets you walk layouts, test finishes, and make decisions while changes are still cheap.",
+                            "points": [
+                                "Layouts and elevations developed around your goals",
+                                "3D walkthroughs before construction begins",
+                                "Selections and budget aligned as the design firms up"
+                            ]
+                        },
+                        {
+                            "title": "Prepare",
+                            "body": "The unglamorous phase that saves projects: engineering, permits, scheduling, and materials — all coordinated before ground breaks, so the build phase runs clean.",
+                            "points": [
+                                "Permits, approvals, and inspections managed for you",
+                                "Engineering coordinated for snow loads and wind",
+                                "Construction schedule and sequencing locked in"
+                            ]
+                        },
+                        {
+                            "title": "Build",
+                            "body": "One crew, active oversight, and consistent quality control. Because the people who planned the project are the ones building it, decisions on site get made fast and right.",
+                            "points": [
+                                "Consistent oversight from lead to crew",
+                                "Quality control at every phase, not just the end",
+                                "Clear communication as the work progresses"
+                            ]
+                        },
+                        {
+                            "title": "Deliver",
+                            "body": "A final walkthrough together, every detail verified, and a building meant to perform long after we've left. That's the standard the company is named for.",
+                            "points": [
+                                "Detailed final walkthrough and punch list",
+                                "Every system verified before handoff",
+                                "A structure built for decades, not the photo shoot"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "constants",
+            "label": "True in every phase",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "True in Every Phase"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "What never changes."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "The phases move, the constants don't. This is what design-build under one roof buys you."
+                },
+                {
+                    "key": "items",
+                    "label": "Checklist",
+                    "type": "lines",
+                    "max": 10,
+                    "itemMax": 200,
+                    "default": [
+                        "One accountable team — no handoffs between designer, engineer, and builder",
+                        "A clear scope and realistic timeline, stated up front",
+                        "Budget alignment from the first phase, not a surprise at the end",
+                        "Transparent updates — you always know where your project stands"
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "paths",
+            "label": "Ways in",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "Ways In"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "The process fits the project."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "Wherever you start, phase one is the same: a conversation that defines the work."
+                },
+                {
+                    "key": "cards",
+                    "label": "Cards",
+                    "type": "list",
+                    "max": 8,
+                    "itemLabel": "Card",
+                    "fields": [
+                        {
+                            "key": "title",
+                            "label": "Title",
+                            "type": "text",
+                            "max": 100
+                        },
+                        {
+                            "key": "body",
+                            "label": "Text",
+                            "type": "textarea",
+                            "max": 600
+                        },
+                        {
+                            "key": "href",
+                            "label": "Link",
+                            "type": "link"
+                        }
+                    ],
+                    "default": [
+                        {
+                            "title": "Start From a Model",
+                            "href": "/find-a-home/models",
+                            "body": "Four proven plans, adapted to your site and budget."
+                        },
+                        {
+                            "title": "Build Fully Custom",
+                            "href": "/services/design-build",
+                            "body": "Ground-up design-build shaped entirely around you."
+                        },
+                        {
+                            "title": "Remodel or Add On",
+                            "href": "/services/residential-remodeling",
+                            "body": "Kitchens, bathrooms, additions, whole-home renovations."
+                        },
+                        {
+                            "title": "Commercial Project",
+                            "href": "/services/commercial-construction",
+                            "body": "Build-outs, renovations, and ground-up commercial work."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "cta",
+            "label": "Closing call to action",
+            "fields": [
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Phase one is a conversation."
+                },
+                {
+                    "key": "body",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 600,
+                    "default": "No commitment, no drawings yet — just your goals, your site, and an honest read on scope and budget."
+                },
+                {
+                    "key": "button",
+                    "label": "Button",
+                    "type": "button",
+                    "default": {
+                        "label": "Start Your Project",
+                        "href": "/start-your-build"
+                    }
+                }
+            ]
+        }
+    ]
+}

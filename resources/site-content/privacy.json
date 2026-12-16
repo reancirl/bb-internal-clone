@@ -1,0 +1,285 @@
+{
+    "path": "/privacy",
+    "title": "Privacy Policy",
+    "sections": [
+        {
+            "key": "seo",
+            "label": "Search engines",
+            "help": "How the page appears in Google results and when the link is shared.",
+            "fields": [
+                {
+                    "key": "title",
+                    "label": "Search title",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Privacy Policy | Buffalo Built LLC"
+                },
+                {
+                    "key": "description",
+                    "label": "Search description",
+                    "type": "textarea",
+                    "max": 320,
+                    "default": "How Buffalo Built LLC collects, uses, and shares personal information, including our text-message program. We do not sell your information or share SMS consent."
+                },
+                {
+                    "key": "shareDescription",
+                    "label": "Link preview description",
+                    "type": "textarea",
+                    "help": "Shown when the link is shared on social media or in messages. Leave empty to use the search description.",
+                    "max": 320,
+                    "default": "How Buffalo Built LLC collects, uses, and shares personal information, including our text-message program."
+                }
+            ]
+        },
+        {
+            "key": "hero",
+            "label": "Top of the page",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 80,
+                    "default": "Privacy Policy"
+                },
+                {
+                    "key": "title",
+                    "label": "Title",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Your information, handled with care."
+                },
+                {
+                    "key": "intro",
+                    "label": "Intro",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "This policy explains what Buffalo Built LLC collects, how we use it, and how our text-message program works."
+                },
+                {
+                    "key": "dateLabel",
+                    "label": "Date label",
+                    "type": "text",
+                    "max": 40,
+                    "default": "Effective"
+                },
+                {
+                    "key": "date",
+                    "label": "Date",
+                    "type": "text",
+                    "help": "Change it whenever the text below changes.",
+                    "max": 40,
+                    "default": "November 10, 2026"
+                }
+            ]
+        },
+        {
+            "key": "summary",
+            "label": "The short version",
+            "fields": [
+                {
+                    "key": "heading",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 80,
+                    "default": "The short version"
+                },
+                {
+                    "key": "items",
+                    "label": "Checklist",
+                    "type": "lines",
+                    "max": 8,
+                    "itemMax": 300,
+                    "default": [
+                        "We collect the contact and project details you give us.",
+                        "We use them to provide our services, communicate with you, bill, and keep required records.",
+                        "We do not sell your personal information.",
+                        "Text messages are optional. Reply STOP to opt out. We do not share SMS consent."
+                    ]
+                },
+                {
+                    "key": "noteLead",
+                    "label": "Note: text before the link",
+                    "type": "text",
+                    "max": 300,
+                    "default": "The full detail follows. Our text-message terms are on the"
+                },
+                {
+                    "key": "noteLink",
+                    "label": "Note: link",
+                    "type": "button",
+                    "default": {
+                        "label": "Terms and Conditions",
+                        "href": "/terms"
+                    }
+                },
+                {
+                    "key": "noteTail",
+                    "label": "Note: text after the link",
+                    "type": "text",
+                    "max": 300,
+                    "default": "page."
+                }
+            ]
+        },
+        {
+            "key": "sections",
+            "label": "The sections",
+            "fields": [
+                {
+                    "key": "items",
+                    "label": "Sections",
+                    "type": "list",
+                    "help": "Sections are numbered automatically. Leave a part empty to leave it out.",
+                    "max": 20,
+                    "itemLabel": "Section",
+                    "fields": [
+                        {
+                            "key": "heading",
+                            "label": "Heading",
+                            "type": "text",
+                            "max": 150
+                        },
+                        {
+                            "key": "body",
+                            "label": "Paragraphs",
+                            "type": "textarea",
+                            "max": 4000,
+                            "help": "Leave a blank line between paragraphs."
+                        },
+                        {
+                            "key": "listIntro",
+                            "label": "Line before the list",
+                            "type": "textarea",
+                            "max": 800
+                        },
+                        {
+                            "key": "list",
+                            "label": "Check-marked list",
+                            "type": "lines",
+                            "max": 12,
+                            "itemMax": 400
+                        },
+                        {
+                            "key": "closing",
+                            "label": "Paragraph after the list",
+                            "type": "textarea",
+                            "max": 1500
+                        }
+                    ],
+                    "default": [
+                        {
+                            "heading": "Who we are",
+                            "body": "Buffalo Built LLC is a design-build contractor based in Buffalo, Wyoming. We provide new home construction, custom homes, remodels, and commercial construction in Buffalo, Sheridan, Gillette, and surrounding areas of Wyoming.\n\nThis policy applies to Buffalo Built LLC and to the text and SMS messaging program we operate.",
+                            "listIntro": "",
+                            "list": [],
+                            "closing": ""
+                        },
+                        {
+                            "heading": "Information we collect",
+                            "body": "",
+                            "listIntro": "We may collect the following information when you contact us, request a quote, become a customer, fill out a form, call or email us, or provide your information in person or by text:",
+                            "list": [
+                                "Name",
+                                "Phone number",
+                                "Email address",
+                                "Mailing or service address",
+                                "Service and project details, such as the work you requested, scheduling information, and billing or account information related to our services"
+                            ],
+                            "closing": ""
+                        },
+                        {
+                            "heading": "How we use your information",
+                            "body": "",
+                            "listIntro": "We use this information to:",
+                            "list": [
+                                "Provide, schedule, and perform our services",
+                                "Communicate with you about appointments, projects, and service updates",
+                                "Send billing and payment information",
+                                "Respond to questions and provide customer care",
+                                "Meet legal, accounting, and business record requirements",
+                                "Operate and improve our business"
+                            ],
+                            "closing": ""
+                        },
+                        {
+                            "heading": "SMS and text messaging",
+                            "body": "We may send text messages related to our services, including appointment and service updates, scheduling, billing, and customer care. Message frequency varies.\n\nMessage and data rates may apply.\n\nYou can opt out at any time by replying STOP. For help, reply HELP or contact us using the information in the Contact us section below.\n\nYou opt in by giving us your mobile number and agreeing to receive text messages. That can happen when you request a quote, become a customer, or otherwise agree to receive texts about our services. Submitting a form on this website is not, by itself, consent to receive text messages.\n\nMobile carriers are not liable for delayed or undelivered messages.\n\nNo mobile information will be shared with third parties/affiliates for marketing/promotional purposes. All the above categories exclude text messaging originator opt-in data and consent; this information will not be shared with any third parties.\n\nSMS consent is not shared with third parties or affiliates.",
+                            "listIntro": "",
+                            "list": [],
+                            "closing": ""
+                        },
+                        {
+                            "heading": "Who we share your information with",
+                            "body": "We do not sell your personal information.",
+                            "listIntro": "We may share information only as follows:",
+                            "list": [
+                                "With service providers who help us operate our business (for example, messaging, billing, or technology providers), and only as needed to perform those services",
+                                "With professional advisors, such as accountants or attorneys, when needed",
+                                "With government agencies or others when required by law or legal process, or to protect our rights, safety, or property"
+                            ],
+                            "closing": "We do not share mobile information with third parties or affiliates for marketing or promotional purposes. Text messaging originator opt-in data and consent will not be shared with any third parties. SMS consent is not shared with third parties or affiliates."
+                        },
+                        {
+                            "heading": "Data security",
+                            "body": "We take reasonable steps to protect the personal information we collect. No method of transmission or storage is completely secure, and we cannot guarantee absolute security.",
+                            "listIntro": "",
+                            "list": [],
+                            "closing": ""
+                        },
+                        {
+                            "heading": "Data retention",
+                            "body": "We keep personal information only as long as needed for the purposes described in this policy, including to provide services, keep business records, and meet legal or accounting requirements. We then delete or securely dispose of it.",
+                            "listIntro": "",
+                            "list": [],
+                            "closing": ""
+                        },
+                        {
+                            "heading": "Your choices and rights",
+                            "body": "You may contact us to ask questions about the information we hold, request a correction, or ask us to update your contact preferences. You may opt out of text messages at any time by replying STOP.",
+                            "listIntro": "",
+                            "list": [],
+                            "closing": ""
+                        },
+                        {
+                            "heading": "Children's privacy",
+                            "body": "Our services are intended for adults and for business or household customers. We do not knowingly collect personal information from children under 13. If you believe a child has provided us with personal information, please contact us so we can delete it.",
+                            "listIntro": "",
+                            "list": [],
+                            "closing": ""
+                        },
+                        {
+                            "heading": "Changes to this policy",
+                            "body": "We may update this Privacy Policy from time to time. When we do, we will update the effective date at the top of this page. The current version is this page.",
+                            "listIntro": "",
+                            "list": [],
+                            "closing": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "contact",
+            "label": "Contact",
+            "help": "The address, phone and email below the text come from the site settings in code.",
+            "fields": [
+                {
+                    "key": "heading",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 100,
+                    "default": "Contact us"
+                },
+                {
+                    "key": "body",
+                    "label": "Text",
+                    "type": "textarea",
+                    "help": "Leave a blank line between paragraphs.",
+                    "max": 1500,
+                    "default": "If you have questions about this Privacy Policy or our text messaging program, contact Buffalo Built LLC."
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,442 @@
+{
+    "path": "/cornerstone-estates",
+    "title": "Cornerstone Estates",
+    "sections": [
+        {
+            "key": "seo",
+            "label": "Search engines",
+            "help": "How the page appears in Google results and when the link is shared.",
+            "fields": [
+                {
+                    "key": "title",
+                    "label": "Search title",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Cornerstone Estates | Buffalo Built LLC"
+                },
+                {
+                    "key": "description",
+                    "label": "Search description",
+                    "type": "textarea",
+                    "max": 320,
+                    "default": "Cornerstone Estates is a new Buffalo Built community in Buffalo, WY — 37.9 acres, 25 lots, and five home models minutes from downtown."
+                }
+            ]
+        },
+        {
+            "key": "hero",
+            "label": "Top of the page",
+            "fields": [
+                {
+                    "key": "image",
+                    "label": "Background photo",
+                    "type": "image",
+                    "default": {
+                        "src": "/images/cornerstone-estate/cornerstone-estate-home-dusk-buffalo-wy.webp",
+                        "alt": "A Cornerstone Estates home at dusk, Buffalo Built LLC, Buffalo, WY."
+                    }
+                },
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "Introducing · A New Buffalo Built Community"
+                },
+                {
+                    "key": "title",
+                    "label": "Title",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Cornerstone Estates"
+                },
+                {
+                    "key": "tagline",
+                    "label": "Italic line under the title",
+                    "type": "text",
+                    "max": 200,
+                    "default": "Designed as a community from the ground up."
+                },
+                {
+                    "key": "facts",
+                    "label": "Gold facts line",
+                    "type": "text",
+                    "max": 150,
+                    "default": "37.9 Acres · 25 Lots · Buffalo, Wyoming"
+                },
+                {
+                    "key": "buttonsLabel",
+                    "label": "Label above the buttons",
+                    "type": "text",
+                    "max": 80,
+                    "default": "Explore Cornerstone Estates"
+                },
+                {
+                    "key": "buttons",
+                    "label": "Buttons",
+                    "type": "list",
+                    "max": 4,
+                    "itemLabel": "Button",
+                    "fields": [
+                        {
+                            "key": "label",
+                            "label": "Label",
+                            "type": "text",
+                            "max": 60
+                        },
+                        {
+                            "key": "href",
+                            "label": "Link",
+                            "type": "link"
+                        }
+                    ],
+                    "default": [
+                        {
+                            "label": "The Tie Hack",
+                            "href": "/find-a-home/home-models/the-tie-hack"
+                        },
+                        {
+                            "label": "Inquire Now",
+                            "href": "/start-your-build?type=cornerstone"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "banner",
+            "label": "Gold lots banner",
+            "help": "The number of lots left comes from the website's lot list. Write {lotsLeft} where it should appear.",
+            "fields": [
+                {
+                    "key": "lotsLeft",
+                    "label": "Text while lots are left",
+                    "type": "text",
+                    "max": 100,
+                    "default": "{lotsLeft} Lots Left"
+                },
+                {
+                    "key": "reserveLabel",
+                    "label": "Link text while lots are left",
+                    "type": "text",
+                    "max": 60,
+                    "default": "Reserve Yours →"
+                },
+                {
+                    "key": "soldOut",
+                    "label": "Text when sold out",
+                    "type": "text",
+                    "max": 100,
+                    "default": "Phase 1 Is Sold Out"
+                },
+                {
+                    "key": "waitlistLabel",
+                    "label": "Link text when sold out",
+                    "type": "text",
+                    "max": 60,
+                    "default": "Join the Waitlist →"
+                },
+                {
+                    "key": "href",
+                    "label": "Link",
+                    "type": "link",
+                    "default": "/start-your-build?type=cornerstone"
+                }
+            ]
+        },
+        {
+            "key": "location",
+            "label": "Location",
+            "help": "The map and the drive times below it come from the website's code and are not edited here.",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 80,
+                    "default": "Location"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Everything you need, close to home."
+                },
+                {
+                    "key": "body",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "Cornerstone Estates sits minutes from downtown Buffalo, with easy access to schools, healthcare, the Clear Creek Trail System, and the interstate."
+                }
+            ]
+        },
+        {
+            "key": "sizes",
+            "label": "Home models",
+            "help": "The home model cards and filters come from the website's model catalogue and are not edited here.",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 80,
+                    "default": "Buffalo Built Home Models"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Choose your home size."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "Buyers can choose an available lot and then choose their home model, with some exceptions. Photos and pricing are being added as they're finalized — The Little Big Horn is the first."
+                }
+            ]
+        },
+        {
+            "key": "cta",
+            "label": "Closing call to action",
+            "fields": [
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Ready when you are."
+                },
+                {
+                    "key": "button",
+                    "label": "Button",
+                    "type": "button",
+                    "default": {
+                        "label": "Choose Your Home",
+                        "href": "/start-your-build?type=cornerstone"
+                    }
+                }
+            ]
+        },
+        {
+            "key": "map",
+            "label": "Map image, landmarks and drive times",
+            "fields": [
+                {
+                    "key": "image",
+                    "label": "Image",
+                    "type": "image",
+                    "default": {
+                        "src": "/images/cornerstone-estate/cornerstone-estates-map-wide-v2-buffalo-wy.webp",
+                        "alt": "Site map of Cornerstone Estates in Buffalo, WY, beside Williams Ave and E Parmelee St, near S Bypass Rd, I-25, and Clear Creek."
+                    }
+                },
+                {
+                    "key": "landmarks",
+                    "label": "Landmarks",
+                    "type": "list",
+                    "max": 100,
+                    "fields": [
+                        {
+                            "key": "label",
+                            "label": "Label",
+                            "type": "text",
+                            "max": 500,
+                            "default": ""
+                        },
+                        {
+                            "key": "minutes",
+                            "label": "Minutes",
+                            "type": "text",
+                            "max": 500,
+                            "default": ""
+                        },
+                        {
+                            "key": "image",
+                            "label": "Image",
+                            "type": "image",
+                            "default": null
+                        },
+                        {
+                            "key": "top",
+                            "label": "Top",
+                            "type": "number",
+                            "min": 0,
+                            "max": 100,
+                            "default": null,
+                            "help": "Position as a percentage from the top edge."
+                        },
+                        {
+                            "key": "left",
+                            "label": "Left",
+                            "type": "number",
+                            "min": 0,
+                            "max": 100,
+                            "default": null,
+                            "help": "Position as a percentage from the left edge."
+                        },
+                        {
+                            "key": "labelSide",
+                            "label": "Label Side",
+                            "type": "choice",
+                            "max": 500,
+                            "default": "right",
+                            "options": [
+                                {
+                                    "value": "left",
+                                    "label": "Left"
+                                },
+                                {
+                                    "value": "right",
+                                    "label": "Right"
+                                }
+                            ]
+                        }
+                    ],
+                    "default": [
+                        {
+                            "label": "Nearby Schools",
+                            "minutes": "3–5 min",
+                            "image": {
+                                "src": "/images/cornerstone-estate/landmarks/cornerstone-estate-landmark-nearby-schools.webp",
+                                "alt": "Buffalo High School, near Cornerstone Estates in Buffalo, WY."
+                            },
+                            "top": 25.9,
+                            "left": 31.2,
+                            "labelSide": "left"
+                        },
+                        {
+                            "label": "Johnson County Healthcare Center",
+                            "minutes": "4–6 min",
+                            "image": {
+                                "src": "/images/cornerstone-estate/landmarks/cornerstone-estate-landmark-johnson-county-healthcare-center.webp",
+                                "alt": "Johnson County Healthcare Center, near Cornerstone Estates in Buffalo, WY."
+                            },
+                            "top": 41.5,
+                            "left": 19.3,
+                            "labelSide": "left"
+                        },
+                        {
+                            "label": "Downtown Buffalo",
+                            "minutes": "3–5 min",
+                            "image": {
+                                "src": "/images/cornerstone-estate/landmarks/cornerstone-estate-landmark-downtown-buffalo.webp",
+                                "alt": "Downtown Buffalo, Wyoming, minutes from Cornerstone Estates."
+                            },
+                            "top": 62.7,
+                            "left": 14.6,
+                            "labelSide": "right"
+                        },
+                        {
+                            "label": "Buffalo City Park & Clear Creek Trail System",
+                            "minutes": "5 min",
+                            "image": {
+                                "src": "/images/cornerstone-estate/landmarks/cornerstone-estate-landmark-buffalo-city-park-clear-creek-trail.webp",
+                                "alt": "Cyclists on the Clear Creek Trail System near Buffalo City Park, Buffalo, WY."
+                            },
+                            "top": 83.3,
+                            "left": 25.6,
+                            "labelSide": "right"
+                        },
+                        {
+                            "label": "Bighorn Mountain Access",
+                            "minutes": "20 min",
+                            "image": {
+                                "src": "/images/cornerstone-estate/landmarks/cornerstone-estate-landmark-bighorn-mountain-access.webp",
+                                "alt": "Red rock formations at the base of the Bighorn Mountains near Buffalo, WY."
+                            },
+                            "top": 45,
+                            "left": 91,
+                            "labelSide": "left"
+                        },
+                        {
+                            "label": "Johnson County Airport",
+                            "minutes": "6–8 min",
+                            "image": {
+                                "src": "/images/cornerstone-estate/landmarks/cornerstone-estate-landmark-johnson-county-airport.webp",
+                                "alt": "Aerial view of the Johnson County Airport runway near Buffalo, WY."
+                            },
+                            "top": 62,
+                            "left": 91,
+                            "labelSide": "left"
+                        },
+                        {
+                            "label": "Convenient I-25 Access",
+                            "minutes": "2–3 min",
+                            "image": {
+                                "src": "/images/cornerstone-estate/landmarks/cornerstone-estate-landmark-i-25-access.webp",
+                                "alt": "Route map showing I-25 access near Cornerstone Estates, Buffalo, WY."
+                            },
+                            "top": 79,
+                            "left": 91,
+                            "labelSide": "left"
+                        },
+                        {
+                            "label": "Regional I-90 Access",
+                            "minutes": "8–10 min",
+                            "image": {
+                                "src": "/images/cornerstone-estate/landmarks/cornerstone-estate-landmark-i-90-access.webp",
+                                "alt": "Route map showing I-90 access near Cornerstone Estates, Buffalo, WY."
+                            },
+                            "top": 15,
+                            "left": 70,
+                            "labelSide": "left"
+                        }
+                    ]
+                },
+                {
+                    "key": "driveTimes",
+                    "label": "Drive Times",
+                    "type": "list",
+                    "max": 100,
+                    "fields": [
+                        {
+                            "key": "place",
+                            "label": "Place",
+                            "type": "text",
+                            "max": 500,
+                            "default": ""
+                        },
+                        {
+                            "key": "minutes",
+                            "label": "Minutes",
+                            "type": "text",
+                            "max": 500,
+                            "default": ""
+                        }
+                    ],
+                    "default": [
+                        {
+                            "place": "Downtown Buffalo",
+                            "minutes": "3–5"
+                        },
+                        {
+                            "place": "Nearby Schools",
+                            "minutes": "3–5"
+                        },
+                        {
+                            "place": "Healthcare Center",
+                            "minutes": "4–6"
+                        },
+                        {
+                            "place": "Clear Creek Trail",
+                            "minutes": "5"
+                        },
+                        {
+                            "place": "I‑25 Access",
+                            "minutes": "2–3"
+                        },
+                        {
+                            "place": "Bighorn Mountains",
+                            "minutes": "20"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

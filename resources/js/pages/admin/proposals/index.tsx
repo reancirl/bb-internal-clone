@@ -72,7 +72,7 @@ export default function ProposalsIndex({ proposals, filters, statuses, projects 
                         <h1 className="text-foreground text-2xl font-semibold">Proposals</h1>
                         <p className="text-muted-foreground text-sm">Customer quotes snapshotted from each project's takeoff estimate.</p>
                     </div>
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                         <Select value={projectId} onValueChange={setProjectId}>
                             <SelectTrigger className="w-56">
                                 <SelectValue placeholder="Pick a project…" />

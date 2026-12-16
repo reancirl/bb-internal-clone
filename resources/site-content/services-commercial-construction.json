@@ -1,0 +1,842 @@
+{
+    "path": "/services/commercial-construction",
+    "title": "Commercial Construction",
+    "sections": [
+        {
+            "key": "seo",
+            "label": "Search engines",
+            "help": "How the page appears in Google results and when the link is shared.",
+            "fields": [
+                {
+                    "key": "title",
+                    "label": "Search title",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Commercial Construction Services | Buffalo Built LLC"
+                },
+                {
+                    "key": "description",
+                    "label": "Search description",
+                    "type": "textarea",
+                    "max": 320,
+                    "default": "Commercial construction services for offices, retail spaces, tenant improvements, and commercial renovations. Work with one team from planning and design through construction."
+                },
+                {
+                    "key": "shareDescription",
+                    "label": "Link preview description",
+                    "type": "textarea",
+                    "help": "Shown when the link is shared on social media or in messages. Leave empty to use the search description.",
+                    "max": 320,
+                    "default": "Commercial construction services for offices, retail spaces, tenant improvements, and commercial renovations."
+                }
+            ]
+        },
+        {
+            "key": "hero",
+            "label": "Top of the page",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "Commercial Construction Services"
+                },
+                {
+                    "key": "title",
+                    "label": "Title",
+                    "type": "text",
+                    "max": 200,
+                    "default": "Commercial Construction Built Around Performance & Execution"
+                },
+                {
+                    "key": "description",
+                    "label": "Intro",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "Work with a commercial construction contractor that manages planning, coordination, and construction under one team. From tenant improvements to large-scale commercial projects, every build is designed for long-term functionality and operational efficiency."
+                },
+                {
+                    "key": "button",
+                    "label": "Gold button",
+                    "type": "button",
+                    "default": {
+                        "label": "Contact Us",
+                        "href": "/start-your-build"
+                    }
+                },
+                {
+                    "key": "secondary",
+                    "label": "Underlined link",
+                    "type": "button",
+                    "default": {
+                        "label": "Call Now",
+                        "href": "/start-your-build?type=contact"
+                    }
+                },
+                {
+                    "key": "image",
+                    "label": "Photo",
+                    "type": "image",
+                    "default": {
+                        "src": "/images/commercial-construction/commercial-construction-contractors-exterior-remodel-buffalo-wy.webp",
+                        "alt": "Finished exterior commercial remodeling project featuring modern dark metal siding and updated glass entry doors by Buffalo Built LLC."
+                    }
+                }
+            ]
+        },
+        {
+            "key": "services",
+            "label": "What the services include",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "What Commercial Construction Services Include"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "A full range of commercial construction services."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 1000,
+                    "default": "Commercial construction services involve planning, building, renovating, or improving spaces used for business, operational, or investment purposes."
+                },
+                {
+                    "key": "items",
+                    "label": "Services",
+                    "type": "list",
+                    "max": 12,
+                    "itemLabel": "Service",
+                    "fields": [
+                        {
+                            "key": "title",
+                            "label": "Title",
+                            "type": "text",
+                            "max": 120
+                        },
+                        {
+                            "key": "description",
+                            "label": "Text",
+                            "type": "textarea",
+                            "max": 600
+                        }
+                    ],
+                    "default": [
+                        {
+                            "title": "Tenant Improvements",
+                            "description": "Reconfigure and improve commercial interiors for operational efficiency and tenant usability."
+                        },
+                        {
+                            "title": "Office & Workspace Construction",
+                            "description": "Build professional environments designed for workflow, functionality, and long-term performance."
+                        },
+                        {
+                            "title": "Retail & Commercial Build-Outs",
+                            "description": "Construct retail and customer-facing spaces tailored to business operations and customer experience."
+                        },
+                        {
+                            "title": "Commercial Renovations",
+                            "description": "Upgrade outdated commercial spaces with structural improvements and modernized layouts."
+                        },
+                        {
+                            "title": "Ground-Up Commercial Construction",
+                            "description": "Complete commercial construction projects managed from site preparation through final build completion."
+                        }
+                    ]
+                },
+                {
+                    "key": "link",
+                    "label": "Link under the cards",
+                    "type": "button",
+                    "default": {
+                        "label": "Explore Commercial Projects",
+                        "href": "/projects"
+                    }
+                }
+            ]
+        },
+        {
+            "key": "designBuild",
+            "label": "Design-build approach",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Commercial Construction Contractors"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "Design-build approach."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 1000,
+                    "default": "Commercial projects require structured management, clear communication, and efficient execution."
+                },
+                {
+                    "key": "body",
+                    "label": "Second paragraph",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "As a design-build contractor, we manage every phase of the project under one accountable team—from planning and design through construction and final delivery."
+                },
+                {
+                    "key": "items",
+                    "label": "Benefits",
+                    "type": "lines",
+                    "max": 12,
+                    "itemMax": 200,
+                    "default": [
+                        "One Team Throughout",
+                        "Clear Scope & Expectations",
+                        "Better Budget Alignment",
+                        "Efficient Project Coordination",
+                        "Design-Build Delivery"
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "industries",
+            "label": "Industries we serve",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Industries We Serve"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "Commercial construction for a wide range of industries."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 1000,
+                    "default": "We provide commercial construction services for a wide range of businesses and commercial properties."
+                },
+                {
+                    "key": "items",
+                    "label": "Industries",
+                    "type": "list",
+                    "max": 12,
+                    "itemLabel": "Industry",
+                    "fields": [
+                        {
+                            "key": "title",
+                            "label": "Title",
+                            "type": "text",
+                            "max": 120
+                        },
+                        {
+                            "key": "description",
+                            "label": "Text",
+                            "type": "textarea",
+                            "max": 600
+                        }
+                    ],
+                    "default": [
+                        {
+                            "title": "Office Buildings",
+                            "description": "Functional workspaces built for productivity."
+                        },
+                        {
+                            "title": "Retail Spaces",
+                            "description": "Customer-focused spaces designed for daily operations."
+                        },
+                        {
+                            "title": "Restaurants & Hospitality",
+                            "description": "Durable environments built for service and efficiency."
+                        },
+                        {
+                            "title": "Industrial & Warehouse",
+                            "description": "Facilities designed for storage, workflow, and performance."
+                        },
+                        {
+                            "title": "Professional Offices",
+                            "description": "Comfortable, functional spaces for clients and staff."
+                        },
+                        {
+                            "title": "Multi-Family Properties",
+                            "description": "Construction and improvements for multi-unit developments."
+                        }
+                    ]
+                },
+                {
+                    "key": "link",
+                    "label": "Link under the cards",
+                    "type": "button",
+                    "default": {
+                        "label": "Planning a commercial project? Contact Us",
+                        "href": "/start-your-build"
+                    }
+                }
+            ]
+        },
+        {
+            "key": "projects",
+            "label": "Recent projects",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Recent Commercial Construction Projects"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "A look at recent commercial builds and renovations."
+                },
+                {
+                    "key": "items",
+                    "label": "Projects",
+                    "type": "list",
+                    "help": "Each project shows up to five photos.",
+                    "max": 6,
+                    "itemLabel": "Project",
+                    "fields": [
+                        {
+                            "key": "title",
+                            "label": "Title",
+                            "type": "text",
+                            "max": 200
+                        },
+                        {
+                            "key": "description",
+                            "label": "Text",
+                            "type": "textarea",
+                            "max": 1200
+                        },
+                        {
+                            "key": "upgrades",
+                            "label": "Key upgrades",
+                            "type": "lines",
+                            "max": 12,
+                            "itemMax": 200
+                        },
+                        {
+                            "key": "result",
+                            "label": "The result",
+                            "type": "textarea",
+                            "max": 800
+                        },
+                        {
+                            "key": "image1",
+                            "label": "Photo 1",
+                            "type": "image"
+                        },
+                        {
+                            "key": "image2",
+                            "label": "Photo 2",
+                            "type": "image"
+                        },
+                        {
+                            "key": "image3",
+                            "label": "Photo 3",
+                            "type": "image"
+                        },
+                        {
+                            "key": "image4",
+                            "label": "Photo 4",
+                            "type": "image"
+                        },
+                        {
+                            "key": "image5",
+                            "label": "Photo 5",
+                            "type": "image"
+                        }
+                    ],
+                    "default": [
+                        {
+                            "title": "Complete Commercial Expansion & Modern Interior Remodel: Church & Ministry Facility",
+                            "description": "This ground-up commercial steel building for Trailhead Student Ministry in Buffalo, WY. Built to withstand tough Wyoming winters, this modern-industrial church facility combines a durable metal exterior with high-end, custom interior finishes.",
+                            "upgrades": [
+                                "Clear-Span Steel Frame",
+                                "Custom Timber Portico",
+                                "Backlit Wood Slat Wall",
+                                "Raised Assembly Stage",
+                                "Commercial Build-Out"
+                            ],
+                            "result": "A versatile, low-maintenance ministry facility completed on time and built to last. We seamlessly managed everything from the concrete foundation to the final interior finish carpentry.",
+                            "image1": {
+                                "src": "/images/commercial-construction/church-construction-progress-steel-building-framing-buffalo-wy.webp",
+                                "alt": "Active roofing and metal siding installation phase during the construction of the Trailhead Student Ministry building by Buffalo Built LLC."
+                            },
+                            "image2": {
+                                "src": "/images/commercial-construction/commercial-metal-building-construction-trailhead-ministry-buffalo-wy.webp",
+                                "alt": "Angled profile view of the completed Trailhead Student Ministry commercial metal building project by Buffalo Built LLC."
+                            },
+                            "image3": {
+                                "src": "/images/commercial-construction/commercial-interior-build-out-trailhead-ministry-buffalo-wy.webp",
+                                "alt": "Completed commercial interior build out for Trailhead Student Ministry featuring custom service window and topographic wall mural by Buffalo Built LLC."
+                            },
+                            "image4": {
+                                "src": "/images/commercial-construction/commercial-stage-construction-auditorium-remodel-buffalo-wy.webp",
+                                "alt": "Completed commercial stage construction and auditorium interior for Trailhead Student Ministry by Buffalo Built LLC."
+                            },
+                            "image5": {
+                                "src": "/images/commercial-construction/commercial-finish-carpentry-wood-slat-accent-wall-buffalo-wy.webp",
+                                "alt": "Custom mountain-shaped wood slat accent wall with blue LED backlighting built for Trailhead Student Ministry by Buffalo Built LLC."
+                            }
+                        },
+                        {
+                            "title": "Complete Commercial Expansion & Modern Interior Remodel",
+                            "description": "A commercial expansion and interior renovation that increased the building's footprint while creating a cohesive Mountain Modern aesthetic. The project seamlessly integrated new construction with the existing log structure using whitewashed walls, charcoal-stained timber accents, and durable commercial-grade finishes.",
+                            "upgrades": [
+                                "Large-scale structural addition",
+                                "Complete interior renovation",
+                                "Subfloor preparation for commercial flooring",
+                                "Building envelope improvements"
+                            ],
+                            "result": "A larger, modern commercial facility that combines Wyoming character with improved functionality, durability, and long-term performance.",
+                            "image1": {
+                                "src": "/images/commercial-construction/medical-clinic-construction-progress-big-horn-pediatrics-buffalo-wy.webp",
+                                "alt": "Active framing and exterior construction phase of the Big Horn Pediatrics medical clinic project by Buffalo Built LLC."
+                            },
+                            "image2": {
+                                "src": "/images/commercial-construction/medical-clinic-construction-exterior-big-horn-pediatrics-buffalo-wy.webp",
+                                "alt": "Completed exterior commercial construction of Big Horn Pediatrics medical clinic under snow by Buffalo Built LLC."
+                            },
+                            "image3": {
+                                "src": "/images/commercial-construction/medical-office-renovation-before-tenant-improvements-buffalo-wy.webp",
+                                "alt": "Before photo of the Big Horn Pediatrics healthcare clinic interior renovation and tenant improvements by Buffalo Built LLC."
+                            },
+                            "image4": {
+                                "src": "/images/commercial-construction/medical-clinic-construction-healthcare-remodel-buffalo-wy.webp",
+                                "alt": "Completed interior renovation of the Big Horn Pediatrics medical clinic featuring light log walls and modern lighting by Buffalo Built LLC."
+                            },
+                            "image5": null
+                        },
+                        {
+                            "title": "Ground-Up Custom Commercial Shop & Office Construction",
+                            "description": "A ground-up commercial construction project designed to support heavy-duty business operations while maintaining a professional, high-end appearance. The finished building combines a timber-frame entry, log-profile siding, and a standing-seam metal roof for long-lasting durability and curb appeal.",
+                            "upgrades": [
+                                "Engineered concrete foundation",
+                                "Dual high-clearance commercial bays",
+                                "Reinforced concrete apron for heavy equipment",
+                                "Complete structural framing and building envelope"
+                            ],
+                            "result": "A durable, high-utility commercial building that provides expansive workspace while maintaining a classic, high-end professional exterior.",
+                            "image1": {
+                                "src": "/images/commercial-construction/commercial-shop-builders-framing-progress-buffalo-wy.webp",
+                                "alt": "Active framing and wall sheathing phase during a commercial shop build project by Buffalo Built LLC."
+                            },
+                            "image2": {
+                                "src": "/images/commercial-construction/completed-commercial-shop-construction-outbuilding-buffalo-wy.webp",
+                                "alt": "Completed commercial shop building featuring log lap siding, dark garage doors, and a concrete driveway by Buffalo Built LLC."
+                            },
+                            "image3": {
+                                "src": "/images/commercial-construction/buffalo-built-llc-custom-commercial-builders-buffalo-wy.webp",
+                                "alt": "Custom metal Buffalo Built LLC company plaque mounted on log-lap siding of a completed commercial build in Wyoming."
+                            },
+                            "image4": null,
+                            "image5": null
+                        }
+                    ]
+                },
+                {
+                    "key": "link",
+                    "label": "Link under the projects",
+                    "type": "button",
+                    "default": {
+                        "label": "View More Commercial Projects",
+                        "href": "/projects"
+                    }
+                }
+            ]
+        },
+        {
+            "key": "process",
+            "label": "Process",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Our Commercial Construction Process"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "A clear path from plan to completion."
+                },
+                {
+                    "key": "steps",
+                    "label": "Steps",
+                    "type": "list",
+                    "help": "Steps are numbered in order.",
+                    "max": 8,
+                    "itemLabel": "Step",
+                    "fields": [
+                        {
+                            "key": "title",
+                            "label": "Step name",
+                            "type": "text",
+                            "max": 80
+                        },
+                        {
+                            "key": "description",
+                            "label": "Text",
+                            "type": "textarea",
+                            "max": 400
+                        }
+                    ],
+                    "default": [
+                        {
+                            "title": "Define",
+                            "description": "Clarify project goals, operational requirements, and budget."
+                        },
+                        {
+                            "title": "Design",
+                            "description": "Develop plans, layouts, and project specifications."
+                        },
+                        {
+                            "title": "Prepare",
+                            "description": "Coordinate engineering, permitting, scheduling, and logistics."
+                        },
+                        {
+                            "title": "Build",
+                            "description": "Execute construction with quality control and active project management."
+                        },
+                        {
+                            "title": "Deliver",
+                            "description": "Final walkthrough and project closeout to ensure operational readiness."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "why",
+            "label": "Why businesses choose us",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Why Businesses Choose Our Commercial Construction Services"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "Built for performance and accountability."
+                },
+                {
+                    "key": "items",
+                    "label": "Reasons",
+                    "type": "lines",
+                    "max": 12,
+                    "itemMax": 200,
+                    "default": [
+                        "One Accountable Team",
+                        "Efficient Project Management",
+                        "Minimized Project Delays",
+                        "Built for Long-Term Performance",
+                        "Clear Communication",
+                        "Quality Workmanship"
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "cost",
+            "label": "Cost",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "How Much Do Commercial Construction Services Cost?"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "Understand your investment."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 1000,
+                    "default": "Commercial construction costs vary depending on project size, building requirements, and overall complexity."
+                },
+                {
+                    "key": "listTitle",
+                    "label": "List heading",
+                    "type": "text",
+                    "max": 80,
+                    "default": "Cost Factors:"
+                },
+                {
+                    "key": "items",
+                    "label": "Cost factors",
+                    "type": "lines",
+                    "max": 12,
+                    "itemMax": 200,
+                    "default": [
+                        "Project size and square footage",
+                        "Structural and engineering requirements",
+                        "Interior build-out complexity",
+                        "Electrical, plumbing & HVAC systems",
+                        "Material and finish selections"
+                    ]
+                },
+                {
+                    "key": "note",
+                    "label": "Closing line",
+                    "type": "textarea",
+                    "max": 400,
+                    "default": "Accurate pricing starts with a consultation where project goals, operational needs, and timelines are clearly defined."
+                }
+            ]
+        },
+        {
+            "key": "audience",
+            "label": "Who this is for",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Who This Is For"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "Commercial construction services designed for your business."
+                },
+                {
+                    "key": "items",
+                    "label": "Audiences",
+                    "type": "list",
+                    "max": 8,
+                    "itemLabel": "Audience",
+                    "fields": [
+                        {
+                            "key": "title",
+                            "label": "Title",
+                            "type": "text",
+                            "max": 120
+                        },
+                        {
+                            "key": "description",
+                            "label": "Text",
+                            "type": "textarea",
+                            "max": 600
+                        }
+                    ],
+                    "default": [
+                        {
+                            "title": "Business Owners",
+                            "description": "Building or renovating commercial spaces."
+                        },
+                        {
+                            "title": "Property Owners",
+                            "description": "Improving commercial property value and functionality."
+                        },
+                        {
+                            "title": "Developers",
+                            "description": "Managing new construction and expansion projects."
+                        },
+                        {
+                            "title": "Property Managers",
+                            "description": "Upgrading tenant spaces and commercial facilities."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "areas",
+            "label": "Areas we serve",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Areas We Serve"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "Serving businesses across Northern Wyoming."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 1000,
+                    "default": "We provide commercial construction services throughout Northern Wyoming."
+                },
+                {
+                    "key": "items",
+                    "label": "Towns",
+                    "type": "lines",
+                    "max": 8,
+                    "itemMax": 200,
+                    "default": [
+                        "Buffalo",
+                        "Sheridan",
+                        "Gillette"
+                    ]
+                },
+                {
+                    "key": "link",
+                    "label": "Link under the towns",
+                    "type": "button",
+                    "default": {
+                        "label": "Don't see your town? Contact us",
+                        "href": "/start-your-build"
+                    }
+                }
+            ]
+        },
+        {
+            "key": "faq",
+            "label": "Common questions",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Frequently Asked Questions"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "Common questions about commercial construction."
+                },
+                {
+                    "key": "items",
+                    "label": "Questions",
+                    "type": "list",
+                    "max": 15,
+                    "itemLabel": "Question",
+                    "fields": [
+                        {
+                            "key": "question",
+                            "label": "Question",
+                            "type": "text",
+                            "max": 200
+                        },
+                        {
+                            "key": "answer",
+                            "label": "Answer",
+                            "type": "textarea",
+                            "max": 1500
+                        }
+                    ],
+                    "default": [
+                        {
+                            "question": "Do you handle permits and inspections?",
+                            "answer": "Yes. Permits, approvals, and inspections are managed as part of the construction process."
+                        },
+                        {
+                            "question": "Can you manage phased commercial projects?",
+                            "answer": "Yes. Projects can be scheduled in phases depending on operational requirements."
+                        },
+                        {
+                            "question": "Do you provide design-build commercial construction?",
+                            "answer": "Yes. Planning, design, and construction are coordinated under one team."
+                        },
+                        {
+                            "question": "Can you renovate occupied commercial spaces?",
+                            "answer": "Depending on project scope and safety requirements, occupied-space renovations may be possible."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "cta",
+            "label": "Closing call to action",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Start Your Commercial Construction Project"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "textarea",
+                    "max": 400,
+                    "default": "If you're planning a commercial construction project, the next step is defining your operational goals and working with a contractor that can manage the project from start to finish."
+                },
+                {
+                    "key": "button",
+                    "label": "Gold button",
+                    "type": "button",
+                    "default": {
+                        "label": "Contact Us",
+                        "href": "/start-your-build"
+                    }
+                },
+                {
+                    "key": "secondary",
+                    "label": "Underlined link",
+                    "type": "button",
+                    "default": {
+                        "label": "Call Now",
+                        "href": "/start-your-build?type=contact"
+                    }
+                },
+                {
+                    "key": "image",
+                    "label": "Wide photo",
+                    "type": "image",
+                    "default": {
+                        "src": "/images/commercial-construction/commercial-post-frame-building-cta-buffalo-wy.webp",
+                        "alt": "Finished institutional commercial facility built under snow conditions, representing high-quality steel construction by Buffalo Built LLC."
+                    }
+                }
+            ]
+        }
+    ]
+}

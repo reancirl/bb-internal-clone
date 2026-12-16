@@ -1,0 +1,336 @@
+{
+    "path": "/communities",
+    "title": "Communities",
+    "sections": [
+        {
+            "key": "seo",
+            "label": "Search engines",
+            "help": "How the page appears in Google results and when the link is shared.",
+            "fields": [
+                {
+                    "key": "title",
+                    "label": "Search title",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Communities | Buffalo Built LLC"
+                },
+                {
+                    "key": "description",
+                    "label": "Search description",
+                    "type": "textarea",
+                    "max": 320,
+                    "default": "Where Buffalo Built works — Buffalo and Sheridan, Wyoming. Local knowledge, local crews, and buildings made for each place."
+                }
+            ]
+        },
+        {
+            "key": "hero",
+            "label": "Top of the page",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 80,
+                    "default": "Communities"
+                },
+                {
+                    "key": "title",
+                    "label": "Title",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Rooted in Wyoming. Building at the foot of the Big Horns."
+                },
+                {
+                    "key": "description",
+                    "label": "Intro",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "We build where we live. From our home base in Buffalo to Sheridan's historic neighborhoods, every project gets local knowledge and a crew that's invested in the place."
+                }
+            ]
+        },
+        {
+            "key": "where",
+            "label": "Where we build",
+            "help": "The community cards come from the community pages themselves.",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "Where We Build"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Three communities, one standard."
+                }
+            ]
+        },
+        {
+            "key": "why",
+            "label": "Why local matters",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "Why Local Matters"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "A builder from here builds differently."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "Construction is local by nature — the weather, the permits, the suppliers, the land. Working with a team rooted in the region shows up in the finished building."
+                },
+                {
+                    "key": "items",
+                    "label": "Checklist",
+                    "type": "lines",
+                    "max": 10,
+                    "itemMax": 200,
+                    "default": [
+                        "We know the local permitting offices, inspectors, and suppliers by name",
+                        "Structures engineered for the snow loads and wind of each specific area",
+                        "Short travel means responsive crews and honest schedules",
+                        "Our reputation lives here — every project is a neighbor's project"
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "cta",
+            "label": "Closing call to action",
+            "fields": [
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Building somewhere nearby?"
+                },
+                {
+                    "key": "body",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 600,
+                    "default": "We also serve Gillette, Johnson County, and surrounding areas. If your project is outside these communities, reach out — we'll talk through your location."
+                },
+                {
+                    "key": "button",
+                    "label": "Button",
+                    "type": "button",
+                    "default": {
+                        "label": "Start the Conversation",
+                        "href": "/start-your-build"
+                    }
+                }
+            ]
+        },
+        {
+            "key": "profiles",
+            "label": "Community profiles and location guides",
+            "fields": [
+                {
+                    "key": "items",
+                    "label": "Items",
+                    "type": "list",
+                    "max": 100,
+                    "fields": [
+                        {
+                            "key": "slug",
+                            "label": "Slug",
+                            "type": "text",
+                            "max": 500,
+                            "default": "",
+                            "format": "slug",
+                            "required": true
+                        },
+                        {
+                            "key": "label",
+                            "label": "Label",
+                            "type": "text",
+                            "max": 500,
+                            "default": "",
+                            "required": true
+                        },
+                        {
+                            "key": "shortName",
+                            "label": "Short Name",
+                            "type": "text",
+                            "max": 500,
+                            "default": "",
+                            "required": true
+                        },
+                        {
+                            "key": "tagline",
+                            "label": "Tagline",
+                            "type": "text",
+                            "max": 500,
+                            "default": ""
+                        },
+                        {
+                            "key": "intro",
+                            "label": "Intro",
+                            "type": "lines",
+                            "max": 100,
+                            "itemMax": 4000,
+                            "default": []
+                        },
+                        {
+                            "key": "highlights",
+                            "label": "Highlights",
+                            "type": "lines",
+                            "max": 100,
+                            "itemMax": 4000,
+                            "default": []
+                        },
+                        {
+                            "key": "building",
+                            "label": "Building",
+                            "type": "lines",
+                            "max": 100,
+                            "itemMax": 4000,
+                            "default": []
+                        },
+                        {
+                            "key": "workNearby",
+                            "label": "Work Nearby",
+                            "type": "lines",
+                            "max": 100,
+                            "itemMax": 4000,
+                            "default": []
+                        },
+                        {
+                            "key": "image",
+                            "label": "Image",
+                            "type": "image",
+                            "default": null,
+                            "required": true
+                        },
+                        {
+                            "key": "guideClimate",
+                            "label": "Guide Climate",
+                            "type": "textarea",
+                            "max": 8000,
+                            "default": ""
+                        },
+                        {
+                            "key": "guideSites",
+                            "label": "Guide Sites",
+                            "type": "textarea",
+                            "max": 8000,
+                            "default": ""
+                        },
+                        {
+                            "key": "guidePlanning",
+                            "label": "Guide Planning",
+                            "type": "lines",
+                            "max": 100,
+                            "itemMax": 4000,
+                            "default": []
+                        }
+                    ],
+                    "default": [
+                        {
+                            "slug": "buffalo",
+                            "label": "Buffalo, WY",
+                            "shortName": "Buffalo",
+                            "tagline": "Our hometown, at the foot of the Big Horns.",
+                            "intro": [
+                                "Buffalo is the seat of Johnson County and the home base of Buffalo Built. Sitting where the plains meet the Bighorn Mountains, near the junction of I-25 and I-90, it's a working Wyoming town with a historic Main Street, real neighborhoods, and direct access to the mountains.",
+                                "Because we live and build here, projects in Buffalo get the shortest lines of communication we can offer — the crew, the office, and the job site are all in the same town."
+                            ],
+                            "highlights": [
+                                "Historic Main Street and an established small-town core",
+                                "Direct access to the Bighorn Mountains and Clear Creek trail system",
+                                "Crossroads location at I-25 and I-90",
+                                "A mix of in-town lots, acreage, and mountain-edge parcels"
+                            ],
+                            "building": [
+                                "Snow-load and wind engineering appropriate to the mountain edge",
+                                "In-town remodels and additions alongside new construction on acreage",
+                                "Local permitting handled through channels we work with year-round",
+                                "Sites ranging from established neighborhoods to open rural land"
+                            ],
+                            "workNearby": [
+                                "Ground-up commercial steel building for Trailhead Student Ministry",
+                                "Medical clinic construction and renovation for Big Horn Pediatrics",
+                                "Custom homes, garages, and shop buildings in and around town",
+                                "Bathroom remodels, additions, and whole-home renovations"
+                            ],
+                            "image": {
+                                "src": "/images/commercial-construction/buffalo-built-llc-custom-commercial-builders-buffalo-wy.webp",
+                                "alt": "Custom metal Buffalo Built LLC company plaque mounted on log-lap siding of a completed commercial build in Wyoming."
+                            },
+                            "guideClimate": "Buffalo sits where the plains meet the Bighorn Mountains, and structures here are engineered accordingly — roof systems sized for real snow loads, framing braced for wind coming off the range, and envelopes built for hard freeze-thaw swings. This isn't exotic engineering; it's the local baseline, and we design to it from the first sketch.",
+                            "guideSites": "Projects split between established in-town lots — where remodels, additions, and infill builds are common — and county land outside town, where new construction gets room to breathe. In-town work means tying into existing utilities and neighborhood context; county sites bring access, well, and septic planning into the picture early.",
+                            "guidePlanning": [
+                                "Snow-load and wind engineering as the design baseline, not an upgrade",
+                                "In-town utility tie-ins versus county well and septic planning",
+                                "Approvals handled through local channels we work with year-round",
+                                "Material logistics simplified by the I-25 / I-90 junction",
+                                "Our home base — the shortest communication lines we can offer"
+                            ]
+                        },
+                        {
+                            "slug": "sheridan",
+                            "label": "Sheridan, WY",
+                            "shortName": "Sheridan",
+                            "tagline": "Historic character, an easy drive up the mountains' east face.",
+                            "intro": [
+                                "Sheridan sits about thirty-five miles north of Buffalo along the east face of the Big Horns — a larger regional hub with a celebrated historic downtown, established neighborhoods, and a strong mix of older homes worth preserving and new construction pushing outward.",
+                                "Much of our renovation portfolio lives here: historic buildings converted to modern living spaces, character homes expanded without losing what makes them worth keeping."
+                            ],
+                            "highlights": [
+                                "One of Wyoming's most celebrated historic downtowns",
+                                "Established neighborhoods with character homes and mature trees",
+                                "Regional hub for services, healthcare, and commerce",
+                                "Strong stock of historic structures suited to conversion and renovation"
+                            ],
+                            "building": [
+                                "Renovation and addition work that respects historic character",
+                                "Structural upgrades for older buildings — framing, systems, envelopes",
+                                "New construction on the town's growing edges",
+                                "Careful integration of modern systems into existing structures"
+                            ],
+                            "workNearby": [
+                                "Historic Iron Works loft — full industrial-to-residential conversion",
+                                "Victorian wrap-around porch and turret roof restoration",
+                                "Second-story loft, home sauna, and vault room additions",
+                                "Shop-to-apartment conversions and interior build-outs"
+                            ],
+                            "image": {
+                                "src": "/images/whole-home-renovation/whole-home-renovation-historic-loft-living-room-sheridan-wy.webp",
+                                "alt": "Industrial chic whole home renovation of a historic loft living room with exposed brick walls by Buffalo Built LLC."
+                            },
+                            "guideClimate": "Sheridan shares the east-face Bighorn climate — heavy snow years, chinook swings, and wind — with the added factor that much of its housing stock is older. Renovation work here is as much about upgrading envelopes, insulation, and systems to modern performance as it is about finishes.",
+                            "guideSites": "The character of a Sheridan project depends heavily on the neighborhood: historic-district structures reward careful renovation and structural upgrades, established streets suit additions that respect what's already there, and the town's growing edges carry new construction. We've converted century-old industrial buildings here — the constraints are real, and so is the payoff.",
+                            "guidePlanning": [
+                                "Older-structure realities: framing, foundations, and systems assessed up front",
+                                "Renovations designed to respect historic character while upgrading performance",
+                                "Envelope and insulation upgrades treated as part of any major remodel",
+                                "New construction options on the town's expanding edges",
+                                "About thirty-five miles from our Buffalo base — a working-radius town for our crews"
+                            ]
+                        }
+                    ],
+                    "uniqueBy": "slug"
+                }
+            ]
+        }
+    ]
+}

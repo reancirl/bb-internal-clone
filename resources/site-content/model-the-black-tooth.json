@@ -1,0 +1,397 @@
+{
+    "path": "/find-a-home/home-models/the-black-tooth",
+    "title": "The black tooth — page wording",
+    "sections": [
+        {
+            "key": "seo",
+            "label": "Search appearance (leave blank to use model facts)",
+            "fields": [
+                {
+                    "key": "title",
+                    "label": "Custom search title",
+                    "type": "text",
+                    "max": 250,
+                    "default": ""
+                },
+                {
+                    "key": "description",
+                    "label": "Custom search description",
+                    "type": "textarea",
+                    "max": 1000,
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "key": "copy",
+            "label": "Page wording",
+            "fields": [
+                {
+                    "key": "text1",
+                    "label": "Cornerstone Estates",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "Cornerstone Estates"
+                },
+                {
+                    "key": "text2",
+                    "label": "/",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "/"
+                },
+                {
+                    "key": "text3",
+                    "label": "Home Models",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "Home Models"
+                },
+                {
+                    "key": "text4",
+                    "label": "/",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "/"
+                },
+                {
+                    "key": "text5",
+                    "label": "Cornerstone Estates Home Model",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "Cornerstone Estates Home Model"
+                },
+                {
+                    "key": "text6",
+                    "label": "|",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "|"
+                },
+                {
+                    "key": "text7",
+                    "label": "View Floor Plan",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "View Floor Plan"
+                },
+                {
+                    "key": "text8",
+                    "label": "Inquire About This Home",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "Inquire About This Home"
+                },
+                {
+                    "key": "text9",
+                    "label": "Square Feet",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "Square Feet"
+                },
+                {
+                    "key": "text10",
+                    "label": "Pricing",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "Pricing"
+                },
+                {
+                    "key": "text11",
+                    "label": "Bedrooms",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "Bedrooms"
+                },
+                {
+                    "key": "text12",
+                    "label": "Bathrooms",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "Bathrooms"
+                },
+                {
+                    "key": "text13",
+                    "label": "The additional bedrooms give buyers options for accommodating family members, overnight gu",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "The additional bedrooms give buyers options for accommodating family members, overnight guests, or activities that need their own space. Review the floor plan to understand the room arrangement, available space, and how the home could work for your daily routine."
+                },
+                {
+                    "key": "text14",
+                    "label": "Note:",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "Note:"
+                },
+                {
+                    "key": "text15",
+                    "label": "The Powder River",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "The Powder River"
+                },
+                {
+                    "key": "text16",
+                    "label": "to compare both designs before choosing your preferred model.",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "to compare both designs before choosing your preferred model."
+                },
+                {
+                    "key": "text17",
+                    "label": "Inquire About This Plan",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "Inquire About This Plan"
+                },
+                {
+                    "key": "text18",
+                    "label": "Click image to zoom in on floor plan details.",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "Click image to zoom in on floor plan details."
+                },
+                {
+                    "key": "text19",
+                    "label": "Exterior renderings are for illustrative purposes. Upgrade availability, materials, and pr",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "Exterior renderings are for illustrative purposes. Upgrade availability, materials, and pricing are subject to confirmation with Buffalo Built."
+                },
+                {
+                    "key": "text20",
+                    "label": "Ask About Exterior Options",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "Ask About Exterior Options"
+                },
+                {
+                    "key": "text21",
+                    "label": "→",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "→"
+                },
+                {
+                    "key": "text22",
+                    "label": "Connect with Buffalo Built to discuss available lots, exterior options, and the next steps",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "Connect with Buffalo Built to discuss available lots, exterior options, and the next steps toward your new home at Cornerstone Estates."
+                },
+                {
+                    "key": "text23",
+                    "label": "Call Us:",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "Call Us:"
+                },
+                {
+                    "key": "text24",
+                    "label": "Explore Model",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "Explore Model"
+                },
+                {
+                    "key": "text25",
+                    "label": "→",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "→"
+                },
+                {
+                    "key": "text26",
+                    "label": "View Home Models",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "View Home Models"
+                },
+                {
+                    "key": "text27",
+                    "label": "Home Features",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "Home Features"
+                },
+                {
+                    "key": "text28",
+                    "label": "Floor Plan",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "Floor Plan"
+                },
+                {
+                    "key": "text29",
+                    "label": "Exterior Finish Options",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "Exterior Finish Options"
+                },
+                {
+                    "key": "text30",
+                    "label": "Interior Gallery",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "Interior Gallery"
+                },
+                {
+                    "key": "text31",
+                    "label": "Home Model FAQs",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "Home Model FAQs"
+                },
+                {
+                    "key": "text32",
+                    "label": "Explore More Home Models",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "Explore More Home Models"
+                },
+                {
+                    "key": "text33",
+                    "label": "Find the Right Home for Your Lifestyle",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "Find the Right Home for Your Lifestyle"
+                },
+                {
+                    "key": "text34",
+                    "label": "Still exploring your options? Browse other Cornerstone Estates home models to compare floo",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "Still exploring your options? Browse other Cornerstone Estates home models to compare floor plans, home sizes, and features to find the right fit for your lifestyle."
+                },
+                {
+                    "key": "text35",
+                    "label": "Standard Exterior Finish (EIFS)",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "Standard Exterior Finish (EIFS)",
+                    "help": "{modelName} is filled from the current model record."
+                },
+                {
+                    "key": "text36",
+                    "label": "Warm brown EIFS walls contrast with a lighter central gable, giving {modelName} ",
+                    "type": "textarea",
+                    "max": 8000,
+                    "default": "Warm brown EIFS walls contrast with a lighter central gable, giving {modelName} a clean, understated appearance. The smooth exterior finish allows the rooflines and timber-framed porch to stand out, while the white garage door and window trim provide contrast against the darker facade.",
+                    "help": "{modelName} is filled from the current model record."
+                },
+                {
+                    "key": "text37",
+                    "label": "Stone Accent Upgrade",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "Stone Accent Upgrade",
+                    "help": "{modelName} is filled from the current model record."
+                },
+                {
+                    "key": "text38",
+                    "label": "The stone-accent exterior changes the appearance of {modelName}'s front elevatio",
+                    "type": "textarea",
+                    "max": 8000,
+                    "default": "The stone-accent exterior changes the appearance of {modelName}'s front elevation with textured stonework across both projecting gables and portions of the recessed porch walls. The combination of stone, dark roof trim, and exposed timber creates a more rustic, substantial appearance without changing the home's underlying architectural design.",
+                    "help": "{modelName} is filled from the current model record."
+                }
+            ]
+        },
+        {
+            "key": "links",
+            "label": "Page links",
+            "fields": [
+                {
+                    "key": "link1",
+                    "label": "/cornerstone-estates",
+                    "type": "link",
+                    "max": 8000,
+                    "default": "/cornerstone-estates"
+                },
+                {
+                    "key": "link2",
+                    "label": "/cornerstone-estates#home-models",
+                    "type": "link",
+                    "max": 8000,
+                    "default": "/cornerstone-estates#home-models"
+                },
+                {
+                    "key": "link3",
+                    "label": "#floor-plan",
+                    "type": "link",
+                    "max": 8000,
+                    "default": "#floor-plan"
+                },
+                {
+                    "key": "link4",
+                    "label": "/start-your-build?type=contact",
+                    "type": "link",
+                    "max": 8000,
+                    "default": "/start-your-build?type=contact"
+                },
+                {
+                    "key": "link5",
+                    "label": "/projects/by-model/the-powder-river",
+                    "type": "link",
+                    "max": 8000,
+                    "default": "/projects/by-model/the-powder-river"
+                },
+                {
+                    "key": "link6",
+                    "label": "/start-your-build?type=contact",
+                    "type": "link",
+                    "max": 8000,
+                    "default": "/start-your-build?type=contact"
+                },
+                {
+                    "key": "link7",
+                    "label": "/start-your-build?type=contact",
+                    "type": "link",
+                    "max": 8000,
+                    "default": "/start-your-build?type=contact"
+                },
+                {
+                    "key": "link8",
+                    "label": "/start-your-build?type=contact",
+                    "type": "link",
+                    "max": 8000,
+                    "default": "/start-your-build?type=contact"
+                },
+                {
+                    "key": "link9",
+                    "label": "/cornerstone-estates#home-models",
+                    "type": "link",
+                    "max": 8000,
+                    "default": "/cornerstone-estates#home-models"
+                }
+            ]
+        },
+        {
+            "key": "photos",
+            "label": "Illustrations",
+            "fields": [
+                {
+                    "key": "image1",
+                    "label": "EIFS exterior illustration",
+                    "type": "image",
+                    "max": 8000,
+                    "default": {
+                        "src": "/images/home-models/the-black-tooth/the-black-tooth-eifs-exterior-cornerstone-estates.webp",
+                        "alt": "EIFS exterior illustration"
+                    }
+                },
+                {
+                    "key": "image2",
+                    "label": "Stone accent illustration",
+                    "type": "image",
+                    "max": 8000,
+                    "default": {
+                        "src": "/images/home-models/the-black-tooth/the-black-tooth-stone-upgrade-cornerstone-estates.webp",
+                        "alt": "Stone accent illustration"
+                    }
+                }
+            ]
+        }
+    ]
+}

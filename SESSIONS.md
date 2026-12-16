@@ -499,6 +499,597 @@ does not work on Windows because `pail` needs `pcntl`; run `artisan serve`, `que
 
 **Recommended next task.** BUG-005.
 
+---
+
+## 2026-12-10 · Session 14 · FEAT-010 blog CMS and feed
+
+**Asked.** A CMS and blog for the company website, without AI or auto-created posts for now, on the
+`dev-kev` branch. Earlier in the session the maintainer settled the shape: a static website that
+reads a blog feed, admin-only editing, no import of old posts; AI drafting and an Elementor-style page
+builder come later.
+
+**Changed.** `dev-kev` fast-forwarded to `main` (`464a156`). Migration `2026_12_10_000001_create_blog_tables`
+(`blog_categories`, `blog_media`, `blog_posts`). Models `BlogPost`, `BlogCategory`, `BlogMedia`;
+`app/Support/BlogHtml`, `BlogMediaStorage`, `BlogFeed`; job `RebuildStaticSite`; controllers
+`BlogPostController`, `BlogCategoryController`, `BlogMediaController`, `BlogRssController`,
+`Api\BlogController`; `api-blog` limiter; `services.static_site` config and two `.env.example` keys.
+Frontend: `pages/admin/blog/{index,edit,media,preview}.tsx`, `components/blog/*`, `types/blog.ts`,
+`.blog-prose` styles, Blog in the admin sidebar. New packages: `symfony/html-sanitizer` ^7.4 (8.x
+needs PHP 8.4; the project allows 8.2), and TipTap 3 (`@tiptap/react`, `pm`, `starter-kit`,
+`extension-image`, `extensions`). Pint also removed the unused `Inertia` import from `routes/web.php`.
+
+**Tested.** `./vendor/bin/phpunit` 360 pass, 2245 assertions, on SQLite and on a local PostgreSQL 17
+`bb_test` database (22 new cases). `npx tsc --noEmit` reports only BUG-011. ESLint and
+`prettier --check` clean on the new and changed frontend files. `vite build` succeeds. HTTP smoke on the
+local server: the three admin pages render their components; a post published through the real
+endpoint appeared in `/api/blog/posts` with its `<script>` stripped and in the RSS feed; the queue
+ran `RebuildStaticSite`; the post was deleted afterwards. Then a headless Chrome pass (puppeteer-core
+driving the installed Chrome, kept outside the repo): added a category, uploaded an image and set its
+alt text, wrote a post with the toolbar, an inline image, a cover, a category, and tags, published,
+updated, previewed, and checked that an empty body cannot be published. No console errors. It found
+two problems, both fixed: the editor overflowed at 390 px (its grid had no base column size; now
+`grid-cols-[minmax(0,1fr)]`), and a heading as the first block left a gap (`.blog-prose > :first-child`).
+It also found that wide tables widen the page on phones app-wide, which is older than this work: UX-004.
+FEAT-010 moved to 🔵.
+
+UX-004 then fixed in the same session: the sidebar layout's content column was a flex child without
+`min-w-0`, so it grew to its widest table. A 390 px sweep of all 27 app pages afterwards found two
+header button rows that did not wrap (project page, Proposals): UX-005, fixed with `flex-wrap`. Every
+page now has 0 px page-level overflow at 390 px.
+
+Then an SEO review of the blog, at the maintainer's request. Content-side SEO was in place (slugs,
+search title and description with limits, H2–H4 only, dates, image sizes); the page-level tags belong
+to FEAT-011. Two gaps were fixed: FEAT-015, renaming a published post now leaves a redirect (D-011);
+FEAT-016, the editor asks for alt text and blank alt text is filled from the media library. The
+first fill version would have doubled the `alt` attribute, because the sanitizer writes a blank alt
+as a bare `alt`; the exact-output test caught it. The third gap, WebP images, is FEAT-017. The
+browser pass for these renamed the sample post and uploaded "deck-photo.jpg" (now described) to the
+library; the post's address was restored and its test redirects removed in the local database.
+`./vendor/bin/phpunit` 368 pass; blog tests also on PostgreSQL.
+
+Then FEAT-017, WebP: uploads keep WebP renditions next to the JPEGs, the feed offers them (cover URLs,
+`<picture>` around body images), and `php artisan blog:media-webp` backfills older images. On the
+two demo images (a synthetic gradient, so better than real photos will do) full size went from 65 KB
+to 8 KB. `./vendor/bin/phpunit` 371 pass; blog tests also on PostgreSQL. The local database was
+migrated and backfilled.
+
+Then the maintainer asked for a bug sweep. The first pass fixed every open bug across the app, but
+the maintainer wanted only blog and CMS bugs fixed: those non-blog changes were taken out unmerged
+and kept as `../bb-internal-clone-patches/bug-sweep-2026-12-10.patch` (outside the repository) and
+as `git stash` "bug sweep 2026-12-10 (non-blog)"; their task rows are unchanged. The maintainer had
+committed the blog work as `755625a` meanwhile. A review of the blog CMS then found BUG-013 to
+BUG-017. BUG-013 was reproduced first: a 1.3 MB, 24 MP JPEG exhausted 128 MB. The new test draws its
+fixture with a raised limit and uploads under 128M. `./vendor/bin/phpunit` 377 pass on SQLite and
+PostgreSQL. The test upload in the local library was deleted.
+
+**Unfinished.** Review and merge. The browser pass left a sample post ("Getting your deck ready for
+a Wyoming winter"), its image, and the "Decks & Patios" category in the local database.
+Deploy: `composer install`, `npm run build`,
+`php artisan migrate`.
+
+**Problems encountered.** `STATUS.md` still said UX-003 and FEAT-008 were waiting for merge; both are
+on `main` (`464a156`, `557cf75`). Corrected in "Current task".
+
+**Decisions.** D-010, D-011.
+
+**New task IDs.** FEAT-010, FEAT-011, FEAT-012, FEAT-013, FEAT-014, UX-004, UX-005, FEAT-015, FEAT-016, FEAT-017, BUG-013, BUG-014, BUG-015, BUG-016, BUG-017.
+
+**Recommended next task.** Merge FEAT-010, then FEAT-011 once the site's branding,
+page list, and copy are available. Otherwise BUG-005.
+
+## 2026-12-11 · Session 15 · FEAT-014 page builder (internal half)
+
+The maintainer asked for Elementor-style editing of the website through the API, before FEAT-011,
+with the editor fully inside this app, starting with the service pages. The website repository is
+`../bb_website_revamp` (Next.js 16, every page hand-written; the service pages share about ten
+section patterns). Built on `feat/FEAT-014-page-builder` from `dev-kev`: `site_pages`, the Puck
+editor at `/admin/site-pages` with ten blocks matching the service page sections, the
+`SitePageBlocks` save gate, the public `/api/pages` and `/api/page?path=` feed, and
+`RevalidateSitePages` (D-012). The blog editor's image picker props moved to
+`BlogMediaController::pickerProps` so both editors share them; media payloads now include `uuid`.
+Puck's default CSS loads a font from Puck's CDN, so the editor imports `no-external.css`.
+
+`./vendor/bin/phpunit` 390 pass on SQLite and PostgreSQL 17. Headless Chrome on the local server
+passed the list, editor preview, field edit, drag-in, save, publish, and phone preview. The first run
+logged "Invalid hook call" while Vite's dev server bundled Puck for the first time; later runs were
+clean. Test pages were removed from the local database.
+
+**Unfinished.** The website half (block components, `/api/revalidate`, service pages reading the
+feed with fallback), the service pages copied into drafts, and a browser check of the image picker
+in the editor. Pint run over the whole tree also reformatted ten unrelated files; those changes were
+reverted.
+
+**Problems encountered.** `STATUS.md` said the BUG-013 to BUG-017 fixes were uncommitted; they are
+`a14cda5`. FEAT-011 described a new Astro site; the site already exists in Next.js. Both corrected.
+
+**Decisions.** D-012.
+
+**New task IDs.** None.
+
+**Recommended next task.** Finish FEAT-014 in `bb_website_revamp`.
+
+**Continued: website half and service page import.** The maintainer asked for the steps proposed:
+import the service pages as drafts, connect the website, test both apps together, and not to commit
+yet. `php artisan site-pages:import` creates drafts from `database/data/site-pages/*.json`, which a
+throwaway script generated from the website's page code. Comparing each page with its built-in
+version found layout variants the blocks lacked, so the schema gained a Comparison block, list styles
+(lines, compact, boxes), FAQ layouts (heading beside or above) and a featured project layout. In
+`bb_website_revamp`: `src/lib/cms.ts`, `src/components/cms/blocks.tsx`, `/api/revalidate`, and the
+nine service pages render published content and fall back to their built-in page.
+
+Checks: `./vendor/bin/phpunit` 391 pass on SQLite and PostgreSQL 17; Pint, Prettier and ESLint clean
+on the changed files; `tsc` only BUG-011; website `tsc`, `eslint`, `next build` clean. With all nine
+pages published, headless Chrome found identical text, images, links, titles and descriptions, and
+equal page heights at 1440 px. A heading edited in the editor and published reached the local
+website in about 4 s and was restored.
+
+**Problems encountered.** `test_the_revalidate_call_reaches_the_website_only_when_configured` read
+the local `.env`, so it failed once `STATIC_SITE_URL` was set for the joint test; it now clears the
+config itself. A restart of `next start` left the old server process on port 3000, so the first
+comparison ran against the old build. Next's data cache kept pre-change pages until
+`/api/revalidate` was called.
+
+**Unfinished.** Image picker browser check in the editor. Nothing is committed in either repository.
+
+**Continued: home page.** The maintainer asked for the home page next. It needed five new blocks
+(hero over a full photo, photo beside text, features with icons, photo cards, customer reviews) and
+options on three (cards that link, a full-width FAQ whose answers allow **bold**, links and bullet
+lists, an outlined second CTA button). Figures the site computes from its home model catalogue stay
+automatic: admins type `{startingPrice}` and similar, and the website fills them in. The home page's
+search title keeps its absolute form (no "| Buffalo Built" suffix). Its draft comes from
+`database/data/site-pages/home.json`.
+
+Checks: `./vendor/bin/phpunit` 392 pass on SQLite and PostgreSQL 17; website `tsc`, `eslint` and
+`next build` clean. The home page and all nine service pages match their built-in versions in text,
+images, links, metadata and section heights, including after a save through the editor.
+
+**Problems encountered.** Laravel's TrimStrings middleware trims every saved field, so a hero
+subtitle that relied on a trailing space lost it on the first editor save; the block now adds the
+space. Headless Chrome keeps the prefetch of `/start-your-build` (redirected to `/` by the site's
+`next.config.ts`) open, so the comparison script now waits for page load instead of an idle
+network; visitors are not affected.
+
+**Unfinished.** Image picker browser check; new editor pages are not yet shown by the website (no
+catch-all route). Nothing is committed in either repository.
+
+## 2026-12-11 · Session 16 · FEAT-014 design check and Elementor-style layer
+
+The maintainer said the website design had changed. A pixel comparison at 1440, 768 and 390 px found
+the builder copies of the ten connected pages drift from the hand-written designs (tablet call to
+action, spacing in the areas, FAQ and project sections). The earlier "pixel equal" claim covered text
+and section heights at desktop width only. All ten pages were unpublished locally, so the website
+shows its own pages again; the hand-written page code was never modified beyond the published-content
+check. Proposed to the maintainer: content-only editing of existing pages, page builder for new pages.
+
+The maintainer then asked for more Elementor-style drag and drop. Added a Section block with column
+layouts whose columns are Puck slots, eleven widgets with style options drawn from the site's fonts,
+sizes and colours, a website `[...slug]` route for pages that exist only in the builder, and
+`config/site_pages.php` so the editor refuses addresses of website pages that do not read builder
+content.
+
+Checks: `./vendor/bin/phpunit` 395 pass on SQLite and PostgreSQL 17; Pint, Prettier, ESLint clean;
+`tsc` only BUG-011; website `tsc`, `eslint`, `next build` clean; headless Chrome drag-and-drop run
+passed and the page rendered on the website.
+
+**Problems encountered.** Puck's select fields store option values as JSON strings, which the
+browser script had to use. `composer` is not on the Git Bash PATH; the dev servers were started with
+the `npx concurrently` line from `composer.json`.
+
+**Unfinished.** The maintainer's choice on content-only editing; image picker browser check; the
+local test page `/fall-open-house`. Nothing is committed in either repository.
+
+## 2026-12-11 · Session 16 (continued) · FEAT-018 content editing with the design locked
+
+The maintainer deleted the test page `/fall-open-house`, asked for all the website's pages to be
+editable, and agreed to content editing with the design locked, starting with `/cornerstone-estates`,
+`/build-a-home`, `/gallery` and `/who-is-jesus`. Opened FEAT-018 rather than widening FEAT-014.
+
+Built: page definitions in `resources/site-content/` (sections, typed fields, today's text as
+defaults), `SiteContent` (definitions, defaults, checks on save, feed with library images resolved),
+a `kind` column on `site_pages`, content pages added by `site-pages:import`, a section-by-section form
+in the admin (no move or delete for these pages), and `kind` in the `/api/page` feed. Website:
+`src/lib/page-content.ts`, `src/content/pages/*.json` (copied from the definitions' defaults), the four
+pages reading their content with unchanged markup, and *italic* plus "> " highlighted paragraphs in
+the shared rich text.
+
+Checks: `./vendor/bin/phpunit` 405 pass on SQLite and PostgreSQL 17; HTML and screenshot comparison of
+the four pages before and after (identical), also with the text served from the internal app; headless
+Chrome edit, refusal, publish and list-item runs.
+
+**Problems encountered.** Vite's dev server did not see the new Inertia page until the app entry was
+touched. The browser test's triple-click did not select a whole field, so its first run published
+mangled text locally; the four pages were reset to their original text and the test now uses
+Ctrl+A. Found but not changed: the site's root title template adds "| Buffalo Built" to page titles
+that already end with it (for example `/gallery`), which predates this work.
+
+**Unfinished.** The other content pages; the image picker browser check. Locally the four pages are
+published with their original text. Nothing is committed in either repository.
+
+## 2026-12-11 · Session 16 (continued) · FEAT-018 phase 2
+
+The maintainer asked to continue with the next batch. Added definitions for `/about`, `/about/team`,
+`/about/careers`, `/how-it-works`, `/services`, `/learn`, `/learn/costs-pricing`,
+`/learn/design-inspiration` and `/learn/home-buying`, written with a small generator in the session
+scratchpad and copied to the website's `src/content/pages`. The website pages now read their content;
+sections repeated across pages (split hero, closing call to action, cards, checklists, underlined
+link) moved to `src/components/cms/content-sections.tsx` with the original markup.
+
+Checks: HTML of all nine pages identical to before, both from the website's own text and from the
+internal app; screenshots identical apart from lazy-loading noise; Team page edit through the form
+reached the website in 5 s; `./vendor/bin/phpunit` 405 pass.
+
+**Problems encountered.** The first HTML comparison found two invisible differences (React's text
+marker between a label and its arrow, and the Careers hash link rendered by Next's `Link` instead of a
+plain anchor); both fixed so the HTML matches byte for byte. One website build failed to download the
+Inter font from Google Fonts and passed on retry.
+
+**Unfinished.** The remaining content pages. Locally all 13 content pages are published with their
+original text. Nothing is committed in either repository.
+
+## 2026-12-11 · Session 16 (continued) · FEAT-018 phase 3
+
+The maintainer asked to continue. Added definitions for the remaining 15 hand-written pages:
+`/services/residential-remodeling`, `/communities`, `/learn/locations`, `/find-a-home` and its
+collections, compare, models and move-in-ready pages, `/projects`, `/projects/by-model`,
+`/accessibility`, `/privacy`, `/terms`, `/learn/tools/cost-calculator` and
+`/learn/tools/budget-estimator`. The calculator pages got all their text, not only headings. The
+three legal pages share `src/components/cms/legal-sections.tsx`. A new `choice` field type keeps
+values the page depends on (case-study filter, feature icon) to a fixed list. Data that lives in the
+website's lib (home models, community profiles, lots, drive times) stays in code.
+
+`/start-your-build` was planned for this batch but the website redirects it to `/`, so it has no text
+to edit.
+
+Checks: HTML of all 15 pages identical to before, including metadata, both from the website's own
+text and from the internal app; screenshots the same height at every width, with small differences
+only where photos load lazily; a Projects edit through the form (title and a case study's filter)
+reached the website in 2.6 s and was then restored; `./vendor/bin/phpunit` 406 pass.
+
+**Problems encountered.** The first comparison showed the legal pages' link-preview descriptions
+changed: they were shorter than the search descriptions, and the shared metadata helper used one for
+both. Added an optional link-preview description field so they match again. Photos inside lists can
+be empty when a library image is deleted, so list photos are skipped instead of breaking the page.
+The website server's child process kept port 3000 after its task was stopped; stopped it by process
+id.
+
+**Unfinished.** Review and commit. Locally all 28 content pages are published with their original
+text. Nothing is committed in either repository.
+
+## 2026-12-14 · Session 17 · FEAT-014 image picker check and FEAT-018 review
+
+The maintainer asked for the two open checks and will commit and push themselves.
+
+**Image picker.** In headless Chrome, chose two media library photos on
+`/services/residential-remodeling` (the design-build photo and the first service card's photo, which
+sits inside a list) and published. The editor previews switched to the library photos and the website
+showed both 1.1 s after publishing; the page was then restored to its original photos and its HTML
+matched the original again.
+
+**Problems encountered.** (1) The website refused to load the library photos: Next.js 16 will not
+fetch images from a private address, and locally the internal app is `127.0.0.1`. `next.config.ts`
+now allows that only when `INTERNAL_API_URL` points at this machine, so production is unchanged.
+(2) The published photos carried the previous photos' alt text; logged and fixed as BUG-018.
+
+**Review.** Opened all 28 content editors: no console errors, no broken photos, nothing differing
+from the original text, every website page loads. Two usability fixes in the form: text boxes grow
+to show their whole text (Terms paragraphs were cut to three lines), and list items show their first
+text beside their number. `./vendor/bin/phpunit` 406 pass; Prettier, ESLint, `vite build`, website
+lint clean.
+
+**Unfinished.** Commit and push, by the maintainer. Both repositories are uncommitted.
+
+## 2026-12-14 · Session 17 (continued) · FEAT-018 phase 4: home and service pages
+
+The maintainer asked that the home page and the nine service pages keep the website's own design
+while all their content becomes editable. Those 10 pages were the page builder's connected pages, so
+they moved to content editing (design locked), like the other 28.
+
+**Done.** 10 definitions in `resources/site-content/` with every text, list, card, project (up to five
+photos, with During/After labels on Stick & Timber), FAQ, button and photo; the home page's FAQ
+answers keep their bold text, links and bullet list. On the website, the sections the service pages
+share live in `src/components/cms/service-sections.tsx` with a prop for each variant the pages use
+(tone, card hover, cost list style, FAQ beside or below the heading); sections only one page uses
+stay in that page. `config/site_pages.php` now reserves the 10 addresses (the `connected` list is
+gone), the builder seed files are removed and `site-pages:import` adds content pages only. The 10
+local builder rows were backed up (scratchpad) and deleted before the change; they held no real edits
+(the home copy held test typing).
+
+**Checks.** HTML of all 10 pages identical to before, metadata included, both from the website's own
+text and when published from the internal app; screenshots at three widths are the same height and
+differ only where photos load lazily. Edited the home title, a FAQ answer with bold text and a project
+photo label in the editor; each reached the website in about 2 s, then restored.
+`./vendor/bin/phpunit` 406 pass; Pint clean; website `tsc`, `next build` clean.
+
+**Problems encountered.** (1) Four service pages had a shorter link-preview description than their
+search description; they got the optional link-preview field. (2) Stick & Timber's project photos
+carry labels; project items got optional label fields. (3) A `git checkout` of the Kitchen page
+discarded its uncommitted builder branch before the rewrite replaced it anyway; nothing else was in
+it. (4) `npx eslint src` on the website fails with 3 older errors in untouched files; logged as BUG-019.
+
+**Unfinished.** Commit and push, by the maintainer. Both repositories are uncommitted; the removed seed
+files show as deleted, not staged.
+
+## 2026-12-14 · Session 18 · Continue the home-model records handoff (FEAT-020)
+
+The maintainer asked to inspect Claude's unfinished changes, fix inconsistencies, and continue.
+Both repositories were already on `feat/FEAT-014-page-builder`. Internal home-model management,
+import, API and tag refresh existed as uncommitted/untracked files; the website feed helper existed,
+but actual pages still used hard-coded catalogues. Internal page/content work was already committed
+as `ba0f0f4` and `a1a0149`, contradicting the older current-task summary.
+
+**Done.** Connected Home, Find a Home, Cornerstone, model lists, compare, collections, pricing,
+budget estimator, related-model links, sitemap, builder figures and all detail pages to shared
+records. Kept the six detailed layouts and bound repeated facts to their record. Their existing
+description, main photo, floor plan, feature titles and gallery captions were carried into seed
+records and the built-in fallback. Hidden models stay directly reachable; empty feeds remain empty;
+invalid feeds fall back as a whole. Old prototype model detail URLs now 404; actual model aliases
+redirect to canonical pages. Added editable gallery captions, accurate refresh messages, decimal
+price handling, PostgreSQL-compatible image-use checks, reserved-project-address validation and
+guarded refresh-body validation. The lot map gets server catalogue props and subscribes to pointer
+capabilities without a cascading effect. FEAT-019/D-013 were already taken on origin/main, so this
+work is FEAT-020/D-014. See `HOME-MODELS-HANDOFF.md` for scope and release prerequisites.
+
+**Verification.** `php vendor/phpunit/phpunit/phpunit`: 421 tests, 2,802 assertions, SQLite, pass;
+15 tests/95 assertions in HomeModelTest. Targeted Pint, admin ESLint/Prettier and website model
+integration ESLint pass. Internal `npm run build` passes. Website production build passes with
+TypeScript and 72 prerendered pages. `npm run test:models`: 5 pass. Isolated production previews on
+8100/3100 and a separate SQLite review database: 29 HTTP checks through actual session-authenticated
+admin routes, including edits on all six detailed pages, collections/budget estimator, new model
+figures, hidden direct links, lot updates, aliases and refresh authorization; review edits restored.
+Stopped the review API and confirmed Home, Tie Hack and Compare return 200 using fallback data,
+for 32 integration checks in total. Normal local data and normal website build output were retained.
+
+**Problems resolved.** The first full suite found that Laravel converts blank feature rows to null;
+adjusted cleaning to skip those while still rejecting invalid numeric/string lists. The HTTP check
+needed the installed Inertia release's xxh128 asset version. Windows sandbox restrictions required
+approved execution for Node test/build child processes and writes to the sibling website project.
+No approval rejection occurred. Browser discovery returned no browsers, so screenshot comparison
+and actual admin-screen interaction were not possible. An isolated Next build uses
+`NEXT_DIST_DIR=.next-cms-review`; generated tsconfig additions were removed afterward.
+
+**Still open.** Desktop/tablet/phone visual checks and staff usability acceptance; production setup
+and validation; review/commit/merge in both repositories. No commit, push or deployment made.
+Internal TypeScript still reports the known `contract_price_cents` error key in lead conversion;
+website-wide lint still reports the older site-header effect and zoom-pane ref errors (BUG-019).
+The map's related lint error was resolved as part of its model-prop integration. All changed model
+files pass targeted checks. Models still warn that changing a slug breaks old links; no model slug
+history was added. Source control still contains the maintainer's earlier website content changes.
+
+
+## 2026-12-15 · Session 19 · Fix the six prioritized CMS gaps (BUG-020–BUG-025)
+
+The maintainer requested all six high/medium fixes and asked whether every page is editable.
+At the start, internal home-model work had been committed as ad09164; the website retained its
+uncommitted integration work. Existing changes were preserved.
+
+**Implemented.** Draft and published SitePage snapshots now block deletion of referenced library
+photos, including nested fields. Library alt changes refresh every affected published page, in
+batches capped at the website API limit of 20. Page edits use a site-pages data tag so publication,
+unpublication and alt changes also update the sitemap. The website distinguishes deliberately empty
+text/lists from missing or malformed fields; editor help matches that behaviour. Required layout
+image slots retain their original image when cleared.
+
+Model slug history has its own migration/table, reserves old addresses against other models and
+follows the current record through chained renames, reclaim and deletion. Website canonical model
+routes and aliases issue permanent redirects. Published builder pages enter the sitemap and leave
+on unpublish. Detailed model metadata/FAQs derive current specifications; unchanged imported model
+descriptions adapt to changed facts, garage features are conditional and legacy garage prose uses
+current facts. Existing detailed-page layouts were retained.
+
+**Verification.** Full PHP suite: 427 tests, 2,831 assertions, SQLite, pass. Website test:cms: 10 pass.
+Both production builds pass; changed PHP Pint, admin lint and website integration lint pass.
+CmsWebsiteCheck.mjs: 20 actual local admin/website checks pass, with review fixtures restored.
+The first integration pass caught one remaining Piney Creek exterior-description slot; it was
+corrected, the website rebuilt, and all six no-garage detail checks then passed. An isolated SQLite
+database and ports 8100/3100 were used; no normal local database or .env file was changed.
+Browser discovery again returned no available browsers, so no visual acceptance is claimed.
+
+The existing HomeModelWebsiteCheck.mjs was rerun after the fixes: another 29 model/catalogue HTTP
+checks passed and restored their fixtures, for 49 integration checks in this session.
+
+**Coverage.** Audited every website page route against 38 content definitions. CMS-COVERAGE.md lists
+all 38 forms and the remaining code-managed parts: main gallery collections, community/location
+details, completed-project story/photos, shared navigation/footer/contacts, map artwork/drive times
+and calculator/form behaviour. Model records and supported new builder pages are editable, but
+existing layouts and all editorial/functional elements are not universally editable.
+
+**Remaining.** Desktop/tablet/phone and staff acceptance, review/commit/merge, migration and matching
+website deployment. Workflow enhancements such as revision history, model drafts/approvals and
+refresh-delivery status remain separate work. Existing unrelated internal TypeScript and website
+header/zoom lint issues remain documented. No commit, push or deployment was made by this session.
+
+## 2026-12-16 · Session 20 · Resume and finish CMS gaps for testing (FEAT-021 / FEAT-022)
+
+**Request.** Continue the saved work after the maintainer paused development overnight. The prior
+approval decision remains: any admin may review/publish, including the person who submitted it.
+Baseline internal commits now include `ad09164` (models) and `8549172` (six CMS fixes).
+
+**Implemented.** Home-model drafts stay private until submitted and approved; changes after submission
+require review again. Pages/models record author/action revisions, restore to drafts, preserve current
+addresses and reject stale editor versions. Missing revision images prevent restoration. Admin CMS
+Activity tracks queued/delivered/retry/failed/unconfigured refreshes with safe failure messages and
+manual retry. Existing model records stay published during migration. Lot counts/order remain
+explicit immediate updates. The new migration adds drafts/history/version/delivery tables/columns.
+
+Expanded editing from 38 page definitions to 45 plus Website Settings. Connected gallery collections,
+categories and photos; community profiles/location guides and their sitemap routes; map artwork,
+landmarks and drive times; completed-project story/specifications/photos/links; six model wording
+editors and finish illustrations; shared menus/footer/contact details/default metadata and contact
+form availability. Model facts still have one record source. Completed-project facts remain historical.
+Nested collection/photo fields can collapse for easier editing. Empty menus render safely.
+
+**Corrections during checks.** Fixed duplicate imports, an old form-error key (BUG-011), header/zoom
+lint issues (BUG-019), stale editor tokens advancing on validation failures, duplicate version props
+and missing defaults in older published schemas. Missing schema fields now retain built-in content
+while deliberate empty text/lists stay empty. The production build caught an empty-submenu crash;
+the header now checks that submenu children exist before choosing a featured link. An HTTP check
+was corrected to test the separate landmark and drive-summary fields on their actual pages.
+
+**Verification.** Full SQLite backend suite: `php vendor/phpunit/phpunit/phpunit`, 438 tests / 2,944
+assertions, pass. Eleven workflow cases cover private/review publishing, either admin approving,
+stale saves, restores, missing/draft images, delivery/retry/error redaction, authorization, schema
+compatibility, nested validation and unpublish/republish. Website `npm run test:cms`: 10 pass.
+Actual local HTTP checks: 29 models + 20 prior CMS regressions + 16 expanded connections = 65 pass.
+`CmsDefinitionParityCheck.mjs`: all 46 source definitions match website fallback content (omitted
+optional blanks normalize consistently). Both production builds, both TypeScript checks, website
+ESLint and targeted admin ESLint/Prettier/Pint/whitespace checks pass. The final build was refreshed
+and smoke checked after restoring fixtures so no temporary review wording remained on tested pages.
+
+**Isolation.** Used only `storage/app/cms-review.sqlite` and ports 8100/3100. Applied the new migration
+and imported missing content editors there. Normal local database and environment files unchanged.
+Browser discovery returned an empty list, so no screenshots, touch interaction or admin-screen
+visual acceptance is claimed. Tests restore isolated content fixtures; revision/delivery test history
+remains in the disposable database. No commit, merge, push or deployment was made.
+
+**Remaining.** Responsive and staff acceptance; review both repositories; migrate/import missing
+editors in the intended environment and release matching versions; verify an approved update live.
+See `CMS-COVERAGE.md` and `HOME-MODELS-HANDOFF.md` for coverage and release prerequisites. The code
+is ready for testing, not marked as a completed CMS release.
+
+## 2026-12-16 · Session 21 · Restore the earlier drag-and-drop approach (FEAT-014)
+
+**Request and scope.** The maintainer preferred the earlier drag-and-drop approach and selected
+"Restore drag-and-drop editing while keeping home models, approvals and bug fixes." Checked the
+latest `origin/dev-kev` with `git fetch origin dev-kev`: it is `a14cda5`, without website-builder
+commits. The relevant builder is `ba0f0f4`; `a1a0149` moved its ten built-in pages into form editors.
+Created `fix/FEAT-014-restore-visual-editor` in both projects; preserved internal `bd86f6d` on
+`backup/cms-before-visual-restore`. Earlier website changes remain in its working tree.
+
+**Implemented.** Restored the original Home and nine service templates and visual-page importing.
+The explicit `site-pages:restore-visual` command saves each old form draft in revision history,
+increments the version and preserves the published snapshot. Public API kind follows published
+data so changing the draft editor does not change the live page. History can recover either
+draft format while preserving the currently published version. Repeated restoration/import skips
+existing visual edits. Home's model-count/size/price metadata uses record placeholders.
+
+The page list defaults to Drag-and-drop pages with explicit editor labels and instructions; other
+form editors have a separate Content editors tab. Shared settings stay in their sidebar entry.
+The misleading New page example/instructions were corrected. The website prefers published
+visual blocks on the original ten routes, preserving its current content fallbacks and newer
+model/workflow connections. No later CMS/model commits were reverted wholesale.
+
+**Verification.** Full SQLite suite: 442 tests, 3,102 assertions, pass. Four new tests cover visual
+importing, unchanged live form content during conversion, archived draft recovery, stale versions,
+unchanged models and idempotence. All ten restored editors/private saves/publishes reached the
+local website through `VisualBuilderWebsiteCheck.mjs`. Existing `CmsWebsiteCheck.mjs`: 20 pass,
+including intentional FAQ clearing in the restored Faq block, image protection/alt updates and
+model redirect chains. Website CMS tests: 10 pass. Both production builds and TypeScript checks,
+website ESLint, targeted admin ESLint, Pint and whitespace checks pass. Every template image exists.
+
+**Data/runtime.** Made a consistent SQLite backup before converting only the isolated review DB:
+`storage/app/cms-review-before-visual-20261216-060207.sqlite`. Ten review pages now open in the
+visual builder at port 8100, with the matching website on 3100. Previous drafts remain in history;
+the HTTP checks restore their fixtures. Normal local/production databases were not changed.
+The earlier detached-commit preview on localhost:8101 remains separate. Browser visual/staff
+acceptance remains open; no push or deployment was made.
+
+**Release.** Install/release matching website code, run the previously required migrations and
+`php artisan site-pages:restore-visual` explicitly for existing installations. Importing alone
+does not convert an existing form draft. Review/publish visual drafts after checking layouts.
+
+## 2026-12-16 · Session 22 · Group CMS navigation into a hierarchy (UX-006)
+
+**Request.** Make the sidebar more professional by grouping CMS tools into a hierarchy.
+
+**Changed.** Added an admin-only collapsible Website CMS parent with Pages, Home Models, Blog Posts,
+Media Library, Site Settings and Publishing Activity. Operations, CRM, analytics and Dev Board keep
+their existing placement. Reused the sidebar/submenu and Radix disclosure components, including
+keyboard activation, expanded-state semantics, active-link aria-current and icon-mode tooltips.
+The CMS parent expands the icon-only sidebar; child links close the mobile drawer. Opening another
+page opens the CMS subtree. Matching uses route boundaries and the most specific URL, preventing
+both Blog Posts/Media Library or CRM/Analytics from appearing selected together. Site Settings keeps
+its menu highlight when redirected into the page editor.
+
+**Validation.** Both changed TSX files pass Prettier and ESLint; `npx tsc --noEmit --incremental false`
+and `npm run build` pass. The new navigation module is served by Vite with 200. Authenticated checks
+confirm Pages, Models, Posts, Media and Activity return 200, with the expected Settings redirect.
+No new tests were added for this reversible navigation-only change. Browser discovery again
+returned no browsers, so actual click/touch/visual acceptance remains pending. The existing 442-test
+backend result is the prior baseline, not a rerun for this UI change. Local servers remain running.
+
+**Scope.** No database, permission, publishing, website-source or editor changes. Work remains
+uncommitted on `fix/FEAT-014-restore-visual-editor`; no push or deployment.
+
+**Maintainer clarification.** Blog is separate from Website CMS. Moved Blog back to its own Admin
+entry; the CMS hierarchy now contains Pages, Home Models, Media Library, Site Settings and Publishing
+Activity. The shared media library still uses its existing /admin/blog/media URL, but selecting it
+highlights Website CMS rather than the independent Blog entry. Blog post editing highlights Blog.
+
+## 2026-12-16 · Session 23 · Make draggable blocks visual (UX-007)
+
+**Request.** Present drag-and-drop blocks visually rather than as plain text. The subsequent request
+for today's task report was treated as a status question while completing this authorized UI work.
+
+**Changed.** Added a reusable BlockCard through Puck's supported drawerItem override. All 28 block
+types have a layout thumbnail, icon, short description and grip cue. SVG illustrations distinguish
+columns, headings/text, photos/video, heroes, split layouts, grids/galleries, checklists, statistics,
+quotes, FAQs, buttons, spacing and closing actions. These are illustrative layouts rather than
+screenshots of saved content. They require no image requests, widget mounting or animation in the
+picker. Puck retains its existing draggable wrapper and insertion behavior. No stored page format,
+website renderer, backend, permissions or publication behavior changed.
+
+**Validation.** TypeScript, ESLint/Prettier on both edited TSX files, Vite production build and
+whitespace checks pass. The new card module returns 200 from the running Vite server. No tests
+were added for this reversible presentation-only change; the prior 442-test backend baseline was
+not rerun. The browser connector was unavailable during the earlier sidebar check, so no actual
+drag, keyboard or visual acceptance is claimed. Local review remains running at 8100/3100.
+
+**Scope.** UI work remains uncommitted with the sidebar changes on the existing restoration branch.
+No database changes, push or deployment.
+
+**Visual-picker follow-up.** The maintainer repeated the request for more visual blocks. The initial
+cards were still embedding Puck's default text-row markup. Replaced that markup with standalone
+larger cards and labels read directly from the component configuration. Hero, image/text and gallery
+previews now use real example website photos with lazy loading; other blocks keep their layout
+diagrams. Previews are decorative for screen readers, photos cannot start native image dragging,
+and Puck's original draggable wrapper stays in charge. TypeScript, targeted lint/format, build and
+HTTP checks for the picker and preview images pass. No actual drag/visual acceptance is claimed.
+Use the current editor on port 8100; the detached original-commit preview on 8101 is unchanged.
+
+## 2026-12-16 · Session 24 · Bring main and CMS updates together on dev-kev
+
+**Request.** Move internal work to dev-kev, merge missing main changes and our CMS updates, then
+check/fix only affected CMS issues without modifying other developers' tasks. Website source is
+outside this merge. Fetched internal main/dev-kev; saved `backup/dev-kev-before-cms-merge` at
+`a14cda5` and `backup/cms-before-main-merge` at `fb10ef0`.
+
+**Integration.** Fast-forwarded dev-kev to the CMS branch, then merged `origin/main` (`b49f64e`).
+Resolved conflicts in routes, project overview and the three tracking documents. Project overview
+was taken exactly from main; both route sets were retained. Verified all 50 incoming non-CMS feature
+files are identical to origin/main, including Projects, Daily Logs, Dev Board and the CRM side panel.
+Both teams' historical session/decision records and task rows were preserved. Main keeps FEAT-018,
+UX-004 and D-012; colliding CMS documentation now uses FEAT-023, legacy overflow UX-008 and D-018.
+Older session logs retain their original names with an explicit alias note in STATUS.md.
+
+**Checks.** The integrated full SQLite suite passes: 485 tests / 3,479 assertions. TypeScript,
+CMS-scoped ESLint/Pint and the internal production build pass. The isolated matching website build
+also passes; its generated TypeScript configuration was restored exactly afterwards. No application
+CMS regression has been found so far. Final HTTP check totals are recorded in the task handoff.
+
+**CMS test isolation (BUG-026).** The shared review Home page was already published by the maintainer,
+so the publication test stopped at its pristine-fixture guard before writing. Added configurable
+loopback-only URLs to the four CMS HTTP scripts, with two passing guard tests that reject remote
+targets/credentials. Created a fresh `cms-main-merge.sqlite` fixture database and separate servers
+8102/3102, leaving the user's existing 8100/3100 review content intact. All ten visual-page
+draft/publication checks pass in the isolated setup. Model/content regressions run there too.
+
+**Scope.** No hand edits to other developers' feature files or tests. No normal database migration,
+production changes or website-source edits. Incoming main migrations were applied only to the new
+disposable test database. Local review servers remain available; no push or deployment.
+
+**Final CMS results.** All 75 HTTP checks pass against the merged branch: 10 restored visual pages,
+29 home-model checks, 20 earlier CMS regressions and 16 expanded content/settings checks. The fresh
+database exposed a test-only assertion issue (BUG-027): source project defaults include outer
+whitespace that Laravel's TrimStrings middleware normally removes. The test now compares the
+entire saved structure against request-normalized text, retaining strict checks for every other
+value. Restored untouched defaults in the disposable database and reran all 16 expanded checks
+successfully. No CMS application regression required a production-code fix.
+
+The final 485-test suite, two URL guard tests, TypeScript, CMS-scoped lint/style and both builds
+pass. Rechecked all 50 main-owned files against origin/main after the fixes. The website working
+tree remains exactly as before this task (only its pre-existing untracked preview directory).
+Temporary 8102/3102 test servers are stopped at handoff; existing 8100/3100 review servers remain.
+
 ## 2026-12-10 · Session 14 · FEAT-018 Projects rebuild, phase 1
 
 **Asked.** The maintainer said the Projects feature should centre on before and after photos, keep

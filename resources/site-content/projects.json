@@ -1,0 +1,811 @@
+{
+    "path": "/projects",
+    "title": "Projects",
+    "sections": [
+        {
+            "key": "seo",
+            "label": "Search engines",
+            "help": "How the page appears in Google results and when the link is shared.",
+            "fields": [
+                {
+                    "key": "title",
+                    "label": "Search title",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Construction & Home Building Projects | Buffalo Built LLC"
+                },
+                {
+                    "key": "description",
+                    "label": "Search description",
+                    "type": "textarea",
+                    "max": 320,
+                    "default": "Explore Buffalo Built construction and home building projects across Wyoming, including custom homes, remodeling, additions, framing, and commercial construction."
+                }
+            ]
+        },
+        {
+            "key": "hero",
+            "label": "Top of the page",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 80,
+                    "default": "Our Work"
+                },
+                {
+                    "key": "title",
+                    "label": "Title",
+                    "type": "text",
+                    "max": 150,
+                    "default": "See What We've Built"
+                },
+                {
+                    "key": "intro",
+                    "label": "Intro",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "Explore completed homes, transformations, and construction projects across Wyoming — built with thoughtful planning, skilled craftsmanship, and attention to the details that matter."
+                },
+                {
+                    "key": "button",
+                    "label": "Gold button",
+                    "type": "button",
+                    "default": {
+                        "label": "Plan Your Project With Us →",
+                        "href": "/start-your-build"
+                    }
+                },
+                {
+                    "key": "secondary",
+                    "label": "Underlined link",
+                    "type": "button",
+                    "default": {
+                        "label": "Explore Our Work",
+                        "href": "#explore"
+                    }
+                }
+            ]
+        },
+        {
+            "key": "explore",
+            "label": "Explore our work",
+            "help": "The jump links under this text go to the sections below.",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "Explore Our Work"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Find the Projects That Inspire Your Next Move"
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "Whether you're looking for ideas, considering a transformation, or want to understand the work behind a project, explore Buffalo Built home building and construction projects your way."
+                }
+            ]
+        },
+        {
+            "key": "byModel",
+            "label": "By model",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "By Model"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "See a Home Model Take Shape."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "See how a Buffalo Built home model moves from concept to completed home — and explore the model portfolio behind our builds."
+                },
+                {
+                    "key": "modelImage",
+                    "label": "Photo: the model",
+                    "type": "image",
+                    "default": {
+                        "src": "/images/projects/the-tie-hack-home-model-buffalo-built-wyoming.webp",
+                        "alt": "The Tie Hack home model by Buffalo Built"
+                    }
+                },
+                {
+                    "key": "modelCaption",
+                    "label": "Caption: the model",
+                    "type": "text",
+                    "max": 60,
+                    "default": "The Model"
+                },
+                {
+                    "key": "homeImage",
+                    "label": "Photo: the finished home",
+                    "type": "image",
+                    "default": {
+                        "src": "/images/projects/the-tie-hack-finished-home-landscaped-exterior-buffalo-built.webp",
+                        "alt": "Finished Tie Hack home by Buffalo Built"
+                    }
+                },
+                {
+                    "key": "homeCaption",
+                    "label": "Caption: the finished home",
+                    "type": "text",
+                    "max": 60,
+                    "default": "The Finished Home"
+                },
+                {
+                    "key": "name",
+                    "label": "Home name",
+                    "type": "text",
+                    "max": 100,
+                    "default": "The Tie Hack"
+                },
+                {
+                    "key": "detail",
+                    "label": "Line under the name",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Cornerstone Addition · Lot 12"
+                },
+                {
+                    "key": "link",
+                    "label": "First link",
+                    "type": "button",
+                    "default": {
+                        "label": "See The Finished Home",
+                        "href": "/projects/by-model/the-tie-hack-lot-12"
+                    }
+                },
+                {
+                    "key": "secondary",
+                    "label": "Second link",
+                    "type": "button",
+                    "default": {
+                        "label": "Explore By Model",
+                        "href": "/projects/by-model"
+                    }
+                }
+            ]
+        },
+        {
+            "key": "featured",
+            "label": "Featured homes",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "Featured Homes"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Explore Our Finished Work"
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "Explore completed Buffalo Built custom homes, additions, renovations, and residential projects designed around the way Wyoming homeowners live."
+                },
+                {
+                    "key": "homes",
+                    "label": "Homes",
+                    "type": "list",
+                    "max": 15,
+                    "itemLabel": "Home",
+                    "fields": [
+                        {
+                            "key": "title",
+                            "label": "Title",
+                            "type": "text",
+                            "max": 120
+                        },
+                        {
+                            "key": "location",
+                            "label": "Location",
+                            "type": "text",
+                            "max": 60
+                        },
+                        {
+                            "key": "href",
+                            "label": "Link",
+                            "type": "link"
+                        },
+                        {
+                            "key": "image",
+                            "label": "Photo",
+                            "type": "image"
+                        }
+                    ],
+                    "default": [
+                        {
+                            "title": "Log Home Addition, Garage & Luxury Custom Interior",
+                            "location": "Buffalo, WY",
+                            "href": "/services/design-build",
+                            "image": {
+                                "src": "/images/design-build/design-build-custom-log-home-buffalo-wy.webp",
+                                "alt": "Completed design build rustic log home featuring a timber framed wrap-around porch by Buffalo Built LLC in Buffalo, WY."
+                            }
+                        },
+                        {
+                            "title": "Multi-Level Custom Home Framing",
+                            "location": "Laramie, WY",
+                            "href": "/services/design-build",
+                            "image": {
+                                "src": "/images/design-build/design-build-custom-homes-construction-laramie-wy.webp",
+                                "alt": "Expansive custom home construction site showing completed structural framing and house wrap by Buffalo Built LLC."
+                            }
+                        },
+                        {
+                            "title": "Custom Timber Truss & Finish Renovation",
+                            "location": "Sheridan, WY",
+                            "href": "/services/residential-remodeling/home-additions",
+                            "image": {
+                                "src": "/images/home-additions/custom-timber-frame-porch-addition-sheridan-wy.webp",
+                                "alt": "Custom timber frame porch addition with exposed trusses built by Buffalo Built LLC in Sheridan, WY."
+                            }
+                        },
+                        {
+                            "title": "Modern Farmhouse Custom Build",
+                            "location": "Buffalo, WY",
+                            "href": "/services/stick-timber-framing",
+                            "image": {
+                                "src": "/images/stick-timber-framing/custom-home-framing-completed-board-batten-buffalo-wyoming.webp",
+                                "alt": "Completed modern farmhouse custom home with white board and batten siding built by Buffalo Built LLC in Wyoming."
+                            }
+                        },
+                        {
+                            "title": "Historic Iron Works Loft Conversion",
+                            "location": "Sheridan, WY",
+                            "href": "/services/residential-remodeling/whole-home-renovation",
+                            "image": {
+                                "src": "/images/whole-home-renovation/whole-home-renovation-historic-loft-living-room-sheridan-wy.webp",
+                                "alt": "Industrial chic whole home renovation of a historic loft living room with exposed brick walls by Buffalo Built LLC."
+                            }
+                        },
+                        {
+                            "title": "Wrap-Around Porch Addition",
+                            "location": "Sheridan, WY",
+                            "href": "/services/residential-remodeling/home-additions",
+                            "image": {
+                                "src": "/images/home-additions/custom-wrap-around-porch-builder-sheridan.webp",
+                                "alt": "Custom wrap-around covered porch addition built by Buffalo Built LLC in Sheridan, WY."
+                            }
+                        },
+                        {
+                            "title": "Detached Garage Addition with Dormers",
+                            "location": "Northern Wyoming",
+                            "href": "/services/residential-remodeling/home-additions",
+                            "image": {
+                                "src": "/images/home-additions/custom-detached-garage-addition-with-dormers.webp",
+                                "alt": "Custom detached garage addition with dormer windows built by Buffalo Built LLC."
+                            }
+                        },
+                        {
+                            "title": "Farmhouse Bathroom Remodel",
+                            "location": "Buffalo, WY",
+                            "href": "/services/residential-remodeling/bathroom-remodeling",
+                            "image": {
+                                "src": "/images/bathroom-remodeling/buffalo-wy-farmhouse-bathroom-remodel.webp",
+                                "alt": "Farmhouse style bathroom remodel with custom vanity and tile by Buffalo Built LLC in Buffalo, WY."
+                            }
+                        },
+                        {
+                            "title": "Custom Wood Cabinet Kitchen Remodel",
+                            "location": "Buffalo, WY",
+                            "href": "/services/residential-remodeling/kitchen",
+                            "image": {
+                                "src": "/images/whole-home-renovation/kitchen-remodel-custom-wood-cabinets-buffalo-wy.webp",
+                                "alt": "Kitchen remodel featuring custom wood cabinets and new countertops by Buffalo Built LLC in Buffalo, WY."
+                            }
+                        }
+                    ]
+                },
+                {
+                    "key": "noteLead",
+                    "label": "Line under the homes",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Looking for a home you can make your own?"
+                },
+                {
+                    "key": "noteLink",
+                    "label": "Link at the end of that line",
+                    "type": "button",
+                    "default": {
+                        "label": "Explore our customizable Home Models →",
+                        "href": "/find-a-home/models"
+                    }
+                }
+            ]
+        },
+        {
+            "key": "beforeAfter",
+            "label": "Before and after",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "Before & After"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "See What Changed."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "From unfinished spaces and outdated layouts to complete renovations, see the difference thoughtful construction can make."
+                },
+                {
+                    "key": "items",
+                    "label": "Transformations",
+                    "type": "list",
+                    "help": "Transformations are numbered automatically.",
+                    "max": 8,
+                    "itemLabel": "Transformation",
+                    "fields": [
+                        {
+                            "key": "badge",
+                            "label": "Badge",
+                            "type": "text",
+                            "max": 30
+                        },
+                        {
+                            "key": "title",
+                            "label": "Title",
+                            "type": "text",
+                            "max": 120
+                        },
+                        {
+                            "key": "location",
+                            "label": "Location",
+                            "type": "text",
+                            "max": 60
+                        },
+                        {
+                            "key": "before",
+                            "label": "Before photo",
+                            "type": "image"
+                        },
+                        {
+                            "key": "after",
+                            "label": "After photo",
+                            "type": "image"
+                        }
+                    ],
+                    "default": [
+                        {
+                            "badge": "Remodel",
+                            "title": "Medical Clinic Interior Renovation",
+                            "location": "Buffalo, WY",
+                            "before": {
+                                "src": "/images/commercial-construction/medical-office-renovation-before-tenant-improvements-buffalo-wy.webp",
+                                "alt": "Medical office interior before tenant improvement renovation by Buffalo Built LLC in Buffalo, WY."
+                            },
+                            "after": {
+                                "src": "/images/commercial-construction/medical-clinic-construction-healthcare-remodel-buffalo-wy.webp",
+                                "alt": "Completed interior renovation of the Big Horn Pediatrics medical clinic featuring light log walls and modern lighting by Buffalo Built LLC."
+                            }
+                        },
+                        {
+                            "badge": "Build",
+                            "title": "Modern Farmhouse from Framing to Finish",
+                            "location": "Buffalo, WY",
+                            "before": {
+                                "src": "/images/stick-timber-framing/residential-framing-contractors-rough-in-sheathing-buffalo-wyoming.webp",
+                                "alt": "Custom home rough-in phase showcasing completed OSB wall and roof sheathing by Buffalo Built LLC."
+                            },
+                            "after": {
+                                "src": "/images/stick-timber-framing/custom-home-framing-completed-board-batten-buffalo-wyoming.webp",
+                                "alt": "Completed modern farmhouse custom home with white board and batten siding built by Buffalo Built LLC in Wyoming."
+                            }
+                        },
+                        {
+                            "badge": "Build",
+                            "title": "Metal Shop Garage from Trusses to Completion",
+                            "location": "Northern Wyoming",
+                            "before": {
+                                "src": "/images/stick-timber-framing/garage-framing-contractors-roof-trusses-wyoming.webp",
+                                "alt": "Garage framing in progress with roof trusses set by Buffalo Built LLC in Wyoming."
+                            },
+                            "after": {
+                                "src": "/images/stick-timber-framing/garage-framing-contractors-completed-metal-shop-wyoming.webp",
+                                "alt": "Completed metal shop garage building framed and finished by Buffalo Built LLC in Wyoming."
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "caseStudies",
+            "label": "Case studies",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "Case Studies"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Behind the Build."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "See how selected Buffalo Built projects came together — from the work involved to the details that shaped the finished result."
+                },
+                {
+                    "key": "items",
+                    "label": "Case studies",
+                    "type": "list",
+                    "help": "\"Filter\" decides which button above the cards shows the project.",
+                    "max": 12,
+                    "itemLabel": "Case study",
+                    "fields": [
+                        {
+                            "key": "title",
+                            "label": "Title",
+                            "type": "text",
+                            "max": 120
+                        },
+                        {
+                            "key": "location",
+                            "label": "Location",
+                            "type": "text",
+                            "max": 60
+                        },
+                        {
+                            "key": "category",
+                            "label": "Filter",
+                            "type": "choice",
+                            "options": [
+                                {
+                                    "value": "Build",
+                                    "label": "Build"
+                                },
+                                {
+                                    "value": "Expand",
+                                    "label": "Expand"
+                                },
+                                {
+                                    "value": "Remodel",
+                                    "label": "Remodel"
+                                }
+                            ]
+                        },
+                        {
+                            "key": "summary",
+                            "label": "Summary",
+                            "type": "textarea",
+                            "max": 600
+                        },
+                        {
+                            "key": "href",
+                            "label": "Link",
+                            "type": "link"
+                        },
+                        {
+                            "key": "image",
+                            "label": "Photo",
+                            "type": "image"
+                        }
+                    ],
+                    "default": [
+                        {
+                            "title": "Trailhead Student Ministry",
+                            "location": "Buffalo, WY",
+                            "category": "Build",
+                            "summary": "A ground-up commercial steel building with a clear-span frame, custom timber portico, backlit wood slat wall, and raised assembly stage.",
+                            "href": "/services/commercial-construction",
+                            "image": {
+                                "src": "/images/commercial-construction/commercial-metal-building-construction-trailhead-ministry-buffalo-wy.webp",
+                                "alt": "Angled profile view of the completed Trailhead Student Ministry commercial metal building project by Buffalo Built LLC."
+                            }
+                        },
+                        {
+                            "title": "Big Horn Pediatrics",
+                            "location": "Buffalo, WY",
+                            "category": "Expand",
+                            "summary": "A commercial expansion and interior renovation that grew the clinic's footprint while tying new construction into the existing log structure.",
+                            "href": "/services/commercial-construction",
+                            "image": {
+                                "src": "/images/commercial-construction/medical-clinic-construction-exterior-big-horn-pediatrics-buffalo-wy.webp",
+                                "alt": "Completed exterior commercial construction of Big Horn Pediatrics medical clinic under snow by Buffalo Built LLC."
+                            }
+                        },
+                        {
+                            "title": "Historic Iron Works Loft",
+                            "location": "Sheridan, WY",
+                            "category": "Remodel",
+                            "summary": "A vacant industrial shell converted into a modern residential loft with new plumbing, electrical, and HVAC, and the historic character kept intact.",
+                            "href": "/services/residential-remodeling/whole-home-renovation",
+                            "image": {
+                                "src": "/images/whole-home-renovation/open-concept-kitchen-living-room-remodel-sheridan-wy.webp",
+                                "alt": "Open concept kitchen and living area renovation featuring custom grey cabinets, brick walls, and a vintage gas pump by Buffalo Built LLC."
+                            }
+                        },
+                        {
+                            "title": "Custom Residential Build & Timber Framing",
+                            "location": "Laramie, WY",
+                            "category": "Build",
+                            "summary": "A design-build custom home delivered from structural framing and engineered roof trusses through exterior finishes and site development.",
+                            "href": "/services/design-build",
+                            "image": {
+                                "src": "/images/design-build/completed-design-build-custom-home-laramie-wy.webp",
+                                "alt": "Completed luxury custom home featuring stone pillars, dark wood garage doors, and custom timber accents by Buffalo Built LLC in Laramie, WY."
+                            }
+                        },
+                        {
+                            "title": "Log Home Addition & Luxury Interior",
+                            "location": "Buffalo, WY",
+                            "category": "Expand",
+                            "summary": "A multi-car garage addition, wrap-around covered porch, and premium interior finishes added to a classic Wyoming log home.",
+                            "href": "/services/design-build",
+                            "image": {
+                                "src": "/images/design-build/design-build-custom-kitchen-renovation-buffalo-wy.webp",
+                                "alt": "Luxury custom kitchen design featuring rich wood cabinetry and an expansive granite island by Buffalo Built LLC in Buffalo, WY."
+                            }
+                        },
+                        {
+                            "title": "Modern Farmhouse Custom Build",
+                            "location": "Buffalo, WY",
+                            "category": "Build",
+                            "summary": "Custom stick framing and roof system, board-and-batten siding, and timber porch details, engineered for Wyoming wind loads.",
+                            "href": "/services/stick-timber-framing",
+                            "image": {
+                                "src": "/images/stick-timber-framing/residential-framing-contractors-rough-in-sheathing-buffalo-wyoming.webp",
+                                "alt": "Custom home rough-in phase showcasing completed OSB wall and roof sheathing by Buffalo Built LLC."
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "wyoming",
+            "label": "Built in Wyoming",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "Built in Wyoming"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Built for Wyoming Homes, Properties, and Businesses."
+                },
+                {
+                    "key": "p1",
+                    "label": "First paragraph",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "From custom homes and additions to remodeling, framing, and commercial construction, Buffalo Built brings local experience to construction projects throughout Wyoming."
+                },
+                {
+                    "key": "p2",
+                    "label": "Second paragraph",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "Our work is shaped by the properties we build for, the people who use them, and the conditions that come with building here."
+                },
+                {
+                    "key": "communitiesLead",
+                    "label": "Third paragraph: text before the links",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Explore our work in"
+                },
+                {
+                    "key": "communities",
+                    "label": "Third paragraph: community links",
+                    "type": "list",
+                    "max": 6,
+                    "itemLabel": "Link",
+                    "fields": [
+                        {
+                            "key": "label",
+                            "label": "Text",
+                            "type": "text",
+                            "max": 80
+                        },
+                        {
+                            "key": "href",
+                            "label": "Link",
+                            "type": "link"
+                        }
+                    ],
+                    "default": [
+                        {
+                            "label": "Buffalo",
+                            "href": "/communities/buffalo"
+                        },
+                        {
+                            "label": "Sheridan",
+                            "href": "/communities/sheridan"
+                        }
+                    ]
+                },
+                {
+                    "key": "communitiesTail",
+                    "label": "Third paragraph: text after the links",
+                    "type": "text",
+                    "max": 150,
+                    "default": ", and surrounding communities."
+                },
+                {
+                    "key": "link",
+                    "label": "Link",
+                    "type": "button",
+                    "default": {
+                        "label": "Explore Where We Build",
+                        "href": "/communities"
+                    }
+                }
+            ]
+        },
+        {
+            "key": "options",
+            "label": "Explore your options",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "Explore Your Options"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Have a Specific Project in Mind?"
+                },
+                {
+                    "key": "newHomeLabel",
+                    "label": "Card: small gold label",
+                    "type": "text",
+                    "max": 80,
+                    "default": "Build a New Home"
+                },
+                {
+                    "key": "newHomeText",
+                    "label": "Card: text",
+                    "type": "textarea",
+                    "max": 600,
+                    "default": "Start with a Buffalo Built home model and explore available designs, floor plans, and options."
+                },
+                {
+                    "key": "newHomeLink",
+                    "label": "Card: link",
+                    "type": "button",
+                    "default": {
+                        "label": "Explore Home Models",
+                        "href": "/find-a-home/models"
+                    }
+                },
+                {
+                    "key": "servicesLabel",
+                    "label": "Services: small gold label",
+                    "type": "text",
+                    "max": 80,
+                    "default": "Construction Services"
+                },
+                {
+                    "key": "services",
+                    "label": "Service links",
+                    "type": "list",
+                    "max": 12,
+                    "itemLabel": "Link",
+                    "fields": [
+                        {
+                            "key": "label",
+                            "label": "Text",
+                            "type": "text",
+                            "max": 80
+                        },
+                        {
+                            "key": "href",
+                            "label": "Link",
+                            "type": "link"
+                        }
+                    ],
+                    "default": [
+                        {
+                            "label": "Residential Remodeling",
+                            "href": "/services/residential-remodeling"
+                        },
+                        {
+                            "label": "Home Additions",
+                            "href": "/services/residential-remodeling/home-additions"
+                        },
+                        {
+                            "label": "Commercial Construction",
+                            "href": "/services/commercial-construction"
+                        },
+                        {
+                            "label": "Design-Build",
+                            "href": "/services/design-build"
+                        },
+                        {
+                            "label": "Stick & Timber Framing",
+                            "href": "/services/stick-timber-framing"
+                        },
+                        {
+                            "label": "Interior Finishes",
+                            "href": "/services/interior-finishes"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "cta",
+            "label": "Closing call to action",
+            "fields": [
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Ready to Build Something of Your Own?"
+                },
+                {
+                    "key": "button",
+                    "label": "Button",
+                    "type": "button",
+                    "default": {
+                        "label": "Start Your Project →",
+                        "href": "/start-your-build"
+                    }
+                }
+            ]
+        }
+    ]
+}

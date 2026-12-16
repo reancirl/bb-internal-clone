@@ -1,0 +1,975 @@
+{
+    "path": "/services/stick-timber-framing",
+    "title": "Stick & Timber Framing",
+    "sections": [
+        {
+            "key": "seo",
+            "label": "Search engines",
+            "help": "How the page appears in Google results and when the link is shared.",
+            "fields": [
+                {
+                    "key": "title",
+                    "label": "Search title",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Stick & Timber Framing Services | Buffalo Built LLC"
+                },
+                {
+                    "key": "description",
+                    "label": "Search description",
+                    "type": "textarea",
+                    "max": 320,
+                    "default": "Stick and timber framing services engineered for structural strength, precision, and long-term performance. Built by one team from planning through construction."
+                },
+                {
+                    "key": "shareDescription",
+                    "label": "Link preview description",
+                    "type": "textarea",
+                    "help": "Shown when the link is shared on social media or in messages. Leave empty to use the search description.",
+                    "max": 320,
+                    "default": "Stick and timber framing services engineered for structural strength, precision, and long-term performance."
+                }
+            ]
+        },
+        {
+            "key": "hero",
+            "label": "Top of the page",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "Stick & Timber Framing Services"
+                },
+                {
+                    "key": "title",
+                    "label": "Title",
+                    "type": "text",
+                    "max": 200,
+                    "default": "Structural Framing Built for Strength, Precision, and Long-Term Performance"
+                },
+                {
+                    "key": "description",
+                    "label": "Intro",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "From traditional stick framing to custom timber structures, our framing services provide the foundation for projects built to perform for decades. Every structure is planned and executed with accuracy, durability, and build efficiency in mind."
+                },
+                {
+                    "key": "button",
+                    "label": "Gold button",
+                    "type": "button",
+                    "default": {
+                        "label": "Contact Us",
+                        "href": "/start-your-build"
+                    }
+                },
+                {
+                    "key": "secondary",
+                    "label": "Underlined link",
+                    "type": "button",
+                    "default": {
+                        "label": "Call Now",
+                        "href": "/start-your-build?type=contact"
+                    }
+                },
+                {
+                    "key": "image",
+                    "label": "Photo",
+                    "type": "image",
+                    "default": {
+                        "src": "/images/stick-timber-framing/structural-timber-framing-contractors-wyoming.webp",
+                        "alt": "Heavy timber framing and structural post construction phase on a concrete pad by Buffalo Built LLC in Wyoming."
+                    }
+                }
+            ]
+        },
+        {
+            "key": "whatIs",
+            "label": "What is stick and timber framing",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "What Is Stick & Timber Framing?"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "The structural backbone of every build."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 1000,
+                    "default": "Stick and timber framing are structural building methods used to create the framework that supports the entire project. Stick framing uses dimensional lumber assembled on-site to create flexible, efficient structural systems. Timber framing uses larger exposed structural members designed for strength, character, and long-term performance. Selecting the right framing method depends on project goals, structural requirements, appearance preferences, and long-term use."
+                }
+            ]
+        },
+        {
+            "key": "contractors",
+            "label": "Framing contractors",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Framing Contractors You Can Rely On"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "Framing is one of the most important phases of construction."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 1000,
+                    "default": "It directly affects structural integrity, project sequencing, and long-term performance. Our team manages framing projects with careful coordination, precise execution, and attention to structural details."
+                },
+                {
+                    "key": "items",
+                    "label": "Strengths",
+                    "type": "lines",
+                    "max": 12,
+                    "itemMax": 200,
+                    "default": [
+                        "Structural Precision",
+                        "Quality Workmanship",
+                        "Engineered for Performance",
+                        "Residential & Commercial Experience",
+                        "Design-Build Coordination"
+                    ]
+                },
+                {
+                    "key": "note",
+                    "label": "Closing line",
+                    "type": "textarea",
+                    "max": 400,
+                    "default": "Every framing project is built with alignment, load management, and long-term durability in mind."
+                }
+            ]
+        },
+        {
+            "key": "services",
+            "label": "Framing services",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Stick & Timber Framing Services"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "A full range of framing services."
+                },
+                {
+                    "key": "items",
+                    "label": "Services",
+                    "type": "list",
+                    "max": 12,
+                    "itemLabel": "Service",
+                    "fields": [
+                        {
+                            "key": "title",
+                            "label": "Title",
+                            "type": "text",
+                            "max": 120
+                        },
+                        {
+                            "key": "description",
+                            "label": "Text",
+                            "type": "textarea",
+                            "max": 600
+                        }
+                    ],
+                    "default": [
+                        {
+                            "title": "Stick Framing",
+                            "description": "Efficient framing for residential and commercial structures."
+                        },
+                        {
+                            "title": "Timber Framing",
+                            "description": "Custom timber systems that combine structural strength with timeless craftsmanship."
+                        },
+                        {
+                            "title": "Structural Framing",
+                            "description": "Engineered framing solutions for long-term building performance."
+                        },
+                        {
+                            "title": "Garage & Shop Framing",
+                            "description": "High-clearance framing for workshops, garages, and specialty buildings."
+                        },
+                        {
+                            "title": "Custom Framing Solutions",
+                            "description": "Framing tailored to your project’s design and structural requirements."
+                        }
+                    ]
+                },
+                {
+                    "key": "link",
+                    "label": "Link under the cards",
+                    "type": "button",
+                    "default": {
+                        "label": "Explore Framing Projects",
+                        "href": "/projects"
+                    }
+                },
+                {
+                    "key": "gallery",
+                    "label": "Photos under the cards",
+                    "type": "list",
+                    "help": "Shown in one row on wide screens, up to five photos.",
+                    "max": 5,
+                    "itemLabel": "Photo",
+                    "fields": [
+                        {
+                            "key": "image",
+                            "label": "Photo",
+                            "type": "image"
+                        },
+                        {
+                            "key": "label",
+                            "label": "Label on the photo",
+                            "type": "text",
+                            "max": 40
+                        }
+                    ],
+                    "default": [
+                        {
+                            "image": {
+                                "src": "/images/stick-timber-framing/custom-home-framing-roof-trusses-wyoming.webp",
+                                "alt": "Active custom home framing phase showcasing an extensive roof truss system layout by Buffalo Built LLC."
+                            },
+                            "label": "During"
+                        },
+                        {
+                            "image": {
+                                "src": "/images/stick-timber-framing/custom-home-framing-completed-building-envelope-wyoming.webp",
+                                "alt": "Completed residential building envelope with finished asphalt shingle roof and window installation by Buffalo Built LLC."
+                            },
+                            "label": "After"
+                        },
+                        {
+                            "image": {
+                                "src": "/images/stick-timber-framing/residential-framing-contractors-custom-home-wyoming.webp",
+                                "alt": "Residential stick framing phase of an expansive custom home and multi-bay garage project by Buffalo Built LLC."
+                            },
+                            "label": "During"
+                        },
+                        {
+                            "image": {
+                                "src": "/images/stick-timber-framing/completed-custom-timber-framing-mountain-home-wyoming.webp",
+                                "alt": "Completed mountain home with custom timber framing accents and matching detached garage by Buffalo Built LLC in Wyoming."
+                            },
+                            "label": "After"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "applications",
+            "label": "Framing applications",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Framing Applications"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "Our framing services support a wide range of projects."
+                },
+                {
+                    "key": "items",
+                    "label": "Applications",
+                    "type": "list",
+                    "max": 12,
+                    "itemLabel": "Application",
+                    "fields": [
+                        {
+                            "key": "title",
+                            "label": "Title",
+                            "type": "text",
+                            "max": 120
+                        },
+                        {
+                            "key": "description",
+                            "label": "Text",
+                            "type": "textarea",
+                            "max": 600
+                        }
+                    ],
+                    "default": [
+                        {
+                            "title": "Custom Homes",
+                            "description": "Precision framing for new home construction."
+                        },
+                        {
+                            "title": "Home Additions",
+                            "description": "Structural framing that integrates with existing homes."
+                        },
+                        {
+                            "title": "Commercial Buildings",
+                            "description": "Framing systems built for business and commercial facilities."
+                        },
+                        {
+                            "title": "Garages & Shops",
+                            "description": "High-clearance framing for workshops, garages, and storage buildings."
+                        },
+                        {
+                            "title": "Agricultural Buildings",
+                            "description": "Durable framing for barns, shops, and agricultural structures."
+                        },
+                        {
+                            "title": "Specialty Structures",
+                            "description": "Custom framing solutions for unique building requirements."
+                        }
+                    ]
+                },
+                {
+                    "key": "link",
+                    "label": "Link under the cards",
+                    "type": "button",
+                    "default": {
+                        "label": "Contact Us",
+                        "href": "/start-your-build"
+                    }
+                }
+            ]
+        },
+        {
+            "key": "comparison",
+            "label": "Stick or timber framing",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Why Choose Stick or Timber Framing?"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "Strong framing supports everything that follows."
+                },
+                {
+                    "key": "leftTitle",
+                    "label": "Left column heading",
+                    "type": "text",
+                    "max": 80,
+                    "default": "Stick Framing"
+                },
+                {
+                    "key": "leftItems",
+                    "label": "Left column points",
+                    "type": "lines",
+                    "max": 10,
+                    "itemMax": 200,
+                    "default": [
+                        "Cost-effective",
+                        "Flexible layouts",
+                        "Efficient construction",
+                        "Ideal for most residential projects"
+                    ]
+                },
+                {
+                    "key": "rightTitle",
+                    "label": "Right column heading (dark)",
+                    "type": "text",
+                    "max": 80,
+                    "default": "Timber Framing"
+                },
+                {
+                    "key": "rightItems",
+                    "label": "Right column points",
+                    "type": "lines",
+                    "max": 10,
+                    "itemMax": 200,
+                    "default": [
+                        "Exposed architectural beams",
+                        "Large open spaces",
+                        "Premium craftsmanship",
+                        "Long-term structural performance"
+                    ]
+                },
+                {
+                    "key": "note",
+                    "label": "Closing line",
+                    "type": "textarea",
+                    "max": 400,
+                    "default": "Getting the framing phase right creates better outcomes across the entire build."
+                }
+            ]
+        },
+        {
+            "key": "projects",
+            "label": "Recent projects",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Recent Framing Projects"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "A look at recent framing work."
+                },
+                {
+                    "key": "items",
+                    "label": "Projects",
+                    "type": "list",
+                    "help": "Each project shows up to five photos.",
+                    "max": 6,
+                    "itemLabel": "Project",
+                    "fields": [
+                        {
+                            "key": "title",
+                            "label": "Title",
+                            "type": "text",
+                            "max": 200
+                        },
+                        {
+                            "key": "description",
+                            "label": "Text",
+                            "type": "textarea",
+                            "max": 1200
+                        },
+                        {
+                            "key": "upgrades",
+                            "label": "Key upgrades",
+                            "type": "lines",
+                            "max": 12,
+                            "itemMax": 200
+                        },
+                        {
+                            "key": "result",
+                            "label": "The result",
+                            "type": "textarea",
+                            "max": 800
+                        },
+                        {
+                            "key": "image1",
+                            "label": "Photo 1",
+                            "type": "image"
+                        },
+                        {
+                            "key": "label1",
+                            "label": "Photo 1 label",
+                            "type": "text",
+                            "max": 40,
+                            "help": "Optional, such as During or After."
+                        },
+                        {
+                            "key": "image2",
+                            "label": "Photo 2",
+                            "type": "image"
+                        },
+                        {
+                            "key": "label2",
+                            "label": "Photo 2 label",
+                            "type": "text",
+                            "max": 40,
+                            "help": "Optional, such as During or After."
+                        },
+                        {
+                            "key": "image3",
+                            "label": "Photo 3",
+                            "type": "image"
+                        },
+                        {
+                            "key": "label3",
+                            "label": "Photo 3 label",
+                            "type": "text",
+                            "max": 40,
+                            "help": "Optional, such as During or After."
+                        },
+                        {
+                            "key": "image4",
+                            "label": "Photo 4",
+                            "type": "image"
+                        },
+                        {
+                            "key": "label4",
+                            "label": "Photo 4 label",
+                            "type": "text",
+                            "max": 40,
+                            "help": "Optional, such as During or After."
+                        },
+                        {
+                            "key": "image5",
+                            "label": "Photo 5",
+                            "type": "image"
+                        },
+                        {
+                            "key": "label5",
+                            "label": "Photo 5 label",
+                            "type": "text",
+                            "max": 40,
+                            "help": "Optional, such as During or After."
+                        }
+                    ],
+                    "default": [
+                        {
+                            "title": "Custom Residential Stick Framing & Farmhouse Build – Buffalo, WY",
+                            "description": "A design-build custom home that combined modern farmhouse architecture with durable construction and long-term performance. From structural framing through exterior completion, every phase was managed under one coordinated team.",
+                            "upgrades": [
+                                "Custom stick framing and roof system",
+                                "Premium board-and-batten siding",
+                                "Timber porch details",
+                                "Expansive outdoor living space",
+                                "Energy-efficient building envelope"
+                            ],
+                            "result": "A highly durable, completely weather-tight custom residential build engineered for high wind loads while delivering premium architectural curb appeal across the landscape.",
+                            "image1": {
+                                "src": "/images/stick-timber-framing/residential-framing-contractors-rough-in-sheathing-buffalo-wyoming.webp",
+                                "alt": "Custom home rough-in phase showcasing completed OSB wall and roof sheathing by Buffalo Built LLC."
+                            },
+                            "label1": "During",
+                            "image2": {
+                                "src": "/images/stick-timber-framing/custom-home-framing-completed-board-batten-buffalo-wyoming.webp",
+                                "alt": "Completed modern farmhouse custom home with white board and batten siding built by Buffalo Built LLC in Wyoming."
+                            },
+                            "label2": "After",
+                            "image3": null,
+                            "label3": "",
+                            "image4": null,
+                            "label4": "",
+                            "image5": null,
+                            "label5": ""
+                        },
+                        {
+                            "title": "Commercial Stick Framing Expansion – Buffalo, WY",
+                            "description": "This commercial expansion project required significant structural framing to increase the building footprint while integrating new construction with the existing facility. Our team managed the framing process from excavation and wall layout through structural roof integration and building enclosure.",
+                            "upgrades": [
+                                "Commercial 2x6 structural wall framing",
+                                "Heavy-duty headers for large-span openings",
+                                "Engineered roof truss integration",
+                                "Building envelope sheathing and weatherization",
+                                "Seamless connection to existing structure"
+                            ],
+                            "result": "A structurally reinforced commercial expansion built to support long-term performance, increased usable space, and Wyoming snow-load requirements.",
+                            "image1": {
+                                "src": "/images/stick-timber-framing/home-addition-framing-structural-extension-wyoming.webp",
+                                "alt": "Active stick framing phase of a structural building addition with completed OSB wall sheathing by Buffalo Built LLC."
+                            },
+                            "label1": "During",
+                            "image2": {
+                                "src": "/images/stick-timber-framing/commercial-addition-framing-completed-expansion-wyoming.webp",
+                                "alt": "Completed commercial building expansion featuring sleek dark metal siding and new stucco additions by Buffalo Built LLC."
+                            },
+                            "label2": "After",
+                            "image3": {
+                                "src": "/images/stick-timber-framing/interior-rough-in-framing-commercial-building-wyoming.webp",
+                                "alt": "Active interior rough-in framing phase inside a large commercial log facility project by Buffalo Built LLC."
+                            },
+                            "label3": "During",
+                            "image4": {
+                                "src": "/images/stick-timber-framing/commercial-interior-finish-carpentry-completed-renovation-wyoming.webp",
+                                "alt": "Completed interior renovation showcasing modern white log walls and dark trimmed windows by Buffalo Built LLC."
+                            },
+                            "label4": "After",
+                            "image5": null,
+                            "label5": ""
+                        },
+                        {
+                            "title": "Custom Detached Workshop Garage & Structural Framing – Buffalo, WY",
+                            "description": "This custom workshop garage project required precision structural framing to create a large, open interior space without sacrificing strength or long-term performance. Our team managed the framing process from layout and wall construction through roof truss installation and building enclosure.",
+                            "upgrades": [
+                                "Precision 2x6 stick framing",
+                                "Engineered clear-span roof trusses",
+                                "High-clearance overhead garage doors",
+                                "Steel siding and weather-resistant exterior finishes",
+                                "Large open-span workshop design"
+                            ],
+                            "result": "A durable, energy-efficient workshop facility designed to provide maximum storage, functionality, and long-term performance in Wyoming conditions.",
+                            "image1": {
+                                "src": "/images/stick-timber-framing/garage-framing-contractors-roof-trusses-wyoming.webp",
+                                "alt": "Active garage framing phase showcasing an extensive engineered roof truss system layout on a concrete slab by Buffalo Built LLC."
+                            },
+                            "label1": "During",
+                            "image2": {
+                                "src": "/images/stick-timber-framing/garage-framing-contractors-completed-metal-shop-wyoming.webp",
+                                "alt": "Completed custom multi-bay garage and metal shop building showcasing two-tone siding by Buffalo Built LLC."
+                            },
+                            "label2": "After",
+                            "image3": null,
+                            "label3": "",
+                            "image4": null,
+                            "label4": "",
+                            "image5": null,
+                            "label5": ""
+                        }
+                    ]
+                },
+                {
+                    "key": "link",
+                    "label": "Link under the projects",
+                    "type": "button",
+                    "default": {
+                        "label": "View More Projects",
+                        "href": "/projects"
+                    }
+                }
+            ]
+        },
+        {
+            "key": "process",
+            "label": "Process",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Our Framing Process"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "A clear path from plan to completion."
+                },
+                {
+                    "key": "steps",
+                    "label": "Steps",
+                    "type": "list",
+                    "help": "Steps are numbered in order.",
+                    "max": 8,
+                    "itemLabel": "Step",
+                    "fields": [
+                        {
+                            "key": "title",
+                            "label": "Step name",
+                            "type": "text",
+                            "max": 80
+                        },
+                        {
+                            "key": "description",
+                            "label": "Text",
+                            "type": "textarea",
+                            "max": 400
+                        }
+                    ],
+                    "default": [
+                        {
+                            "title": "Define",
+                            "description": "Review project goals, structural requirements, and specifications."
+                        },
+                        {
+                            "title": "Plan",
+                            "description": "Develop framing strategy and construction sequencing."
+                        },
+                        {
+                            "title": "Prepare",
+                            "description": "Coordinate materials, engineering, and site readiness."
+                        },
+                        {
+                            "title": "Frame",
+                            "description": "Execute framing with precision and active oversight."
+                        },
+                        {
+                            "title": "Verify",
+                            "description": "Inspect alignment, structural performance, and readiness for the next phase."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "cost",
+            "label": "Cost",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "How Much Do Stick & Timber Framing Services Cost?"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "Understand your investment."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 1000,
+                    "default": "Framing costs vary depending on project size, structural requirements, and material selections."
+                },
+                {
+                    "key": "items",
+                    "label": "Cost factors",
+                    "type": "lines",
+                    "max": 12,
+                    "itemMax": 200,
+                    "default": [
+                        "Building size",
+                        "Framing method",
+                        "Roof structure",
+                        "Engineering requirements",
+                        "Material selection"
+                    ]
+                },
+                {
+                    "key": "note",
+                    "label": "Closing line",
+                    "type": "textarea",
+                    "max": 400,
+                    "default": "Accurate pricing starts with understanding project goals and structural requirements."
+                }
+            ]
+        },
+        {
+            "key": "audience",
+            "label": "Who this is for",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Who This Is For"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "Stick and timber framing services designed for your project."
+                },
+                {
+                    "key": "items",
+                    "label": "Audiences",
+                    "type": "list",
+                    "max": 8,
+                    "itemLabel": "Audience",
+                    "fields": [
+                        {
+                            "key": "title",
+                            "label": "Title",
+                            "type": "text",
+                            "max": 120
+                        },
+                        {
+                            "key": "description",
+                            "label": "Text",
+                            "type": "textarea",
+                            "max": 600
+                        }
+                    ],
+                    "default": [
+                        {
+                            "title": "Homeowners",
+                            "description": "Building custom homes."
+                        },
+                        {
+                            "title": "Builders",
+                            "description": "Looking for framing expertise."
+                        },
+                        {
+                            "title": "Business Owners",
+                            "description": "Planning commercial construction."
+                        },
+                        {
+                            "title": "Property Developers",
+                            "description": "Managing residential or commercial projects."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "areas",
+            "label": "Areas we serve",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Areas We Serve"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "Serving clients across Northern Wyoming."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 1000,
+                    "default": "We provide stick and timber framing services throughout Northern Wyoming."
+                },
+                {
+                    "key": "items",
+                    "label": "Towns",
+                    "type": "lines",
+                    "max": 8,
+                    "itemMax": 200,
+                    "default": [
+                        "Buffalo",
+                        "Sheridan",
+                        "Gillette"
+                    ]
+                },
+                {
+                    "key": "link",
+                    "label": "Link under the towns",
+                    "type": "button",
+                    "default": {
+                        "label": "Don't see your town? Contact us",
+                        "href": "/start-your-build"
+                    }
+                }
+            ]
+        },
+        {
+            "key": "faq",
+            "label": "Common questions",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Frequently Asked Questions"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 200,
+                    "default": "Common questions about stick and timber framing."
+                },
+                {
+                    "key": "items",
+                    "label": "Questions",
+                    "type": "list",
+                    "max": 15,
+                    "itemLabel": "Question",
+                    "fields": [
+                        {
+                            "key": "question",
+                            "label": "Question",
+                            "type": "text",
+                            "max": 200
+                        },
+                        {
+                            "key": "answer",
+                            "label": "Answer",
+                            "type": "textarea",
+                            "max": 1500
+                        }
+                    ],
+                    "default": [
+                        {
+                            "question": "What is the difference between stick framing and timber framing?",
+                            "answer": "Stick framing uses dimensional lumber while timber framing uses larger structural members."
+                        },
+                        {
+                            "question": "Which framing method is best for my project?",
+                            "answer": "It depends on your design goals, budget, and structural requirements."
+                        },
+                        {
+                            "question": "Can timber framing be used in modern construction?",
+                            "answer": "Yes. Timber framing works across both traditional and contemporary projects."
+                        },
+                        {
+                            "question": "Do you frame commercial buildings?",
+                            "answer": "Yes. We provide framing services for both residential and commercial projects."
+                        },
+                        {
+                            "question": "Do you coordinate with engineers?",
+                            "answer": "Yes. Structural requirements and engineering coordination are managed as needed."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "cta",
+            "label": "Closing call to action",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Start Your Framing Project"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "textarea",
+                    "max": 400,
+                    "default": "If you're planning a project that requires structural framing, the next step is selecting the right approach and working with a team that can execute it correctly."
+                },
+                {
+                    "key": "button",
+                    "label": "Gold button",
+                    "type": "button",
+                    "default": {
+                        "label": "Contact Us",
+                        "href": "/start-your-build"
+                    }
+                },
+                {
+                    "key": "secondary",
+                    "label": "Underlined link",
+                    "type": "button",
+                    "default": {
+                        "label": "Call Now",
+                        "href": "/start-your-build?type=contact"
+                    }
+                },
+                {
+                    "key": "image",
+                    "label": "Wide photo",
+                    "type": "image",
+                    "default": {
+                        "src": "/images/stick-timber-framing/stick-and-timber-framing-services-wyoming.webp",
+                        "alt": "Active roof truss framing construction phase by Buffalo Built LLC, representing expert stick framing services in Wyoming."
+                    }
+                }
+            ]
+        }
+    ]
+}

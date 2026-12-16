@@ -1,0 +1,262 @@
+{
+    "path": "/learn/tools/budget-estimator",
+    "title": "Budget Estimator",
+    "sections": [
+        {
+            "key": "seo",
+            "label": "Search engines",
+            "help": "How the page appears in Google results and when the link is shared.",
+            "fields": [
+                {
+                    "key": "title",
+                    "label": "Search title",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Budget Estimator | Buffalo Built LLC"
+                },
+                {
+                    "key": "description",
+                    "label": "Search description",
+                    "type": "textarea",
+                    "max": 320,
+                    "default": "How to set a realistic budget envelope for a Wyoming build — the four buckets every project budget needs, with Buffalo Built's model ranges as real anchors."
+                }
+            ]
+        },
+        {
+            "key": "hero",
+            "label": "Top of the page",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 80,
+                    "default": "Tools · Interactive Version in Development"
+                },
+                {
+                    "key": "title",
+                    "label": "Title",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Plan your envelope."
+                },
+                {
+                    "key": "description",
+                    "label": "Intro",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "A budget isn't one number — it's four buckets. Here's how to set an envelope you can actually build inside, while the interactive estimator is being finished."
+                }
+            ]
+        },
+        {
+            "key": "buckets",
+            "label": "The four buckets",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "The Four Buckets"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Where a build budget actually goes."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "Most budget surprises come from treating the construction quote as the whole budget. It's the biggest bucket — but it's one of four."
+                },
+                {
+                    "key": "items",
+                    "label": "Buckets",
+                    "type": "list",
+                    "help": "Buckets are numbered automatically.",
+                    "max": 8,
+                    "itemLabel": "Bucket",
+                    "fields": [
+                        {
+                            "key": "title",
+                            "label": "Title",
+                            "type": "text",
+                            "max": 100
+                        },
+                        {
+                            "key": "body",
+                            "label": "Text",
+                            "type": "textarea",
+                            "max": 600
+                        }
+                    ],
+                    "default": [
+                        {
+                            "title": "Construction",
+                            "body": "The building itself — structure, systems, and finishes. The largest bucket, and the one the cost factors on our services pages describe."
+                        },
+                        {
+                            "title": "Site & Utilities",
+                            "body": "What the land needs before and during the build: access, excavation, well or water tie-in, septic or sewer, and power. Rural parcels put real money here."
+                        },
+                        {
+                            "title": "Design, Permits & Engineering",
+                            "body": "The soft costs — plans, structural engineering, permits, and inspections. In our design-build process these are coordinated for you, but they belong in the envelope."
+                        },
+                        {
+                            "title": "Contingency",
+                            "body": "The honest bucket. Ground conditions, material moves, and mid-project decisions happen; a healthy reserve — commonly 10–15% — is what keeps them from becoming crises."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "envelope",
+            "label": "Setting the envelope",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "Setting the Envelope"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Work from the top down."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "The envelope method starts from your total comfort number and works backward — so the construction budget you design against is one you can actually fund."
+                },
+                {
+                    "key": "steps",
+                    "label": "Numbered steps",
+                    "type": "lines",
+                    "max": 8,
+                    "itemMax": 200,
+                    "default": [
+                        "Start from what you're comfortable spending in total — not from a wish list",
+                        "Subtract site, soft costs, and contingency to find your real construction number",
+                        "Compare that number against the model ranges below for an instant reality check",
+                        "Bring the envelope to a consultation — we'll tell you honestly what it builds"
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "anchors",
+            "label": "Real anchors",
+            "help": "The table rows come from the home models.",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "Real Anchors"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Check your envelope against real ranges."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "For new homes, our model lineup gives you published construction ranges to sanity-check your number against — no calculator required."
+                },
+                {
+                    "key": "col1",
+                    "label": "Table: first column heading",
+                    "type": "text",
+                    "max": 80,
+                    "default": "If your construction bucket is…"
+                },
+                {
+                    "key": "col2",
+                    "label": "Table: second column heading",
+                    "type": "text",
+                    "max": 80,
+                    "default": "Look at"
+                },
+                {
+                    "key": "col3",
+                    "label": "Table: third column heading",
+                    "type": "text",
+                    "max": 80,
+                    "default": "Tier"
+                },
+                {
+                    "key": "noteLead",
+                    "label": "Note under the table: text before the link",
+                    "type": "textarea",
+                    "max": 600,
+                    "default": "Remodels and additions don't have published ranges because scope varies too much to be honest about — the"
+                },
+                {
+                    "key": "noteLink",
+                    "label": "Note under the table: link",
+                    "type": "button",
+                    "default": {
+                        "label": "Costs & Pricing guide",
+                        "href": "/learn/costs-pricing"
+                    }
+                },
+                {
+                    "key": "noteTail",
+                    "label": "Note under the table: text after the link",
+                    "type": "text",
+                    "max": 300,
+                    "default": "covers what drives those numbers instead."
+                }
+            ]
+        },
+        {
+            "key": "cta",
+            "label": "Closing call to action",
+            "fields": [
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Have an envelope? Test it against reality."
+                },
+                {
+                    "key": "body",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 600,
+                    "default": "Bring your number to a consultation — we'll tell you plainly what it builds, and where it needs adjusting."
+                },
+                {
+                    "key": "button",
+                    "label": "Button",
+                    "type": "button",
+                    "default": {
+                        "label": "Test My Budget",
+                        "href": "/start-your-build"
+                    }
+                }
+            ]
+        }
+    ]
+}

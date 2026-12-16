@@ -1,0 +1,260 @@
+{
+    "path": "/find-a-home/models",
+    "title": "Home Models",
+    "sections": [
+        {
+            "key": "seo",
+            "label": "Search engines",
+            "help": "How the page appears in Google results and when the link is shared.",
+            "fields": [
+                {
+                    "key": "title",
+                    "label": "Search title",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Home Models | Buffalo Built LLC"
+                },
+                {
+                    "key": "description",
+                    "label": "Search description",
+                    "type": "textarea",
+                    "max": 320,
+                    "default": "Buffalo Built home models — from the compact homes to spacious family plans. Configurable plans designed for Wyoming living, adapted to your site and budget."
+                }
+            ]
+        },
+        {
+            "key": "hero",
+            "label": "Top of the page",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 80,
+                    "default": "Home Models · Coming Soon"
+                },
+                {
+                    "key": "title",
+                    "label": "Title",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Plans designed for Wyoming living."
+                },
+                {
+                    "key": "description",
+                    "label": "Intro",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "Four configurable models built for durability, functionality, and long-term value. Full pricing, layouts, and availability are being finalized."
+                }
+            ]
+        },
+        {
+            "key": "how",
+            "label": "How the models work",
+            "help": "The model cards above this section come from the home models.",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "How the Models Work"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "A starting point, not a stock plan."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "A model home from a design-build team works differently than a plan from a catalog — the plan is where the conversation starts, not where it ends."
+                },
+                {
+                    "key": "steps",
+                    "label": "Steps",
+                    "type": "list",
+                    "help": "Steps are numbered automatically.",
+                    "max": 6,
+                    "itemLabel": "Step",
+                    "fields": [
+                        {
+                            "key": "title",
+                            "label": "Title",
+                            "type": "text",
+                            "max": 100
+                        },
+                        {
+                            "key": "body",
+                            "label": "Text",
+                            "type": "textarea",
+                            "max": 600
+                        }
+                    ],
+                    "default": [
+                        {
+                            "title": "Choose a starting point",
+                            "body": "Each model is a proven plan matched to a budget tier — not a blank page, not a rigid box."
+                        },
+                        {
+                            "title": "Adapt it to your site",
+                            "body": "Layout, finishes, and orientation are tuned to your land, your household, and your budget with our design team."
+                        },
+                        {
+                            "title": "Built by one team",
+                            "body": "The same design-build process as our custom homes — 3D visualization before construction, permits handled, one crew through delivery."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "included",
+            "label": "Every model includes",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "Every Model Includes"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "The same standard, at every tier."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "Price tiers change the size and scope — they don't change how carefully the home is built."
+                },
+                {
+                    "key": "items",
+                    "label": "Checklist",
+                    "type": "lines",
+                    "max": 10,
+                    "itemMax": 200,
+                    "default": [
+                        "Site evaluation and orientation planning",
+                        "3D design visualization before construction begins",
+                        "Engineering for Wyoming snow loads and wind",
+                        "Permits and inspections managed as part of the process",
+                        "One accountable team from concept through final walkthrough"
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "explore",
+            "label": "Keep exploring",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "Keep Exploring"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Other ways in."
+                },
+                {
+                    "key": "cards",
+                    "label": "Cards",
+                    "type": "list",
+                    "max": 6,
+                    "itemLabel": "Card",
+                    "fields": [
+                        {
+                            "key": "title",
+                            "label": "Title",
+                            "type": "text",
+                            "max": 100
+                        },
+                        {
+                            "key": "body",
+                            "label": "Text",
+                            "type": "textarea",
+                            "max": 600
+                        },
+                        {
+                            "key": "href",
+                            "label": "Link",
+                            "type": "link"
+                        }
+                    ],
+                    "default": [
+                        {
+                            "title": "Compare Side-by-Side",
+                            "href": "/find-a-home/compare",
+                            "body": "All four models in one table — price, size, and who each is for."
+                        },
+                        {
+                            "title": "Browse by Tier",
+                            "href": "/find-a-home/collections",
+                            "body": "The lineup organized by budget, from Entry to Premium."
+                        },
+                        {
+                            "title": "Go Fully Custom",
+                            "href": "/services/design-build",
+                            "body": "Skip the models entirely and design from scratch with our team."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "cta",
+            "label": "Closing call to action",
+            "fields": [
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Be first in line when the models release."
+                },
+                {
+                    "key": "body",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 600,
+                    "default": "Get early access to pricing, layouts, and availability the moment they're finalized."
+                },
+                {
+                    "key": "button",
+                    "label": "Button",
+                    "type": "button",
+                    "default": {
+                        "label": "Get Early Access",
+                        "href": "/start-your-build?type=early-access"
+                    }
+                },
+                {
+                    "key": "secondary",
+                    "label": "Second button",
+                    "type": "button",
+                    "default": {
+                        "label": "Compare Homes",
+                        "href": "/find-a-home/compare"
+                    }
+                }
+            ]
+        }
+    ]
+}

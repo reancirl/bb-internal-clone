@@ -1,0 +1,329 @@
+{
+    "path": "/services",
+    "title": "Services",
+    "sections": [
+        {
+            "key": "seo",
+            "label": "Search engines",
+            "help": "How the page appears in Google results and when the link is shared.",
+            "fields": [
+                {
+                    "key": "title",
+                    "label": "Search title",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Services | Buffalo Built LLC"
+                },
+                {
+                    "key": "description",
+                    "label": "Search description",
+                    "type": "textarea",
+                    "max": 320,
+                    "default": "Residential remodeling, commercial construction, design-build, stick & timber framing, EIFS, and interior finishes — one Wyoming team from planning through construction."
+                }
+            ]
+        },
+        {
+            "key": "hero",
+            "label": "Top of the page",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 80,
+                    "default": "Services"
+                },
+                {
+                    "key": "title",
+                    "label": "Title",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Craft at every scale."
+                },
+                {
+                    "key": "intro",
+                    "label": "Intro",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "From a bathroom remodel to a ground-up commercial facility — one team, one standard, one design-build process managing every phase from planning through construction."
+                }
+            ]
+        },
+        {
+            "key": "residential",
+            "label": "Residential remodeling",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "Residential Remodeling"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Homes, made to work better."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "Four remodeling services under one coordinated team — each with its own dedicated page, projects, and process."
+                },
+                {
+                    "key": "cards",
+                    "label": "Services",
+                    "type": "list",
+                    "max": 8,
+                    "itemLabel": "Service",
+                    "fields": [
+                        {
+                            "key": "title",
+                            "label": "Title",
+                            "type": "text",
+                            "max": 100
+                        },
+                        {
+                            "key": "body",
+                            "label": "Text",
+                            "type": "textarea",
+                            "max": 600
+                        },
+                        {
+                            "key": "href",
+                            "label": "Link",
+                            "type": "link"
+                        },
+                        {
+                            "key": "image",
+                            "label": "Photo",
+                            "type": "image"
+                        }
+                    ],
+                    "default": [
+                        {
+                            "title": "Kitchen Remodeling",
+                            "href": "/services/residential-remodeling/kitchen",
+                            "body": "Kitchens rebuilt around how your household actually cooks and gathers.",
+                            "image": {
+                                "src": "/images/design-build/design-build-custom-kitchen-renovation-buffalo-wy.webp",
+                                "alt": "Luxury custom kitchen design featuring rich wood cabinetry and an expansive granite island by Buffalo Built LLC in Buffalo, WY."
+                            }
+                        },
+                        {
+                            "title": "Bathroom Remodeling",
+                            "href": "/services/residential-remodeling/bathroom-remodeling",
+                            "body": "Comfort, storage, and moisture-resistant construction built for daily use.",
+                            "image": {
+                                "src": "/images/bathroom-remodeling/buffalo-wy-farmhouse-bathroom-remodel.webp",
+                                "alt": "Modern farmhouse bathroom remodel by Buffalo Built LLC in Buffalo Wyoming, featuring a white apron sink vanity and custom tiled walk-in shower."
+                            }
+                        },
+                        {
+                            "title": "Home Additions",
+                            "href": "/services/residential-remodeling/home-additions",
+                            "body": "More space, engineered to work as one structure with your existing home.",
+                            "image": {
+                                "src": "/images/home-additions/home-additions-garage-builder-wyoming.webp",
+                                "alt": "Premium residential home addition featuring a detached two-story multi-car garage with roof dormers completed by Buffalo Built LLC."
+                            }
+                        },
+                        {
+                            "title": "Whole Home Renovation",
+                            "href": "/services/residential-remodeling/whole-home-renovation",
+                            "body": "Coordinated transformations — layout, systems, and finishes as one plan.",
+                            "image": {
+                                "src": "/images/whole-home-renovation/whole-home-renovation-historic-loft-living-room-sheridan-wy.webp",
+                                "alt": "Industrial chic whole home renovation of a historic loft living room with exposed brick walls by Buffalo Built LLC."
+                            }
+                        }
+                    ]
+                },
+                {
+                    "key": "link",
+                    "label": "Link below the cards",
+                    "type": "button",
+                    "default": {
+                        "label": "About Residential Remodeling",
+                        "href": "/services/residential-remodeling"
+                    }
+                }
+            ]
+        },
+        {
+            "key": "commercial",
+            "label": "Commercial, structural and exterior",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "Commercial, Structural & Exterior"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "From the frame out."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "The structural and exterior work underneath every good building — and full commercial capability on top of it."
+                },
+                {
+                    "key": "cards",
+                    "label": "Services",
+                    "type": "list",
+                    "max": 8,
+                    "itemLabel": "Service",
+                    "fields": [
+                        {
+                            "key": "title",
+                            "label": "Title",
+                            "type": "text",
+                            "max": 100
+                        },
+                        {
+                            "key": "body",
+                            "label": "Text",
+                            "type": "textarea",
+                            "max": 600
+                        },
+                        {
+                            "key": "href",
+                            "label": "Link",
+                            "type": "link"
+                        },
+                        {
+                            "key": "image",
+                            "label": "Photo",
+                            "type": "image"
+                        }
+                    ],
+                    "default": [
+                        {
+                            "title": "Commercial Construction",
+                            "href": "/services/commercial-construction",
+                            "body": "Tenant improvements, build-outs, and ground-up commercial projects.",
+                            "image": {
+                                "src": "/images/commercial-construction/commercial-construction-contractors-exterior-remodel-buffalo-wy.webp",
+                                "alt": "Finished exterior commercial remodeling project featuring modern dark metal siding and updated glass entry doors by Buffalo Built LLC."
+                            }
+                        },
+                        {
+                            "title": "Stick & Timber Framing",
+                            "href": "/services/stick-timber-framing",
+                            "body": "The structural phase everything else depends on — engineered for Wyoming loads.",
+                            "image": {
+                                "src": "/images/stick-timber-framing/stick-and-timber-framing-services-wyoming.webp",
+                                "alt": "Active roof truss framing construction phase by Buffalo Built LLC, representing expert stick framing services in Wyoming."
+                            }
+                        },
+                        {
+                            "title": "EIFS Installation",
+                            "href": "/services/eifs",
+                            "body": "High-performance exterior insulation and finish systems built to last.",
+                            "image": {
+                                "src": "/images/design-build/design-build-modern-custom-home-buffalo-wy.webp",
+                                "alt": "Completed design build modern two story custom home with stucco and stone veneer finishes by Buffalo Built LLC in Buffalo, WY."
+                            }
+                        },
+                        {
+                            "title": "Interior Finishes",
+                            "href": "/services/interior-finishes",
+                            "body": "Finish carpentry, cabinetry, trim, and the details that complete a space.",
+                            "image": {
+                                "src": "/images/commercial-construction/commercial-finish-carpentry-wood-slat-accent-wall-buffalo-wy.webp",
+                                "alt": "Custom mountain-shaped wood slat accent wall with blue LED backlighting built for Trailhead Student Ministry by Buffalo Built LLC."
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "method",
+            "label": "The method behind all of it",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 100,
+                    "default": "The Method Behind All of It"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Design-build: one team, every phase."
+                },
+                {
+                    "key": "description",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "Every service above runs on the same delivery method — planning, design, and construction under one accountable team. It's why scopes hold, budgets align early, and quality stays consistent."
+                },
+                {
+                    "key": "link",
+                    "label": "Link",
+                    "type": "button",
+                    "default": {
+                        "label": "About Design-Build",
+                        "href": "/services/design-build"
+                    }
+                },
+                {
+                    "key": "image",
+                    "label": "Photo",
+                    "type": "image",
+                    "default": {
+                        "src": "/images/design-build/design-build-custom-homes-services-wyoming.webp",
+                        "alt": "Completed luxury custom timber porch representing expert design build residential construction services by Buffalo Built LLC."
+                    }
+                }
+            ]
+        },
+        {
+            "key": "cta",
+            "label": "Closing call to action",
+            "fields": [
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Not sure which service fits?"
+                },
+                {
+                    "key": "body",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 600,
+                    "default": "Describe the project — we'll tell you what it involves and which team takes it."
+                },
+                {
+                    "key": "button",
+                    "label": "Button",
+                    "type": "button",
+                    "default": {
+                        "label": "Start Your Build",
+                        "href": "/start-your-build"
+                    }
+                }
+            ]
+        }
+    ]
+}

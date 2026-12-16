@@ -1,0 +1,1552 @@
+{
+    "lots": {
+        "total": 25,
+        "available": 23
+    },
+    "models": [
+        {
+            "slug": "the-sheep-mountain",
+            "name": "The Sheep Mountain",
+            "collection": "The Dens",
+            "sqft": 700,
+            "beds": 1,
+            "baths": 1,
+            "garage": 0,
+            "price_from": 230000,
+            "description": "Buffalo Built's most compact plan — a single bedroom and bath built around an open kitchen and living area, with a private patio and in-unit laundry.",
+            "features": [
+                "Open kitchen and living area",
+                "Private patio off the living room",
+                "Walk-in closet",
+                "In-unit washer/dryer"
+            ],
+            "image": {
+                "src": "/images/home-models/the-sheep-mountain/the-sheep-mountain-exterior-buffalo-built.webp",
+                "alt": "Exterior rendering of The Sheep Mountain home model by Buffalo Built LLC."
+            },
+            "floor_plan": {
+                "src": "/images/home-models/the-sheep-mountain/the-sheep-mountain-floor-plan-buffalo-built.webp",
+                "alt": "Floor plan of The Sheep Mountain home model by Buffalo Built LLC — kitchen, living room, one bedroom, one bath."
+            },
+            "gallery": [
+                {
+                    "src": "/images/home-models/the-sheep-mountain/the-sheep-mountain-exterior-buffalo-built.webp",
+                    "alt": "Exterior rendering of The Sheep Mountain home model by Buffalo Built LLC.",
+                    "width": 1537,
+                    "height": 1023
+                },
+                {
+                    "src": "/images/home-models/the-sheep-mountain/the-sheep-mountain-living-room-kitchen-buffalo-built.webp",
+                    "alt": "Open living room and kitchen in The Sheep Mountain home model by Buffalo Built LLC.",
+                    "width": 1200,
+                    "height": 800
+                },
+                {
+                    "src": "/images/home-models/the-sheep-mountain/the-sheep-mountain-living-room-buffalo-built.webp",
+                    "alt": "Living room in The Sheep Mountain home model by Buffalo Built LLC.",
+                    "width": 1200,
+                    "height": 800
+                },
+                {
+                    "src": "/images/home-models/the-sheep-mountain/the-sheep-mountain-living-room-sectional-buffalo-built.webp",
+                    "alt": "Living room and kitchen with sectional sofa in The Sheep Mountain home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 500
+                },
+                {
+                    "src": "/images/home-models/the-sheep-mountain/the-sheep-mountain-kitchen-dining-buffalo-built.webp",
+                    "alt": "Kitchen and dining area in The Sheep Mountain home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 500
+                },
+                {
+                    "src": "/images/home-models/the-sheep-mountain/the-sheep-mountain-kitchen-appliances-buffalo-built.webp",
+                    "alt": "Kitchen with refrigerator and dishwasher in The Sheep Mountain home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 500
+                },
+                {
+                    "src": "/images/home-models/the-sheep-mountain/the-sheep-mountain-bedroom-buffalo-built.webp",
+                    "alt": "Bedroom in The Sheep Mountain home model by Buffalo Built LLC.",
+                    "width": 1000,
+                    "height": 667
+                },
+                {
+                    "src": "/images/home-models/the-sheep-mountain/the-sheep-mountain-bedroom-window-buffalo-built.webp",
+                    "alt": "Bedroom with window in The Sheep Mountain home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 500
+                },
+                {
+                    "src": "/images/home-models/the-sheep-mountain/the-sheep-mountain-bedroom-laundry-buffalo-built.webp",
+                    "alt": "Bedroom with in-unit laundry closet in The Sheep Mountain home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 500
+                },
+                {
+                    "src": "/images/home-models/the-sheep-mountain/the-sheep-mountain-laundry-closet-buffalo-built.webp",
+                    "alt": "Stacked washer and dryer closet in The Sheep Mountain home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 911
+                },
+                {
+                    "src": "/images/home-models/the-sheep-mountain/the-sheep-mountain-bathroom-buffalo-built.webp",
+                    "alt": "Bathroom in The Sheep Mountain home model by Buffalo Built LLC.",
+                    "width": 1200,
+                    "height": 800
+                },
+                {
+                    "src": "/images/home-models/the-sheep-mountain/the-sheep-mountain-bathroom-vanity-buffalo-built.webp",
+                    "alt": "Bathroom vanity in The Sheep Mountain home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 500
+                }
+            ],
+            "built_label": null,
+            "hidden": true
+        },
+        {
+            "slug": "the-little-big-horn",
+            "name": "The Little Big Horn",
+            "collection": "The Dens",
+            "sqft": 850,
+            "beds": 2,
+            "baths": 2,
+            "garage": 0,
+            "price_from": 250000,
+            "description": "Everything you need, thoughtfully arranged. The Little Big Horn offers 850 square feet of comfortable living space, with two bedrooms, two bathrooms, and an open-concept layout that makes the most of every square foot.",
+            "features": [
+                "On-demand water heater",
+                "Efficient air-conditioning",
+                "Stone countertops",
+                "Walk-in closet in master bedroom",
+                "In-floor hydronic heating",
+                "Low-maintenance EIFS exterior",
+                "Shingled roof",
+                "1-Year Build Warranty"
+            ],
+            "image": {
+                "src": "/images/home-models/the-little-big-horn/the-little-big-horn-850-sq-ft-home-model-cornerstone-estates.webp",
+                "alt": "Exterior rendering of The Little Big Horn, an 850 sq ft home model at Cornerstone Estates."
+            },
+            "floor_plan": {
+                "src": "/images/home-models/the-little-big-horn/the-little-big-horn-850-sq-ft-2-bedroom-floor-plan.webp",
+                "alt": "Floor plan of The Little Big Horn showing two bedrooms, two bathrooms, and no garage."
+            },
+            "gallery": [
+                {
+                    "src": "/images/home-models/the-little-big-horn/the-little-big-horn-open-concept-living-kitchen-cornerstone-estates.webp",
+                    "alt": "Interior rendering of the open living and kitchen area in The Little Big Horn home model.",
+                    "caption": "Open Living & Kitchen Area with Connected Dining Space",
+                    "width": 1200,
+                    "height": 800
+                },
+                {
+                    "src": "/images/home-models/the-little-big-horn/the-little-big-horn-bedroom-interior-cornerstone-estates.webp",
+                    "alt": "Interior rendering of the primary bedroom with adjoining bathroom in The Little Big Horn home model.",
+                    "caption": "Comfortable Primary Bedroom with Adjoining Bathroom",
+                    "width": 1200,
+                    "height": 800
+                },
+                {
+                    "src": "/images/home-models/the-little-big-horn/the-little-big-horn-bathroom-interior-cornerstone-estates.webp",
+                    "alt": "Interior rendering of the bathroom with vanity and tub-shower combination in The Little Big Horn home model.",
+                    "caption": "Thoughtful Bathroom with Vanity & Tub-Shower Combination",
+                    "width": 1200,
+                    "height": 800
+                },
+                {
+                    "src": "/images/home-models/the-little-big-horn/the-little-big-horn-laundry-area-cornerstone-estates.webp",
+                    "alt": "Interior rendering of the stacked washer and dryer in The Little Big Horn home model.",
+                    "caption": "Practical Laundry Area with Stacked Washer & Dryer",
+                    "width": 1200,
+                    "height": 800
+                }
+            ],
+            "built_label": null,
+            "hidden": false
+        },
+        {
+            "slug": "the-french-creek",
+            "name": "The French Creek",
+            "collection": "The Cabins",
+            "sqft": 1005,
+            "beds": 2,
+            "baths": 2,
+            "garage": 1,
+            "price_from": 323000,
+            "description": "A little more room for the life you live. The French Creek offers 1,005 square feet of comfortable living space, with two bedrooms, two bathrooms, an open-concept layout, and an attached one-car garage that adds convenience to everyday life.",
+            "features": [
+                "Dual-zone in-floor heating",
+                "On-demand water heater",
+                "Efficient air-conditioning",
+                "Stone countertops",
+                "Walk-in closet in master bedroom",
+                "Fully heated garage",
+                "Low-maintenance EIFS exterior",
+                "Shingled roof",
+                "1-Year Build Warranty"
+            ],
+            "image": {
+                "src": "/images/home-models/the-french-creek/the-french-creek-1005-sq-ft-home-model-cornerstone-estates.webp",
+                "alt": "Exterior rendering of The French Creek 1,005 sq ft Buffalo Built home model"
+            },
+            "floor_plan": {
+                "src": "/images/home-models/the-french-creek/the-french-creek-1005-sq-ft-2-bedroom-floor-plan.webp",
+                "alt": "The French Creek 1,005 sq ft floor plan with 2 bedrooms, 2 bathrooms, and a 1-car garage"
+            },
+            "gallery": [
+                {
+                    "src": "/images/home-models/the-french-creek/the-french-creek-open-concept-living-dining-cornerstone-estates.webp",
+                    "alt": "Interior rendering of the open-concept living area in The French Creek home model with a seating area, kitchen, and dining space.",
+                    "caption": "Open-Concept Living & Dining Area",
+                    "width": 1200,
+                    "height": 800
+                },
+                {
+                    "src": "/images/home-models/the-french-creek/the-french-creek-kitchen-breakfast-bar-living-cornerstone-estates.webp",
+                    "alt": "Interior rendering of the kitchen in The French Creek home model featuring white cabinetry, stone-look countertops, and an adjoining living area.",
+                    "caption": "Kitchen with Breakfast Bar & Stone Countertops",
+                    "width": 1200,
+                    "height": 800
+                },
+                {
+                    "src": "/images/home-models/the-french-creek/the-french-creek-open-concept-living-kitchen-cornerstone-estates.webp",
+                    "alt": "Interior rendering of the living and dining area in The French Creek home model with modern seating, wood-look flooring, and an open kitchen.",
+                    "caption": "Seamless Flow Between Living, Dining & Kitchen",
+                    "width": 1200,
+                    "height": 800
+                },
+                {
+                    "src": "/images/home-models/the-french-creek/the-french-creek-bedroom-interior-cornerstone-estates.webp",
+                    "alt": "Interior rendering of the bedroom in The French Creek home model featuring a gray upholstered bed, neutral finishes, and carpeted flooring.",
+                    "caption": "Comfortable Bedroom with Neutral Finishes",
+                    "width": 1200,
+                    "height": 800
+                }
+            ],
+            "built_label": null,
+            "hidden": false
+        },
+        {
+            "slug": "the-outlaw",
+            "name": "The Outlaw",
+            "collection": "The Cabins",
+            "sqft": 1005,
+            "beds": 2,
+            "baths": 2,
+            "garage": 1,
+            "price_from": 323000,
+            "description": "A home with character from the very first glance. The Outlaw combines a stone-accented exterior, natural wood details, and a welcoming covered porch with 1,005 square feet of comfortable living space, featuring two bedrooms, two bathrooms, and an attached one-car garage.",
+            "features": [
+                "Dual-zone in-floor heating",
+                "On-demand water heater",
+                "Efficient air-conditioning",
+                "Stone countertops",
+                "Walk-in closet in master bedroom",
+                "Fully heated garage",
+                "Low-maintenance EIFS exterior",
+                "Shingled roof",
+                "1-Year Build Warranty"
+            ],
+            "image": {
+                "src": "/images/home-models/the-outlaw/the-outlaw-1005-sq-ft-home-model-cornerstone-estates.webp",
+                "alt": "Exterior rendering of The Outlaw 1,005 sq ft Buffalo Built home model"
+            },
+            "floor_plan": {
+                "src": "/images/home-models/the-french-creek/the-french-creek-1005-sq-ft-2-bedroom-floor-plan.webp",
+                "alt": "Floor plan rendering of the shared 1,005 sq. ft. layout for The Outlaw and The French Creek home models at Cornerstone Estates, featuring two bedrooms, two bathrooms, and an attached one-car garage."
+            },
+            "gallery": [
+                {
+                    "src": "/images/home-models/the-outlaw/the-outlaw-living-room-interior-cornerstone-estates.webp",
+                    "alt": "Interior photo of The Outlaw living room featuring a sectional sofa, leather accent chairs, wood coffee table, and large windows.",
+                    "caption": "Spacious Living Area with Large Windows & Sectional Seating",
+                    "width": 1200,
+                    "height": 800
+                },
+                {
+                    "src": "/images/home-models/the-outlaw/the-outlaw-bedroom-interior-cornerstone-estates.webp",
+                    "alt": "Interior photo of The Outlaw bedroom featuring an upholstered bed, neutral furnishings, carpeted flooring, and a sitting area by the window.",
+                    "caption": "Comfortable Bedroom with Sitting Area & Neutral Finishes",
+                    "width": 1200,
+                    "height": 800
+                },
+                {
+                    "src": "/images/home-models/the-outlaw/the-outlaw-bathroom-interior-cornerstone-estates.webp",
+                    "alt": "Interior photo of The Outlaw bathroom featuring a white pedestal sink, black-framed mirror, and bathtub with shower.",
+                    "caption": "Thoughtfully Designed Bathroom with Bathtub & Shower",
+                    "width": 1200,
+                    "height": 800
+                }
+            ],
+            "built_label": null,
+            "hidden": false
+        },
+        {
+            "slug": "the-tie-hack",
+            "name": "The Tie Hack",
+            "collection": "The Cabins",
+            "sqft": 1100,
+            "beds": 3,
+            "baths": 2,
+            "garage": 1,
+            "price_from": 335000,
+            "description": "Three bedrooms in a compact single-level plan. The Tie Hack offers 1,100 square feet of living space, with two bathrooms, an open living and kitchen area, and an attached one-car garage.",
+            "features": [
+                "Multi-zone heating and cooling",
+                "Spray foam insulation",
+                "Stone countertops",
+                "Built-in closet organizers",
+                "Luxury vinyl plank flooring",
+                "Fully heated garage",
+                "Low-maintenance EIFS exterior",
+                "1-Year Build Warranty"
+            ],
+            "image": {
+                "src": "/images/home-models/the-tie-hack/the-tie-hack-1100-sq-ft-home-model-render-cornerstone-estates.webp",
+                "alt": "Exterior rendering of The Tie Hack 1,100 sq ft Buffalo Built home model"
+            },
+            "floor_plan": {
+                "src": "/images/projects/the-tie-hack-floor-plan-buffalo-built-wyoming.webp",
+                "alt": "The Tie Hack 1,100 sq ft floor plan with 3 bedrooms, 2 bathrooms, and a 1-car garage"
+            },
+            "gallery": [
+                {
+                    "src": "/images/projects/the-tie-hack-open-living-kitchen-buffalo-built-wyoming.webp",
+                    "alt": "Open living and kitchen area inside the finished Tie Hack home.",
+                    "caption": "Open Living & Kitchen Area",
+                    "width": 1200,
+                    "height": 800
+                },
+                {
+                    "src": "/images/projects/the-tie-hack-kitchen-island-buffalo-built-wyoming.webp",
+                    "alt": "Kitchen with island and dark cabinetry in the finished Tie Hack home.",
+                    "caption": "Kitchen with Island & Stone Countertops",
+                    "width": 1200,
+                    "height": 800
+                },
+                {
+                    "src": "/images/projects/the-tie-hack-master-bedroom-buffalo-built-wyoming.webp",
+                    "alt": "Primary bedroom with two windows in the finished Tie Hack home.",
+                    "caption": "Primary Bedroom",
+                    "width": 1200,
+                    "height": 800
+                },
+                {
+                    "src": "/images/projects/the-tie-hack-bathroom-1-shower-vanity-buffalo-built-wyoming.webp",
+                    "alt": "Bathroom with walk-in shower and vanity in the finished Tie Hack home.",
+                    "caption": "Bathroom with Walk-in Shower & Vanity",
+                    "width": 1200,
+                    "height": 800
+                }
+            ],
+            "built_label": null,
+            "hidden": false
+        },
+        {
+            "slug": "the-piney-creek",
+            "name": "The Piney Creek",
+            "collection": "The Cabins",
+            "sqft": 1100,
+            "beds": 3,
+            "baths": 2,
+            "garage": 1,
+            "price_from": 335000,
+            "description": "A practical home with a clean, contemporary exterior. The Piney Creek features distinctive gabled rooflines, a recessed covered entry, and 1,100 square feet of living space. With three bedrooms, two bathrooms, and an attached one-car garage, this single-story home offers a comfortable layout for everyday living at Cornerstone Estates in Buffalo, Wyoming.",
+            "features": [
+                "Dual-zone in-floor heating",
+                "On-demand water heater",
+                "Efficient air-conditioning",
+                "Stone countertops",
+                "Walk-in closet in the master bedroom",
+                "Fully heated garage",
+                "Low-maintenance EIFS exterior",
+                "Shingled roof",
+                "1-Year Build Warranty"
+            ],
+            "image": {
+                "src": "/images/home-models/the-piney-creek/the-piney-creek-eifs-exterior-cornerstone-estates.webp",
+                "alt": "Exterior rendering of The Piney Creek home model at Cornerstone Estates in Buffalo, WY, featuring a two-tone EIFS finish, recessed covered entry, and attached one-car garage."
+            },
+            "floor_plan": {
+                "src": "/images/home-models/the-piney-creek/the-piney-creek-floor-plan-buffalo-built.webp",
+                "alt": "The Piney Creek 1,100 sq ft floor plan with 3 bedrooms, 2 bathrooms, and a 1-car garage."
+            },
+            "gallery": [
+                {
+                    "src": "/images/home-models/the-piney-creek/the-piney-creek-kitchen-living-wide-buffalo-built.webp",
+                    "alt": "Open kitchen and living area in The Piney Creek home model by Buffalo Built LLC.",
+                    "caption": "Open Kitchen and Living Area",
+                    "width": 1200,
+                    "height": 800
+                },
+                {
+                    "src": "/images/home-models/the-piney-creek/the-piney-creek-living-room-buffalo-built.webp",
+                    "alt": "Living room in The Piney Creek home model by Buffalo Built LLC.",
+                    "caption": "Living Room",
+                    "width": 1200,
+                    "height": 800
+                },
+                {
+                    "src": "/images/home-models/the-piney-creek/the-piney-creek-primary-bedroom-buffalo-built.webp",
+                    "alt": "Primary bedroom in The Piney Creek home model by Buffalo Built LLC.",
+                    "caption": "Primary Bedroom",
+                    "width": 1200,
+                    "height": 800
+                },
+                {
+                    "src": "/images/home-models/the-piney-creek/the-piney-creek-primary-bathroom-buffalo-built.webp",
+                    "alt": "Primary bathroom in The Piney Creek home model by Buffalo Built LLC.",
+                    "caption": "Primary Bathroom",
+                    "width": 1200,
+                    "height": 800
+                }
+            ],
+            "built_label": null,
+            "hidden": false
+        },
+        {
+            "slug": "the-black-tooth",
+            "name": "The Black Tooth",
+            "collection": "The Cabins",
+            "sqft": 1200,
+            "beds": 3,
+            "baths": 2,
+            "garage": 1,
+            "price_from": 356000,
+            "description": "Defined by its prominent gabled rooflines and natural timber accents, The Black Tooth brings a distinctive character to a practical single-story design. With 1,200 square feet of living space, three bedrooms, two bathrooms, and an attached one-car garage, this home combines everyday functionality with a choice of exterior finishes at Cornerstone Estates in Buffalo, Wyoming.",
+            "features": [
+                "Dual-zone in-floor heating",
+                "On-demand water heater",
+                "Efficient air-conditioning",
+                "Stone countertops",
+                "Walk-in closet in the master bedroom",
+                "Fully heated garage",
+                "Low-maintenance EIFS exterior",
+                "Shingled roof",
+                "1-Year Build Warranty"
+            ],
+            "image": {
+                "src": "/images/home-models/the-black-tooth/the-black-tooth-eifs-exterior-cornerstone-estates.webp",
+                "alt": "Exterior rendering of The Black Tooth home model at Cornerstone Estates in Buffalo, WY, featuring a two-tone EIFS finish, timber-framed covered porch, and attached one-car garage."
+            },
+            "floor_plan": {
+                "src": "/images/home-models/the-black-tooth/the-black-tooth-floor-plan-buffalo-built.webp",
+                "alt": "The Black Tooth 1,200 sq ft floor plan with 3 bedrooms, 2 bathrooms, and a 1-car garage."
+            },
+            "gallery": [
+                {
+                    "src": "/images/home-models/the-black-tooth/the-black-tooth-living-kitchen-dining-buffalo-built.webp",
+                    "alt": "Open living room, kitchen, and dining area in The Black Tooth home model by Buffalo Built LLC.",
+                    "caption": "Open Living, Kitchen, and Dining",
+                    "width": 1200,
+                    "height": 800
+                },
+                {
+                    "src": "/images/home-models/the-black-tooth/the-black-tooth-kitchen-buffalo-built.webp",
+                    "alt": "Kitchen in The Black Tooth home model by Buffalo Built LLC.",
+                    "caption": "Kitchen",
+                    "width": 1200,
+                    "height": 800
+                },
+                {
+                    "src": "/images/home-models/the-black-tooth/the-black-tooth-primary-bedroom-buffalo-built.webp",
+                    "alt": "Primary bedroom in The Black Tooth home model by Buffalo Built LLC.",
+                    "caption": "Primary Bedroom",
+                    "width": 1200,
+                    "height": 800
+                },
+                {
+                    "src": "/images/home-models/the-black-tooth/the-black-tooth-primary-bathroom-buffalo-built.webp",
+                    "alt": "Primary bathroom in The Black Tooth home model by Buffalo Built LLC.",
+                    "caption": "Primary Bathroom",
+                    "width": 1200,
+                    "height": 800
+                }
+            ],
+            "built_label": null,
+            "hidden": false
+        },
+        {
+            "slug": "the-powder-river",
+            "name": "The Powder River",
+            "collection": "The Cabins",
+            "sqft": 1200,
+            "beds": 3,
+            "baths": 2,
+            "garage": 1,
+            "price_from": 356000,
+            "description": "A three-bedroom, two-bath plan with an attached garage, a separate dining room, and an open kitchen and living area.",
+            "features": [
+                "Attached one-car garage",
+                "Separate dining room off the kitchen",
+                "Primary suite with private bath",
+                "In-unit laundry",
+                "Covered front entry"
+            ],
+            "image": {
+                "src": "/images/home-models/the-powder-river/the-powder-river-exterior-v2-buffalo-built.webp",
+                "alt": "Exterior rendering of The Powder River home model by Buffalo Built LLC."
+            },
+            "floor_plan": {
+                "src": "/images/home-models/the-powder-river/the-powder-river-floor-plan-buffalo-built.webp",
+                "alt": "Floor plan of The Powder River home model by Buffalo Built LLC — kitchen, dining room, living room, three bedrooms, two baths, one-car garage."
+            },
+            "gallery": [
+                {
+                    "src": "/images/home-models/the-powder-river/the-powder-river-exterior-dusk-buffalo-built.webp",
+                    "alt": "Exterior of The Powder River home model at dusk by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 503
+                },
+                {
+                    "src": "/images/home-models/the-powder-river/the-powder-river-exterior-alt-buffalo-built.webp",
+                    "alt": "Exterior rendering of The Powder River home model, alternate elevation, by Buffalo Built LLC.",
+                    "width": 1600,
+                    "height": 1065
+                },
+                {
+                    "src": "/images/home-models/the-powder-river/the-powder-river-kitchen-buffalo-built.webp",
+                    "alt": "Kitchen in The Powder River home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 500
+                },
+                {
+                    "src": "/images/home-models/the-powder-river/the-powder-river-living-room-buffalo-built.webp",
+                    "alt": "Living room in The Powder River home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 500
+                },
+                {
+                    "src": "/images/home-models/the-powder-river/the-powder-river-living-sofa-buffalo-built.webp",
+                    "alt": "Living room with sofa in The Powder River home model by Buffalo Built LLC.",
+                    "width": 1000,
+                    "height": 667
+                },
+                {
+                    "src": "/images/home-models/the-powder-river/the-powder-river-dining-buffalo-built.webp",
+                    "alt": "Dining room in The Powder River home model by Buffalo Built LLC.",
+                    "width": 1200,
+                    "height": 800
+                },
+                {
+                    "src": "/images/home-models/the-powder-river/the-powder-river-bedroom-buffalo-built.webp",
+                    "alt": "Bedroom in The Powder River home model by Buffalo Built LLC.",
+                    "width": 1000,
+                    "height": 667
+                },
+                {
+                    "src": "/images/home-models/the-powder-river/the-powder-river-primary-bedroom-buffalo-built.webp",
+                    "alt": "Primary bedroom in The Powder River home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 500
+                },
+                {
+                    "src": "/images/home-models/the-black-tooth/the-black-tooth-bathroom-buffalo-built.webp",
+                    "alt": "Bathroom, shared between The Black Tooth and The Powder River floor plans by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 500
+                },
+                {
+                    "src": "/images/home-models/the-black-tooth/the-black-tooth-kitchen-buffalo-built.webp",
+                    "alt": "Kitchen, alternate staging, shared between The Black Tooth and The Powder River floor plans by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 503
+                },
+                {
+                    "src": "/images/home-models/the-black-tooth/the-black-tooth-living-kitchen-buffalo-built.webp",
+                    "alt": "Living room and kitchen island, shared between The Black Tooth and The Powder River floor plans by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 500
+                },
+                {
+                    "src": "/images/home-models/the-black-tooth/the-black-tooth-primary-bathroom-buffalo-built.webp",
+                    "alt": "Primary bathroom, shared between The Black Tooth and The Powder River floor plans by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 500
+                },
+                {
+                    "src": "/images/home-models/the-black-tooth/the-black-tooth-breakfast-nook-buffalo-built.webp",
+                    "alt": "Breakfast nook, shared between The Black Tooth and The Powder River floor plans by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 500
+                },
+                {
+                    "src": "/images/home-models/the-black-tooth/the-black-tooth-living-room-terracotta-buffalo-built.webp",
+                    "alt": "Living room with terracotta sofa, shared between The Black Tooth and The Powder River floor plans by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 500
+                }
+            ],
+            "built_label": null,
+            "hidden": false
+        },
+        {
+            "slug": "the-desmet",
+            "name": "The DeSmet",
+            "collection": "The Cottages",
+            "sqft": 1316,
+            "beds": 3,
+            "baths": 2,
+            "garage": 1,
+            "price_from": 387000,
+            "description": "A three-bedroom, two-bath plan with an attached garage, a primary suite with a walk-in closet, and an open kitchen, dining, and living area.",
+            "features": [
+                "Attached one-car garage",
+                "Primary suite with walk-in closet and private bath",
+                "Open kitchen, dining, and living area",
+                "In-unit laundry",
+                "Covered patio"
+            ],
+            "image": {
+                "src": "/images/home-models/the-desmet/the-desmet-exterior-buffalo-built.webp",
+                "alt": "Exterior rendering of The DeSmet home model by Buffalo Built LLC."
+            },
+            "floor_plan": {
+                "src": "/images/home-models/the-desmet/the-desmet-floor-plan-buffalo-built.webp",
+                "alt": "Floor plan of The DeSmet home model by Buffalo Built LLC — kitchen, living room, dining, three bedrooms, two baths, one-car garage."
+            },
+            "gallery": [
+                {
+                    "src": "/images/home-models/the-desmet/the-desmet-exterior-dusk-buffalo-built.webp",
+                    "alt": "Exterior of The DeSmet home model at dusk by Buffalo Built LLC.",
+                    "width": 1600,
+                    "height": 1073
+                },
+                {
+                    "src": "/images/home-models/the-desmet/the-desmet-living-room-buffalo-built.webp",
+                    "alt": "Living room in The DeSmet home model by Buffalo Built LLC.",
+                    "width": 1000,
+                    "height": 667
+                },
+                {
+                    "src": "/images/home-models/the-desmet/the-desmet-living-dining-buffalo-built.webp",
+                    "alt": "Living room and dining area in The DeSmet home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 503
+                },
+                {
+                    "src": "/images/home-models/the-desmet/the-desmet-living-kitchen-buffalo-built.webp",
+                    "alt": "Living room and kitchen, alternate staging, in The DeSmet home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 503
+                },
+                {
+                    "src": "/images/home-models/the-desmet/the-desmet-living-sectional-buffalo-built.webp",
+                    "alt": "Living room with sectional sofa in The DeSmet home model by Buffalo Built LLC.",
+                    "width": 1200,
+                    "height": 804
+                },
+                {
+                    "src": "/images/home-models/the-desmet/the-desmet-kitchen-buffalo-built.webp",
+                    "alt": "Kitchen in The DeSmet home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 500
+                },
+                {
+                    "src": "/images/home-models/the-desmet/the-desmet-primary-bedroom-buffalo-built.webp",
+                    "alt": "Primary bedroom in The DeSmet home model by Buffalo Built LLC.",
+                    "width": 1000,
+                    "height": 667
+                },
+                {
+                    "src": "/images/home-models/the-desmet/the-desmet-bedroom-buffalo-built.webp",
+                    "alt": "Bedroom in The DeSmet home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 503
+                },
+                {
+                    "src": "/images/home-models/the-desmet/the-desmet-closet-buffalo-built.webp",
+                    "alt": "Walk-in closet in The DeSmet home model by Buffalo Built LLC.",
+                    "width": 1000,
+                    "height": 671
+                },
+                {
+                    "src": "/images/home-models/the-desmet/the-desmet-primary-bathroom-buffalo-built.webp",
+                    "alt": "Primary bathroom in The DeSmet home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 503
+                },
+                {
+                    "src": "/images/home-models/the-desmet/the-desmet-bathroom-buffalo-built.webp",
+                    "alt": "Bathroom in The DeSmet home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 500
+                }
+            ],
+            "built_label": null,
+            "hidden": false
+        },
+        {
+            "slug": "the-geneva",
+            "name": "The Geneva",
+            "collection": "The Cottages",
+            "sqft": 1316,
+            "beds": 3,
+            "baths": 2,
+            "garage": 1,
+            "price_from": 387000,
+            "description": "A three-bedroom, two-bath plan with an attached garage, a primary suite with a walk-in closet, and an open kitchen, dining, and living area.",
+            "features": [
+                "Attached one-car garage",
+                "Primary suite with walk-in closet and private bath",
+                "Open kitchen, dining, and living area",
+                "In-unit laundry",
+                "Covered patio"
+            ],
+            "image": {
+                "src": "/images/home-models/the-geneva/the-geneva-exterior-buffalo-built.webp",
+                "alt": "Exterior rendering of The Geneva home model by Buffalo Built LLC."
+            },
+            "floor_plan": {
+                "src": "/images/home-models/the-geneva/the-geneva-floor-plan-buffalo-built.webp",
+                "alt": "Floor plan of The Geneva home model by Buffalo Built LLC — kitchen, living room, dining, three bedrooms, two baths, one-car garage."
+            },
+            "gallery": [
+                {
+                    "src": "/images/home-models/the-geneva/the-geneva-exterior-dusk-buffalo-built.webp",
+                    "alt": "Exterior of The Geneva home model at dusk by Buffalo Built LLC.",
+                    "width": 1600,
+                    "height": 1065
+                },
+                {
+                    "src": "/images/home-models/the-geneva/the-geneva-living-room-buffalo-built.webp",
+                    "alt": "Living room in The Geneva home model by Buffalo Built LLC.",
+                    "width": 1200,
+                    "height": 804
+                },
+                {
+                    "src": "/images/home-models/the-geneva/the-geneva-living-tv-buffalo-built.webp",
+                    "alt": "Living room with TV console in The Geneva home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 500
+                },
+                {
+                    "src": "/images/home-models/the-geneva/the-geneva-living-kitchen-alt-buffalo-built.webp",
+                    "alt": "Living room and kitchen, alternate view, in The Geneva home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 503
+                },
+                {
+                    "src": "/images/home-models/the-geneva/the-geneva-kitchen-buffalo-built.webp",
+                    "alt": "Kitchen in The Geneva home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 503
+                },
+                {
+                    "src": "/images/home-models/the-geneva/the-geneva-primary-bedroom-buffalo-built.webp",
+                    "alt": "Primary bedroom in The Geneva home model by Buffalo Built LLC.",
+                    "width": 1200,
+                    "height": 804
+                },
+                {
+                    "src": "/images/home-models/the-geneva/the-geneva-bedroom-buffalo-built.webp",
+                    "alt": "Bedroom in The Geneva home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 500
+                },
+                {
+                    "src": "/images/home-models/the-geneva/the-geneva-closet-buffalo-built.webp",
+                    "alt": "Walk-in closet in The Geneva home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 503
+                },
+                {
+                    "src": "/images/home-models/the-geneva/the-geneva-closet-alt-buffalo-built.webp",
+                    "alt": "Walk-in closet, alternate view, in The Geneva home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 503
+                },
+                {
+                    "src": "/images/home-models/the-geneva/the-geneva-primary-bathroom-buffalo-built.webp",
+                    "alt": "Primary bathroom in The Geneva home model by Buffalo Built LLC.",
+                    "width": 1000,
+                    "height": 671
+                },
+                {
+                    "src": "/images/home-models/the-desmet/the-desmet-bathroom-buffalo-built.webp",
+                    "alt": "Bathroom, shared between The DeSmet and The Geneva floor plans by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 500
+                },
+                {
+                    "src": "/images/home-models/the-desmet/the-desmet-primary-bathroom-buffalo-built.webp",
+                    "alt": "Primary bathroom, alternate staging, shared between The DeSmet and The Geneva floor plans by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 503
+                },
+                {
+                    "src": "/images/home-models/the-desmet/the-desmet-kitchen-buffalo-built.webp",
+                    "alt": "Kitchen, shared between The DeSmet and The Geneva floor plans by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 500
+                },
+                {
+                    "src": "/images/home-models/the-desmet/the-desmet-living-kitchen-buffalo-built.webp",
+                    "alt": "Living room and kitchen, shared between The DeSmet and The Geneva floor plans by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 503
+                }
+            ],
+            "built_label": null,
+            "hidden": false
+        },
+        {
+            "slug": "the-clear-creek",
+            "name": "The Clear Creek",
+            "collection": "The Cottages",
+            "sqft": 1350,
+            "beds": 3,
+            "baths": 2,
+            "garage": 2,
+            "price_from": 395000,
+            "description": "A three-bedroom, two-bath plan with a two-car garage, a primary suite with a walk-in closet, and an open kitchen, dining, and living area.",
+            "features": [
+                "Attached two-car garage",
+                "Primary suite with walk-in closet and private bath",
+                "Open kitchen, dining, and living area",
+                "Vaulted living room ceiling"
+            ],
+            "image": {
+                "src": "/images/home-models/the-clear-creek/the-clear-creek-exterior-v2-buffalo-built.webp",
+                "alt": "Exterior rendering of The Clear Creek home model by Buffalo Built LLC."
+            },
+            "floor_plan": {
+                "src": "/images/home-models/the-clear-creek/the-clear-creek-floor-plan-buffalo-built.webp",
+                "alt": "Floor plan of The Clear Creek home model by Buffalo Built LLC — kitchen, living room, dining, three bedrooms, two baths, two-car garage."
+            },
+            "gallery": [
+                {
+                    "src": "/images/home-models/the-clear-creek/the-clear-creek-exterior-v2-buffalo-built.webp",
+                    "alt": "Exterior rendering of The Clear Creek home model by Buffalo Built LLC.",
+                    "width": 1200,
+                    "height": 800
+                },
+                {
+                    "src": "/images/home-models/the-clear-creek/the-clear-creek-living-room-buffalo-built.webp",
+                    "alt": "Living room in The Clear Creek home model by Buffalo Built LLC.",
+                    "width": 1000,
+                    "height": 667
+                },
+                {
+                    "src": "/images/home-models/the-clear-creek/the-clear-creek-kitchen-buffalo-built.webp",
+                    "alt": "Kitchen in The Clear Creek home model by Buffalo Built LLC.",
+                    "width": 1000,
+                    "height": 667
+                },
+                {
+                    "src": "/images/home-models/the-clear-creek/the-clear-creek-primary-bedroom-buffalo-built.webp",
+                    "alt": "Primary bedroom in The Clear Creek home model by Buffalo Built LLC.",
+                    "width": 1000,
+                    "height": 667
+                },
+                {
+                    "src": "/images/home-models/the-clear-creek/the-clear-creek-bathroom-buffalo-built.webp",
+                    "alt": "Bathroom in The Clear Creek home model by Buffalo Built LLC.",
+                    "width": 1000,
+                    "height": 667
+                },
+                {
+                    "src": "/images/home-models/the-clear-creek/the-clear-creek-bathroom-alt-buffalo-built.webp",
+                    "alt": "Bathroom, alternate view, in The Clear Creek home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 503
+                },
+                {
+                    "src": "/images/home-models/the-clear-creek/the-clear-creek-primary-bathroom-buffalo-built.webp",
+                    "alt": "Primary bathroom in The Clear Creek home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 503
+                },
+                {
+                    "src": "/images/home-models/the-clear-creek/the-clear-creek-dining-buffalo-built.webp",
+                    "alt": "Dining room in The Clear Creek home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 500
+                },
+                {
+                    "src": "/images/home-models/the-clear-creek/the-clear-creek-dining-alt-buffalo-built.webp",
+                    "alt": "Dining room, alternate staging, in The Clear Creek home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 500
+                },
+                {
+                    "src": "/images/home-models/the-clear-creek/the-clear-creek-kitchen-dining-buffalo-built.webp",
+                    "alt": "Kitchen and dining area in The Clear Creek home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 500
+                },
+                {
+                    "src": "/images/home-models/the-clear-creek/the-clear-creek-kitchen-living-buffalo-built.webp",
+                    "alt": "Kitchen and living area, alternate staging, in The Clear Creek home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 500
+                },
+                {
+                    "src": "/images/home-models/the-clear-creek/the-clear-creek-kitchen-island-buffalo-built.webp",
+                    "alt": "Kitchen island in The Clear Creek home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 500
+                },
+                {
+                    "src": "/images/home-models/the-clear-creek/the-clear-creek-living-room-alt-buffalo-built.webp",
+                    "alt": "Living room, alternate staging, in The Clear Creek home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 500
+                },
+                {
+                    "src": "/images/home-models/the-clear-creek/the-clear-creek-living-kitchen-buffalo-built.webp",
+                    "alt": "Living room and kitchen in The Clear Creek home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 500
+                },
+                {
+                    "src": "/images/home-models/the-clear-creek/the-clear-creek-bedroom-buffalo-built.webp",
+                    "alt": "Primary bedroom, alternate staging, with ensuite bath and closet in The Clear Creek home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 500
+                },
+                {
+                    "src": "/images/home-models/the-clear-creek/the-clear-creek-closet-buffalo-built.webp",
+                    "alt": "Walk-in closet in The Clear Creek home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 503
+                }
+            ],
+            "built_label": null,
+            "hidden": false
+        },
+        {
+            "slug": "the-bomber-mountain",
+            "name": "The Bomber Mountain",
+            "collection": "The Cottages",
+            "sqft": 1450,
+            "beds": 3,
+            "baths": 2,
+            "garage": 2,
+            "price_from": 407000,
+            "description": "A three-bedroom, two-bath plan with an attached two-car garage, a primary suite with a walk-in closet, and an open kitchen and living area.",
+            "features": [
+                "Attached two-car garage",
+                "Primary suite with walk-in closet and private bath",
+                "Open kitchen and living area",
+                "In-unit laundry",
+                "Covered patio"
+            ],
+            "image": {
+                "src": "/images/home-models/the-bomber-mountain/the-bomber-mountain-exterior-v2-buffalo-built.webp",
+                "alt": "Exterior rendering of The Bomber Mountain home model by Buffalo Built LLC."
+            },
+            "floor_plan": {
+                "src": "/images/home-models/the-bomber-mountain/the-bomber-mountain-floor-plan-buffalo-built.webp",
+                "alt": "Floor plan of The Bomber Mountain home model by Buffalo Built LLC — kitchen, living room, dining, three bedrooms, two baths, two-car garage."
+            },
+            "gallery": [
+                {
+                    "src": "/images/home-models/the-bomber-mountain/the-bomber-mountain-exterior-v2-buffalo-built.webp",
+                    "alt": "Exterior rendering of The Bomber Mountain home model by Buffalo Built LLC.",
+                    "width": 1200,
+                    "height": 800
+                },
+                {
+                    "src": "/images/home-models/the-bomber-mountain/the-bomber-mountain-living-kitchen-buffalo-built.webp",
+                    "alt": "Open living room and kitchen in The Bomber Mountain home model by Buffalo Built LLC.",
+                    "width": 1200,
+                    "height": 800
+                },
+                {
+                    "src": "/images/home-models/the-bomber-mountain/the-bomber-mountain-living-room-buffalo-built.webp",
+                    "alt": "Living room in The Bomber Mountain home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 500
+                },
+                {
+                    "src": "/images/home-models/the-bomber-mountain/the-bomber-mountain-living-entry-buffalo-built.webp",
+                    "alt": "Living room viewed from the front entry in The Bomber Mountain home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 500
+                },
+                {
+                    "src": "/images/home-models/the-bomber-mountain/the-bomber-mountain-living-sofa-buffalo-built.webp",
+                    "alt": "Living room sofa in The Bomber Mountain home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 500
+                },
+                {
+                    "src": "/images/home-models/the-bomber-mountain/the-bomber-mountain-kitchen-buffalo-built.webp",
+                    "alt": "Kitchen in The Bomber Mountain home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 500
+                },
+                {
+                    "src": "/images/home-models/the-bomber-mountain/the-bomber-mountain-kitchen-alt-buffalo-built.webp",
+                    "alt": "Kitchen, alternate staging, in The Bomber Mountain home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 500
+                },
+                {
+                    "src": "/images/home-models/the-bomber-mountain/the-bomber-mountain-dining-buffalo-built.webp",
+                    "alt": "Dining room in The Bomber Mountain home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 500
+                },
+                {
+                    "src": "/images/home-models/the-bomber-mountain/the-bomber-mountain-dining-alt-buffalo-built.webp",
+                    "alt": "Dining room, alternate view, in The Bomber Mountain home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 500
+                },
+                {
+                    "src": "/images/home-models/the-bomber-mountain/the-bomber-mountain-primary-bedroom-buffalo-built.webp",
+                    "alt": "Primary bedroom in The Bomber Mountain home model by Buffalo Built LLC.",
+                    "width": 1000,
+                    "height": 667
+                },
+                {
+                    "src": "/images/home-models/the-bomber-mountain/the-bomber-mountain-primary-bedroom-alt-buffalo-built.webp",
+                    "alt": "Primary bedroom, alternate view, in The Bomber Mountain home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 500
+                },
+                {
+                    "src": "/images/home-models/the-bomber-mountain/the-bomber-mountain-primary-bedroom-closet-buffalo-built.webp",
+                    "alt": "Primary bedroom with view of closet and ensuite bath in The Bomber Mountain home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 500
+                },
+                {
+                    "src": "/images/home-models/the-bomber-mountain/the-bomber-mountain-bedroom-buffalo-built.webp",
+                    "alt": "Bedroom in The Bomber Mountain home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 503
+                },
+                {
+                    "src": "/images/home-models/the-bomber-mountain/the-bomber-mountain-nursery-buffalo-built.webp",
+                    "alt": "Bedroom staged as a nursery in The Bomber Mountain home model by Buffalo Built LLC.",
+                    "width": 1200,
+                    "height": 804
+                },
+                {
+                    "src": "/images/home-models/the-bomber-mountain/the-bomber-mountain-nursery-alt-buffalo-built.webp",
+                    "alt": "Bedroom staged as a nursery, alternate view, in The Bomber Mountain home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 503
+                },
+                {
+                    "src": "/images/home-models/the-bomber-mountain/the-bomber-mountain-closet-buffalo-built.webp",
+                    "alt": "Walk-in closet in The Bomber Mountain home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 500
+                },
+                {
+                    "src": "/images/home-models/the-bomber-mountain/the-bomber-mountain-bathroom-buffalo-built.webp",
+                    "alt": "Bathroom in The Bomber Mountain home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 500
+                }
+            ],
+            "built_label": null,
+            "hidden": false
+        },
+        {
+            "slug": "the-meadowlark",
+            "name": "The Meadowlark",
+            "collection": "The Cottages",
+            "sqft": 1550,
+            "beds": 3,
+            "baths": 2,
+            "garage": 2,
+            "price_from": 432000,
+            "description": "A three-bedroom, two-bath plan with an attached two-car garage, a primary suite with a walk-in closet, and an open kitchen, dining, and living area.",
+            "features": [
+                "Attached two-car garage",
+                "Primary suite with walk-in closet and private bath",
+                "Open kitchen, dining, and living area",
+                "In-unit laundry",
+                "Covered patio"
+            ],
+            "image": {
+                "src": "/images/home-models/the-meadowlark/the-meadowlark-exterior-v2-buffalo-built.webp",
+                "alt": "Exterior rendering of The Meadowlark home model by Buffalo Built LLC."
+            },
+            "floor_plan": {
+                "src": "/images/home-models/the-meadowlark/the-meadowlark-floor-plan-buffalo-built.webp",
+                "alt": "Floor plan of The Meadowlark home model by Buffalo Built LLC — kitchen, living room, dining, three bedrooms, two baths, two-car garage."
+            },
+            "gallery": [
+                {
+                    "src": "/images/home-models/the-meadowlark/the-meadowlark-exterior-dusk-buffalo-built.webp",
+                    "alt": "Exterior of The Meadowlark home model at dusk by Buffalo Built LLC.",
+                    "width": 1600,
+                    "height": 1067
+                },
+                {
+                    "src": "/images/home-models/the-meadowlark/the-meadowlark-living-room-buffalo-built.webp",
+                    "alt": "Living room in The Meadowlark home model by Buffalo Built LLC.",
+                    "width": 1200,
+                    "height": 804
+                },
+                {
+                    "src": "/images/home-models/the-meadowlark/the-meadowlark-living-room-alt-buffalo-built.webp",
+                    "alt": "Living room, alternate view, in The Meadowlark home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 503
+                },
+                {
+                    "src": "/images/home-models/the-meadowlark/the-meadowlark-living-room-gray-buffalo-built.webp",
+                    "alt": "Living room with gray furniture in The Meadowlark home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 500
+                },
+                {
+                    "src": "/images/home-models/the-meadowlark/the-meadowlark-living-room-round-table-buffalo-built.webp",
+                    "alt": "Living room with round coffee table in The Meadowlark home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 503
+                },
+                {
+                    "src": "/images/home-models/the-meadowlark/the-meadowlark-dining-buffalo-built.webp",
+                    "alt": "Dining room in The Meadowlark home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 500
+                },
+                {
+                    "src": "/images/home-models/the-meadowlark/the-meadowlark-kitchen-buffalo-built.webp",
+                    "alt": "Kitchen in The Meadowlark home model by Buffalo Built LLC.",
+                    "width": 1200,
+                    "height": 800
+                },
+                {
+                    "src": "/images/home-models/the-meadowlark/the-meadowlark-kitchen-alt-buffalo-built.webp",
+                    "alt": "Kitchen, alternate view, in The Meadowlark home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 500
+                },
+                {
+                    "src": "/images/home-models/the-meadowlark/the-meadowlark-kitchen-appliances-buffalo-built.webp",
+                    "alt": "Kitchen with refrigerator and appliances in The Meadowlark home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 503
+                },
+                {
+                    "src": "/images/home-models/the-meadowlark/the-meadowlark-kitchen-dining-buffalo-built.webp",
+                    "alt": "Kitchen and dining area in The Meadowlark home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 503
+                },
+                {
+                    "src": "/images/home-models/the-meadowlark/the-meadowlark-kitchen-island-buffalo-built.webp",
+                    "alt": "Kitchen island in The Meadowlark home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 500
+                },
+                {
+                    "src": "/images/home-models/the-meadowlark/the-meadowlark-primary-bedroom-buffalo-built.webp",
+                    "alt": "Primary bedroom in The Meadowlark home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 500
+                },
+                {
+                    "src": "/images/home-models/the-meadowlark/the-meadowlark-primary-bedroom-alt-buffalo-built.webp",
+                    "alt": "Primary bedroom, alternate staging, in The Meadowlark home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 503
+                },
+                {
+                    "src": "/images/home-models/the-meadowlark/the-meadowlark-bathroom-buffalo-built.webp",
+                    "alt": "Bathroom in The Meadowlark home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 503
+                },
+                {
+                    "src": "/images/home-models/the-meadowlark/the-meadowlark-primary-bathroom-buffalo-built.webp",
+                    "alt": "Primary bathroom in The Meadowlark home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 500
+                }
+            ],
+            "built_label": null,
+            "hidden": false
+        },
+        {
+            "slug": "the-big-horn",
+            "name": "The Big Horn",
+            "collection": "The Cottages",
+            "sqft": 1600,
+            "beds": 3,
+            "baths": 2,
+            "garage": 2,
+            "price_from": 445000,
+            "description": "A three-bedroom, two-bath plan with an attached two-car garage, a primary suite, and an open kitchen, dining, and living area.",
+            "features": [
+                "Attached two-car garage",
+                "Primary suite with private bath",
+                "Open kitchen, dining, and living area",
+                "In-unit laundry",
+                "Covered patio"
+            ],
+            "image": {
+                "src": "/images/home-models/the-big-horn/the-big-horn-exterior-buffalo-built.webp",
+                "alt": "Exterior rendering of The Big Horn home model by Buffalo Built LLC."
+            },
+            "floor_plan": {
+                "src": "/images/home-models/the-big-horn/the-big-horn-floor-plan-buffalo-built.webp",
+                "alt": "Floor plan of The Big Horn home model by Buffalo Built LLC — kitchen, living room, dining, three bedrooms, two baths, two-car garage."
+            },
+            "gallery": [
+                {
+                    "src": "/images/home-models/the-big-horn/the-big-horn-exterior-buffalo-built.webp",
+                    "alt": "Exterior rendering of The Big Horn home model by Buffalo Built LLC.",
+                    "width": 1537,
+                    "height": 1023
+                },
+                {
+                    "src": "/images/home-models/the-big-horn/the-big-horn-living-kitchen-buffalo-built.webp",
+                    "alt": "Open living room and kitchen in The Big Horn home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 500
+                },
+                {
+                    "src": "/images/home-models/the-big-horn/the-big-horn-living-kitchen-alt-buffalo-built.webp",
+                    "alt": "Living room and kitchen, alternate view, in The Big Horn home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 503
+                },
+                {
+                    "src": "/images/home-models/the-big-horn/the-big-horn-living-room-buffalo-built.webp",
+                    "alt": "Living room in The Big Horn home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 500
+                },
+                {
+                    "src": "/images/home-models/the-big-horn/the-big-horn-living-room-alt-buffalo-built.webp",
+                    "alt": "Living room, alternate staging, in The Big Horn home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 503
+                },
+                {
+                    "src": "/images/home-models/the-big-horn/the-big-horn-living-gallery-wall-buffalo-built.webp",
+                    "alt": "Living room with gallery wall in The Big Horn home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 503
+                },
+                {
+                    "src": "/images/home-models/the-big-horn/the-big-horn-living-terracotta-buffalo-built.webp",
+                    "alt": "Living room with terracotta sofa in The Big Horn home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 503
+                },
+                {
+                    "src": "/images/home-models/the-big-horn/the-big-horn-kitchen-buffalo-built.webp",
+                    "alt": "Kitchen in The Big Horn home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 503
+                },
+                {
+                    "src": "/images/home-models/the-big-horn/the-big-horn-kitchen-dining-buffalo-built.webp",
+                    "alt": "Kitchen and dining area in The Big Horn home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 503
+                },
+                {
+                    "src": "/images/home-models/the-big-horn/the-big-horn-primary-bedroom-buffalo-built.webp",
+                    "alt": "Primary bedroom in The Big Horn home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 500
+                },
+                {
+                    "src": "/images/home-models/the-big-horn/the-big-horn-primary-bedroom-alt-buffalo-built.webp",
+                    "alt": "Primary bedroom, alternate staging, in The Big Horn home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 503
+                },
+                {
+                    "src": "/images/home-models/the-big-horn/the-big-horn-bathroom-buffalo-built.webp",
+                    "alt": "Bathroom in The Big Horn home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 503
+                },
+                {
+                    "src": "/images/home-models/the-big-horn/the-big-horn-primary-bathroom-buffalo-built.webp",
+                    "alt": "Primary bathroom in The Big Horn home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 503
+                }
+            ],
+            "built_label": null,
+            "hidden": false
+        },
+        {
+            "slug": "the-crazy-woman",
+            "name": "The Crazy Woman",
+            "collection": "The Cottages",
+            "sqft": 1600,
+            "beds": 4,
+            "baths": 2,
+            "garage": 2,
+            "price_from": 445000,
+            "description": "A four-bedroom, two-bath plan with an attached two-car garage and an open kitchen, dining, and living area.",
+            "features": [
+                "Attached two-car garage",
+                "Four bedrooms, two full baths",
+                "Open kitchen, dining, and living area",
+                "In-unit laundry",
+                "Walk-in closet"
+            ],
+            "image": {
+                "src": "/images/home-models/the-crazy-woman/the-crazy-woman-exterior-v2-buffalo-built.webp",
+                "alt": "Exterior rendering of The Crazy Woman home model by Buffalo Built LLC."
+            },
+            "floor_plan": {
+                "src": "/images/home-models/the-crazy-woman/the-crazy-woman-floor-plan-buffalo-built.webp",
+                "alt": "Floor plan of The Crazy Woman home model by Buffalo Built LLC — kitchen, living room, dining, four bedrooms, two baths, two-car garage."
+            },
+            "gallery": [
+                {
+                    "src": "/images/home-models/the-crazy-woman/the-crazy-woman-exterior-dusk-buffalo-built.webp",
+                    "alt": "Exterior of The Crazy Woman home model at dusk by Buffalo Built LLC.",
+                    "width": 1264,
+                    "height": 848
+                },
+                {
+                    "src": "/images/home-models/the-crazy-woman/the-crazy-woman-living-teal-buffalo-built.webp",
+                    "alt": "Living room with teal accents in The Crazy Woman home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 500
+                },
+                {
+                    "src": "/images/home-models/the-crazy-woman/the-crazy-woman-living-gray-buffalo-built.webp",
+                    "alt": "Living room with gray sectional in The Crazy Woman home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 503
+                },
+                {
+                    "src": "/images/home-models/the-crazy-woman/the-crazy-woman-living-gray-alt-buffalo-built.webp",
+                    "alt": "Living room with gray sectional, alternate view, in The Crazy Woman home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 503
+                },
+                {
+                    "src": "/images/home-models/the-crazy-woman/the-crazy-woman-living-cream-buffalo-built.webp",
+                    "alt": "Living room with cream sectional in The Crazy Woman home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 503
+                },
+                {
+                    "src": "/images/home-models/the-crazy-woman/the-crazy-woman-kitchen-buffalo-built.webp",
+                    "alt": "Kitchen in The Crazy Woman home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 500
+                },
+                {
+                    "src": "/images/home-models/the-crazy-woman/the-crazy-woman-kitchen-dining-buffalo-built.webp",
+                    "alt": "Kitchen and dining area in The Crazy Woman home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 503
+                },
+                {
+                    "src": "/images/home-models/the-crazy-woman/the-crazy-woman-kitchen-dining-alt-buffalo-built.webp",
+                    "alt": "Kitchen and dining area, alternate view, in The Crazy Woman home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 503
+                },
+                {
+                    "src": "/images/home-models/the-crazy-woman/the-crazy-woman-bedroom-buffalo-built.webp",
+                    "alt": "Bedroom in The Crazy Woman home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 500
+                },
+                {
+                    "src": "/images/home-models/the-crazy-woman/the-crazy-woman-bedroom-alt-buffalo-built.webp",
+                    "alt": "Bedroom, alternate staging, in The Crazy Woman home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 503
+                },
+                {
+                    "src": "/images/home-models/the-crazy-woman/the-crazy-woman-closet-buffalo-built.webp",
+                    "alt": "Walk-in closet in The Crazy Woman home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 500
+                },
+                {
+                    "src": "/images/home-models/the-crazy-woman/the-crazy-woman-bathroom-buffalo-built.webp",
+                    "alt": "Bathroom in The Crazy Woman home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 500
+                },
+                {
+                    "src": "/images/home-models/the-crazy-woman/the-crazy-woman-bathroom-alt-buffalo-built.webp",
+                    "alt": "Bathroom, alternate view, in The Crazy Woman home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 503
+                }
+            ],
+            "built_label": null,
+            "hidden": false
+        },
+        {
+            "slug": "the-cloud-peak",
+            "name": "The Cloud Peak",
+            "collection": "The Lodges",
+            "sqft": 2373,
+            "beds": 4,
+            "baths": 3,
+            "garage": 2,
+            "price_from": 630000,
+            "description": "Buffalo Built's largest plan — a four-bedroom, three-bath home with an attached two-car garage, a fireplace, a home office, a pantry, and an open kitchen, dining, and living area.",
+            "features": [
+                "Attached two-car garage",
+                "Living room fireplace",
+                "Primary suite with large walk-in closet and dual-vanity bath",
+                "Flex room suited for a home office or nursery",
+                "Kitchen pantry",
+                "In-unit laundry"
+            ],
+            "image": {
+                "src": "/images/home-models/the-cloud-peak/the-cloud-peak-exterior-buffalo-built.webp",
+                "alt": "Exterior rendering of The Cloud Peak home model by Buffalo Built LLC."
+            },
+            "floor_plan": {
+                "src": "/images/home-models/the-cloud-peak/the-cloud-peak-floor-plan-buffalo-built.webp",
+                "alt": "Floor plan of The Cloud Peak home model by Buffalo Built LLC — kitchen, living room, dining, four bedrooms, three baths, two-car garage."
+            },
+            "gallery": [
+                {
+                    "src": "/images/home-models/the-cloud-peak/the-cloud-peak-exterior-brick-buffalo-built.webp",
+                    "alt": "Exterior rendering of The Cloud Peak home model, brick elevation, by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 500
+                },
+                {
+                    "src": "/images/home-models/the-cloud-peak/the-cloud-peak-entry-buffalo-built.webp",
+                    "alt": "Front entry hallway in The Cloud Peak home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 500
+                },
+                {
+                    "src": "/images/home-models/the-cloud-peak/the-cloud-peak-living-kitchen-buffalo-built.webp",
+                    "alt": "Open living room and kitchen in The Cloud Peak home model by Buffalo Built LLC.",
+                    "width": 1200,
+                    "height": 800
+                },
+                {
+                    "src": "/images/home-models/the-cloud-peak/the-cloud-peak-living-fireplace-buffalo-built.webp",
+                    "alt": "Living room with fireplace in The Cloud Peak home model by Buffalo Built LLC.",
+                    "width": 1200,
+                    "height": 800
+                },
+                {
+                    "src": "/images/home-models/the-cloud-peak/the-cloud-peak-living-fireplace-alt-buffalo-built.webp",
+                    "alt": "Living room with fireplace, alternate view, in The Cloud Peak home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 500
+                },
+                {
+                    "src": "/images/home-models/the-cloud-peak/the-cloud-peak-living-fireplace-wide-buffalo-built.webp",
+                    "alt": "Living room with fireplace, wide view, in The Cloud Peak home model by Buffalo Built LLC.",
+                    "width": 1200,
+                    "height": 800
+                },
+                {
+                    "src": "/images/home-models/the-cloud-peak/the-cloud-peak-dining-nook-buffalo-built.webp",
+                    "alt": "Dining nook in The Cloud Peak home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 499
+                },
+                {
+                    "src": "/images/home-models/the-cloud-peak/the-cloud-peak-kitchen-buffalo-built.webp",
+                    "alt": "Kitchen with double wall ovens in The Cloud Peak home model by Buffalo Built LLC.",
+                    "width": 1200,
+                    "height": 800
+                },
+                {
+                    "src": "/images/home-models/the-cloud-peak/the-cloud-peak-kitchen-living-buffalo-built.webp",
+                    "alt": "Kitchen island with living room beyond in The Cloud Peak home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 500
+                },
+                {
+                    "src": "/images/home-models/the-cloud-peak/the-cloud-peak-kitchen-white-buffalo-built.webp",
+                    "alt": "Kitchen, alternate staging with white cabinetry, in The Cloud Peak home model by Buffalo Built LLC.",
+                    "width": 1200,
+                    "height": 787
+                },
+                {
+                    "src": "/images/home-models/the-cloud-peak/the-cloud-peak-primary-bedroom-buffalo-built.webp",
+                    "alt": "Primary bedroom in The Cloud Peak home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 503
+                },
+                {
+                    "src": "/images/home-models/the-cloud-peak/the-cloud-peak-primary-bedroom-alt-buffalo-built.webp",
+                    "alt": "Primary bedroom, alternate view, in The Cloud Peak home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 503
+                },
+                {
+                    "src": "/images/home-models/the-cloud-peak/the-cloud-peak-suite-buffalo-built.webp",
+                    "alt": "Bedroom suite in The Cloud Peak home model by Buffalo Built LLC.",
+                    "width": 1200,
+                    "height": 799
+                },
+                {
+                    "src": "/images/home-models/the-cloud-peak/the-cloud-peak-suite-alt-buffalo-built.webp",
+                    "alt": "Bedroom suite, alternate view, in The Cloud Peak home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 500
+                },
+                {
+                    "src": "/images/home-models/the-cloud-peak/the-cloud-peak-bedroom-buffalo-built.webp",
+                    "alt": "Bedroom in The Cloud Peak home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 503
+                },
+                {
+                    "src": "/images/home-models/the-cloud-peak/the-cloud-peak-bedroom-unstaged-buffalo-built.webp",
+                    "alt": "Unstaged bedroom with ensuite bath in The Cloud Peak home model by Buffalo Built LLC.",
+                    "width": 1200,
+                    "height": 800
+                },
+                {
+                    "src": "/images/home-models/the-cloud-peak/the-cloud-peak-nursery-buffalo-built.webp",
+                    "alt": "Bedroom staged as a nursery in The Cloud Peak home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 503
+                },
+                {
+                    "src": "/images/home-models/the-cloud-peak/the-cloud-peak-office-buffalo-built.webp",
+                    "alt": "Bedroom staged as a home office in The Cloud Peak home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 503
+                },
+                {
+                    "src": "/images/home-models/the-cloud-peak/the-cloud-peak-primary-bathroom-buffalo-built.webp",
+                    "alt": "Primary bathroom with dual vanity in The Cloud Peak home model by Buffalo Built LLC.",
+                    "width": 1200,
+                    "height": 800
+                },
+                {
+                    "src": "/images/home-models/the-cloud-peak/the-cloud-peak-bathroom-buffalo-built.webp",
+                    "alt": "Bathroom in The Cloud Peak home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 503
+                },
+                {
+                    "src": "/images/home-models/the-cloud-peak/the-cloud-peak-closet-buffalo-built.webp",
+                    "alt": "Primary walk-in closet in The Cloud Peak home model by Buffalo Built LLC.",
+                    "width": 750,
+                    "height": 503
+                },
+                {
+                    "src": "/images/home-models/the-cloud-peak/the-cloud-peak-closet-unstaged-buffalo-built.webp",
+                    "alt": "Unstaged primary walk-in closet in The Cloud Peak home model by Buffalo Built LLC.",
+                    "width": 1200,
+                    "height": 800
+                }
+            ],
+            "built_label": null,
+            "hidden": false
+        }
+    ]
+}

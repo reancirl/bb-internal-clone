@@ -1,0 +1,242 @@
+{
+    "path": "/accessibility",
+    "title": "Accessibility",
+    "sections": [
+        {
+            "key": "seo",
+            "label": "Search engines",
+            "help": "How the page appears in Google results and when the link is shared.",
+            "fields": [
+                {
+                    "key": "title",
+                    "label": "Search title",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Accessibility | Buffalo Built LLC"
+                },
+                {
+                    "key": "description",
+                    "label": "Search description",
+                    "type": "textarea",
+                    "max": 320,
+                    "default": "How we approach accessibility at Buffalo Built — what's built into this website, where we know it falls short, and how we build accessible spaces on site."
+                },
+                {
+                    "key": "shareDescription",
+                    "label": "Link preview description",
+                    "type": "textarea",
+                    "help": "Shown when the link is shared on social media or in messages. Leave empty to use the search description.",
+                    "max": 320,
+                    "default": "What's built into this website, where we know it falls short, and how we build accessible spaces on site."
+                }
+            ]
+        },
+        {
+            "key": "hero",
+            "label": "Top of the page",
+            "fields": [
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 80,
+                    "default": "Accessibility"
+                },
+                {
+                    "key": "title",
+                    "label": "Title",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Access, on screen and on site."
+                },
+                {
+                    "key": "intro",
+                    "label": "Intro",
+                    "type": "textarea",
+                    "max": 800,
+                    "default": "What we've built into this website, where we know it still falls short, and how accessibility shows up in the spaces we build."
+                },
+                {
+                    "key": "dateLabel",
+                    "label": "Date label",
+                    "type": "text",
+                    "max": 40,
+                    "default": "Last updated"
+                },
+                {
+                    "key": "date",
+                    "label": "Date",
+                    "type": "text",
+                    "help": "Change it whenever the text below changes.",
+                    "max": 40,
+                    "default": "September 1, 2026"
+                }
+            ]
+        },
+        {
+            "key": "summary",
+            "label": "The short version",
+            "fields": [
+                {
+                    "key": "heading",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 80,
+                    "default": "The short version"
+                },
+                {
+                    "key": "items",
+                    "label": "Checklist",
+                    "type": "lines",
+                    "max": 8,
+                    "itemMax": 300,
+                    "default": [
+                        "Every image on this site carries descriptive alternative text.",
+                        "The site honors your device's reduced-motion setting.",
+                        "We're working toward WCAG 2.1 Level AA — we're not claiming we're there yet.",
+                        "If something here doesn't work for you, tell us and we'll fix it."
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "sections",
+            "label": "The sections",
+            "fields": [
+                {
+                    "key": "items",
+                    "label": "Sections",
+                    "type": "list",
+                    "help": "Sections are numbered automatically. Leave a part empty to leave it out.",
+                    "max": 20,
+                    "itemLabel": "Section",
+                    "fields": [
+                        {
+                            "key": "heading",
+                            "label": "Heading",
+                            "type": "text",
+                            "max": 150
+                        },
+                        {
+                            "key": "body",
+                            "label": "Paragraphs",
+                            "type": "textarea",
+                            "max": 4000,
+                            "help": "Leave a blank line between paragraphs."
+                        },
+                        {
+                            "key": "listIntro",
+                            "label": "Line before the list",
+                            "type": "textarea",
+                            "max": 800
+                        },
+                        {
+                            "key": "list",
+                            "label": "Check-marked list",
+                            "type": "lines",
+                            "max": 12,
+                            "itemMax": 400
+                        },
+                        {
+                            "key": "closing",
+                            "label": "Paragraph after the list",
+                            "type": "textarea",
+                            "max": 1500
+                        }
+                    ],
+                    "default": [
+                        {
+                            "heading": "Our commitment",
+                            "body": "We build things people use. That standard shouldn't stop at the job site, so we want this website to work for everyone who comes to it — including people using screen readers, keyboard navigation, magnification, or a device that isn't a mouse and a large monitor.\n\nWe treat accessibility as ongoing work rather than a box to check. This page describes where things genuinely stand today, including the parts we haven't finished.",
+                            "listIntro": "",
+                            "list": [],
+                            "closing": ""
+                        },
+                        {
+                            "heading": "What's built into this site",
+                            "body": "",
+                            "listIntro": "These are practices currently in place, not aspirations:",
+                            "list": [
+                                "Descriptive alternative text on every photograph, written to describe the actual project shown rather than a generic label",
+                                "Animation that respects your system's reduced-motion preference — page reveals, parallax, and hover effects all switch off automatically",
+                                "Semantic page structure with real headings, lists, and landmarks, so screen readers can navigate by section",
+                                "Form fields with properly associated labels, and validation errors announced to assistive technology",
+                                "Decorative graphics hidden from screen readers so they don't clutter the reading experience",
+                                "Menus and expandable sections built as real buttons that work with a keyboard and report their open or closed state"
+                            ],
+                            "closing": ""
+                        },
+                        {
+                            "heading": "Where we know we fall short",
+                            "body": "We'd rather name the gaps than let you discover them. As of the date on this page:",
+                            "listIntro": "",
+                            "list": [
+                                "There's no \"skip to content\" link yet, so keyboard users pass through the navigation on every page",
+                                "Keyboard focus indicators rely on browser defaults in most places rather than a stronger custom style we've designed",
+                                "This site has not had a formal third-party accessibility audit, so our assessment is our own",
+                                "Content we don't control — such as reviews hosted on other platforms — follows those platforms' accessibility practices, not ours"
+                            ],
+                            "closing": "These are on our list. If one of them is what's standing between you and the information you need, tell us and we'll prioritize it."
+                        },
+                        {
+                            "heading": "The standard we're working toward",
+                            "body": "We're using the Web Content Accessibility Guidelines (WCAG) 2.1 Level AA as our target. We are not claiming conformance with it today — that claim should follow an audit, not precede one.\n\nAs we close the gaps above and test more thoroughly, we'll update this page to reflect what's actually true at that point.",
+                            "listIntro": "",
+                            "list": [],
+                            "closing": ""
+                        },
+                        {
+                            "heading": "Accessible building, not just an accessible website",
+                            "body": "Accessibility is part of our construction work too, and it's worth saying plainly because it's the part we have the most experience with.",
+                            "listIntro": "On projects, that has included:",
+                            "list": [
+                                "Zero-threshold walk-in showers and bathroom layouts designed for easier daily use",
+                                "ADA-compliant handrail and safety systems in commercial spaces",
+                                "ADA-compliant restroom finishes and circulation paths built to local accessibility regulations",
+                                "Layout and remodeling work aimed at improving comfort, access, and long-term usability at home"
+                            ],
+                            "closing": "If you're planning a project with accessibility requirements — aging in place, mobility needs, or commercial code compliance — bring it up in the first conversation. It shapes the design, and it's much easier to plan for than to retrofit."
+                        },
+                        {
+                            "heading": "Tell us what isn't working",
+                            "body": "If you run into a barrier on this site — a page you can't navigate, an image whose description doesn't tell you enough, a form you can't complete — we want to hear about it. Specific reports help most: the page you were on, what you were trying to do, and what device or assistive technology you were using.\n\nWe'll respond, and if you need information from a page that isn't working for you, we'll get it to you another way in the meantime. Nobody should have to fight a website to reach a builder.",
+                            "listIntro": "",
+                            "list": [],
+                            "closing": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "contact",
+            "label": "Contact",
+            "fields": [
+                {
+                    "key": "heading",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 100,
+                    "default": "Contact us"
+                },
+                {
+                    "key": "body",
+                    "label": "Text",
+                    "type": "textarea",
+                    "help": "Leave a blank line between paragraphs.",
+                    "max": 1500,
+                    "default": "To report an accessibility barrier, ask a question about this statement, or request information in a different format, reach out and a person will answer.\n\nBuffalo Built LLC is based in Buffalo, Wyoming, and serves homeowners and businesses throughout Northern Wyoming."
+                },
+                {
+                    "key": "button",
+                    "label": "Link",
+                    "type": "button",
+                    "default": {
+                        "label": "Contact Buffalo Built",
+                        "href": "/start-your-build"
+                    }
+                }
+            ]
+        }
+    ]
+}
