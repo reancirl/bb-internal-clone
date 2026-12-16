@@ -9,6 +9,7 @@ return [
     // Most of them have their text edited with the design locked instead (FEAT-018,
     // resources/site-content); those are added by site-pages:import, never as builder pages.
     'reserved' => [
+        '/website-settings',
         '/', '/about', '/about/careers', '/about/team', '/accessibility', '/blog', '/build-a-home',
         '/communities', '/cornerstone-estates', '/find-a-home', '/find-a-home/collections',
         '/find-a-home/compare', '/find-a-home/models', '/find-a-home/move-in-ready', '/gallery',

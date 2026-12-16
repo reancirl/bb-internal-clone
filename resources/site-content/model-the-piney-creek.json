@@ -1,0 +1,390 @@
+{
+    "path": "/find-a-home/home-models/the-piney-creek",
+    "title": "The piney creek — page wording",
+    "sections": [
+        {
+            "key": "seo",
+            "label": "Search appearance (leave blank to use model facts)",
+            "fields": [
+                {
+                    "key": "title",
+                    "label": "Custom search title",
+                    "type": "text",
+                    "max": 250,
+                    "default": ""
+                },
+                {
+                    "key": "description",
+                    "label": "Custom search description",
+                    "type": "textarea",
+                    "max": 1000,
+                    "default": ""
+                }
+            ]
+        },
+        {
+            "key": "copy",
+            "label": "Page wording",
+            "fields": [
+                {
+                    "key": "text1",
+                    "label": "Cornerstone Estates",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "Cornerstone Estates"
+                },
+                {
+                    "key": "text2",
+                    "label": "/",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "/"
+                },
+                {
+                    "key": "text3",
+                    "label": "Home Models",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "Home Models"
+                },
+                {
+                    "key": "text4",
+                    "label": "/",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "/"
+                },
+                {
+                    "key": "text5",
+                    "label": "Cornerstone Estates Home Model",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "Cornerstone Estates Home Model"
+                },
+                {
+                    "key": "text6",
+                    "label": "|",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "|"
+                },
+                {
+                    "key": "text7",
+                    "label": "View Floor Plan",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "View Floor Plan"
+                },
+                {
+                    "key": "text8",
+                    "label": "Inquire About This Home",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "Inquire About This Home"
+                },
+                {
+                    "key": "text9",
+                    "label": "Square Feet",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "Square Feet"
+                },
+                {
+                    "key": "text10",
+                    "label": "Pricing",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "Pricing"
+                },
+                {
+                    "key": "text11",
+                    "label": "Bedrooms",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "Bedrooms"
+                },
+                {
+                    "key": "text12",
+                    "label": "Bathrooms",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "Bathrooms"
+                },
+                {
+                    "key": "text13",
+                    "label": "Note:",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "Note:"
+                },
+                {
+                    "key": "text14",
+                    "label": "The Tie Hack",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "The Tie Hack"
+                },
+                {
+                    "key": "text15",
+                    "label": "to compare their architectural styles.",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "to compare their architectural styles."
+                },
+                {
+                    "key": "text16",
+                    "label": "Inquire About This Plan",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "Inquire About This Plan"
+                },
+                {
+                    "key": "text17",
+                    "label": "Click image to zoom in on floor plan details.",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "Click image to zoom in on floor plan details."
+                },
+                {
+                    "key": "text18",
+                    "label": "Exterior renderings are for illustrative purposes. Upgrade availability, materials, and pr",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "Exterior renderings are for illustrative purposes. Upgrade availability, materials, and pricing are subject to confirmation with Buffalo Built."
+                },
+                {
+                    "key": "text19",
+                    "label": "Ask About Exterior Options",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "Ask About Exterior Options"
+                },
+                {
+                    "key": "text20",
+                    "label": "→",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "→"
+                },
+                {
+                    "key": "text21",
+                    "label": "Connect with Buffalo Built to discuss available lots, exterior selections, and the next st",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "Connect with Buffalo Built to discuss available lots, exterior selections, and the next steps toward your new home at Cornerstone Estates."
+                },
+                {
+                    "key": "text22",
+                    "label": "Call Us:",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "Call Us:"
+                },
+                {
+                    "key": "text23",
+                    "label": "Explore Model",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "Explore Model"
+                },
+                {
+                    "key": "text24",
+                    "label": "→",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "→"
+                },
+                {
+                    "key": "text25",
+                    "label": "View Home Models",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "View Home Models"
+                },
+                {
+                    "key": "text26",
+                    "label": "Home Features",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "Home Features"
+                },
+                {
+                    "key": "text27",
+                    "label": "Floor Plan",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "Floor Plan"
+                },
+                {
+                    "key": "text28",
+                    "label": "Exterior Finish Options",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "Exterior Finish Options"
+                },
+                {
+                    "key": "text29",
+                    "label": "Interior Gallery",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "Interior Gallery"
+                },
+                {
+                    "key": "text30",
+                    "label": "Home Model FAQs",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "Home Model FAQs"
+                },
+                {
+                    "key": "text31",
+                    "label": "Explore More Home Models",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "Explore More Home Models"
+                },
+                {
+                    "key": "text32",
+                    "label": "Find the Right Home for Your Lifestyle",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "Find the Right Home for Your Lifestyle"
+                },
+                {
+                    "key": "text33",
+                    "label": "Still exploring your options? Browse other Cornerstone Estates home models to compare floo",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "Still exploring your options? Browse other Cornerstone Estates home models to compare floor plans, home sizes, and features to find the right fit for your lifestyle."
+                },
+                {
+                    "key": "text34",
+                    "label": "Standard Exterior Finish (EIFS)",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "Standard Exterior Finish (EIFS)",
+                    "help": "{modelName} is filled from the current model record."
+                },
+                {
+                    "key": "text35",
+                    "label": "{modelName} features a smooth, two-tone EIFS exterior with a light upper finish ",
+                    "type": "textarea",
+                    "max": 8000,
+                    "default": "{modelName} features a smooth, two-tone EIFS exterior with a light upper finish and darker lower walls. Dark roof trim, a recessed covered entry, and a contrasting front door complete its clean, contemporary appearance.",
+                    "help": "{modelName} is filled from the current model record."
+                },
+                {
+                    "key": "text36",
+                    "label": "Stone Accent Upgrade",
+                    "type": "text",
+                    "max": 8000,
+                    "default": "Stone Accent Upgrade",
+                    "help": "{modelName} is filled from the current model record."
+                },
+                {
+                    "key": "text37",
+                    "label": "The upgraded exterior introduces stone detailing across the garage facade and al",
+                    "type": "textarea",
+                    "max": 8000,
+                    "default": "The upgraded exterior introduces stone detailing across the garage facade and along the lower front walls, including beneath the front window and around the recessed entry. The stone adds texture and a more traditional character while preserving {modelName}'s original rooflines and layout.",
+                    "help": "{modelName} is filled from the current model record."
+                }
+            ]
+        },
+        {
+            "key": "links",
+            "label": "Page links",
+            "fields": [
+                {
+                    "key": "link1",
+                    "label": "/cornerstone-estates",
+                    "type": "link",
+                    "max": 8000,
+                    "default": "/cornerstone-estates"
+                },
+                {
+                    "key": "link2",
+                    "label": "/cornerstone-estates#home-models",
+                    "type": "link",
+                    "max": 8000,
+                    "default": "/cornerstone-estates#home-models"
+                },
+                {
+                    "key": "link3",
+                    "label": "#floor-plan",
+                    "type": "link",
+                    "max": 8000,
+                    "default": "#floor-plan"
+                },
+                {
+                    "key": "link4",
+                    "label": "/start-your-build?type=contact",
+                    "type": "link",
+                    "max": 8000,
+                    "default": "/start-your-build?type=contact"
+                },
+                {
+                    "key": "link5",
+                    "label": "/find-a-home/home-models/the-tie-hack",
+                    "type": "link",
+                    "max": 8000,
+                    "default": "/find-a-home/home-models/the-tie-hack"
+                },
+                {
+                    "key": "link6",
+                    "label": "/start-your-build?type=contact",
+                    "type": "link",
+                    "max": 8000,
+                    "default": "/start-your-build?type=contact"
+                },
+                {
+                    "key": "link7",
+                    "label": "/start-your-build?type=contact",
+                    "type": "link",
+                    "max": 8000,
+                    "default": "/start-your-build?type=contact"
+                },
+                {
+                    "key": "link8",
+                    "label": "/start-your-build?type=contact",
+                    "type": "link",
+                    "max": 8000,
+                    "default": "/start-your-build?type=contact"
+                },
+                {
+                    "key": "link9",
+                    "label": "/cornerstone-estates#home-models",
+                    "type": "link",
+                    "max": 8000,
+                    "default": "/cornerstone-estates#home-models"
+                }
+            ]
+        },
+        {
+            "key": "photos",
+            "label": "Illustrations",
+            "fields": [
+                {
+                    "key": "image1",
+                    "label": "EIFS exterior illustration",
+                    "type": "image",
+                    "max": 8000,
+                    "default": {
+                        "src": "/images/home-models/the-piney-creek/the-piney-creek-eifs-exterior-cornerstone-estates.webp",
+                        "alt": "EIFS exterior illustration"
+                    }
+                },
+                {
+                    "key": "image2",
+                    "label": "Stone accent illustration",
+                    "type": "image",
+                    "max": 8000,
+                    "default": {
+                        "src": "/images/home-models/the-piney-creek/the-piney-creek-stone-upgrade-cornerstone-estates.webp",
+                        "alt": "Stone accent illustration"
+                    }
+                }
+            ]
+        }
+    ]
+}

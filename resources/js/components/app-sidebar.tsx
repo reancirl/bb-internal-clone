@@ -37,6 +37,8 @@ const adminNav: NavItem[] = [
     { title: 'Blog', url: '/admin/blog', icon: Newspaper },
     { title: 'Website Pages', url: '/admin/site-pages', icon: LayoutTemplate },
     { title: 'Home Models', url: '/admin/home-models', icon: House },
+    { title: 'Website Settings', url: '/admin/website-settings', icon: LayoutTemplate },
+    { title: 'CMS Activity', url: '/admin/cms/activity', icon: ListTodo },
     // Hidden features (re-enable when needed):
     // { title: 'Proposals', url: '/admin/proposals', icon: FileText },
     // { title: 'Sub Bids', url: '/admin/bids', icon: Gavel },

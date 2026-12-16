@@ -585,7 +585,7 @@ final class SitePageBlocks
             }
             $mediaUuids[$media] = $key;
             $src = '';
-        } elseif ($src !== '' && (! preg_match(self::SITE_IMAGE, $src) || str_contains($src, '..'))) {
+        } elseif ($src !== '' && $src !== '/logo-web.png' && (! preg_match(self::SITE_IMAGE, $src) || str_contains($src, '..'))) {
             $errors[$key] = "$label must be a media library image or a file under the website's /images folder.";
 
             return null;

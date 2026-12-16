@@ -1,5 +1,6 @@
 import { useConfirm } from '@/components/buffalobuilt/confirm-dialog';
 import { FlashToaster } from '@/components/buffalobuilt/flash-toaster';
+import { CmsHistory } from '@/components/cms/history';
 import InputError from '@/components/input-error';
 import { SiteUrlContext } from '@/components/site-pages/blocks';
 import { sitePageConfig } from '@/components/site-pages/config';
@@ -36,6 +37,7 @@ export default function SitePageEdit({ page, siteUrl }: PageProps) {
     // Puck owns the document while it is open; the server's copy only seeds it.
     const [initialData] = useState<SitePageData>(() => page.data);
     const latest = useRef<SitePageData>(page.data);
+    const [version, setVersion] = useState(page.version);
     const [dirty, setDirty] = useState(false);
     const [saving, setSaving] = useState<'save' | 'publish' | null>(null);
     const [settingsOpen, setSettingsOpen] = useState(false);
@@ -55,9 +57,12 @@ export default function SitePageEdit({ page, siteUrl }: PageProps) {
             preserveState: true,
             onStart: () => setSaving(kind),
             onFinish: () => setSaving(null),
-            onSuccess: () => setDirty(false),
+            onSuccess: (next: { props: Record<string, unknown> }) => {
+                setVersion((next.props.page as SitePageEditable).version);
+                setDirty(false);
+            },
         };
-        const data = { data: latest.current } as unknown as Record<string, string>;
+        const data = { data: latest.current, version } as unknown as Record<string, string>;
         if (kind === 'save') router.put(url, data, options);
         else router.post(url, data, options);
     };
@@ -78,7 +83,18 @@ export default function SitePageEdit({ page, siteUrl }: PageProps) {
             confirmLabel: 'Unpublish',
             destructive: true,
         });
-        if (ok) router.post(route('admin.site-pages.unpublish', page.id), {}, { preserveState: true, preserveScroll: true });
+        if (ok)
+            router.post(
+                route('admin.site-pages.unpublish', page.id),
+                { version },
+                {
+                    preserveState: true,
+                    preserveScroll: true,
+                    onSuccess: (next) => {
+                        setVersion((next.props.page as unknown as SitePageEditable).version);
+                    },
+                },
+            );
     };
 
     const destroy = async () => {
@@ -105,6 +121,21 @@ export default function SitePageEdit({ page, siteUrl }: PageProps) {
                 <link rel="preconnect" href="https://fonts.bunny.net" />
                 <link href="https://fonts.bunny.net/css?family=inter:400,500,600|fraunces:400,500,600&display=swap" rel="stylesheet" />
             </Head>
+            <CmsHistory type="page" id={page.id} version={version} />
+            {errors.version && (
+                <Button
+                    type="button"
+                    variant="outline"
+                    onClick={() => router.get(route('admin.site-pages.edit', page.id), {}, { preserveState: false })}
+                >
+                    Reload latest page (discard unsaved changes)
+                </Button>
+            )}
+            {(errors.version || errors.revision) && (
+                <p role="alert" className="text-destructive">
+                    {errors.version ?? errors.revision}
+                </p>
+            )}
             <FlashToaster />
             {confirmDialog}
 
@@ -184,20 +215,35 @@ export default function SitePageEdit({ page, siteUrl }: PageProps) {
                 </div>
             </div>
 
-            <SettingsDialog page={page} open={settingsOpen} onOpenChange={setSettingsOpen} />
+            <SettingsDialog key={version} page={page} version={version} onSaved={setVersion} open={settingsOpen} onOpenChange={setSettingsOpen} />
         </SiteUrlContext.Provider>
     );
 }
 
-function SettingsDialog({ page, open, onOpenChange }: { page: SitePageEditable; open: boolean; onOpenChange: (open: boolean) => void }) {
-    const form = useForm({ path: page.path });
+function SettingsDialog({
+    page,
+    version,
+    onSaved,
+    open,
+    onOpenChange,
+}: {
+    page: SitePageEditable;
+    version: number;
+    onSaved: (version: number) => void;
+    open: boolean;
+    onOpenChange: (open: boolean) => void;
+}) {
+    const form = useForm({ path: page.path, version });
 
     const submit = (e: FormEvent) => {
         e.preventDefault();
         form.patch(route('admin.site-pages.settings', page.id), {
             preserveState: true,
             preserveScroll: true,
-            onSuccess: () => onOpenChange(false),
+            onSuccess: (next) => {
+                onSaved((next.props.page as unknown as SitePageEditable).version);
+                onOpenChange(false);
+            },
         });
     };
 
@@ -217,6 +263,7 @@ function SettingsDialog({ page, open, onOpenChange }: { page: SitePageEditable; 
                         <Label htmlFor="settings-path">Address</Label>
                         <Input id="settings-path" value={form.data.path} maxLength={150} onChange={(e) => form.setData('path', e.target.value)} />
                         <InputError message={form.errors.path} />
+                        <InputError message={form.errors.version} />
                     </div>
                     <DialogFooter>
                         <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>

@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 /**
  * A home model shown on the website (FEAT-020): The Outlaw, The Tie Hack and so on. The website
@@ -33,7 +34,7 @@ class HomeModel extends Model
     protected static function booted(): void
     {
         static::updated(function (HomeModel $model) {
-            if (! $model->wasChanged('slug')) {
+            if ((! $model->getOriginal('is_published') && ! $model->getOriginal('published_at')) || ! $model->wasChanged('slug')) {
                 return;
             }
             HomeModelSlugRedirect::where('home_model_id', $model->id)->where('slug', $model->slug)->delete();
@@ -45,7 +46,7 @@ class HomeModel extends Model
 
     protected $fillable = [
         'slug', 'name', 'collection', 'sqft', 'beds', 'baths', 'garage', 'price_from_cents',
-        'description', 'features', 'image', 'floor_plan', 'gallery', 'built_label', 'hidden', 'sort_order',
+        'description', 'features', 'image', 'floor_plan', 'gallery', 'built_label', 'hidden', 'sort_order', 'is_published',
     ];
 
     protected function casts(): array
@@ -62,7 +63,20 @@ class HomeModel extends Model
             'gallery' => 'array',
             'hidden' => 'boolean',
             'sort_order' => 'integer',
+            'is_published' => 'boolean',
+            'cms_version' => 'integer',
+            'published_at' => 'datetime',
         ];
+    }
+
+    public function draftRecord(): HasOne
+    {
+        return $this->hasOne(HomeModelDraft::class);
+    }
+
+    public function scopePublished(Builder $query): void
+    {
+        $query->where('is_published', true);
     }
 
     /** @param  Builder<HomeModel>  $query */

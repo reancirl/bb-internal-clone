@@ -7,20 +7,75 @@
             "label": "Search engines",
             "help": "How the page appears in Google results and when the link is shared.",
             "fields": [
-                { "key": "title", "label": "Search title", "type": "text", "max": 120, "default": "Home Gallery & Completed Projects | Buffalo Built" },
-                { "key": "description", "label": "Search description", "type": "textarea", "max": 320, "default": "Explore completed custom homes, remodels, home additions, and commercial construction projects by Buffalo Built in Buffalo, Sheridan, and across Wyoming." }
+                {
+                    "key": "title",
+                    "label": "Search title",
+                    "type": "text",
+                    "max": 120,
+                    "default": "Home Gallery & Completed Projects | Buffalo Built"
+                },
+                {
+                    "key": "description",
+                    "label": "Search description",
+                    "type": "textarea",
+                    "max": 320,
+                    "default": "Explore completed custom homes, remodels, home additions, and commercial construction projects by Buffalo Built in Buffalo, Sheridan, and across Wyoming."
+                }
             ]
         },
         {
             "key": "hero",
             "label": "Top of the page",
             "fields": [
-                { "key": "image", "label": "Background photo", "type": "image", "default": { "src": "/images/gallery/custom-log-home-covered-porch-buffalo-wy.webp", "alt": "Covered porch on a custom log home with timber posts and stone accents in Buffalo, Wyoming." } },
-                { "key": "eyebrow", "label": "Small gold label", "type": "text", "max": 80, "default": "Gallery" },
-                { "key": "title", "label": "Title", "type": "text", "max": 150, "default": "See What We've Built." },
-                { "key": "intro", "label": "Intro", "type": "textarea", "max": 600, "default": "Explore custom homes, renovations, home additions, and commercial construction projects completed by Buffalo Built across Buffalo, Sheridan, and surrounding Wyoming communities." },
-                { "key": "button", "label": "Gold button", "type": "button", "default": { "label": "Contact Us →", "href": "/start-your-build?type=contact" } },
-                { "key": "phone", "label": "Phone button", "type": "button", "help": "Keep the address as tel: followed by the number.", "default": { "label": "+1 307-217-4025", "href": "tel:+13072174025" } }
+                {
+                    "key": "image",
+                    "label": "Background photo",
+                    "type": "image",
+                    "default": {
+                        "src": "/images/gallery/custom-log-home-covered-porch-buffalo-wy.webp",
+                        "alt": "Covered porch on a custom log home with timber posts and stone accents in Buffalo, Wyoming."
+                    }
+                },
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 80,
+                    "default": "Gallery"
+                },
+                {
+                    "key": "title",
+                    "label": "Title",
+                    "type": "text",
+                    "max": 150,
+                    "default": "See What We've Built."
+                },
+                {
+                    "key": "intro",
+                    "label": "Intro",
+                    "type": "textarea",
+                    "max": 600,
+                    "default": "Explore custom homes, renovations, home additions, and commercial construction projects completed by Buffalo Built across Buffalo, Sheridan, and surrounding Wyoming communities."
+                },
+                {
+                    "key": "button",
+                    "label": "Gold button",
+                    "type": "button",
+                    "default": {
+                        "label": "Contact Us →",
+                        "href": "/start-your-build?type=contact"
+                    }
+                },
+                {
+                    "key": "phone",
+                    "label": "Phone button",
+                    "type": "button",
+                    "help": "Keep the address as tel: followed by the number.",
+                    "default": {
+                        "label": "+1 307-217-4025",
+                        "href": "tel:+13072174025"
+                    }
+                }
             ]
         },
         {
@@ -28,10 +83,3108 @@
             "label": "Closing call to action",
             "help": "The photo collections above it come from the website's gallery and are not edited here.",
             "fields": [
-                { "key": "eyebrow", "label": "Small gold label", "type": "text", "max": 80, "default": "Ready to Build Your Home?" },
-                { "key": "title", "label": "Heading", "type": "text", "max": 150, "default": "Let's Talk About Your Vision." },
-                { "key": "body", "label": "Text", "type": "textarea", "max": 600, "default": "From new homes and custom builds to residential remodels, every project starts with an idea and a conversation about what comes next." },
-                { "key": "button", "label": "Button", "type": "button", "default": { "label": "Contact Us", "href": "/start-your-build?type=contact" } }
+                {
+                    "key": "eyebrow",
+                    "label": "Small gold label",
+                    "type": "text",
+                    "max": 80,
+                    "default": "Ready to Build Your Home?"
+                },
+                {
+                    "key": "title",
+                    "label": "Heading",
+                    "type": "text",
+                    "max": 150,
+                    "default": "Let's Talk About Your Vision."
+                },
+                {
+                    "key": "body",
+                    "label": "Text",
+                    "type": "textarea",
+                    "max": 600,
+                    "default": "From new homes and custom builds to residential remodels, every project starts with an idea and a conversation about what comes next."
+                },
+                {
+                    "key": "button",
+                    "label": "Button",
+                    "type": "button",
+                    "default": {
+                        "label": "Contact Us",
+                        "href": "/start-your-build?type=contact"
+                    }
+                }
+            ]
+        },
+        {
+            "key": "collections",
+            "label": "Gallery collections, categories and photos",
+            "fields": [
+                {
+                    "key": "items",
+                    "label": "Items",
+                    "type": "list",
+                    "max": 100,
+                    "fields": [
+                        {
+                            "key": "slug",
+                            "label": "Slug",
+                            "type": "text",
+                            "max": 500,
+                            "default": "",
+                            "format": "slug",
+                            "required": true
+                        },
+                        {
+                            "key": "badge",
+                            "label": "Badge",
+                            "type": "text",
+                            "max": 500,
+                            "default": ""
+                        },
+                        {
+                            "key": "title",
+                            "label": "Title",
+                            "type": "text",
+                            "max": 500,
+                            "default": "",
+                            "required": true
+                        },
+                        {
+                            "key": "location",
+                            "label": "Location",
+                            "type": "text",
+                            "max": 500,
+                            "default": ""
+                        },
+                        {
+                            "key": "categories",
+                            "label": "Categories",
+                            "type": "lines",
+                            "max": 100,
+                            "itemMax": 4000,
+                            "default": []
+                        },
+                        {
+                            "key": "photos",
+                            "label": "Photos",
+                            "type": "list",
+                            "max": 300,
+                            "fields": [
+                                {
+                                    "key": "width",
+                                    "label": "Width",
+                                    "type": "number",
+                                    "min": 1,
+                                    "max": 100000000,
+                                    "default": null
+                                },
+                                {
+                                    "key": "height",
+                                    "label": "Height",
+                                    "type": "number",
+                                    "min": 1,
+                                    "max": 100000000,
+                                    "default": null
+                                },
+                                {
+                                    "key": "group",
+                                    "label": "Group",
+                                    "type": "text",
+                                    "max": 500,
+                                    "default": ""
+                                },
+                                {
+                                    "key": "image",
+                                    "label": "Image",
+                                    "type": "image",
+                                    "default": null
+                                }
+                            ],
+                            "default": [],
+                            "min": 1
+                        },
+                        {
+                            "key": "cover",
+                            "label": "Cover",
+                            "type": "number",
+                            "min": -100000000,
+                            "max": 100000000,
+                            "default": null
+                        },
+                        {
+                            "key": "subtitle",
+                            "label": "Subtitle",
+                            "type": "text",
+                            "max": 500,
+                            "default": ""
+                        }
+                    ],
+                    "default": [
+                        {
+                            "slug": "trulog-and-stone-home",
+                            "badge": "CUSTOM HOMES",
+                            "title": "Trulog and Stone Home",
+                            "location": "Buffalo, WY",
+                            "categories": [
+                                "CUSTOM HOMES"
+                            ],
+                            "photos": [
+                                {
+                                    "width": 1200,
+                                    "height": 800,
+                                    "group": "Exterior photos",
+                                    "image": {
+                                        "src": "/images/gallery/trulog-and-stone-home-front-exterior-buffalo-wy.webp",
+                                        "alt": "Trulog and Stone Home in Buffalo, Wyoming, seen across a grassy yard with a pine tree beside the front porch."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 800,
+                                    "group": "Exterior photos",
+                                    "image": {
+                                        "src": "/images/gallery/trulog-and-stone-home-covered-porch-and-stairs-buffalo-wy.webp",
+                                        "alt": "Covered porch with timber posts and cable railing, seen from the exterior stairs."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 800,
+                                    "group": "Exterior photos",
+                                    "image": {
+                                        "src": "/images/gallery/trulog-and-stone-home-exterior-timber-details-buffalo-wy.webp",
+                                        "alt": "Close-up of timber porch beams and posts beside horizontal siding and a wall lantern."
+                                    }
+                                },
+                                {
+                                    "width": 800,
+                                    "height": 1200,
+                                    "group": "Exterior photos",
+                                    "image": {
+                                        "src": "/images/gallery/trulog-and-stone-home-garage-entry-buffalo-wy.webp",
+                                        "alt": "Wood garage door and concrete driveway beside the covered porch."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 800,
+                                    "group": "Exterior photos",
+                                    "image": {
+                                        "src": "/images/gallery/trulog-and-stone-home-porch-cable-railing-buffalo-wy.webp",
+                                        "alt": "Cable railing between timber posts on the porch above the stone foundation."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 800,
+                                    "group": "Exterior photos",
+                                    "image": {
+                                        "src": "/images/gallery/trulog-and-stone-home-porch-timber-posts-buffalo-wy.webp",
+                                        "alt": "Long covered porch with timber posts, wood decking, and stone along the base of the wall."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 800,
+                                    "group": "Exterior photos",
+                                    "image": {
+                                        "src": "/images/gallery/trulog-and-stone-home-stone-and-trulog-exterior-buffalo-wy.webp",
+                                        "alt": "Side view of the home with horizontal siding, a stone-clad lower level, and an elevated porch."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 900,
+                                    "group": "Exterior photos",
+                                    "image": {
+                                        "src": "/images/gallery/trulog-and-stone-home-exterior-during-construction-buffalo-wy.webp",
+                                        "alt": "Trulog and Stone Home during construction, with unfinished ground and equipment in front."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 900,
+                                    "group": "Exterior photos",
+                                    "image": {
+                                        "src": "/images/gallery/trulog-stone-custom-home-during-construction-buffalo-wy.webp",
+                                        "alt": "Trulog and Stone custom home during construction in Buffalo, Wyoming, featuring a timber-framed covered porch, gabled roof, and attached garage."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 800,
+                                    "group": "Interior photos",
+                                    "image": {
+                                        "src": "/images/gallery/trulog-and-stone-home-kitchen-island-buffalo-wy.webp",
+                                        "alt": "Kitchen with wood cabinetry, a glass-front island, and a sink beneath a large window."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 800,
+                                    "group": "Interior photos",
+                                    "image": {
+                                        "src": "/images/gallery/trulog-and-stone-home-kitchen-cabinetry-buffalo-wy.webp",
+                                        "alt": "Wood kitchen cabinets with glass-front uppers, stone-patterned counters, and a dark range hood."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 800,
+                                    "group": "Interior photos",
+                                    "image": {
+                                        "src": "/images/gallery/trulog-and-stone-home-open-kitchen-and-dining-area-buffalo-wy.webp",
+                                        "alt": "Open dining area with a wood table and bench facing a kitchen with wood cabinetry."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 800,
+                                    "group": "Interior photos",
+                                    "image": {
+                                        "src": "/images/gallery/trulog-and-stone-home-living-area-fireplace-buffalo-wy.webp",
+                                        "alt": "Living area with large wood-trimmed windows and a stone fireplace beyond a stone-topped counter."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 800,
+                                    "group": "Interior photos",
+                                    "image": {
+                                        "src": "/images/gallery/trulog-and-stone-home-stone-fireplace-buffalo-wy.webp",
+                                        "alt": "Stone fireplace with a wood surround beside large windows in the living area."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 800,
+                                    "group": "Interior photos",
+                                    "image": {
+                                        "src": "/images/gallery/trulog-and-stone-home-staircase-buffalo-wy.webp",
+                                        "alt": "View down wood stairs from a tiled landing with a paneled wood railing."
+                                    }
+                                },
+                                {
+                                    "width": 800,
+                                    "height": 1200,
+                                    "group": "Interior photos",
+                                    "image": {
+                                        "src": "/images/gallery/trulog-and-stone-home-primary-bathroom-buffalo-wy.webp",
+                                        "alt": "Primary bathroom with a long wood vanity and a walk-in shower at the far end."
+                                    }
+                                },
+                                {
+                                    "width": 800,
+                                    "height": 1200,
+                                    "group": "Interior photos",
+                                    "image": {
+                                        "src": "/images/gallery/trulog-and-stone-home-bathroom-vanity-buffalo-wy.webp",
+                                        "alt": "Wood bathroom vanity with a light countertop and wall mirror beside an open wooden door."
+                                    }
+                                },
+                                {
+                                    "width": 800,
+                                    "height": 1200,
+                                    "group": "Interior photos",
+                                    "image": {
+                                        "src": "/images/gallery/trulog-and-stone-home-guest-bathroom-buffalo-wy.webp",
+                                        "alt": "Narrow bathroom with a wood vanity and a white tub-shower at the far end."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 800,
+                                    "group": "Interior photos",
+                                    "image": {
+                                        "src": "/images/gallery/trulog-and-stone-home-utility-room-cabinetry-buffalo-wy.webp",
+                                        "alt": "Utility room with wood cabinets, a sink, and a stainless steel appliance beside the doorway."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 800,
+                                    "group": "Interior photos",
+                                    "image": {
+                                        "src": "/images/gallery/trulog-and-stone-home-walk-in-closet-buffalo-wy.webp",
+                                        "alt": "Walk-in closet with built-in wood shelving, hanging clothes, and a chair beneath a small window."
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "slug": "walters-street-home",
+                            "badge": "CUSTOM HOMES",
+                            "title": "Walters Street Home",
+                            "location": "Buffalo, WY",
+                            "categories": [
+                                "CUSTOM HOMES"
+                            ],
+                            "cover": 2,
+                            "photos": [
+                                {
+                                    "width": 800,
+                                    "height": 1200,
+                                    "group": "Exterior and construction photos",
+                                    "image": {
+                                        "src": "/images/gallery/walters-street-home-concrete-landscape-edging-detail-buffalo-wy.webp",
+                                        "alt": "Close-up of stamped concrete edging between a lawn and a bed of decorative rock."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 900,
+                                    "group": "Exterior and construction photos",
+                                    "image": {
+                                        "src": "/images/gallery/walters-street-home-front-exterior-stone-garage-buffalo-wy.webp",
+                                        "alt": "Front view of the home with a black garage door framed by dark stone."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 900,
+                                    "group": "Exterior and construction photos",
+                                    "image": {
+                                        "src": "/images/gallery/walters-street-home-front-exterior-street-view-buffalo-wy.webp",
+                                        "alt": "Front view of Walters Street Home in Buffalo, Wyoming, across the street from its concrete driveway."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 900,
+                                    "group": "Exterior and construction photos",
+                                    "image": {
+                                        "src": "/images/gallery/walters-street-home-garage-stone-facade-buffalo-wy.webp",
+                                        "alt": "Attached garage with a black door, dark stone facade, and large landscaping rocks beside the driveway."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 800,
+                                    "group": "Exterior and construction photos",
+                                    "image": {
+                                        "src": "/images/gallery/walters-street-home-sod-installation-landscaping-buffalo-wy.webp",
+                                        "alt": "Worker kneeling to lay sod along the edge of a lawn."
+                                    }
+                                },
+                                {
+                                    "width": 800,
+                                    "height": 1200,
+                                    "group": "Exterior and construction photos",
+                                    "image": {
+                                        "src": "/images/gallery/walters-street-home-stamped-concrete-landscape-border-buffalo-wy.webp",
+                                        "alt": "Stamped concrete border curving between green grass and decorative rock."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 900,
+                                    "group": "Exterior and construction photos",
+                                    "image": {
+                                        "src": "/images/gallery/walters-street-home-stone-exterior-side-view-buffalo-wy.webp",
+                                        "alt": "Angled view of the two-story home with light siding and a dark stone garage facade."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 675,
+                                    "group": "Exterior and construction photos",
+                                    "image": {
+                                        "src": "/images/gallery/walters-street-home-during-construction-exterior-site-preparation-buffalo-wy.webp",
+                                        "alt": "Overhead view of a crew working on the bare ground in front of a home and garage."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 800,
+                                    "group": "Exterior and construction photos",
+                                    "image": {
+                                        "src": "/images/gallery/walters-street-home-during-construction-front-yard-landscaping-buffalo-wy.webp",
+                                        "alt": "Worker beside a wheelbarrow on the unfinished front yard near the garage."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 900,
+                                    "group": "Exterior and construction photos",
+                                    "image": {
+                                        "src": "/images/gallery/walters-street-home-exterior-during-construction-buffalo-wy.webp",
+                                        "alt": "Two-story home under construction with exposed house wrap and upper-level scaffolding."
+                                    }
+                                },
+                                {
+                                    "width": 800,
+                                    "height": 1067,
+                                    "group": "Exterior and construction photos",
+                                    "image": {
+                                        "src": "/images/gallery/walters-street-home-interior-framing-during-construction-buffalo-wy.webp",
+                                        "alt": "Close-up of unfinished wood framing with insulation visible between the joists."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 675,
+                                    "group": "Exterior and construction photos",
+                                    "image": {
+                                        "src": "/images/gallery/walters-street-home-second-floor-framing-during-construction-buffalo-wy.webp",
+                                        "alt": "Overhead view of the second story under construction with open wall framing."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 900,
+                                    "group": "Exterior and construction photos",
+                                    "image": {
+                                        "src": "/images/gallery/walters-street-home-wall-framing-during-construction-buffalo-wy.webp",
+                                        "alt": "Exterior wood wall framing under construction with lifting equipment beside the house."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 900,
+                                    "group": "Interior photos",
+                                    "image": {
+                                        "src": "/images/gallery/walters-street-home-bathroom-double-vanity-buffalo-wy.webp",
+                                        "alt": "Dark wood double vanity with a white countertop, wide mirror, and a glass-enclosed shower beyond."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 900,
+                                    "group": "Interior photos",
+                                    "image": {
+                                        "src": "/images/gallery/walters-street-home-bathroom-tile-shower-buffalo-wy.webp",
+                                        "alt": "Bathroom with a dark wood vanity and a glass-enclosed shower with light tile."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 900,
+                                    "group": "Interior photos",
+                                    "image": {
+                                        "src": "/images/gallery/walters-street-home-hallway-wood-trim-buffalo-wy.webp",
+                                        "alt": "Upstairs hallway with wood-trimmed doorways and a cable railing at the stair opening."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 900,
+                                    "group": "Interior photos",
+                                    "image": {
+                                        "src": "/images/gallery/walters-street-home-kitchen-exposed-wood-beams-buffalo-wy.webp",
+                                        "alt": "View into the kitchen through a wood-trimmed doorway, with exposed beams above the island."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 900,
+                                    "group": "Interior photos",
+                                    "image": {
+                                        "src": "/images/gallery/walters-street-home-kitchen-island-buffalo-wy.webp",
+                                        "alt": "Kitchen with a stone-topped island, light wood cabinetry, and stacked wall ovens."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 900,
+                                    "group": "Interior photos",
+                                    "image": {
+                                        "src": "/images/gallery/walters-street-home-kitchen-light-wood-cabinets-buffalo-wy.webp",
+                                        "alt": "Light wood kitchen cabinets and a stainless steel refrigerator beneath exposed ceiling beams."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 900,
+                                    "group": "Interior photos",
+                                    "image": {
+                                        "src": "/images/gallery/walters-street-home-living-room-stone-fireplace-buffalo-wy.webp",
+                                        "alt": "Dark stone fireplace between two wood-trimmed windows in the living room."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 900,
+                                    "group": "Interior photos",
+                                    "image": {
+                                        "src": "/images/gallery/walters-street-home-primary-bathroom-buffalo-wy.webp",
+                                        "alt": "Primary bathroom with a wood vanity and glass shower beside an open wood door."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 900,
+                                    "group": "Interior photos",
+                                    "image": {
+                                        "src": "/images/gallery/walters-street-home-staircase-cable-railing-buffalo-wy.webp",
+                                        "alt": "View down the stairwell between wood handrails and black cable railings."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 800,
+                                    "group": "Interior photos",
+                                    "image": {
+                                        "src": "/images/gallery/walters-street-home-during-construction-drywall-installation-buffalo-wy.webp",
+                                        "alt": "Crew on ladders installing drywall inside a room with exposed framing."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 900,
+                                    "group": "Interior photos",
+                                    "image": {
+                                        "src": "/images/gallery/walters-street-home-during-construction-kitchen-cabinets-buffalo-wy.webp",
+                                        "alt": "Light wood kitchen cabinets being installed in a room with a ladder and tools."
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "slug": "harmony-town-home",
+                            "badge": "CUSTOM HOMES",
+                            "title": "Harmony Town Home",
+                            "location": "Buffalo, WY",
+                            "categories": [
+                                "CUSTOM HOMES"
+                            ],
+                            "photos": [
+                                {
+                                    "width": 1536,
+                                    "height": 1024,
+                                    "group": "Exterior photos",
+                                    "image": {
+                                        "src": "/images/gallery/harmony-town-home-front-exterior-and-landscaping-buffalo-wy.webp",
+                                        "alt": "Front of Harmony Town Home in Buffalo, Wyoming, with garage doors, a covered entry, and rock landscaping."
+                                    }
+                                },
+                                {
+                                    "width": 1536,
+                                    "height": 1024,
+                                    "group": "Exterior photos",
+                                    "image": {
+                                        "src": "/images/gallery/harmony-town-home-backyard-lawn-and-privacy-fence-buffalo-wy.webp",
+                                        "alt": "Green backyard lawn bordered by a wood privacy fence beside the rear of the home."
+                                    }
+                                },
+                                {
+                                    "width": 1536,
+                                    "height": 1024,
+                                    "group": "Exterior photos",
+                                    "image": {
+                                        "src": "/images/gallery/harmony-town-home-backyard-stamped-concrete-patio-buffalo-wy.webp",
+                                        "alt": "Stamped concrete patio off the back door, between the lawn and wood fence."
+                                    }
+                                },
+                                {
+                                    "width": 1536,
+                                    "height": 1024,
+                                    "group": "Exterior photos",
+                                    "image": {
+                                        "src": "/images/gallery/harmony-town-home-covered-entry-and-landscaping-buffalo-wy.webp",
+                                        "alt": "Timber posts frame the covered entry beside a green lawn and decorative rock beds."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 800,
+                                    "group": "Exterior photos",
+                                    "image": {
+                                        "src": "/images/gallery/harmony-town-home-covered-patio-stone-veneer-buffalo-wy.webp",
+                                        "alt": "Covered patio with stamped concrete, stone veneer along the walls, and an exterior door."
+                                    }
+                                },
+                                {
+                                    "width": 1536,
+                                    "height": 1024,
+                                    "group": "Exterior photos",
+                                    "image": {
+                                        "src": "/images/gallery/harmony-town-home-landscape-curbing-and-rock-beds-buffalo-wy.webp",
+                                        "alt": "Curved concrete edging between the lawn and decorative rock beds near the covered entry."
+                                    }
+                                },
+                                {
+                                    "width": 1536,
+                                    "height": 1024,
+                                    "group": "Exterior photos",
+                                    "image": {
+                                        "src": "/images/gallery/harmony-town-home-stamped-concrete-entry-walkway-buffalo-wy.webp",
+                                        "alt": "Stamped concrete walkway beside the lawn leading to the covered entry."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 800,
+                                    "group": "Interior photos",
+                                    "image": {
+                                        "src": "/images/gallery/harmony-town-home-bathroom-double-vanity-and-walk-in-shower-buffalo-wy.webp",
+                                        "alt": "Bathroom with a long double vanity, wide mirror, and glass-enclosed tiled shower."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 800,
+                                    "group": "Interior photos",
+                                    "image": {
+                                        "src": "/images/gallery/harmony-town-home-bathroom-gray-tile-tub-shower-buffalo-wy.webp",
+                                        "alt": "White bathtub beneath a gray tiled surround, beside a wood vanity."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 800,
+                                    "group": "Interior photos",
+                                    "image": {
+                                        "src": "/images/gallery/harmony-town-home-bedroom-concrete-floor-and-wood-trim-buffalo-wy.webp",
+                                        "alt": "Bedroom with a stained concrete floor, wood trim, and a ceiling fan."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 800,
+                                    "group": "Interior photos",
+                                    "image": {
+                                        "src": "/images/gallery/harmony-town-home-garage-interior-overhead-door-buffalo-wy.webp",
+                                        "alt": "Empty garage with a concrete floor, overhead door, and side window."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 800,
+                                    "group": "Interior photos",
+                                    "image": {
+                                        "src": "/images/gallery/harmony-town-home-kitchen-light-wood-cabinets-buffalo-wy.webp",
+                                        "alt": "Kitchen with light wood cabinets, white counters, and a black range."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 800,
+                                    "group": "Interior photos",
+                                    "image": {
+                                        "src": "/images/gallery/harmony-town-home-open-interior-rustic-wood-trim-buffalo-wy.webp",
+                                        "alt": "Open interior with stained concrete floors and wood-trimmed doorways beside the kitchen."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 800,
+                                    "group": "Interior photos",
+                                    "image": {
+                                        "src": "/images/gallery/harmony-town-home-open-living-room-and-kitchen-buffalo-wy.webp",
+                                        "alt": "Vaulted living area with a stained concrete floor and a kitchen at the far end."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 800,
+                                    "group": "Interior photos",
+                                    "image": {
+                                        "src": "/images/gallery/harmony-town-home-vaulted-living-room-concrete-floor-buffalo-wy.webp",
+                                        "alt": "Empty living room with a vaulted ceiling, recessed lights, and a stained concrete floor."
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "slug": "tiny-kitchen",
+                            "badge": "CUSTOM HOMES",
+                            "title": "Tiny Kitchen",
+                            "location": "Buffalo, WY",
+                            "categories": [
+                                "CUSTOM HOMES"
+                            ],
+                            "photos": [
+                                {
+                                    "width": 800,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/tiny-kitchen-kitchen-natural-wood-cabinets-buffalo-wy.webp",
+                                        "alt": "Compact kitchen with natural wood cabinets, dark counters, and a black range and microwave."
+                                    }
+                                },
+                                {
+                                    "width": 800,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/tiny-kitchen-bathroom-wood-shelves-buffalo-wy.webp",
+                                        "alt": "Bathroom with wall-mounted wood shelves, a dark vanity, and a patterned shower curtain."
+                                    }
+                                },
+                                {
+                                    "width": 800,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/tiny-kitchen-bathroom-wood-trim-buffalo-wy.webp",
+                                        "alt": "View through a wood-trimmed doorway into a bathroom with a dark vanity and open shelves."
+                                    }
+                                },
+                                {
+                                    "width": 800,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/tiny-kitchen-living-room-window-and-sofa-buffalo-wy.webp",
+                                        "alt": "Gray sofa beneath a wood-trimmed window with sunlight across the floor."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 900,
+                                    "image": {
+                                        "src": "/images/gallery/tiny-kitchen-living-room-wood-door-and-tv-console-buffalo-wy.webp",
+                                        "alt": "Gray sectional and wood TV console on either side of a natural wood door."
+                                    }
+                                },
+                                {
+                                    "width": 800,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/tiny-kitchen-rustic-wood-interior-door-buffalo-wy.webp",
+                                        "alt": "Natural wood door and matching trim against a dark blue-gray wall."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 900,
+                                    "image": {
+                                        "src": "/images/gallery/tiny-kitchen-sliding-barn-door-closet-buffalo-wy.webp",
+                                        "alt": "Rustic sliding barn door partially open to reveal a closet with a hanging rod."
+                                    }
+                                },
+                                {
+                                    "width": 800,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/tiny-kitchen-staircase-beside-kitchen-buffalo-wy.webp",
+                                        "alt": "Wood staircase with a dark railing beside the doorway to the kitchen."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 675,
+                                    "image": {
+                                        "src": "/images/gallery/tiny-kitchen-wood-staircase-and-wall-lights-buffalo-wy.webp",
+                                        "alt": "View up a wood staircase with small wall lights along the right side."
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "slug": "tw-bardominium",
+                            "badge": "CUSTOM HOMES / FRAMING",
+                            "title": "TW Bardominium",
+                            "location": "Buffalo, WY",
+                            "categories": [
+                                "CUSTOM HOMES",
+                                "FRAMING"
+                            ],
+                            "photos": [
+                                {
+                                    "width": 1600,
+                                    "height": 1200,
+                                    "image": {
+                                        "src": "/images/gallery/tw-bardominium-interior-wall-framing-and-mountain-view-buffalo-wy.webp",
+                                        "alt": "Exposed wall framing with a worker silhouetted against snowy hills and a bright winter sky."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1200,
+                                    "image": {
+                                        "src": "/images/gallery/tw-bardominium-exterior-sheathing-and-porch-framing-buffalo-wy.webp",
+                                        "alt": "Wood-sheathed exterior with exposed porch rafters and temporary diagonal bracing."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1200,
+                                    "image": {
+                                        "src": "/images/gallery/tw-bardominium-sheathed-exterior-in-snow-buffalo-wy.webp",
+                                        "alt": "Wood-sheathed home under construction, seen across a snow-covered work area at dusk."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1200,
+                                    "image": {
+                                        "src": "/images/gallery/tw-bardominium-house-wrapped-exterior-wide-view-buffalo-wy.webp",
+                                        "alt": "Wide view of the house-wrapped home and timber porch framing across an open dirt lot."
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "slug": "ironworks-retreat",
+                            "badge": "REMODELS",
+                            "title": "Ironworks Retreat",
+                            "location": "Sheridan, WY",
+                            "categories": [
+                                "REMODELS"
+                            ],
+                            "photos": [
+                                {
+                                    "width": 1200,
+                                    "height": 900,
+                                    "image": {
+                                        "src": "/images/gallery/the-ironworks-retreat-industrial-living-room-sheridan-wy.webp",
+                                        "alt": "Living room with a gray sectional, exposed brick, and a corrugated metal ceiling above the open kitchen."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 900,
+                                    "image": {
+                                        "src": "/images/gallery/the-ironworks-retreat-industrial-kitchen-and-vintage-cart-sheridan-wy.webp",
+                                        "alt": "Industrial kitchen with dark cabinets, tall windows, and a vintage metal cart beside a wood-topped table."
+                                    }
+                                },
+                                {
+                                    "width": 800,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/the-ironworks-retreat-industrial-bathroom-vanity-and-shower-sheridan-wy.webp",
+                                        "alt": "Long bathroom with a stone vanity countertop, a tall brick-framed window, and a walk-in shower at the far end."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 900,
+                                    "image": {
+                                        "src": "/images/gallery/the-ironworks-retreat-exposed-brick-wall-and-interior-window-sheridan-wy.webp",
+                                        "alt": "Exposed brick wall with a large multi-pane interior window beside a dark-trimmed doorway."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 900,
+                                    "image": {
+                                        "src": "/images/gallery/the-ironworks-retreat-exposed-brick-kitchen-and-seating-sheridan-wy.webp",
+                                        "alt": "Dark kitchen cabinets and a sofa beneath tall windows set into an exposed brick wall."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 900,
+                                    "image": {
+                                        "src": "/images/gallery/the-ironworks-retreat-corrugated-metal-ceiling-and-pendant-lights-sheridan-wy.webp",
+                                        "alt": "Corrugated metal ceiling with open-frame pendant lights above tall, dark-trimmed windows."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 1600,
+                                    "image": {
+                                        "src": "/images/gallery/the-ironworks-retreat-bathroom-window-and-exposed-brick-sheridan-wy.webp",
+                                        "alt": "Bathroom with a natural wood door beside a tall window framed by exposed brick."
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "slug": "heritage-kitchen",
+                            "badge": "REMODELS",
+                            "title": "Heritage Kitchen",
+                            "location": "Buffalo, WY",
+                            "categories": [
+                                "REMODELS"
+                            ],
+                            "cover": 4,
+                            "photos": [
+                                {
+                                    "width": 800,
+                                    "height": 1200,
+                                    "group": "Before the remodel",
+                                    "image": {
+                                        "src": "/images/gallery/the-heritage-kitchen-before-remodel-sink-and-cooktop-buffalo-wy.webp",
+                                        "alt": "Kitchen before the remodel with a black cooktop, a sink beneath the window, and wood cabinets with doors removed."
+                                    }
+                                },
+                                {
+                                    "width": 800,
+                                    "height": 1200,
+                                    "group": "Before the remodel",
+                                    "image": {
+                                        "src": "/images/gallery/the-heritage-kitchen-before-remodel-corner-cabinets-buffalo-wy.webp",
+                                        "alt": "Corner cabinets with doors removed above an L-shaped countertop and patterned floor before the remodel."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 800,
+                                    "group": "Before the remodel",
+                                    "image": {
+                                        "src": "/images/gallery/the-heritage-kitchen-before-remodel-dining-area-buffalo-wy.webp",
+                                        "alt": "Dining area before the remodel with a round wood table, spindle-back chairs, and a diamond-shaped wall mirror."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 800,
+                                    "group": "Before the remodel",
+                                    "image": {
+                                        "src": "/images/gallery/the-heritage-kitchen-before-remodel-refrigerator-and-sink-buffalo-wy.webp",
+                                        "alt": "Stainless steel refrigerator beside a wall oven and a white double sink in the kitchen before the remodel."
+                                    }
+                                },
+                                {
+                                    "width": 800,
+                                    "height": 1067,
+                                    "group": "After the remodel",
+                                    "image": {
+                                        "src": "/images/gallery/the-heritage-kitchen-after-remodel-sink-and-range-buffalo-wy.webp",
+                                        "alt": "Remodeled kitchen with dark wood cabinets, a sink beneath window blinds, and a stainless steel range."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 800,
+                                    "group": "After the remodel",
+                                    "image": {
+                                        "src": "/images/gallery/the-heritage-kitchen-after-remodel-stone-countertop-peninsula-buffalo-wy.webp",
+                                        "alt": "Stone-topped peninsula with a vase of flowers, with the sink and range beyond."
+                                    }
+                                },
+                                {
+                                    "width": 800,
+                                    "height": 1067,
+                                    "group": "After the remodel",
+                                    "image": {
+                                        "src": "/images/gallery/the-heritage-kitchen-after-remodel-dark-wood-cabinets-and-range-buffalo-wy.webp",
+                                        "alt": "Dark wood cabinets frame the stainless steel microwave and range in the remodeled kitchen."
+                                    }
+                                },
+                                {
+                                    "width": 800,
+                                    "height": 1067,
+                                    "group": "After the remodel",
+                                    "image": {
+                                        "src": "/images/gallery/the-heritage-kitchen-after-remodel-herringbone-backsplash-buffalo-wy.webp",
+                                        "alt": "Close-up of the herringbone tile backsplash between the stainless steel range and microwave."
+                                    }
+                                },
+                                {
+                                    "width": 800,
+                                    "height": 1067,
+                                    "group": "After the remodel",
+                                    "image": {
+                                        "src": "/images/gallery/the-heritage-kitchen-after-remodel-open-peninsula-and-refrigerator-buffalo-wy.webp",
+                                        "alt": "View from the dining area into the remodeled kitchen, with a stone-topped peninsula and stainless steel refrigerator."
+                                    }
+                                },
+                                {
+                                    "width": 800,
+                                    "height": 1067,
+                                    "group": "After the remodel",
+                                    "image": {
+                                        "src": "/images/gallery/the-heritage-kitchen-after-remodel-sunlit-peninsula-cabinetry-buffalo-wy.webp",
+                                        "alt": "Sunlight stripes cross the dark wood peninsula cabinets beside the kitchen sink."
+                                    }
+                                },
+                                {
+                                    "width": 800,
+                                    "height": 1067,
+                                    "group": "After the remodel",
+                                    "image": {
+                                        "src": "/images/gallery/the-heritage-kitchen-after-remodel-double-sink-and-peninsula-buffalo-wy.webp",
+                                        "alt": "Double sink beneath window blinds beside the dark wood peninsula and stainless steel dishwasher."
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "slug": "smiths-street-home",
+                            "badge": "REMODELS",
+                            "title": "Smith’s Street Home",
+                            "location": "Sheridan, WY",
+                            "categories": [
+                                "REMODELS"
+                            ],
+                            "photos": [
+                                {
+                                    "width": 1200,
+                                    "height": 900,
+                                    "image": {
+                                        "src": "/images/gallery/smiths-street-home-remodel-completed-front-exterior-sheridan-wy.webp",
+                                        "alt": "Completed Smith’s Street Home remodel in Sheridan, Wyoming, with red siding, a turret, and a wraparound wood porch."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 900,
+                                    "image": {
+                                        "src": "/images/gallery/smiths-street-home-remodel-covered-porch-decking-sheridan-wy.webp",
+                                        "alt": "Curved porch decking under a covered entry with natural wood posts and light siding."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 900,
+                                    "image": {
+                                        "src": "/images/gallery/smiths-street-home-remodel-curved-wood-porch-railing-sheridan-wy.webp",
+                                        "alt": "Curved wood porch railing and deck boards overlooking the street."
+                                    }
+                                },
+                                {
+                                    "width": 800,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/smiths-street-home-remodel-interior-staircase-sheridan-wy.webp",
+                                        "alt": "Interior staircase with a dark handrail and balusters above a bright hallway."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 676,
+                                    "image": {
+                                        "src": "/images/gallery/smiths-street-home-remodel-addition-framing-sheridan-wy.webp",
+                                        "alt": "Front of the red house during construction, with exposed porch framing beside the round turret."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 900,
+                                    "image": {
+                                        "src": "/images/gallery/smiths-street-home-remodel-exterior-during-construction-sheridan-wy.webp",
+                                        "alt": "Side of the home during construction, with house wrap below an unfinished roof."
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "slug": "exterior-transformation",
+                            "badge": "REMODELS",
+                            "title": "Exterior Transformation",
+                            "location": "Sheridan, WY",
+                            "categories": [
+                                "REMODELS"
+                            ],
+                            "photos": [
+                                {
+                                    "width": 1200,
+                                    "height": 800,
+                                    "image": {
+                                        "src": "/images/gallery/exterior-transformation-front-entrance-and-steps-sheridan-wy.webp",
+                                        "alt": "Front steps lead to a dark entry door framed by stone cladding and natural wood porch posts."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 800,
+                                    "image": {
+                                        "src": "/images/gallery/exterior-transformation-porch-cable-railing-sheridan-wy.webp",
+                                        "alt": "Black cable railing follows the porch edge and front steps beside a timber post and flower bed."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 800,
+                                    "image": {
+                                        "src": "/images/gallery/exterior-transformation-covered-porch-and-landscaping-sheridan-wy.webp",
+                                        "alt": "Covered porch with timber posts, a stone-clad wall, and planting beds along the front lawn."
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "slug": "oakwood-loft",
+                            "badge": "REMODELS",
+                            "title": "Oakwood Loft",
+                            "location": "Buffalo, WY",
+                            "categories": [
+                                "REMODELS"
+                            ],
+                            "cover": 8,
+                            "photos": [
+                                {
+                                    "width": 1600,
+                                    "height": 1200,
+                                    "image": {
+                                        "src": "/images/gallery/oakwood-loft-remodel-01-ceiling-fan-and-exposed-wiring-buffalo-wy.webp",
+                                        "alt": "Ceiling fan and exposed wiring above the doorways in a room under renovation."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 1600,
+                                    "image": {
+                                        "src": "/images/gallery/oakwood-loft-remodel-02-gutted-narrow-room-buffalo-wy.webp",
+                                        "alt": "Narrow room stripped to the studs, with demolition debris on the floor."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/oakwood-loft-remodel-03-wall-studs-and-ladder-buffalo-wy.webp",
+                                        "alt": "Orange ladder beside exposed wall studs, wiring and plumbing."
+                                    }
+                                },
+                                {
+                                    "width": 1067,
+                                    "height": 1600,
+                                    "image": {
+                                        "src": "/images/gallery/oakwood-loft-remodel-04-unfinished-loft-and-end-windows-buffalo-wy.webp",
+                                        "alt": "Unfinished loft with exposed studs and rafters leading to two windows."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 800,
+                                    "image": {
+                                        "src": "/images/gallery/oakwood-loft-remodel-05-interior-framing-and-rafters-buffalo-wy.webp",
+                                        "alt": "Exposed studs and sloped rafters frame the loft with two windows at the far end."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 800,
+                                    "image": {
+                                        "src": "/images/gallery/oakwood-loft-remodel-06-plumbing-and-electrical-rough-in-buffalo-wy.webp",
+                                        "alt": "Plumbing and electrical lines run through open framing beside an orange ladder."
+                                    }
+                                },
+                                {
+                                    "width": 1067,
+                                    "height": 1600,
+                                    "image": {
+                                        "src": "/images/gallery/oakwood-loft-remodel-07-carpeted-staircase-buffalo-wy.webp",
+                                        "alt": "Patterned carpet covers the staircase between light-colored walls."
+                                    }
+                                },
+                                {
+                                    "width": 1024,
+                                    "height": 1536,
+                                    "image": {
+                                        "src": "/images/gallery/oakwood-loft-remodel-08-hardwood-landing-and-railing-buffalo-wy.webp",
+                                        "alt": "Hardwood loft landing with a wooden stair railing and windows at the far end."
+                                    }
+                                },
+                                {
+                                    "width": 1536,
+                                    "height": 1024,
+                                    "image": {
+                                        "src": "/images/gallery/oakwood-loft-remodel-09-open-loft-with-hardwood-floor-buffalo-wy.webp",
+                                        "alt": "Open loft with hardwood flooring, recessed lighting and a railing around the stair opening."
+                                    }
+                                },
+                                {
+                                    "width": 1536,
+                                    "height": 1024,
+                                    "image": {
+                                        "src": "/images/gallery/oakwood-loft-remodel-10-sliding-closet-doors-buffalo-wy.webp",
+                                        "alt": "White sliding closet doors partially reveal a hanging rod and built-in shelves."
+                                    }
+                                },
+                                {
+                                    "width": 1024,
+                                    "height": 1536,
+                                    "image": {
+                                        "src": "/images/gallery/oakwood-loft-remodel-11-wood-stair-railing-detail-buffalo-wy.webp",
+                                        "alt": "Close-up of the wooden stair railing beside the loft stair opening."
+                                    }
+                                },
+                                {
+                                    "width": 1536,
+                                    "height": 1024,
+                                    "image": {
+                                        "src": "/images/gallery/oakwood-loft-remodel-12-bathroom-and-walk-in-shower-buffalo-wy.webp",
+                                        "alt": "White vanity and toilet beside a walk-in shower with a pebble floor."
+                                    }
+                                },
+                                {
+                                    "width": 1536,
+                                    "height": 1024,
+                                    "image": {
+                                        "src": "/images/gallery/oakwood-loft-remodel-13-bedroom-and-exposed-brick-buffalo-wy.webp",
+                                        "alt": "Bed with white bedding beside exposed brick in a loft with hardwood floors."
+                                    }
+                                },
+                                {
+                                    "width": 1536,
+                                    "height": 1024,
+                                    "image": {
+                                        "src": "/images/gallery/oakwood-loft-remodel-14-bedroom-and-vaulted-ceiling-buffalo-wy.webp",
+                                        "alt": "Loft bedroom with a sloped ceiling, recessed lighting and two windows."
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "slug": "sportsmans-room",
+                            "badge": "HOME ADDITIONS",
+                            "title": "Sportsman’s Room",
+                            "location": "Sheridan, WY",
+                            "categories": [
+                                "HOME ADDITIONS"
+                            ],
+                            "photos": [
+                                {
+                                    "width": 1200,
+                                    "height": 800,
+                                    "image": {
+                                        "src": "/images/gallery/the-sportsmans-room-storage-room-interior-sheridan-wy.webp",
+                                        "alt": "View into the Sportsman’s Room from the doorway, with wood-look flooring and a wall of storage racks."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 800,
+                                    "image": {
+                                        "src": "/images/gallery/the-sportsmans-room-slatwall-and-storage-racks-sheridan-wy.webp",
+                                        "alt": "Close view of a wood-tone slatwall fitted with black brackets, wire racks, and a long shelf."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 800,
+                                    "image": {
+                                        "src": "/images/gallery/the-sportsmans-room-wall-mounted-storage-detail-sheridan-wy.webp",
+                                        "alt": "Angled view along the slatwall showing black mounting brackets, wire racks, and a dark shelf."
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "slug": "summit-trailhead-ministry",
+                            "badge": "COMMERCIAL",
+                            "title": "Summit Trailhead Ministry",
+                            "location": "Buffalo, WY",
+                            "categories": [
+                                "COMMERCIAL"
+                            ],
+                            "photos": [
+                                {
+                                    "width": 1600,
+                                    "height": 1200,
+                                    "image": {
+                                        "src": "/images/gallery/summit-trailhead-ministry-snowy-front-exterior-buffalo-wy.webp",
+                                        "alt": "Front of Summit Trailhead Ministry with a timber entry canopy, overhead door, and snow-covered foreground."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1200,
+                                    "image": {
+                                        "src": "/images/gallery/summit-trailhead-ministry-snowy-side-exterior-buffalo-wy.webp",
+                                        "alt": "Angled view of the metal-sided ministry building and its timber entrance across a snowy parking area."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1200,
+                                    "image": {
+                                        "src": "/images/gallery/summit-trailhead-ministry-finished-entry-and-contour-mural-buffalo-wy.webp",
+                                        "alt": "Glass entry doors and a topographic contour mural inside the finished ministry building."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1200,
+                                    "image": {
+                                        "src": "/images/gallery/summit-trailhead-ministry-finished-hall-and-overhead-door-buffalo-wy.webp",
+                                        "alt": "Finished hall with an overhead door, mountain-shaped wood panels, and bright ceiling lights."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1200,
+                                    "image": {
+                                        "src": "/images/gallery/summit-trailhead-ministry-mountain-wall-panels-and-bench-buffalo-wy.webp",
+                                        "alt": "Mountain-shaped wood panels with blue backlighting and a bench along the wall."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1200,
+                                    "image": {
+                                        "src": "/images/gallery/summit-trailhead-ministry-mountain-wall-and-stage-entry-buffalo-wy.webp",
+                                        "alt": "Wood mountain silhouettes line the wall beside a doorway and the stage."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1200,
+                                    "image": {
+                                        "src": "/images/gallery/summit-trailhead-ministry-finished-stage-and-screen-buffalo-wy.webp",
+                                        "alt": "Low stage with a large screen and diagonal accents against a dark backdrop."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1200,
+                                    "image": {
+                                        "src": "/images/gallery/summit-trailhead-ministry-contour-mural-beside-stage-buffalo-wy.webp",
+                                        "alt": "Topographic contour mural beside the stage and wood-trimmed doorways."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1200,
+                                    "image": {
+                                        "src": "/images/gallery/summit-trailhead-ministry-finished-lobby-and-counter-buffalo-wy.webp",
+                                        "alt": "Open lobby with a wood counter beneath an interior window set into the contour mural."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/summit-trailhead-ministry-exterior-site-work-buffalo-wy.webp",
+                                        "alt": "Excavator in the gravel lot outside the ministry building during construction."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/summit-trailhead-ministry-unfinished-interior-entry-buffalo-wy.webp",
+                                        "alt": "Unfinished interior with wood wall panels and a single door beside a bright overhead opening."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/summit-trailhead-ministry-unfinished-interior-and-overhead-opening-buffalo-wy.webp",
+                                        "alt": "Unfinished room with painted markings on the wood walls and daylight entering through a large overhead opening."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/summit-trailhead-ministry-exterior-house-wrap-and-entry-canopy-buffalo-wy.webp",
+                                        "alt": "House-wrapped exterior with open window bays and a covered timber entry during construction."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/summit-trailhead-ministry-interior-ceiling-installation-buffalo-wy.webp",
+                                        "alt": "Crew working inside the hall beneath exposed roof trusses and partially installed ceiling panels."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/summit-trailhead-ministry-interior-wall-and-roof-framing-buffalo-wy.webp",
+                                        "alt": "Worker inside the building beneath exposed wood roof trusses and beside open wall framing."
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "slug": "pediatric-physical-therapy-clinic",
+                            "badge": "COMMERCIAL",
+                            "title": "Pediatric/Physical Therapy Clinic",
+                            "location": "Buffalo, WY",
+                            "categories": [
+                                "COMMERCIAL"
+                            ],
+                            "photos": [
+                                {
+                                    "width": 1600,
+                                    "height": 1200,
+                                    "image": {
+                                        "src": "/images/gallery/pediatric-physical-therapy-clinic-front-exterior-and-entry-buffalo-wy.webp",
+                                        "alt": "Clinic exterior with covered entry steps and an American flag beside the parking area."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1200,
+                                    "image": {
+                                        "src": "/images/gallery/pediatric-physical-therapy-clinic-snowy-entry-and-flagpole-buffalo-wy.webp",
+                                        "alt": "Snow-covered steps at the clinic entrance beside an American flag."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1200,
+                                    "image": {
+                                        "src": "/images/gallery/pediatric-physical-therapy-clinic-snow-covered-exterior-wide-view-buffalo-wy.webp",
+                                        "alt": "Wide view of the clinic buildings across a snow-covered lot under an overcast sky."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1200,
+                                    "image": {
+                                        "src": "/images/gallery/pediatric-physical-therapy-clinic-finished-main-room-wide-view-buffalo-wy.webp",
+                                        "alt": "Wide view down the finished room with ceiling fans, recessed lights, and dark window trim."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 1600,
+                                    "image": {
+                                        "src": "/images/gallery/pediatric-physical-therapy-clinic-interior-ramp-and-handrail-buffalo-wy.webp",
+                                        "alt": "Interior ramp with a wall-mounted handrail and recessed ceiling lights."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 1600,
+                                    "image": {
+                                        "src": "/images/gallery/pediatric-physical-therapy-clinic-finished-hallway-buffalo-wy.webp",
+                                        "alt": "Finished hallway with neutral walls, dark flooring, and doors along the corridor."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1200,
+                                    "image": {
+                                        "src": "/images/gallery/pediatric-physical-therapy-clinic-finished-main-room-facing-windows-buffalo-wy.webp",
+                                        "alt": "Long finished room with dark-trimmed windows along both sides."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1200,
+                                    "image": {
+                                        "src": "/images/gallery/pediatric-physical-therapy-clinic-arched-interior-opening-buffalo-wy.webp",
+                                        "alt": "Dark-trimmed arch connects two rooms with light horizontal wall boards and wood-look flooring."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 1600,
+                                    "image": {
+                                        "src": "/images/gallery/pediatric-physical-therapy-clinic-curved-interior-steps-buffalo-wy.webp",
+                                        "alt": "Dark curved steps lead to a doorway beside light horizontal wall boards."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1200,
+                                    "image": {
+                                        "src": "/images/gallery/pediatric-physical-therapy-clinic-finished-main-room-recessed-lighting-buffalo-wy.webp",
+                                        "alt": "Recessed lights and ceiling fans above the finished main room with wood-look flooring."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1200,
+                                    "image": {
+                                        "src": "/images/gallery/pediatric-physical-therapy-clinic-finished-main-room-facing-arch-buffalo-wy.webp",
+                                        "alt": "Finished main room with light walls, dark trim, and an arch at the far end."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1200,
+                                    "image": {
+                                        "src": "/images/gallery/pediatric-physical-therapy-clinic-main-room-during-renovation-buffalo-wy.webp",
+                                        "alt": "Long room with exposed log walls, a ladder, and a worktable during renovation."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1200,
+                                    "image": {
+                                        "src": "/images/gallery/pediatric-physical-therapy-clinic-original-log-walled-nook-buffalo-wy.webp",
+                                        "alt": "Arched opening and exposed log walls in the nook during renovation."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 1600,
+                                    "image": {
+                                        "src": "/images/gallery/pediatric-physical-therapy-clinic-exterior-during-site-work-buffalo-wy.webp",
+                                        "alt": "Gravel work area and construction equipment outside the clinic building."
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "slug": "residential-duplex",
+                            "badge": "FRAMING",
+                            "title": "Residential Duplex",
+                            "location": "Sheridan, WY",
+                            "categories": [
+                                "FRAMING"
+                            ],
+                            "photos": [
+                                {
+                                    "width": 1600,
+                                    "height": 900,
+                                    "image": {
+                                        "src": "/images/gallery/residential-duplex-aerial-roof-truss-framing-sheridan-wy.webp",
+                                        "alt": "Aerial view of the duplex with exposed roof trusses and partially covered roof sections."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/residential-duplex-crew-setting-roof-trusses-sheridan-wy.webp",
+                                        "alt": "Crew members position roof trusses above the sheathed duplex walls."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/residential-duplex-sheathed-side-wall-and-trusses-sheridan-wy.webp",
+                                        "alt": "Wood-sheathed side wall with open window bays and roof trusses overhead."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/residential-duplex-front-wall-and-gable-framing-sheridan-wy.webp",
+                                        "alt": "Front of the duplex with exposed wall sheathing and partially wrapped gables."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/residential-duplex-house-wrapped-exterior-and-shingled-roof-sheridan-wy.webp",
+                                        "alt": "Angled view of the house-wrapped duplex with installed windows and a shingled roof."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/residential-duplex-front-entry-and-window-installation-sheridan-wy.webp",
+                                        "alt": "Installed windows flank an open entry beneath a shingled gable on the house-wrapped duplex."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/residential-duplex-front-elevation-roof-framing-sheridan-wy.webp",
+                                        "alt": "Crew member works at the front gable while exposed roof trusses span the duplex."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/residential-duplex-crew-on-exposed-roof-trusses-sheridan-wy.webp",
+                                        "alt": "Framing crew works along exposed roof trusses against a clear blue sky."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/residential-duplex-gable-work-from-ladder-sheridan-wy.webp",
+                                        "alt": "Worker on a ladder reaches the edge of a wrapped gable above the sheathed wall."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/residential-duplex-wall-framing-and-ladders-sheridan-wy.webp",
+                                        "alt": "Framing crew works from ladders beside the sheathed duplex wall and exposed roof framing."
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "slug": "meadowbrook-residence",
+                            "badge": "FRAMING",
+                            "title": "Meadowbrook Residence",
+                            "location": "Buffalo, WY",
+                            "categories": [
+                                "FRAMING"
+                            ],
+                            "photos": [
+                                {
+                                    "width": 1200,
+                                    "height": 800,
+                                    "image": {
+                                        "src": "/images/gallery/meadowbrook-residence-interior-wall-studs-buffalo-wy.webp",
+                                        "alt": "Exposed wood studs meet at an interior corner beneath open roof trusses."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 800,
+                                    "image": {
+                                        "src": "/images/gallery/meadowbrook-residence-exposed-roof-trusses-buffalo-wy.webp",
+                                        "alt": "View upward through rows of exposed wood roof trusses inside the residence."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/meadowbrook-residence-garage-interior-facing-open-bay-buffalo-wy.webp",
+                                        "alt": "Unfinished garage interior with exposed wall studs and ceiling trusses leading toward an open garage bay."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/meadowbrook-residence-garage-interior-facing-side-door-buffalo-wy.webp",
+                                        "alt": "Concrete garage floor and exposed wood framing beside a white side door."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/meadowbrook-residence-rear-roof-sheathing-and-porch-buffalo-wy.webp",
+                                        "alt": "Unfinished roof sheathing above house-wrapped rear walls and a recessed porch."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 800,
+                                    "image": {
+                                        "src": "/images/gallery/meadowbrook-residence-rear-elevation-and-inset-porch-buffalo-wy.webp",
+                                        "alt": "Rear elevation showing an inset porch between house-wrapped walls beneath exposed roof sheathing."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/meadowbrook-residence-rear-corner-and-covered-porch-buffalo-wy.webp",
+                                        "alt": "Angled rear view of the house-wrapped residence with exposed roof sheathing and an inset covered porch."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/meadowbrook-residence-side-gables-and-windows-buffalo-wy.webp",
+                                        "alt": "Side elevation with overlapping gables, house wrap, and two small horizontal windows."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 800,
+                                    "image": {
+                                        "src": "/images/gallery/meadowbrook-residence-straight-on-front-framing-buffalo-wy.webp",
+                                        "alt": "Straight-on view of the front gable, timber entry posts, and two unfinished garage openings."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 800,
+                                    "image": {
+                                        "src": "/images/gallery/meadowbrook-residence-front-framing-from-driveway-buffalo-wy.webp",
+                                        "alt": "View across the dirt drive toward the wrapped front walls, sheathed roof, and open garage bays."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/meadowbrook-residence-front-and-garage-bays-buffalo-wy.webp",
+                                        "alt": "Front of the house under construction with two open garage bays, exposed roof sheathing, and tire tracks in the dirt."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/meadowbrook-residence-angled-front-and-entry-gable-buffalo-wy.webp",
+                                        "alt": "Angled view of the front entry gable, timber porch posts, and attached garage during construction."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/meadowbrook-residence-timber-framed-front-entry-buffalo-wy.webp",
+                                        "alt": "Exposed timber posts frame the double entry doors beneath a gable with unfinished roof sheathing."
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "slug": "high-plains-estate",
+                            "badge": "FRAMING",
+                            "title": "High Plains Estate",
+                            "location": "Sheridan, WY",
+                            "categories": [
+                                "FRAMING"
+                            ],
+                            "photos": [
+                                {
+                                    "width": 1200,
+                                    "height": 510,
+                                    "image": {
+                                        "src": "/images/gallery/high-plains-estate-interior-wall-framing-panorama-sheridan-wy.webp",
+                                        "alt": "Panoramic view of exposed wall studs and temporary bracing across the interior."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 900,
+                                    "image": {
+                                        "src": "/images/gallery/high-plains-estate-wall-framing-and-exterior-sheathing-sheridan-wy.webp",
+                                        "alt": "Open wall framing and green exterior sheathing viewed from the dirt work area."
+                                    }
+                                },
+                                {
+                                    "width": 1448,
+                                    "height": 1086,
+                                    "image": {
+                                        "src": "/images/gallery/high-plains-estate-elevated-framing-and-crane-sheridan-wy.webp",
+                                        "alt": "Elevated view of exposed wood framing and a crane against distant mountains."
+                                    }
+                                },
+                                {
+                                    "width": 800,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/high-plains-estate-crane-lifting-framed-section-sheridan-wy.webp",
+                                        "alt": "Crane cable above a framed section as the crew works beside the shop’s wide openings."
+                                    }
+                                },
+                                {
+                                    "width": 800,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/high-plains-estate-roof-deck-and-wall-framing-sheridan-wy.webp",
+                                        "alt": "View from the sheathed roof deck across upright wood studs and headers."
+                                    }
+                                },
+                                {
+                                    "width": 800,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/high-plains-estate-interior-roof-trusses-sheridan-wy.webp",
+                                        "alt": "Rows of open wood roof trusses above the framed interior and stacked lumber."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 900,
+                                    "image": {
+                                        "src": "/images/gallery/high-plains-estate-aerial-roof-sheathing-sheridan-wy.webp",
+                                        "alt": "Elevated view of intersecting roof gables covered in exposed wood sheathing."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1200,
+                                    "image": {
+                                        "src": "/images/gallery/high-plains-estate-green-sheathed-exterior-and-porch-sheridan-wy.webp",
+                                        "alt": "Green-sheathed walls and timber porch posts beneath several roof gables."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 1600,
+                                    "image": {
+                                        "src": "/images/gallery/high-plains-estate-timber-gable-and-entry-posts-sheridan-wy.webp",
+                                        "alt": "Tall timber posts and an exposed gable truss frame the front entry."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 1600,
+                                    "image": {
+                                        "src": "/images/gallery/high-plains-estate-shop-gable-and-work-area-sheridan-wy.webp",
+                                        "alt": "Green-sheathed shop gable beside a dirt work area with construction materials."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1200,
+                                    "image": {
+                                        "src": "/images/gallery/high-plains-estate-shop-exterior-from-dirt-drive-sheridan-wy.webp",
+                                        "alt": "Shop gable and exterior wall seen from the dirt driveway beside the house."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1200,
+                                    "image": {
+                                        "src": "/images/gallery/high-plains-estate-rear-exterior-and-shop-bay-sheridan-wy.webp",
+                                        "alt": "Rear view of green-sheathed walls and a large open bay on the shop."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1200,
+                                    "image": {
+                                        "src": "/images/gallery/high-plains-estate-rear-elevation-wide-view-sheridan-wy.webp",
+                                        "alt": "Wide rear elevation of the connected house and shop across a grassy area."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1200,
+                                    "image": {
+                                        "src": "/images/gallery/high-plains-estate-wide-exterior-under-clouds-sheridan-wy.webp",
+                                        "alt": "Wide view of the house and shop under construction across a dirt lot beneath gray clouds."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1200,
+                                    "image": {
+                                        "src": "/images/gallery/high-plains-estate-covered-porch-and-front-gables-sheridan-wy.webp",
+                                        "alt": "Long covered porch with timber posts below a series of dark roof gables."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 900,
+                                    "image": {
+                                        "src": "/images/gallery/high-plains-estate-wide-front-exterior-sheridan-wy.webp",
+                                        "alt": "Wide view of High Plains Estate under construction with multiple roof gables and a timber entry."
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "slug": "prairie-workshop",
+                            "badge": "FRAMING",
+                            "title": "Prairie Workshop",
+                            "location": "Sheridan, WY",
+                            "categories": [
+                                "FRAMING"
+                            ],
+                            "photos": [
+                                {
+                                    "width": 1600,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/prairie-workshop-exterior-framing-and-temporary-braces-sheridan-wy.webp",
+                                        "alt": "Workshop walls under construction with long temporary braces and a ladder at the corner."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 800,
+                                    "image": {
+                                        "src": "/images/gallery/prairie-workshop-exterior-wall-framing-and-braces-sheridan-wy.webp",
+                                        "alt": "Corner view of the sheathed workshop walls with diagonal bracing and open window bays."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 800,
+                                    "image": {
+                                        "src": "/images/gallery/prairie-workshop-interior-studs-and-concrete-slab-sheridan-wy.webp",
+                                        "alt": "Exposed wall studs cast shadows across the workshop’s concrete slab."
+                                    }
+                                },
+                                {
+                                    "width": 1067,
+                                    "height": 1600,
+                                    "image": {
+                                        "src": "/images/gallery/prairie-workshop-crew-cutting-timber-sheridan-wy.webp",
+                                        "alt": "Worker uses a circular saw to cut a timber while a coworker stands beside him."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/prairie-workshop-crew-fitting-timber-connection-sheridan-wy.webp",
+                                        "alt": "Two crew members work together on a timber connection in front of the workshop."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 800,
+                                    "image": {
+                                        "src": "/images/gallery/prairie-workshop-crew-positioning-header-beam-sheridan-wy.webp",
+                                        "alt": "Crew on ladders guides a timber header into position as a lift supports it."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/prairie-workshop-worker-fitting-raised-header-sheridan-wy.webp",
+                                        "alt": "Worker leans over a raised timber header beside the forks of a lift."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 800,
+                                    "image": {
+                                        "src": "/images/gallery/prairie-workshop-front-wall-and-wide-opening-sheridan-wy.webp",
+                                        "alt": "Partially sheathed front wall with a wide opening and exposed studs above it"
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "slug": "woodland-residence",
+                            "badge": "FRAMING",
+                            "title": "Woodland Residence",
+                            "location": "Story, WY",
+                            "categories": [
+                                "FRAMING"
+                            ],
+                            "photos": [
+                                {
+                                    "width": 1448,
+                                    "height": 1086,
+                                    "image": {
+                                        "src": "/images/gallery/woodland-residence-shed-roof-framing-and-open-window-bays-story-wy.webp",
+                                        "alt": "Shed-roof home under construction with exposed roof framing, open window bays, and patchy snow among the trees."
+                                    }
+                                },
+                                {
+                                    "width": 1086,
+                                    "height": 1448,
+                                    "image": {
+                                        "src": "/images/gallery/woodland-residence-house-wrapped-exterior-in-snow-story-wy.webp",
+                                        "alt": "House-wrapped exterior with installed windows and exposed roof rafters, surrounded by snow-covered trees."
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "slug": "buffalo-dental-clinic-build",
+                            "badge": "FRAMING",
+                            "title": "Buffalo Dental Clinic Build",
+                            "location": "Sheridan, WY",
+                            "categories": [
+                                "FRAMING"
+                            ],
+                            "photos": [
+                                {
+                                    "width": 1600,
+                                    "height": 900,
+                                    "image": {
+                                        "src": "/images/gallery/buffalo-dental-clinic-build-aerial-corner-view-roof-framing-sheridan-wy.webp",
+                                        "alt": "Angled aerial view of the dental clinic with green exterior sheathing, open roof trusses, and timber porch posts."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 900,
+                                    "image": {
+                                        "src": "/images/gallery/buffalo-dental-clinic-build-aerial-front-view-roof-trusses-sheridan-wy.webp",
+                                        "alt": "Aerial front view of the clinic showing exposed roof trusses above green-sheathed walls and a timber porch."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 900,
+                                    "image": {
+                                        "src": "/images/gallery/buffalo-dental-clinic-build-crew-installing-roof-sheathing-sheridan-wy.webp",
+                                        "alt": "Workers on the clinic roof beside installed sheathing and a section of exposed wood trusses."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 900,
+                                    "image": {
+                                        "src": "/images/gallery/buffalo-dental-clinic-build-front-elevation-partial-roof-sheathing-sheridan-wy.webp",
+                                        "alt": "Front of the clinic with green wall sheathing, timber porch posts, and partially installed roof sheathing."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 900,
+                                    "image": {
+                                        "src": "/images/gallery/buffalo-dental-clinic-build-aerial-site-view-roof-sheathing-sheridan-wy.webp",
+                                        "alt": "Wide aerial view of the clinic site with roof sheathing installed around a central section of exposed trusses."
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "slug": "homestead-residence",
+                            "badge": "FRAMING",
+                            "title": "Homestead Residence",
+                            "location": "Laramie, WY",
+                            "categories": [
+                                "FRAMING"
+                            ],
+                            "photos": [
+                                {
+                                    "width": 1600,
+                                    "height": 1200,
+                                    "image": {
+                                        "src": "/images/gallery/homestead-residence-01-snowy-roof-trusses-laramie-wy.webp",
+                                        "alt": "Exposed roof trusses and wood wall framing above a snow-covered work platform."
+                                    }
+                                },
+                                {
+                                    "width": 1448,
+                                    "height": 1086,
+                                    "image": {
+                                        "src": "/images/gallery/homestead-residence-02-house-wrap-and-roof-sheathing-laramie-wy.webp",
+                                        "alt": "House under construction with exposed roof sheathing, house wrap and a covered porch at a snowy site."
+                                    }
+                                },
+                                {
+                                    "width": 1448,
+                                    "height": 1086,
+                                    "image": {
+                                        "src": "/images/gallery/homestead-residence-03-finished-exterior-and-driveway-laramie-wy.webp",
+                                        "alt": "Finished home with a covered front porch and three garage doors at the end of a curved concrete driveway."
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "slug": "old-highway-residence",
+                            "badge": "FRAMING",
+                            "title": "Old Highway Residence",
+                            "location": "Buffalo, WY",
+                            "categories": [
+                                "FRAMING"
+                            ],
+                            "photos": [
+                                {
+                                    "width": 1600,
+                                    "height": 1200,
+                                    "image": {
+                                        "src": "/images/gallery/old-highway-residence-01-exterior-wall-and-roof-sheathing-buffalo-wy.webp",
+                                        "alt": "Wood sheathing covers the walls and roof of the house, with open window and door bays beneath the porch roof."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1200,
+                                    "image": {
+                                        "src": "/images/gallery/old-highway-residence-02-timber-porch-detail-buffalo-wy.webp",
+                                        "alt": "Timber posts and a wood ceiling frame the covered porch beside white vertical siding and black-trimmed windows."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1200,
+                                    "image": {
+                                        "src": "/images/gallery/old-highway-residence-03-finished-exterior-buffalo-wy.webp",
+                                        "alt": "Single-story home with white vertical siding, a dark shingled roof and a covered entry supported by timber posts."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 1600,
+                                    "image": {
+                                        "src": "/images/gallery/old-highway-residence-04-vaulted-living-room-and-fireplace-buffalo-wy.webp",
+                                        "alt": "Vaulted living room with a stone fireplace, wood mantel and ceiling fan against a dark accent wall."
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "slug": "emerald-park-residence",
+                            "badge": "FRAMING",
+                            "title": "Emerald Park Residence",
+                            "location": "Buffalo, WY",
+                            "categories": [
+                                "FRAMING"
+                            ],
+                            "photos": [
+                                {
+                                    "width": 1600,
+                                    "height": 1200,
+                                    "image": {
+                                        "src": "/images/gallery/emerald-park-residence-01-garage-framing-and-crew-buffalo-wy.webp",
+                                        "alt": "Crew works near the roofline of a green-sheathed garage with a boom lift parked in front."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 1600,
+                                    "image": {
+                                        "src": "/images/gallery/emerald-park-residence-02-entry-truss-and-roof-deck-buffalo-wy.webp",
+                                        "alt": "Timber entry truss stands in front of a partially covered roof deck, with a worker on the roof and lumber in the foreground."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1200,
+                                    "image": {
+                                        "src": "/images/gallery/emerald-park-residence-03-front-entry-and-roof-underlayment-buffalo-wy.webp",
+                                        "alt": "Green-sheathed house with roof underlayment and a tall timber-framed entry beneath an overcast sky."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 1600,
+                                    "image": {
+                                        "src": "/images/gallery/emerald-park-residence-04-view-through-timber-entry-buffalo-wy.webp",
+                                        "alt": "View of the open lot through the timber entry, framed by exposed rafters and a triangular truss."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 1600,
+                                    "image": {
+                                        "src": "/images/gallery/emerald-park-residence-05-timber-gable-joinery-buffalo-wy.webp",
+                                        "alt": "Low-angle close-up of the timber entry truss, diagonal braces and exposed rafters against a blue sky."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1200,
+                                    "image": {
+                                        "src": "/images/gallery/emerald-park-residence-06-front-elevation-with-shingled-roof-buffalo-wy.webp",
+                                        "alt": "Front elevation with green wall sheathing, a dark shingled roof, two dormers and a timber entry."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 1600,
+                                    "image": {
+                                        "src": "/images/gallery/emerald-park-residence-07-distant-view-across-field-buffalo-wy.webp",
+                                        "alt": "Distant view of the green-sheathed house across a grassy field, with a vehicle mirror at the lower left."
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "slug": "cabin-in-the-woods",
+                            "badge": "FRAMING",
+                            "title": "Cabin in The Woods",
+                            "location": "Bighorn Mountains, WY",
+                            "categories": [
+                                "FRAMING"
+                            ],
+                            "photos": [
+                                {
+                                    "width": 1600,
+                                    "height": 901,
+                                    "image": {
+                                        "src": "/images/gallery/cabin-in-the-woods-01-wall-framing-and-boom-lift-bighorn-mountains-wy.webp",
+                                        "alt": "Green-sheathed cabin wall with an open doorway and a boom lift beside the framing crew."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 901,
+                                    "image": {
+                                        "src": "/images/gallery/cabin-in-the-woods-02-gable-framing-and-materials-bighorn-mountains-wy.webp",
+                                        "alt": "Cabin with exposed timber framing on the gable end, with stacked lumber and trailers in the clearing."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 901,
+                                    "image": {
+                                        "src": "/images/gallery/cabin-in-the-woods-03-framing-site-across-meadow-bighorn-mountains-wy.webp",
+                                        "alt": "Partially framed cabin at the edge of a pine forest, viewed across a grassy meadow."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1200,
+                                    "image": {
+                                        "src": "/images/gallery/cabin-in-the-woods-04-exposed-roof-trusses-bighorn-mountains-wy.webp",
+                                        "alt": "Side view of the green-sheathed cabin with exposed roof trusses and open window bays."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1200,
+                                    "image": {
+                                        "src": "/images/gallery/cabin-in-the-woods-05-sheathed-gable-and-roof-deck-bighorn-mountains-wy.webp",
+                                        "alt": "Green-sheathed cabin with a partially decked roof and a large lower window opening beside the woods."
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "slug": "exterior-upgrade",
+                            "badge": "EIFS",
+                            "title": "Exterior Upgrade",
+                            "location": "Buffalo, WY",
+                            "categories": [
+                                "EIFS"
+                            ],
+                            "cover": 4,
+                            "photos": [
+                                {
+                                    "width": 1600,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/exterior-upgrade-eifs-01-side-wall-weather-barrier-buffalo-wy.webp",
+                                        "alt": "Green weather barrier covers the side wall beside a narrow walkway and shrubs."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/exterior-upgrade-eifs-02-corner-insulation-and-scaffolding-buffalo-wy.webp",
+                                        "alt": "White insulation panels cover the exterior corner, with scaffolding, a yellow ladder and protective plastic between evergreen trees."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/exterior-upgrade-eifs-03-side-wall-insulation-installation-buffalo-wy.webp",
+                                        "alt": "Insulation panels and scaffolding line the wall behind an evergreen, with a yellow ladder at the far end."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/exterior-upgrade-eifs-04-front-wall-insulation-and-materials-buffalo-wy.webp",
+                                        "alt": "White insulation panels surround the front windows, with scaffolding and stacked materials beside the entry steps."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/exterior-upgrade-eifs-05-finished-front-exterior-buffalo-wy.webp",
+                                        "alt": "Finished front exterior with cream and brown EIFS, concrete entry steps and a walkway across the lawn."
+                                    }
+                                },
+                                {
+                                    "width": 1067,
+                                    "height": 1600,
+                                    "image": {
+                                        "src": "/images/gallery/exterior-upgrade-eifs-06-finished-side-wall-and-walkway-buffalo-wy.webp",
+                                        "alt": "Narrow walkway beside the finished cream and brown EIFS side wall."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/exterior-upgrade-eifs-07-two-tone-eifs-texture-buffalo-wy.webp",
+                                        "alt": "Close-up of the textured brown EIFS below the trim line separating it from the cream upper wall."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/exterior-upgrade-eifs-08-finished-corner-and-downspout-buffalo-wy.webp",
+                                        "alt": "Finished two-tone exterior corner with two windows and a downspout between evergreen trees."
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "slug": "prairie-drive-garage",
+                            "badge": "GARAGES/SHOPS",
+                            "title": "Prairie Drive Garage",
+                            "location": "Buffalo, WY",
+                            "categories": [
+                                "GARAGES/SHOPS"
+                            ],
+                            "photos": [
+                                {
+                                    "width": 1200,
+                                    "height": 675,
+                                    "group": "Finished garage",
+                                    "image": {
+                                        "src": "/images/gallery/prairie-drive-garage-aerial-attached-garage-buffalo-wy.webp",
+                                        "alt": "Angled aerial view of the finished garage addition connecting to the existing home."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 675,
+                                    "group": "Finished garage",
+                                    "image": {
+                                        "src": "/images/gallery/prairie-drive-garage-side-exterior-buffalo-wy.webp",
+                                        "alt": "Side view of the finished garage addition with light siding, windows, and a gravel path."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 675,
+                                    "group": "Finished garage",
+                                    "image": {
+                                        "src": "/images/gallery/prairie-drive-garage-aerial-home-and-garage-buffalo-wy.webp",
+                                        "alt": "Wide aerial view of the home and attached garage against open fields."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 800,
+                                    "group": "Finished garage",
+                                    "image": {
+                                        "src": "/images/gallery/prairie-drive-garage-front-exterior-buffalo-wy.webp",
+                                        "alt": "Front of the home and attached garage with vehicles parked on the gravel drive."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 675,
+                                    "group": "Finished garage",
+                                    "image": {
+                                        "src": "/images/gallery/prairie-drive-garage-aerial-garage-and-driveway-buffalo-wy.webp",
+                                        "alt": "Aerial view of the finished garage addition with a wide overhead door and concrete driveway."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 800,
+                                    "group": "During construction",
+                                    "image": {
+                                        "src": "/images/gallery/prairie-drive-garage-interior-framing-buffalo-wy.webp",
+                                        "alt": "Exposed roof trusses, wall studs, and window openings inside the garage addition."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 800,
+                                    "group": "During construction",
+                                    "image": {
+                                        "src": "/images/gallery/prairie-drive-garage-exterior-construction-buffalo-wy.webp",
+                                        "alt": "Crew working from ladders on the house-wrapped wall above the existing garage bays."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 800,
+                                    "group": "During construction",
+                                    "image": {
+                                        "src": "/images/gallery/prairie-drive-garage-concrete-slab-buffalo-wy.webp",
+                                        "alt": "New concrete slab beside the house before the garage walls were framed."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 800,
+                                    "group": "During construction",
+                                    "image": {
+                                        "src": "/images/gallery/prairie-drive-garage-wall-framing-buffalo-wy.webp",
+                                        "alt": "Exposed wood wall studs and temporary bracing forming the garage addition."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 800,
+                                    "group": "During construction",
+                                    "image": {
+                                        "src": "/images/gallery/prairie-drive-garage-exterior-wall-sheathing-buffalo-wy.webp",
+                                        "alt": "Worker installing exterior sheathing beside the tall garage door opening."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 800,
+                                    "group": "During construction",
+                                    "image": {
+                                        "src": "/images/gallery/prairie-drive-garage-roofing-in-progress-buffalo-wy.webp",
+                                        "alt": "Crew working on the shingled roof above the original garage bays"
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "slug": "klondike-deck",
+                            "badge": "OTHER PROJECTS",
+                            "title": "Klondike Deck",
+                            "subtitle": "Custom Stairs & Decks",
+                            "location": "Buffalo, WY",
+                            "categories": [
+                                "OTHER PROJECTS"
+                            ],
+                            "photos": [
+                                {
+                                    "width": 800,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/klondike-deck-covered-deck-and-stairs-buffalo-wy.webp",
+                                        "alt": "Wood stairs lead to a covered deck beside a brick home in Buffalo, Wyoming."
+                                    }
+                                },
+                                {
+                                    "width": 800,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/klondike-deck-covered-deck-entrance-buffalo-wy.webp",
+                                        "alt": "View up the wood steps along the covered deck toward the back door."
+                                    }
+                                },
+                                {
+                                    "width": 800,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/klondike-deck-covered-deck-exterior-buffalo-wy.webp",
+                                        "alt": "Angled view of the covered deck and its concrete support column beside the brick home."
+                                    }
+                                },
+                                {
+                                    "width": 800,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/klondike-deck-timber-roof-and-support-column-buffalo-wy.webp",
+                                        "alt": "Side view of the timber roof framing and round concrete column above the deck."
+                                    }
+                                },
+                                {
+                                    "width": 800,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/klondike-deck-entry-before-construction-buffalo-wy.webp",
+                                        "alt": "Front view of the covered entry before deck construction, with wood steps and a round concrete column."
+                                    }
+                                },
+                                {
+                                    "width": 800,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/klondike-deck-gravel-walkway-before-installation-buffalo-wy.webp",
+                                        "alt": "Gravel walkway under the entry roof before the deck was installed."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 900,
+                                    "image": {
+                                        "src": "/images/gallery/klondike-deck-rear-exterior-before-installation-buffalo-wy.webp",
+                                        "alt": "Rear of the brick home before deck installation, with the covered entry beside the garage."
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "slug": "pine-deck-restructure",
+                            "badge": "OTHER PROJECTS",
+                            "title": "Pine Deck Restructure",
+                            "location": "Sheridan, WY",
+                            "categories": [
+                                "OTHER PROJECTS"
+                            ],
+                            "photos": [
+                                {
+                                    "width": 1243,
+                                    "height": 1265,
+                                    "image": {
+                                        "src": "/images/gallery/pine-deck-restructure-finished-wood-porch-sheridan-wy.webp",
+                                        "alt": "Finished raised wood porch with timber posts, black metal railing, and a concrete path at the steps."
+                                    }
+                                },
+                                {
+                                    "width": 1233,
+                                    "height": 1275,
+                                    "image": {
+                                        "src": "/images/gallery/pine-deck-restructure-covered-porch-front-view-sheridan-wy.webp",
+                                        "alt": "Front view of the covered wood porch with wide steps, timber posts, and black metal railing."
+                                    }
+                                },
+                                {
+                                    "width": 1254,
+                                    "height": 1254,
+                                    "image": {
+                                        "src": "/images/gallery/pine-deck-restructure-deck-stairs-and-railing-sheridan-wy.webp",
+                                        "alt": "Angled view of the deck stairs with a wood handrail beside black metal porch balusters."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 900,
+                                    "image": {
+                                        "src": "/images/gallery/pine-deck-restructure-fresh-concrete-walkway-sheridan-wy.webp",
+                                        "alt": "Fresh concrete walkway branching across the yard toward the covered rear entry."
+                                    }
+                                },
+                                {
+                                    "width": 599,
+                                    "height": 799,
+                                    "image": {
+                                        "src": "/images/gallery/pine-deck-restructure-walkway-site-preparation-sheridan-wy.webp",
+                                        "alt": "Worker preparing the ground for the walkway beside the rear entry and temporary wood supports."
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "slug": "timber-work",
+                            "badge": "OTHER PROJECTS",
+                            "title": "Timber Work",
+                            "location": "Walden, CO",
+                            "categories": [
+                                "OTHER PROJECTS"
+                            ],
+                            "photos": [
+                                {
+                                    "width": 800,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/timber-work-entry-gable-and-timber-truss-walden-co.webp",
+                                        "alt": "Timber posts and an exposed gable truss frame a dark entry door set in a stone exterior."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 900,
+                                    "image": {
+                                        "src": "/images/gallery/timber-work-exterior-gable-and-picture-windows-walden-co.webp",
+                                        "alt": "Exposed timber truss above large picture windows, with a ladder in front of the wood-sided exterior."
+                                    }
+                                },
+                                {
+                                    "width": 800,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/timber-work-interior-wood-paneling-walden-co.webp",
+                                        "alt": "Light wood paneling rises to the peak of a vaulted wall beside an open doorway."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 900,
+                                    "image": {
+                                        "src": "/images/gallery/timber-work-wood-staircase-and-railing-walden-co.webp",
+                                        "alt": "Wood staircase with turned balusters and carved newel posts leading to an upper landing."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 900,
+                                    "image": {
+                                        "src": "/images/gallery/timber-work-vaulted-ceiling-timber-trusses-walden-co.webp",
+                                        "alt": "Dark exposed timber trusses span a vaulted ceiling above large windows overlooking the landscape."
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "slug": "composite-stairway",
+                            "badge": "OTHER PROJECTS",
+                            "title": "Composite Stairway",
+                            "location": "Buffalo, WY",
+                            "categories": [
+                                "OTHER PROJECTS"
+                            ],
+                            "photos": [
+                                {
+                                    "width": 1600,
+                                    "height": 900,
+                                    "image": {
+                                        "src": "/images/gallery/custom-composite-deck-stairs-home-buffalo-wy.webp",
+                                        "alt": "Aerial view of a Buffalo, Wyoming home featuring a wraparound covered deck, cable railings, and wide composite stairs."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 900,
+                                    "image": {
+                                        "src": "/images/gallery/composite-stairway-covered-deck-buffalo-wy.webp",
+                                        "alt": "Aerial view of a custom composite stairway with brown treads and gray risers connecting to a covered wooden deck in Buffalo, Wyoming."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 800,
+                                    "image": {
+                                        "src": "/images/gallery/composite-stairway-installation-buffalo-wy.webp",
+                                        "alt": "Side view of a composite stairway under construction, showing exposed wooden framing and partially installed treads covered in snow."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 800,
+                                    "image": {
+                                        "src": "/images/gallery/custom-composite-stairs-framing-buffalo-wy.webp",
+                                        "alt": "Front view of a wide outdoor composite stairway during installation, with exposed framing and snow-covered steps leading to a covered deck."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 800,
+                                    "image": {
+                                        "src": "/images/gallery/custom-composite-stairway-wood-railing-buffalo-wy.webp",
+                                        "alt": "Angled view of a completed wide composite stairway featuring contrasting brown and gray steps and wooden railings leading to a covered porch."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 800,
+                                    "image": {
+                                        "src": "/images/gallery/finished-composite-deck-stairs-buffalo-wy.webp",
+                                        "alt": "Front view of a completed composite deck stairway with brown treads, gray risers, and wooden handrails in Buffalo, Wyoming."
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "slug": "rustic-timber-carport",
+                            "badge": "OTHER PROJECTS",
+                            "title": "Rustic Timber Carport",
+                            "location": "Buffalo, WY",
+                            "categories": [
+                                "OTHER PROJECTS"
+                            ],
+                            "photos": [
+                                {
+                                    "width": 1054,
+                                    "height": 790,
+                                    "image": {
+                                        "src": "/images/gallery/custom-timber-carport-post-beam-construction-buffalo-wy.webp",
+                                        "alt": "Interior view of a completed timber carport with exposed wooden beams, diagonal knee braces, a metal roof, and gravel parking surface in Buffalo, Wyoming."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 900,
+                                    "image": {
+                                        "src": "/images/gallery/completed-rustic-timber-carport-buffalo-wy.webp",
+                                        "alt": "Side view of a completed rustic timber carport in Buffalo, Wyoming, featuring a sloped metal roof, horizontal wooden privacy wall, and open parking area."
+                                    }
+                                },
+                                {
+                                    "width": 800,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/rustic-timber-carport-framing-buffalo-wy.webp",
+                                        "alt": "Timber carport under construction in Buffalo, Wyoming, featuring large wooden posts, exposed roof rafters, and temporary diagonal braces."
+                                    }
+                                },
+                                {
+                                    "width": 800,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/custom-wood-carport-roof-framing-buffalo-wy.webp",
+                                        "alt": "Front view of a custom wooden carport during construction, showing its post-and-beam structure and open roof framing on a snowy property in Buffalo, Wyoming."
+                                    }
+                                },
+                                {
+                                    "width": 800,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/timber-carport-roof-installation-buffalo-wy.webp",
+                                        "alt": "Construction worker installing the roof of a rustic timber carport, with wooden roof decking, support posts, and ladders visible beneath the structure."
+                                    }
+                                },
+                                {
+                                    "width": 800,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/rustic-timber-carport-front-view-buffalo-wy.webp",
+                                        "alt": "Front view of a completed rustic timber carport in Buffalo, Wyoming, featuring exposed wooden posts and beams, a sloped metal roof, and spacious gravel parking area."
+                                    }
+                                },
+                                {
+                                    "width": 800,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/custom-timber-carport-post-beam-details-buffalo-wy.webp",
+                                        "alt": "Close-up of a custom timber carport showing substantial wooden support posts, exposed roof decking, diagonal knee braces, and metal post bases in Buffalo, Wyoming."
+                                    }
+                                },
+                                {
+                                    "width": 800,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/rustic-wood-carport-side-view-buffalo-wy.webp",
+                                        "alt": "Angled exterior view of a rustic wooden carport in Buffalo, Wyoming, featuring an open-sided post-and-beam structure, sloped roof, and horizontal wood privacy wall."
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "slug": "rustic-timber-entrance",
+                            "badge": "OTHER PROJECTS",
+                            "title": "Rustic Timber Entrance",
+                            "location": "Buffalo, WY",
+                            "categories": [
+                                "OTHER PROJECTS"
+                            ],
+                            "photos": [
+                                {
+                                    "width": 1600,
+                                    "height": 1200,
+                                    "image": {
+                                        "src": "/images/gallery/rustic-timber-entrance-completed-front-entry-buffalo-wy.webp",
+                                        "alt": "Completed timber-framed entrance with a gabled roof and stone cladding beside a concrete driveway."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 900,
+                                    "image": {
+                                        "src": "/images/gallery/rustic-timber-entrance-front-entry-during-construction-buffalo-wy.webp",
+                                        "alt": "Scaffolding stands beneath the timber gable and between the wood posts during construction."
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "slug": "carrington-patio",
+                            "badge": "OTHER PROJECTS",
+                            "title": "Carrington Patio",
+                            "location": "Buffalo, WY",
+                            "categories": [
+                                "OTHER PROJECTS"
+                            ],
+                            "photos": [
+                                {
+                                    "width": 1200,
+                                    "height": 900,
+                                    "image": {
+                                        "src": "/images/gallery/carrington-patio-finished-curved-patio-wide-view-buffalo-wy.webp",
+                                        "alt": "Wide view of the curved backyard patio, rock-edged planting bed, and lawn beside the house."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 900,
+                                    "image": {
+                                        "src": "/images/gallery/carrington-patio-finished-expanded-concrete-patio-buffalo-wy.webp",
+                                        "alt": "Expanded concrete patio wraps around the back of the house, with curved steps facing the yard."
+                                    }
+                                },
+                                {
+                                    "width": 800,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/carrington-patio-finished-backyard-patio-and-stairs-buffalo-wy.webp",
+                                        "alt": "Curved concrete steps lead from a finished backyard patio past a border of landscape rocks."
+                                    }
+                                },
+                                {
+                                    "width": 800,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/carrington-patio-finished-outdoor-seating-area-buffalo-wy.webp",
+                                        "alt": "Patio chairs and a table sit on the finished concrete patio above wide curved steps."
+                                    }
+                                },
+                                {
+                                    "width": 800,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/carrington-patio-finished-curved-concrete-steps-buffalo-wy.webp",
+                                        "alt": "Close view of the finished curved concrete steps framed by landscaping rocks."
+                                    }
+                                },
+                                {
+                                    "width": 1200,
+                                    "height": 900,
+                                    "image": {
+                                        "src": "/images/gallery/carrington-patio-backyard-site-preparation-buffalo-wy.webp",
+                                        "alt": "Excavated backyard beside the house with wooden forms in place for the patio steps."
+                                    }
+                                },
+                                {
+                                    "width": 800,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/carrington-patio-rebar-grid-before-pour-buffalo-wy.webp",
+                                        "alt": "Steel rebar forms a grid inside the curved patio forms before the concrete pour."
+                                    }
+                                },
+                                {
+                                    "width": 800,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/carrington-patio-concrete-pour-buffalo-wy.webp",
+                                        "alt": "A mixer truck pours fresh concrete into wood forms as crew members spread it."
+                                    }
+                                },
+                                {
+                                    "width": 800,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/carrington-patio-concrete-finishing-buffalo-wy.webp",
+                                        "alt": "Crew members finish the concrete patio beside a rock border and garden bed."
+                                    }
+                                },
+                                {
+                                    "width": 800,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/carrington-patio-curved-steps-during-construction-buffalo-wy.webp",
+                                        "alt": "Crew member works on the curved concrete steps at the edge of the new patio."
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "slug": "custom-finishes",
+                            "badge": "OTHER PROJECTS",
+                            "title": "Custom Finishes",
+                            "location": "Buffalo, WY",
+                            "categories": [
+                                "OTHER PROJECTS"
+                            ],
+                            "photos": [
+                                {
+                                    "width": 1086,
+                                    "height": 1448,
+                                    "image": {
+                                        "src": "/images/gallery/custom-finishes-stone-waterfall-concrete-steps-buffalo-wy.webp",
+                                        "alt": "Natural stone waterfall beside concrete steps with metal railings, surrounded by garden landscaping and a timber-covered deck in Buffalo, WY."
+                                    }
+                                },
+                                {
+                                    "width": 1086,
+                                    "height": 1448,
+                                    "image": {
+                                        "src": "/images/gallery/custom-finishes-backyard-deck-landscaping-buffalo-wy.webp",
+                                        "alt": "Custom backyard finishes in Buffalo, WY, featuring an elevated wooden deck, timber pergolas, concrete steps, natural stone water feature, and landscaped garden"
+                                    }
+                                },
+                                {
+                                    "width": 1086,
+                                    "height": 1448,
+                                    "image": {
+                                        "src": "/images/gallery/custom-finishes-concrete-steps-deck-buffalo-wy.webp",
+                                        "alt": "Concrete garden steps with metal handrails leading toward an elevated covered deck, surrounded by stonework and landscaping in Buffalo, WY."
+                                    }
+                                },
+                                {
+                                    "width": 1086,
+                                    "height": 1448,
+                                    "image": {
+                                        "src": "/images/gallery/custom-finishes-curved-concrete-walkway-buffalo-wy.webp",
+                                        "alt": "Curved concrete garden walkway with custom metal railings, natural stone borders, and mature landscaping at a Buffalo, WY residence."
+                                    }
+                                },
+                                {
+                                    "width": 1086,
+                                    "height": 1448,
+                                    "image": {
+                                        "src": "/images/gallery/custom-finishes-metal-railings-garden-steps-buffalo-wy.webp",
+                                        "alt": "Close-up of custom metal handrails along concrete garden steps, bordered by decorative rock, shrubs, and a landscaped water feature in Buffalo, WY."
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "slug": "langdon-shop",
+                            "badge": "OTHER PROJECTS",
+                            "title": "Langdon Shop",
+                            "location": "Buffalo, WY",
+                            "categories": [
+                                "OTHER PROJECTS"
+                            ],
+                            "photos": [
+                                {
+                                    "width": 1600,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/langdon-shop-finished-front-exterior-buffalo-wy.webp",
+                                        "alt": "Finished Langdon Shop with brown siding, two overhead doors, and a timber-framed entry canopy."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/langdon-shop-finished-front-left-view-buffalo-wy.webp",
+                                        "alt": "Angled view of the finished shop from the driveway, showing the left wall and timber entry canopy."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/langdon-shop-garage-doors-and-timber-entry-buffalo-wy.webp",
+                                        "alt": "View across the concrete driveway toward the shop’s two garage doors and covered center entry."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/langdon-shop-straight-on-garage-front-buffalo-wy.webp",
+                                        "alt": "Straight-on view of the two overhead doors flanking the covered entrance beneath the front gable."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/langdon-shop-finished-front-right-view-buffalo-wy.webp",
+                                        "alt": "Angled view of the finished shop showing the right-side windows and front entry canopy."
+                                    }
+                                },
+                                {
+                                    "width": 1067,
+                                    "height": 1600,
+                                    "image": {
+                                        "src": "/images/gallery/langdon-shop-bison-emblem-on-exterior-siding-buffalo-wy.webp",
+                                        "alt": "Close-up of a dark metal bison emblem mounted on the brown exterior siding."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/langdon-shop-concrete-slab-screeding-buffalo-wy.webp",
+                                        "alt": "Worker smooths the surface of a fresh concrete slab with a long-handled tool."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/langdon-shop-concrete-pour-buffalo-wy.webp",
+                                        "alt": "Crew guides fresh concrete from a mixer truck chute into the work area."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/langdon-shop-wall-framing-and-garage-openings-buffalo-wy.webp",
+                                        "alt": "Shop walls with wood sheathing and open garage bays before the roof is installed."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/langdon-shop-wall-sheathing-and-materials-buffalo-wy.webp",
+                                        "alt": "Partially sheathed shop walls with a ladder and stacked lumber in the foreground."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1067,
+                                    "image": {
+                                        "src": "/images/gallery/langdon-shop-driveway-rebar-preparation-buffalo-wy.webp",
+                                        "alt": "Workers prepare the reinforced driveway in front of the shop’s open garage bays."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1067,
+                                    "group": "Before the concrete driveway",
+                                    "image": {
+                                        "src": "/images/gallery/langdon-shop-driveway-before-worn-driveway-facing-shop-buffalo-wy.webp",
+                                        "alt": "Worn driveway leading uphill toward Langdon Shop, with grass and trees on either side."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1067,
+                                    "group": "Before the concrete driveway",
+                                    "image": {
+                                        "src": "/images/gallery/langdon-shop-driveway-before-graded-approach-buffalo-wy.webp",
+                                        "alt": "Graded dirt approach meeting the existing driveway before the concrete pour."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1067,
+                                    "group": "After the concrete driveway",
+                                    "image": {
+                                        "src": "/images/gallery/langdon-shop-driveway-after-curved-driveway-wide-view-buffalo-wy.webp",
+                                        "alt": "Wide view of the finished concrete driveway curving toward Langdon Shop."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1067,
+                                    "group": "After the concrete driveway",
+                                    "image": {
+                                        "src": "/images/gallery/langdon-shop-driveway-after-driveway-facing-shop-buffalo-wy.webp",
+                                        "alt": "Finished concrete driveway climbing toward Langdon Shop beside a row of trees."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1067,
+                                    "group": "After the concrete driveway",
+                                    "image": {
+                                        "src": "/images/gallery/langdon-shop-driveway-after-concrete-driveway-surface-buffalo-wy.webp",
+                                        "alt": "Close view up the finished concrete driveway, showing its surface and joints."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1067,
+                                    "group": "After the concrete driveway",
+                                    "image": {
+                                        "src": "/images/gallery/langdon-shop-driveway-after-concrete-inscription-buffalo-wy.webp",
+                                        "alt": "Close-up of the words “We Praise the Name of Jesus” inscribed in the concrete."
+                                    }
+                                },
+                                {
+                                    "width": 1600,
+                                    "height": 1067,
+                                    "group": "After the concrete driveway",
+                                    "image": {
+                                        "src": "/images/gallery/langdon-shop-driveway-formwork-and-rebar-buffalo-wy.webp",
+                                        "alt": "Crew works along a wood concrete form beside a steel rebar grid"
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "slug": "sand-creek-ranch-entrance",
+                            "badge": "OTHER PROJECTS",
+                            "title": "Sand Creek Ranch Entrance",
+                            "location": "Buffalo, WY",
+                            "categories": [
+                                "OTHER PROJECTS"
+                            ],
+                            "photos": [
+                                {
+                                    "width": 1536,
+                                    "height": 1024,
+                                    "image": {
+                                        "src": "/images/gallery/sand-creek-ranch-entrance-02-ranch-entrance-from-field-buffalo-wy.webp",
+                                        "alt": "Wide view of the Sand Creek timber gateway and gravel drive across a grassy field under a cloudy sky."
+                                    }
+                                },
+                                {
+                                    "width": 1536,
+                                    "height": 1024,
+                                    "image": {
+                                        "src": "/images/gallery/sand-creek-ranch-entrance-01-ranch-entrance-and-gravel-drive-buffalo-wy.webp",
+                                        "alt": "Timber gateway with a hanging Sand Creek sign spans a gravel drive, with open fields and distant mountains beyond."
+                                    }
+                                },
+                                {
+                                    "width": 1536,
+                                    "height": 1024,
+                                    "image": {
+                                        "src": "/images/gallery/sand-creek-ranch-entrance-03-timber-gateway-and-trees-buffalo-wy.webp",
+                                        "alt": "Angled view of the Sand Creek timber gateway and cattle guard with leafy trees behind it."
+                                    }
+                                },
+                                {
+                                    "width": 1536,
+                                    "height": 1024,
+                                    "image": {
+                                        "src": "/images/gallery/sand-creek-ranch-entrance-04-sand-creek-sign-and-timber-posts-buffalo-wy.webp",
+                                        "alt": "Sand Creek sign hangs between tall timber posts, with rolling fields and distant mountains behind it."
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "slug": "remax-signage",
+                            "badge": "OTHER PROJECTS",
+                            "title": "Remax Signage",
+                            "location": "Buffalo, WY",
+                            "categories": [
+                                "OTHER PROJECTS"
+                            ],
+                            "photos": [
+                                {
+                                    "width": 1086,
+                                    "height": 1448,
+                                    "image": {
+                                        "src": "/images/gallery/remax-signage-01-billboard-installation-buffalo-wy.webp",
+                                        "alt": "Installer holds a drill above a Remax billboard, with ladders and a grassy field below."
+                                    }
+                                },
+                                {
+                                    "width": 738,
+                                    "height": 1600,
+                                    "image": {
+                                        "src": "/images/gallery/remax-signage-02-installer-with-drill-buffalo-wy.webp",
+                                        "alt": "Close-up of a smiling installer holding a drill above a Remax billboard against a blue sky."
+                                    }
+                                }
+                            ]
+                        }
+                    ],
+                    "uniqueBy": "slug"
+                }
             ]
         }
     ]

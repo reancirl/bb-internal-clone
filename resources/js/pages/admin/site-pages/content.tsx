@@ -1,4 +1,5 @@
 import { useConfirm } from '@/components/buffalobuilt/confirm-dialog';
+import { CmsHistory } from '@/components/cms/history';
 import { SiteUrlContext } from '@/components/site-pages/blocks';
 import { ContentFieldInput, emptyValue, type FieldErrors } from '@/components/site-pages/content-fields';
 import { Badge } from '@/components/ui/badge';
@@ -24,7 +25,7 @@ interface PageProps {
  * section by section. The layout stays in the website's code, so nothing here can change it.
  */
 export default function SiteContentEdit({ page, sections, defaults, siteUrl }: PageProps) {
-    const form = useForm<{ values: ContentValues }>({ values: page.values });
+    const form = useForm<{ values: ContentValues; version: number }>({ values: page.values, version: page.version });
     const [confirm, confirmDialog] = useConfirm();
     const errors = form.errors as FieldErrors;
 
@@ -44,7 +45,15 @@ export default function SiteContentEdit({ page, sections, defaults, siteUrl }: P
     const setField = (section: string, field: string, value: ContentValue) =>
         form.setData('values', { ...form.data.values, [section]: { ...(form.data.values[section] ?? {}), [field]: value } });
 
-    const options = { preserveScroll: true, onSuccess: () => form.setDefaults() };
+    const options = {
+        preserveScroll: true,
+        onSuccess: (next: { props: Record<string, unknown> }) => {
+            const saved = next.props.page as ContentPageEditable;
+            const data = { values: saved.values, version: saved.version };
+            form.setData(data);
+            form.setDefaults(data);
+        },
+    };
 
     const save = () => form.put(route('admin.site-pages.update', page.id), options);
 
@@ -64,7 +73,7 @@ export default function SiteContentEdit({ page, sections, defaults, siteUrl }: P
             confirmLabel: 'Unpublish',
             destructive: true,
         });
-        if (ok) router.post(route('admin.site-pages.unpublish', page.id), {}, { preserveScroll: true, preserveState: true });
+        if (ok) router.post(route('admin.site-pages.unpublish', page.id), { version: form.data.version }, { ...options, preserveState: true });
     };
 
     const errorCount = Object.keys(errors).length;
@@ -73,7 +82,22 @@ export default function SiteContentEdit({ page, sections, defaults, siteUrl }: P
         <SiteUrlContext.Provider value={siteUrl}>
             <AppLayout breadcrumbs={breadcrumbs}>
                 <Head title={`Edit ${page.title}`} />
+                <CmsHistory type="page" id={page.id} version={form.data.version} />
+                {form.errors.version && (
+                    <p role="alert" className="text-destructive">
+                        {form.errors.version}
+                    </p>
+                )}
                 {confirmDialog}
+                {form.errors.version && (
+                    <Button
+                        type="button"
+                        variant="outline"
+                        onClick={() => router.get(route('admin.site-pages.edit', page.id), {}, { preserveState: false })}
+                    >
+                        Reload latest content (discard unsaved changes)
+                    </Button>
+                )}
 
                 <div className="flex flex-1 flex-col gap-4 p-4 md:p-6">
                     <div className="bg-background/95 sticky top-0 z-10 -mx-4 flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3 backdrop-blur md:-mx-6 md:px-6">

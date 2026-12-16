@@ -38,6 +38,7 @@ export interface SitePageRootProps {
 export type SitePageData = Data<Record<string, Record<string, unknown>>, SitePageRootProps>;
 
 export interface SitePageEditable {
+    version: number;
     id: number;
     path: string;
     title: string;
@@ -48,7 +49,7 @@ export interface SitePageEditable {
 }
 
 /** Field types of a design-locked content page (FEAT-018); see app/Support/SiteContent.php. */
-export type ContentFieldType = 'text' | 'textarea' | 'paragraphs' | 'link' | 'button' | 'image' | 'lines' | 'choice' | 'list';
+export type ContentFieldType = 'text' | 'textarea' | 'paragraphs' | 'link' | 'button' | 'image' | 'lines' | 'choice' | 'list' | 'number' | 'toggle';
 
 export interface ContentField {
     key: string;
@@ -56,6 +57,9 @@ export interface ContentField {
     type: ContentFieldType;
     help?: string;
     max?: number;
+    min?: number;
+    integer?: boolean;
+    required?: boolean;
     itemMax?: number;
     itemLabel?: string;
     fields?: ContentField[];
@@ -75,13 +79,14 @@ export type ContentButton = {
     href: string;
 };
 
-export type ContentValue = string | string[] | ContentButton | SiteImage | null | ContentItem[];
+export type ContentValue = string | number | boolean | string[] | ContentButton | SiteImage | null | ContentItem[];
 
 export type ContentItem = Record<string, ContentValue>;
 
 export type ContentValues = Record<string, Record<string, ContentValue>>;
 
 export interface ContentPageEditable {
+    version: number;
     id: number;
     path: string;
     title: string;

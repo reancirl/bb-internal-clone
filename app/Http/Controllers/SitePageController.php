@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\SitePage;
+use App\Support\CmsHistory;
 use App\Support\SiteContent;
 use App\Support\SitePageBlocks;
 use Illuminate\Http\RedirectResponse;
@@ -70,6 +71,7 @@ class SitePageController extends Controller
 
         return Inertia::render('admin/site-pages/edit', [
             'page' => [
+                'version' => $sitePage->cms_version,
                 'id' => $sitePage->id,
                 'path' => $sitePage->path,
                 'title' => $sitePage->title,
@@ -86,7 +88,7 @@ class SitePageController extends Controller
     /** Save the draft. The live page does not change until it is published. */
     public function update(Request $request, SitePage $sitePage): RedirectResponse
     {
-        $this->saveDraft($request, $sitePage);
+        DB::transaction(fn () => $this->saveDraft($request, $sitePage));
 
         return back()->with('success', $sitePage->isPublished()
             ? 'Draft saved. Publish to update the website.'
@@ -99,16 +101,19 @@ class SitePageController extends Controller
         DB::transaction(function () use ($request, $sitePage) {
             $this->saveDraft($request, $sitePage);
             $sitePage->publish();
+            CmsHistory::page($sitePage, 'publish');
             SitePage::notifySite([$sitePage->path]);
         });
 
         return back()->with('success', 'Page published.');
     }
 
-    public function unpublish(SitePage $sitePage): RedirectResponse
+    public function unpublish(Request $request, SitePage $sitePage): RedirectResponse
     {
-        DB::transaction(function () use ($sitePage) {
+        DB::transaction(function () use ($request, $sitePage) {
+            CmsHistory::lock($request, $sitePage);
             $sitePage->unpublish();
+            CmsHistory::page($sitePage, 'unpublish');
             SitePage::notifySite([$sitePage->path]);
         });
 
@@ -126,10 +131,12 @@ class SitePageController extends Controller
         $validated = $request->validate(['path' => $this->pathRules($sitePage)]);
 
         DB::transaction(function () use ($request, $sitePage, $validated) {
+            CmsHistory::lock($request, $sitePage);
             $oldPath = $sitePage->path;
             $sitePage->path = $validated['path'];
             $sitePage->updated_by_user_id = $request->user()->id;
             $sitePage->save();
+            CmsHistory::page($sitePage, 'change_address');
 
             if ($sitePage->isPublished() && $oldPath !== $sitePage->path) {
                 SitePage::notifySite([$oldPath, $sitePage->path]);
@@ -160,10 +167,11 @@ class SitePageController extends Controller
 
         return Inertia::render('admin/site-pages/content', [
             'page' => [
+                'version' => $sitePage->cms_version,
                 'id' => $sitePage->id,
                 'path' => $sitePage->path,
                 'title' => $sitePage->title,
-                'values' => $sitePage->draft['values'] ?? SiteContent::defaults($definition),
+                'values' => SiteContent::withDefaults($definition, $sitePage->draft['values'] ?? []),
                 'status' => $sitePage->status(),
                 'published_at' => $sitePage->published_at?->toIso8601String(),
                 'updated_at' => $sitePage->updated_at?->toIso8601String(),
@@ -177,6 +185,7 @@ class SitePageController extends Controller
 
     private function saveDraft(Request $request, SitePage $sitePage): void
     {
+        CmsHistory::lock($request, $sitePage);
         if ($sitePage->isContent()) {
             $definition = SiteContent::definition($sitePage->path);
             abort_if($definition === null, 404, 'The website no longer defines this page.');
@@ -194,6 +203,7 @@ class SitePageController extends Controller
             $sitePage->has_unpublished_changes = true;
         }
         $sitePage->save();
+        CmsHistory::page($sitePage, 'save_draft');
     }
 
     /**

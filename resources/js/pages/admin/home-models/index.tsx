@@ -34,7 +34,7 @@ export default function HomeModelsIndex({ models, lots, siteUrl }: PageProps) {
                         <div>
                             <h1 className="text-foreground text-2xl font-semibold">Home Models</h1>
                             <p className="text-muted-foreground max-w-2xl text-sm">
-                                The models the website lists, counts and prices. Saving requests a website refresh. Hidden models keep their own page
+                                Model changes stay in drafts until an admin reviews and publishes them. Hidden published models keep their own page
                                 but are left out of lists, counts and the starting price.
                             </p>
                         </div>
@@ -102,6 +102,13 @@ export default function HomeModelsIndex({ models, lots, siteUrl }: PageProps) {
                                                         <span className="min-w-0">
                                                             <span className="group-hover:text-primary block truncate font-medium group-hover:underline">
                                                                 {model.name}
+                                                                <Badge variant="outline" className="ml-2">
+                                                                    {model.state === 'review'
+                                                                        ? 'Awaiting review'
+                                                                        : model.state === 'draft'
+                                                                          ? 'Draft'
+                                                                          : 'Published'}
+                                                                </Badge>
                                                             </span>
                                                             <span className="text-muted-foreground block truncate text-xs">
                                                                 {model.collection ?? 'No collection'}

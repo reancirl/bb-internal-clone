@@ -22,7 +22,7 @@ class HomeModels
     /** @return array{models: list<array<string, mixed>>, lots: array{total: int, available: int}} */
     public static function feed(): array
     {
-        $models = HomeModel::ordered()->get();
+        $models = HomeModel::published()->ordered()->get();
 
         $uuids = [];
         foreach ($models as $model) {
@@ -37,7 +37,7 @@ class HomeModels
         return [
             'models' => $models->map(fn (HomeModel $model) => self::forFeed($model, $media))->values()->all(),
             'lots' => SiteSetting::cornerstoneLots(),
-            'redirects' => HomeModelSlugRedirect::with('homeModel:id,slug')->orderBy('slug')->get()
+            'redirects' => HomeModelSlugRedirect::whereHas('homeModel', fn ($query) => $query->published())->with('homeModel:id,slug')->orderBy('slug')->get()
                 ->map(fn ($redirect) => ['slug' => $redirect->slug, 'target' => $redirect->homeModel->slug])->all(),
         ];
     }

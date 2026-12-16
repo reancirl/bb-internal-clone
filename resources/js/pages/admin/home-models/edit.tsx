@@ -1,4 +1,5 @@
 import { useConfirm } from '@/components/buffalobuilt/confirm-dialog';
+import { CmsHistory } from '@/components/cms/history';
 import { GalleryField } from '@/components/home-models/gallery-field';
 import InputError from '@/components/input-error';
 import { SiteUrlContext } from '@/components/site-pages/blocks';
@@ -11,9 +12,9 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import AppLayout from '@/layouts/app-layout';
 import { type BreadcrumbItem } from '@/types';
-import { type HomeModelFormData, type HomeModelRecord, slugify } from '@/types/home-models';
+import { slugify, type HomeModelFormData, type HomeModelRecord } from '@/types/home-models';
 import { Head, router, useForm } from '@inertiajs/react';
-import type { FormEvent, ReactNode } from 'react';
+import { type FormEvent, type ReactNode } from 'react';
 
 interface PageProps {
     model: HomeModelRecord | null;
@@ -40,6 +41,7 @@ const blank: HomeModelFormData = {
 };
 
 const toForm = (model: HomeModelRecord): HomeModelFormData => ({
+    version: model.version,
     name: model.name,
     slug: model.slug,
     collection: model.collection ?? '',
@@ -64,6 +66,26 @@ export default function HomeModelEdit({ model, collections, siteUrl }: PageProps
     const form = useForm<HomeModelFormData>(model ? toForm(model) : blank);
     const [confirm, confirmDialog] = useConfirm();
     const { data, setData, errors } = form;
+    const accepted = (next: { props: Record<string, unknown> }) => {
+        const saved = next.props.model as HomeModelRecord;
+        form.setData(toForm(saved));
+        form.setDefaults(toForm(saved));
+    };
+    const submitReview = () => {
+        if (model && !errors.version) form.post(route('admin.home-models.submit', model.id), { preserveScroll: true, onSuccess: accepted });
+    };
+    const publishModel = async () => {
+        if (
+            model &&
+            !errors.version &&
+            (await confirm({
+                title: 'Approve and publish this model?',
+                description: 'The saved review version will replace the model on the website. Check the content below before approving.',
+                confirmLabel: 'Approve and publish',
+            }))
+        )
+            router.post(route('admin.home-models.publish', model.id), { version: form.data.version }, { preserveScroll: true, onSuccess: accepted });
+    };
 
     const breadcrumbs: BreadcrumbItem[] = [
         { title: 'Admin Dashboard', href: route('admin.dashboard') },
@@ -73,15 +95,17 @@ export default function HomeModelEdit({ model, collections, siteUrl }: PageProps
 
     const submit = async (e: FormEvent) => {
         e.preventDefault();
+        if (errors.version) return;
         if (model && data.slug !== model.slug) {
             const ok = await confirm({
                 title: 'Change the web address?',
-                description: `Links to the old address (${model.slug}) will redirect to the new address after the website refreshes.`,
+                description:
+                    'The published address will redirect after approval and publication. Changes to draft-only addresses do not create redirects.',
                 confirmLabel: 'Change address',
             });
             if (!ok) return;
         }
-        if (model) form.put(route('admin.home-models.update', model.id), { preserveScroll: true });
+        if (model) form.put(route('admin.home-models.update', model.id), { preserveScroll: true, onSuccess: accepted });
         else form.post(route('admin.home-models.store'));
     };
 
@@ -108,22 +132,78 @@ export default function HomeModelEdit({ model, collections, siteUrl }: PageProps
                         <div>
                             <h1 className="text-foreground text-2xl font-semibold">{model ? model.name : 'New home model'}</h1>
                             <p className="text-muted-foreground text-sm">
-                                Saving requests a website refresh. Changes appear after the refresh completes.
+                                Save a private draft, submit it for review, then approve and publish. Any admin may review and publish.
                             </p>
                         </div>
                         <div className="flex gap-2">
+                            {model && (
+                                <Button type="button" variant="outline" disabled={form.processing} onClick={submitReview}>
+                                    Submit for review
+                                </Button>
+                            )}
+                            {model?.state === 'review' && (
+                                <Button type="button" disabled={form.isDirty || form.processing} onClick={publishModel}>
+                                    Approve and publish
+                                </Button>
+                            )}
                             {model && (
                                 <Button type="button" variant="outline" onClick={destroy}>
                                     Delete
                                 </Button>
                             )}
                             <Button type="submit" disabled={form.processing || (model !== null && !form.isDirty)}>
-                                {model ? 'Save' : 'Add model'}
+                                {model ? 'Save draft' : 'Add draft'}
                             </Button>
                         </div>
                     </div>
+                    {model && (
+                        <div className="space-y-3">
+                            <p className="text-muted-foreground text-sm">
+                                {model.state === 'review' ? 'Awaiting admin review' : model.state === 'published' ? 'Published' : 'Private draft'} ·{' '}
+                                {model.is_published ? 'The previous published version is still on the website.' : 'Not published on the website.'}
+                            </p>
+                            <CmsHistory type="model" id={model.id} version={form.data.version!} />
+                            {model.is_published && (
+                                <Button
+                                    type="button"
+                                    variant="outline"
+                                    size="sm"
+                                    onClick={async () => {
+                                        if (
+                                            await confirm({
+                                                title: 'Unpublish this model?',
+                                                description: 'Its public pages and listings will be removed; the record stays in the admin.',
+                                                confirmLabel: 'Unpublish',
+                                            })
+                                        )
+                                            router.post(
+                                                route('admin.home-models.unpublish', model.id),
+                                                { version: form.data.version },
+                                                { onSuccess: accepted },
+                                            );
+                                    }}
+                                >
+                                    Unpublish model
+                                </Button>
+                            )}
+                        </div>
+                    )}
+                    {(errorList.version || errorList.review || errorList.revision) && (
+                        <p role="alert" className="text-destructive">
+                            {errorList.version ?? errorList.review ?? errorList.revision}
+                        </p>
+                    )}
 
                     <Section title="Basics">
+                        {errors.version && model && (
+                            <Button
+                                type="button"
+                                variant="outline"
+                                onClick={() => router.get(route('admin.home-models.edit', model.id), {}, { preserveState: false })}
+                            >
+                                Reload latest model (discard unsaved changes)
+                            </Button>
+                        )}
                         <div className="grid gap-4 md:grid-cols-2">
                             <Field id="name" label="Name" error={errors.name}>
                                 <Input

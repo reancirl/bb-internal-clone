@@ -1,12 +1,13 @@
 import InputError from '@/components/input-error';
 import { ImageField } from '@/components/site-pages/image-field';
 import { Button } from '@/components/ui/button';
+import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import type { ContentButton, ContentField, ContentItem, ContentValue, SiteImage } from '@/types/site-pages';
-import { ArrowDown, ArrowUp, Plus, RotateCcw, Trash2 } from 'lucide-react';
+import { ArrowDown, ArrowUp, ChevronDown, Plus, RotateCcw, Trash2 } from 'lucide-react';
 
 export type FieldErrors = Record<string, string>;
 
@@ -16,6 +17,10 @@ const PARAGRAPH_HELP =
 /** An empty value of the field's type, for a new list item. */
 export function emptyValue(field: ContentField): ContentValue {
     switch (field.type) {
+        case 'number':
+            return null;
+        case 'toggle':
+            return false;
         case 'button':
             return { label: '', href: '' };
         case 'image':
@@ -44,6 +49,12 @@ const itemSummary = (item: ContentItem, fields: ContentField[]) => {
         const v = item[f.key];
         if ((f.type === 'text' || f.type === 'textarea') && typeof v === 'string' && v.trim() !== '') {
             return v.trim().length > 60 ? `${v.trim().slice(0, 60)}…` : v.trim();
+        }
+    }
+    for (const f of fields) {
+        const image = item[f.key];
+        if (f.type === 'image' && image && typeof image === 'object' && !Array.isArray(image) && 'alt' in image && typeof image.alt === 'string') {
+            return image.alt.slice(0, 60) || 'Photo';
         }
     }
     return '';
@@ -117,6 +128,20 @@ function FieldControl({
     onChange: (value: ContentValue) => void;
 }) {
     switch (field.type) {
+        case 'number':
+            return (
+                <Input
+                    id={id}
+                    type="number"
+                    step={field.integer ? 1 : 'any'}
+                    min={field.min}
+                    max={field.max}
+                    value={typeof value === 'number' ? value : ''}
+                    onChange={(e) => onChange(e.target.value === '' ? null : Number(e.target.value))}
+                />
+            );
+        case 'toggle':
+            return <Checkbox id={id} checked={value === true} onCheckedChange={(checked) => onChange(checked === true)} />;
         case 'text':
             return <Input id={id} value={(value as string) ?? ''} maxLength={field.max} onChange={(e) => onChange(e.target.value)} />;
         case 'textarea':
@@ -264,6 +289,7 @@ function ListInput({
     const max = field.max ?? 10;
     const itemLabel = field.itemLabel ?? 'Item';
     const subFields = field.fields ?? [];
+    const collapseItems = subFields.some((sub) => sub.type === 'list') || field.key === 'photos';
 
     const move = (from: number, to: number) => {
         const next = [...value];
@@ -276,15 +302,20 @@ function ListInput({
     return (
         <div className="space-y-3">
             {value.map((item, i) => (
-                <div key={i} className="bg-muted/30 space-y-4 rounded-md border p-4">
-                    <div className="flex items-center justify-between gap-2">
+                <details
+                    key={i}
+                    open={!collapseItems || Object.keys(errors).some((key) => key.startsWith(`${errorKey}.${i}.`))}
+                    className="group bg-muted/30 space-y-4 rounded-md border p-4"
+                >
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-2">
                         <p className="min-w-0 truncate text-sm font-medium">
                             {itemLabel} {i + 1}
                             {itemSummary(item, subFields) && (
                                 <span className="text-muted-foreground font-normal"> · {itemSummary(item, subFields)}</span>
                             )}
                         </p>
-                        <div className="flex gap-1">
+                        <div className="flex items-center gap-1">
+                            <ChevronDown aria-hidden className="text-muted-foreground h-4 w-4 group-open:rotate-180" />
                             <Button
                                 type="button"
                                 variant="ghost"
@@ -315,7 +346,7 @@ function ListInput({
                                 <Trash2 className="h-4 w-4" />
                             </Button>
                         </div>
-                    </div>
+                    </summary>
                     {subFields.map((sub) => (
                         <ContentFieldInput
                             key={sub.key}
@@ -326,7 +357,7 @@ function ListInput({
                             onChange={(v) => onChange(value.map((it, j) => (j === i ? { ...it, [sub.key]: v } : it)))}
                         />
                     ))}
-                </div>
+                </details>
             ))}
             {value.length < max && (
                 <Button type="button" variant="outline" size="sm" className="gap-1" onClick={add}>

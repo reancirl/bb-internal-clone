@@ -14,6 +14,7 @@ use App\Http\Controllers\BlogPostController;
 use App\Http\Controllers\BlogRssController;
 use App\Http\Controllers\BudgetController;
 use App\Http\Controllers\ChangeOrderController;
+use App\Http\Controllers\CmsController;
 use App\Http\Controllers\DailyLogController;
 use App\Http\Controllers\DailyLogPhotoController;
 use App\Http\Controllers\DevBoardColumnController;
@@ -213,6 +214,12 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::post('site-pages/{sitePage}/unpublish', [SitePageController::class, 'unpublish'])->name('site-pages.unpublish');
     Route::delete('site-pages/{sitePage}', [SitePageController::class, 'destroy'])->name('site-pages.destroy');
 
+    Route::get('cms/activity', [CmsController::class, 'activity'])->name('cms.activity');
+    Route::get('cms/revisions', [CmsController::class, 'revisions'])->name('cms.revisions');
+    Route::post('cms/revisions/{revision}/restore', [CmsController::class, 'restore'])->name('cms.restore');
+    Route::post('cms/refreshes/{refresh}/retry', [CmsController::class, 'retry'])->name('cms.retry');
+    Route::get('website-settings', [CmsController::class, 'settings'])->name('website-settings');
+
     // Website home models and Cornerstone lot counts (FEAT-020), served by /api/home-models
     Route::get('home-models', [HomeModelController::class, 'index'])->name('home-models.index');
     Route::get('home-models/create', [HomeModelController::class, 'create'])->name('home-models.create');
@@ -220,6 +227,9 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::put('home-models/lots', [HomeModelController::class, 'updateLots'])->name('home-models.lots');
     Route::get('home-models/{homeModel}/edit', [HomeModelController::class, 'edit'])->name('home-models.edit');
     Route::put('home-models/{homeModel}', [HomeModelController::class, 'update'])->name('home-models.update');
+    Route::post('home-models/{homeModel}/submit', [HomeModelController::class, 'submit'])->name('home-models.submit');
+    Route::post('home-models/{homeModel}/publish', [HomeModelController::class, 'publish'])->name('home-models.publish');
+    Route::post('home-models/{homeModel}/unpublish', [HomeModelController::class, 'unpublish'])->name('home-models.unpublish');
     Route::post('home-models/{homeModel}/move', [HomeModelController::class, 'move'])->name('home-models.move');
     Route::delete('home-models/{homeModel}', [HomeModelController::class, 'destroy'])->name('home-models.destroy');
 

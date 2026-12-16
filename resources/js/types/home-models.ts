@@ -15,10 +15,13 @@ export interface HomeModelListItem {
     price_from_cents: number | null;
     image: SiteImage | null;
     hidden: boolean;
+    state: 'draft' | 'review' | 'published';
+    is_published: boolean;
 }
 
 /** The edit form. The price is in dollars here; the server stores cents. */
 export type HomeModelFormData = {
+    version?: number;
     name: string;
     slug: string;
     collection: string;
@@ -47,6 +50,9 @@ export interface HomeModelRecord
     garage: number | null;
     price_from: number | null;
     updated_at: string | null;
+    version: number;
+    state: 'draft' | 'review' | 'published';
+    is_published: boolean;
 }
 
 export interface CornerstoneLots {

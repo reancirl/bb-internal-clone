@@ -225,7 +225,7 @@ export default function ConvertLead({ lead, suggestedName, dimensionLabels, stat
                                         {lead.estimated_value_cents !== null && (
                                             <p className="text-muted-foreground text-xs">Lead estimate: {formatCents(lead.estimated_value_cents)}</p>
                                         )}
-                                        <InputError message={form.errors.contract_price_cents} />
+                                        <InputError message={form.errors.contract_price} />
                                     </div>
                                     <div className="space-y-1.5">
                                         <Label htmlFor="c-start">Start date</Label>

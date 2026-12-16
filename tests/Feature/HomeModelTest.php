@@ -106,6 +106,11 @@ class HomeModelTest extends TestCase
         $this->assertSame(['Open kitchen', 'Covered porch'], $model->features);
         $this->assertSame(['media' => '', 'src' => '/images/home-models/test/exterior.webp', 'alt' => 'Exterior'], $model->image);
         $this->assertSame(1200, $model->gallery[0]['width']);
+        $this->assertFalse($model->is_published);
+        $this->getJson(route('api.home-models.index'))->assertJsonPath('data.models', []);
+        Queue::assertNothingPushed();
+        $this->post(route('admin.home-models.submit', $model), $this->payload())->assertSessionHasNoErrors();
+        $this->post(route('admin.home-models.publish', $model))->assertSessionHasNoErrors();
         Queue::assertPushed(RevalidateSitePages::class, fn ($job) => $job->tags === [HomeModels::SITE_TAG]);
     }
 
@@ -214,6 +219,9 @@ class HomeModelTest extends TestCase
         $payload['gallery'][0]['caption'] = 'Kitchen and dining';
 
         $this->actingAs($this->admin)->put(route('admin.home-models.update', $model), $payload)->assertSessionHasNoErrors();
+        $this->assertNull($model->fresh()->price_from_cents);
+        $this->post(route('admin.home-models.submit', $model), $payload)->assertSessionHasNoErrors();
+        $this->post(route('admin.home-models.publish', $model))->assertSessionHasNoErrors();
         $this->assertSame(34950075, $model->fresh()->price_from_cents);
         $this->getJson(route('api.home-models.index'))->assertOk()
             ->assertJsonPath('data.models.0.name', 'The Test Peak')

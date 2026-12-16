@@ -897,3 +897,51 @@ existing layouts and all editorial/functional elements are not universally edita
 website deployment. Workflow enhancements such as revision history, model drafts/approvals and
 refresh-delivery status remain separate work. Existing unrelated internal TypeScript and website
 header/zoom lint issues remain documented. No commit, push or deployment was made by this session.
+
+## 2026-12-16 · Session 20 · Resume and finish CMS gaps for testing (FEAT-021 / FEAT-022)
+
+**Request.** Continue the saved work after the maintainer paused development overnight. The prior
+approval decision remains: any admin may review/publish, including the person who submitted it.
+Baseline internal commits now include `ad09164` (models) and `8549172` (six CMS fixes).
+
+**Implemented.** Home-model drafts stay private until submitted and approved; changes after submission
+require review again. Pages/models record author/action revisions, restore to drafts, preserve current
+addresses and reject stale editor versions. Missing revision images prevent restoration. Admin CMS
+Activity tracks queued/delivered/retry/failed/unconfigured refreshes with safe failure messages and
+manual retry. Existing model records stay published during migration. Lot counts/order remain
+explicit immediate updates. The new migration adds drafts/history/version/delivery tables/columns.
+
+Expanded editing from 38 page definitions to 45 plus Website Settings. Connected gallery collections,
+categories and photos; community profiles/location guides and their sitemap routes; map artwork,
+landmarks and drive times; completed-project story/specifications/photos/links; six model wording
+editors and finish illustrations; shared menus/footer/contact details/default metadata and contact
+form availability. Model facts still have one record source. Completed-project facts remain historical.
+Nested collection/photo fields can collapse for easier editing. Empty menus render safely.
+
+**Corrections during checks.** Fixed duplicate imports, an old form-error key (BUG-011), header/zoom
+lint issues (BUG-019), stale editor tokens advancing on validation failures, duplicate version props
+and missing defaults in older published schemas. Missing schema fields now retain built-in content
+while deliberate empty text/lists stay empty. The production build caught an empty-submenu crash;
+the header now checks that submenu children exist before choosing a featured link. An HTTP check
+was corrected to test the separate landmark and drive-summary fields on their actual pages.
+
+**Verification.** Full SQLite backend suite: `php vendor/phpunit/phpunit/phpunit`, 438 tests / 2,944
+assertions, pass. Eleven workflow cases cover private/review publishing, either admin approving,
+stale saves, restores, missing/draft images, delivery/retry/error redaction, authorization, schema
+compatibility, nested validation and unpublish/republish. Website `npm run test:cms`: 10 pass.
+Actual local HTTP checks: 29 models + 20 prior CMS regressions + 16 expanded connections = 65 pass.
+`CmsDefinitionParityCheck.mjs`: all 46 source definitions match website fallback content (omitted
+optional blanks normalize consistently). Both production builds, both TypeScript checks, website
+ESLint and targeted admin ESLint/Prettier/Pint/whitespace checks pass. The final build was refreshed
+and smoke checked after restoring fixtures so no temporary review wording remained on tested pages.
+
+**Isolation.** Used only `storage/app/cms-review.sqlite` and ports 8100/3100. Applied the new migration
+and imported missing content editors there. Normal local database and environment files unchanged.
+Browser discovery returned an empty list, so no screenshots, touch interaction or admin-screen
+visual acceptance is claimed. Tests restore isolated content fixtures; revision/delivery test history
+remains in the disposable database. No commit, merge, push or deployment was made.
+
+**Remaining.** Responsive and staff acceptance; review both repositories; migrate/import missing
+editors in the intended environment and release matching versions; verify an approved update live.
+See `CMS-COVERAGE.md` and `HOME-MODELS-HANDOFF.md` for coverage and release prerequisites. The code
+is ready for testing, not marked as a completed CMS release.

@@ -89,6 +89,8 @@ class CmsPublishingGapsTest extends TestCase
     {
         $this->put(route('admin.home-models.update', $model), ['slug' => $slug, 'name' => $model->name, 'sqft' => 900, 'features' => [], 'gallery' => [], 'hidden' => false])
             ->assertSessionHasNoErrors();
+        $this->post(route('admin.home-models.submit', $model), ['slug' => $slug, 'name' => $model->name, 'sqft' => 900, 'features' => [], 'gallery' => [], 'hidden' => false])->assertSessionHasNoErrors();
+        $this->post(route('admin.home-models.publish', $model))->assertSessionHasNoErrors();
         $model->refresh();
     }
 

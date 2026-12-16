@@ -23,7 +23,7 @@ use Illuminate\Validation\ValidationException;
  */
 final class SiteContent
 {
-    private const TYPES = ['text', 'textarea', 'paragraphs', 'link', 'button', 'image', 'lines', 'choice', 'list'];
+    private const TYPES = ['text', 'textarea', 'paragraphs', 'link', 'button', 'image', 'lines', 'choice', 'list', 'number', 'toggle'];
 
     /** @var array<string, array<string, mixed>>|null */
     private static ?array $definitions = null;
@@ -75,6 +75,24 @@ final class SiteContent
         return $values;
     }
 
+    /** New schema fields get defaults; explicitly cleared strings and lists remain cleared. */
+    public static function withDefaults(array $definition, array $values): array
+    {
+        $merge = function (array $defaults, array $given) use (&$merge): array {
+            foreach ($defaults as $key => $value) {
+                if (! array_key_exists($key, $given)) {
+                    $given[$key] = $value;
+                } elseif (is_array($value) && ! array_is_list($value) && is_array($given[$key])) {
+                    $given[$key] = $merge($value, $given[$key]);
+                }
+            }
+
+            return $given;
+        };
+
+        return $merge(self::defaults($definition), $values);
+    }
+
     /**
      * Rebuild the values from the definition: unknown keys are dropped, every field is checked.
      * Throws a ValidationException naming each problem by section and field.
@@ -119,6 +137,7 @@ final class SiteContent
      */
     public static function forFeed(array $definition, array $values): array
     {
+        $values = self::withDefaults($definition, $values);
         $uuids = [];
         array_walk_recursive($values, function ($value, $key) use (&$uuids) {
             if ($key === 'media' && is_string($value) && $value !== '') {
@@ -160,7 +179,7 @@ final class SiteContent
                     }
                     if ($type === 'list') {
                         foreach ($field['fields'] as $item) {
-                            if (! in_array($item['type'] ?? null, array_diff(self::TYPES, ['list']), true)) {
+                            if (! in_array($item['type'] ?? null, self::TYPES, true)) {
                                 $problems[] = "$path {$section['key']}.{$field['key']}.{$item['key']}: unknown type.";
                             }
                             if (($item['type'] ?? null) === 'choice' && ! self::options($item)) {
@@ -186,6 +205,8 @@ final class SiteContent
     private static function defaultFor(array $field, mixed $default): mixed
     {
         return match ($field['type']) {
+            'number' => is_numeric($default) ? $default + 0 : null,
+            'toggle' => (bool) $default,
             'image' => is_array($default) ? ['media' => '', 'src' => $default['src'], 'alt' => $default['alt'] ?? ''] : null,
             'button' => ['label' => $default['label'] ?? '', 'href' => $default['href'] ?? ''],
             'lines' => is_array($default) ? array_values($default) : [],
@@ -210,7 +231,17 @@ final class SiteContent
     {
         $clean = [];
         foreach ($fields as $field) {
-            $clean[$field['key']] = self::field($field, $given[$field['key']] ?? null, $key.'.'.$field['key'], "$label: {$field['label']}", $errors, $mediaUuids);
+            $clean[$field['key']] = self::field($field, array_key_exists($field['key'], $given) ? $given[$field['key']] : self::defaultFor($field, $field['default'] ?? null), $key.'.'.$field['key'], "$label: {$field['label']}", $errors, $mediaUuids);
+            $value = $clean[$field['key']];
+            if (($field['required'] ?? false) && ($value === null || $value === '' || $value === [])) {
+                $errors[$key.'.'.$field['key']] = $field['label'].' is required.';
+            }
+            if (is_string($value) && $value !== '' && ($field['format'] ?? '') === 'slug' && ! preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/', $value)) {
+                $errors[$key.'.'.$field['key']] = $field['label'].' must use lowercase letters, numbers and single hyphens.';
+            }
+            if (is_string($value) && $value !== '' && ($field['format'] ?? '') === 'email' && ! filter_var($value, FILTER_VALIDATE_EMAIL)) {
+                $errors[$key.'.'.$field['key']] = 'Enter a valid email address.';
+            }
         }
 
         return $clean;
@@ -226,6 +257,23 @@ final class SiteContent
         $max = (int) ($field['max'] ?? 150);
 
         switch ($field['type']) {
+            case 'number':
+                if ($value === null || $value === '') {
+                    return null;
+                }
+                if (! is_numeric($value) || ! is_finite((float) $value) || (float) $value < ($field['min'] ?? -100000000) || (float) $value > ($field['max'] ?? 100000000) || (($field['integer'] ?? false) && (float) $value !== floor((float) $value))) {
+                    $errors[$key] = "$label must be a number within the allowed range.";
+
+                    return null;
+                }
+
+                return $value + 0;
+            case 'toggle':
+                if (! is_bool($value) && ! in_array($value, [0, 1, '0', '1'], true)) {
+                    $errors[$key] = "$label must be enabled or disabled.";
+                }
+
+                return (bool) $value;
             case 'text':
                 // One line: a pasted line break would show as nothing in a heading anyway.
                 return trim(preg_replace('/\s*\n\s*/', ' ', SitePageBlocks::string($value ?? '', $max, $key, $label, $errors)) ?? '');
@@ -330,6 +378,19 @@ final class SiteContent
         $items = [];
         foreach ($value as $i => $item) {
             $items[] = self::fields($field['fields'], is_array($item) ? $item : [], "$key.$i", "$label: $itemLabel ".($i + 1), $errors, $mediaUuids);
+        }
+        if (count($items) < ($field['min'] ?? 0)) {
+            $errors[$key] = "$label needs at least ".$field['min'].' items.';
+        }
+        if (isset($field['uniqueBy'])) {
+            $seen = [];
+            foreach ($items as $index => $item) {
+                $unique = $item[$field['uniqueBy']] ?? '';
+                if (in_array($unique, $seen, true)) {
+                    $errors[$key.'.'.$index.'.'.$field['uniqueBy']] = 'This address is already used in the list.';
+                }
+                $seen[] = $unique;
+            }
         }
 
         return $items;

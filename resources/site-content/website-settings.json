@@ -1,0 +1,326 @@
+{
+    "path": "/website-settings",
+    "title": "Website Settings",
+    "sections": [
+        {
+            "key": "seo",
+            "label": "Seo",
+            "fields": [
+                {
+                    "key": "title",
+                    "label": "Title",
+                    "type": "text",
+                    "max": 500,
+                    "default": "Buffalo Built — Custom Homes & Construction in Wyoming"
+                },
+                {
+                    "key": "description",
+                    "label": "Description",
+                    "type": "text",
+                    "max": 500,
+                    "default": "Buffalo Built crafts enduring custom homes, thoughtful remodels, and commercial builds across Buffalo and Sheridan, Wyoming."
+                }
+            ]
+        },
+        {
+            "key": "contact",
+            "label": "Contact",
+            "fields": [
+                {
+                    "key": "brand",
+                    "label": "Brand",
+                    "type": "text",
+                    "max": 500,
+                    "default": "Buffalo Built",
+                    "required": true
+                },
+                {
+                    "key": "legalName",
+                    "label": "Legal Name",
+                    "type": "text",
+                    "max": 500,
+                    "default": "Buffalo Built, LLC"
+                },
+                {
+                    "key": "phone",
+                    "label": "Phone",
+                    "type": "text",
+                    "max": 500,
+                    "default": "+1 307-217-4025",
+                    "required": true
+                },
+                {
+                    "key": "email",
+                    "label": "Email",
+                    "type": "text",
+                    "max": 500,
+                    "default": "office@buffalobuiltllc.com",
+                    "format": "email",
+                    "required": true
+                },
+                {
+                    "key": "address",
+                    "label": "Address",
+                    "type": "text",
+                    "max": 500,
+                    "default": "901 W. Fetterman St. Buffalo, WY 82834"
+                },
+                {
+                    "key": "mapHref",
+                    "label": "Map Href",
+                    "type": "link",
+                    "max": 500,
+                    "default": "https://www.google.com/maps/search/?api=1&query=901+W.+Fetterman+St.+Buffalo,+WY+82834"
+                },
+                {
+                    "key": "logo",
+                    "label": "Company logo",
+                    "type": "image",
+                    "default": {
+                        "src": "/logo-web.png",
+                        "alt": "Buffalo Built"
+                    }
+                },
+                {
+                    "key": "officeHours",
+                    "label": "Office hours",
+                    "type": "text",
+                    "max": 500,
+                    "default": "Monday – Thursday, 7 AM – 5:30 PM"
+                }
+            ]
+        },
+        {
+            "key": "navigation",
+            "label": "Navigation",
+            "fields": [
+                {
+                    "key": "utility",
+                    "label": "Utility",
+                    "type": "text",
+                    "max": 500,
+                    "default": "Wyoming Design-Build · Buffalo · Sheridan · Gillette"
+                },
+                {
+                    "key": "items",
+                    "label": "Items",
+                    "type": "list",
+                    "max": 100,
+                    "fields": [
+                        {
+                            "key": "label",
+                            "label": "Label",
+                            "type": "text",
+                            "max": 500,
+                            "default": "",
+                            "required": true
+                        },
+                        {
+                            "key": "href",
+                            "label": "Href",
+                            "type": "link",
+                            "max": 500,
+                            "default": "",
+                            "required": true
+                        },
+                        {
+                            "key": "children",
+                            "label": "Dropdown links",
+                            "type": "list",
+                            "max": 20,
+                            "fields": [
+                                {
+                                    "key": "label",
+                                    "label": "Label",
+                                    "type": "text",
+                                    "max": 80,
+                                    "required": true,
+                                    "default": ""
+                                },
+                                {
+                                    "key": "href",
+                                    "label": "Address",
+                                    "type": "link",
+                                    "required": true,
+                                    "default": ""
+                                }
+                            ],
+                            "default": []
+                        }
+                    ],
+                    "default": [
+                        {
+                            "label": "Find a Home",
+                            "href": "/cornerstone-estates",
+                            "children": []
+                        },
+                        {
+                            "label": "Build a Home",
+                            "href": "/build-a-home",
+                            "children": []
+                        },
+                        {
+                            "label": "Gallery",
+                            "href": "/gallery",
+                            "children": []
+                        },
+                        {
+                            "label": "Who Is Jesus",
+                            "href": "/who-is-jesus",
+                            "children": []
+                        },
+                        {
+                            "label": "Contact Us",
+                            "href": "/start-your-build?type=contact",
+                            "children": []
+                        }
+                    ]
+                },
+                {
+                    "key": "contact",
+                    "label": "Contact",
+                    "type": "button",
+                    "default": {
+                        "label": "Contact Us",
+                        "href": "/start-your-build?type=contact"
+                    }
+                }
+            ]
+        },
+        {
+            "key": "footer",
+            "label": "Footer",
+            "fields": [
+                {
+                    "key": "description",
+                    "label": "Description",
+                    "type": "text",
+                    "max": 500,
+                    "default": "A Wyoming design-build firm crafting new homes, custom homes, and remodels across Buffalo, Sheridan, Gillette, and surrounding areas."
+                },
+                {
+                    "key": "exploreLabel",
+                    "label": "Explore Label",
+                    "type": "text",
+                    "max": 500,
+                    "default": "Explore"
+                },
+                {
+                    "key": "rights",
+                    "label": "Rights",
+                    "type": "text",
+                    "max": 500,
+                    "default": "All rights reserved."
+                },
+                {
+                    "key": "socials",
+                    "label": "Socials",
+                    "type": "list",
+                    "max": 100,
+                    "fields": [
+                        {
+                            "key": "kind",
+                            "label": "Kind",
+                            "type": "text",
+                            "max": 500,
+                            "default": ""
+                        },
+                        {
+                            "key": "label",
+                            "label": "Label",
+                            "type": "text",
+                            "max": 500,
+                            "default": ""
+                        },
+                        {
+                            "key": "href",
+                            "label": "Href",
+                            "type": "link",
+                            "max": 500,
+                            "default": ""
+                        }
+                    ],
+                    "default": [
+                        {
+                            "kind": "Facebook",
+                            "label": "Facebook",
+                            "href": "https://www.facebook.com/buffalobuiltllc/"
+                        },
+                        {
+                            "kind": "Instagram",
+                            "label": "Instagram",
+                            "href": "https://www.instagram.com/buffalobuiltllc"
+                        },
+                        {
+                            "kind": "TikTok",
+                            "label": "TikTok",
+                            "href": "https://www.tiktok.com/@buffalo.built.llc"
+                        }
+                    ]
+                },
+                {
+                    "key": "legal",
+                    "label": "Legal",
+                    "type": "list",
+                    "max": 100,
+                    "fields": [
+                        {
+                            "key": "label",
+                            "label": "Label",
+                            "type": "text",
+                            "max": 500,
+                            "default": ""
+                        },
+                        {
+                            "key": "href",
+                            "label": "Href",
+                            "type": "link",
+                            "max": 500,
+                            "default": ""
+                        }
+                    ],
+                    "default": [
+                        {
+                            "label": "Privacy",
+                            "href": "/privacy"
+                        },
+                        {
+                            "label": "Terms",
+                            "href": "/terms"
+                        },
+                        {
+                            "label": "Accessibility",
+                            "href": "/accessibility"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "forms",
+            "label": "Forms",
+            "fields": [
+                {
+                    "key": "contactEnabled",
+                    "label": "Contact Enabled",
+                    "type": "toggle",
+                    "default": true
+                },
+                {
+                    "key": "contactLabel",
+                    "label": "Contact Label",
+                    "type": "text",
+                    "max": 500,
+                    "default": "Contact Us"
+                },
+                {
+                    "key": "unavailable",
+                    "label": "Unavailable",
+                    "type": "text",
+                    "max": 500,
+                    "default": "Please call or email us to discuss your project."
+                }
+            ]
+        }
+    ]
+}

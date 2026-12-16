@@ -10,6 +10,11 @@ const cookies = new Map();
 const version = execFileSync('php', ['-r', "echo hash_file('xxh128', 'public/build/manifest.json');"], { encoding: 'utf8' });
 let checks = 0;
 async function admin(path, method = 'GET', body) {
+    const modelSave = method === 'PUT' && /^\/admin\/home-models\/\d+$/.test(path);
+    if (modelSave) {
+        const current = (await (await admin(path + '/edit')).json()).props.model;
+        body = { ...body, version: current.version };
+    }
     const headers = {
         Accept: 'application/json',
         'X-Inertia': 'true',
@@ -29,7 +34,20 @@ async function admin(path, method = 'GET', body) {
             split = cookie.indexOf('=');
         cookies.set(cookie.slice(0, split), cookie.slice(split + 1));
     }
+    if (modelSave && [302, 303].includes(response.status)) await publishModel(Number(path.split('/').at(-1)));
     return response;
+}
+async function publishModel(id) {
+    const path = '/admin/home-models/' + id;
+    const draft = (await (await admin(path + '/edit')).json()).props.model;
+    const submit = await admin(path + '/submit', 'POST', draft);
+    assert.ok([302, 303].includes(submit.status), 'Submit failed: ' + submit.status);
+    const reviewed = (await (await admin(path + '/edit')).json()).props.model;
+    assert.equal(reviewed.state, 'review', 'Draft validation failed during review');
+    const publish = await admin(path + '/publish', 'POST', { version: reviewed.version });
+    assert.ok([302, 303].includes(publish.status), 'Publish failed: ' + publish.status);
+    const saved = (await (await admin(path + '/edit')).json()).props.model;
+    assert.equal(saved.state, 'published', 'Publish validation failed');
 }
 async function page(path, expected, absent) {
     let text = '',
@@ -145,6 +163,9 @@ try {
     assert.ok([302, 303].includes(create.status));
     const list = (await (await admin('/admin/home-models')).json()).props.models;
     createdId = list.find((model) => model.slug === 'cms-review-model').id;
+    const privateFeed = await (await fetch(internal + '/api/home-models')).json();
+    assert.ok(!privateFeed.data.models.some(model => model.slug === 'cms-review-model'), 'New draft must stay private');
+    await publishModel(createdId);
     await page('/', ['16 Home Models', '$199K', '613']);
     await page('/find-a-home', ['$199K', '613']);
     await page('/projects/by-model/cms-review-model', ['CMS Review Model', '613']);
