@@ -8,11 +8,12 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import AppLayout from '@/layouts/app-layout';
+import { formatShortDay } from '@/lib/dates';
 import { type BreadcrumbItem } from '@/types';
 import { type Paginated } from '@/types/directory';
 import { type ProjectListItem, type ProjectStatus, STATUS_VARIANT } from '@/types/projects';
 import { Head, Link, useForm } from '@inertiajs/react';
-import { FolderKanban, Plus } from 'lucide-react';
+import { Camera, FolderKanban, NotebookPen, Plus } from 'lucide-react';
 import { FormEventHandler, useState } from 'react';
 
 interface PageProps {
@@ -53,7 +54,7 @@ export default function ProjectsIndex({ projects, filters, statuses, isAdmin }: 
                 <div className="flex items-start justify-between gap-4">
                     <div>
                         <h1 className="text-foreground text-2xl font-semibold">Projects</h1>
-                        <p className="text-muted-foreground text-sm">Jobs with their material takeoffs and order status.</p>
+                        <p className="text-muted-foreground text-sm">Every job with its photos, daily logs, tasks and estimate.</p>
                     </div>
                     {isAdmin && (
                         <Button
@@ -70,54 +71,59 @@ export default function ProjectsIndex({ projects, filters, statuses, isAdmin }: 
                     )}
                 </div>
 
-                <Card className="overflow-hidden">
-                    <div className="overflow-x-auto">
-                        <table className="w-full min-w-[48rem] text-sm">
-                            <thead className="bg-muted/50">
-                                <tr className="text-muted-foreground text-left text-xs font-semibold tracking-wider uppercase">
-                                    <th className="px-6 py-3">Project</th>
-                                    <th className="px-6 py-3">Client</th>
-                                    <th className="px-6 py-3">Status</th>
-                                    <th className="px-6 py-3">Takeoff lines</th>
-                                    <th className="px-6 py-3">Ordered</th>
-                                    <th className="px-6 py-3">On site</th>
-                                </tr>
-                            </thead>
-                            <tbody className="divide-border divide-y">
-                                {projects.data.length === 0 ? (
-                                    <tr>
-                                        <td colSpan={6} className="text-muted-foreground px-6 py-10 text-center">
-                                            No projects yet.
-                                        </td>
-                                    </tr>
-                                ) : (
-                                    projects.data.map((p) => (
-                                        <tr key={p.id} className="hover:bg-muted/30">
-                                            <td className="px-6 py-3 font-medium">
-                                                <Link href={route('projects.show', p.id)} className="hover:text-primary hover:underline">
-                                                    {p.name}
-                                                </Link>
-                                            </td>
-                                            <td className="text-muted-foreground px-6 py-3">{p.client_name ?? '—'}</td>
-                                            <td className="px-6 py-3">
-                                                <Badge variant={STATUS_VARIANT[p.status]} className="capitalize">
-                                                    {p.status}
-                                                </Badge>
-                                            </td>
-                                            <td className="px-6 py-3 tabular-nums">{p.lines_count}</td>
-                                            <td className="px-6 py-3 tabular-nums">
-                                                {p.ordered_count}/{p.lines_count}
-                                            </td>
-                                            <td className="px-6 py-3 tabular-nums">
-                                                {p.on_site_count}/{p.lines_count}
-                                            </td>
-                                        </tr>
-                                    ))
-                                )}
-                            </tbody>
-                        </table>
+                {projects.data.length === 0 ? (
+                    <Card className="text-muted-foreground p-10 text-center text-sm">No projects yet.</Card>
+                ) : (
+                    <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                        {projects.data.map((p) => (
+                            <Link
+                                key={p.id}
+                                href={route('projects.show', p.id)}
+                                className="group bg-card focus-visible:ring-ring overflow-hidden rounded-xl border shadow-xs transition-shadow hover:shadow-md focus-visible:ring-2 focus-visible:outline-none"
+                            >
+                                <div className="bg-muted/50 relative aspect-[16/10] overflow-hidden">
+                                    {p.cover_thumb_url ? (
+                                        <img
+                                            src={p.cover_thumb_url}
+                                            alt=""
+                                            loading="lazy"
+                                            className="h-full w-full object-cover transition-transform group-hover:scale-[1.03]"
+                                        />
+                                    ) : (
+                                        <span className="text-muted-foreground/50 flex h-full w-full items-center justify-center">
+                                            <Camera className="h-8 w-8" />
+                                        </span>
+                                    )}
+                                    <Badge variant={STATUS_VARIANT[p.status]} className="absolute top-2 left-2 capitalize shadow-sm">
+                                        {p.status}
+                                    </Badge>
+                                </div>
+                                <div className="space-y-1 p-4">
+                                    <p className="group-hover:text-primary truncate font-semibold">{p.name}</p>
+                                    <p className="text-muted-foreground truncate text-sm">
+                                        {p.client_name ?? 'No client'}
+                                        {p.address ? ` · ${p.address}` : ''}
+                                    </p>
+                                    <p className="text-muted-foreground flex flex-wrap gap-x-3 gap-y-1 pt-1 text-xs">
+                                        <span className="flex items-center gap-1">
+                                            <NotebookPen className="h-3.5 w-3.5" />
+                                            {p.latest_log_date ? `Last log ${formatShortDay(p.latest_log_date)}` : 'No logs yet'}
+                                        </span>
+                                        <span className="flex items-center gap-1">
+                                            <Camera className="h-3.5 w-3.5" />
+                                            {p.photos_count} {p.photos_count === 1 ? 'photo' : 'photos'}
+                                        </span>
+                                        {p.lines_count > 0 && (
+                                            <span className="tabular-nums">
+                                                Ordered {p.ordered_count}/{p.lines_count}
+                                            </span>
+                                        )}
+                                    </p>
+                                </div>
+                            </Link>
+                        ))}
                     </div>
-                </Card>
+                )}
 
                 <Pagination paginator={projects} routeName="projects.index" params={filters} propKey="projects" />
 

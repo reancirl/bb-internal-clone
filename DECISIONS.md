@@ -163,7 +163,7 @@ a draft's address was never public.
 
 **Related.** FEAT-015, FEAT-010, FEAT-011.
 
-## D-012 · 2026-12-11 · Website pages are edited here with Puck and rendered by the site from a feed
+## D-018 · 2026-12-11 · Website pages are edited here with Puck and rendered by the site from a feed
 
 **Why.** The maintainer wants Elementor-style editing of buffalobuiltllc.com, with the editor fully
 inside this app. The site already exists as a Next.js site with hand-written pages, so D-010's plan to
@@ -213,7 +213,7 @@ when those specifications change.
 **Numbering.** D-013 is already used on origin/main for Dev Board image storage, so this decision
 uses D-014. The home-model feature is FEAT-020; FEAT-019 is already assigned to Dev Board attachments.
 
-**Related.** FEAT-020, FEAT-014, D-012, `HOME-MODELS-HANDOFF.md`.
+**Related.** FEAT-020, FEAT-014, D-018, `HOME-MODELS-HANDOFF.md`.
 
 ## D-015 · 2026-12-16 · Model publication requires review; any admin may approve
 
@@ -269,3 +269,39 @@ The matching website restores builder rendering on those ten routes and retains 
 fallbacks. Model placeholders also fill builder metadata, preventing the restored seed's pricing
 or model-count wording from becoming another fixed copy. This is a focused reversal of the editor
 choice, not a rollback of the four later CMS commits or a change to dev-kev/main.
+
+## D-012 · 2026-12-10 · Photos belong to the project and carry a stage; a daily log is optional
+
+**Why.** The client documents jobs as before and after. Until now every photo had to sit on a daily
+log, so the Photos page made up "Photos added from the project gallery." logs to hold uploads, and
+nothing said whether a picture showed the site before or after the work. That cluttered the logs and
+left no way to show a before/after pair.
+
+**Consequences.** `daily_log_photos` was extended in place rather than copied into a new table, so
+file paths, photo routes and the existing log photos keep working. Every row has a `project_id`, a
+`stage` (`before`, `during`, `after`), a `taken_on` day and an uploader; `daily_log_id` is optional.
+Photos added to a log are "during" photos dated by the log, and moving the log moves them. Deleting a
+log still deletes its photos. Admins and the uploader (or the log's author) can re-tag, caption and
+delete a photo; only admins choose the cover. The model keeps its old name, `DailyLogPhoto`. The
+migration removed the placeholder logs, keeping their photos on the project; `down()` recreates one
+placeholder log per project, uploader and day.
+
+**Related.** FEAT-018, REF-002.
+
+
+## D-013 · 2026-12-11 · Dev task images are kept as uploaded, on the public disk
+
+**Why.** Dev task images are mostly screenshots of the app. The photo pipelines (daily logs, task
+photos) re-encode to JPEG and shrink to 1600 px, which blurs text and stops GIFs animating, and they
+serve files through auth-guarded routes on the private disk. The maintainer asked for full-size images
+that open in a new tab, stored on the public disk.
+
+**Consequences.** `DevTaskImageStorage` stores the file as uploaded under
+`dev-task-images/{task}/` with a random name and the extension from its content; there are no
+renditions, and the thumbnails are the same file scaled by CSS. Anyone holding an image's URL can open
+it without signing in, so the names must stay unguessable and these images must not hold secrets the
+public repository's owners would not post. Production needs `php artisan storage:link`. Files are
+deleted after the database commit (model hooks plus `DB::afterCommit`), so a rolled-back delete keeps
+them. Comment images share the table, told apart by `dev_task_comment_id`.
+
+**Related.** FEAT-019, FEAT-008.

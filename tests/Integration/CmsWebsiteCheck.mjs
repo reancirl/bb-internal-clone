@@ -1,3 +1,4 @@
+import { reviewUrls } from './review-urls.mjs';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
@@ -5,8 +6,7 @@ import { setTimeout } from 'node:timers/promises';
 
 // Run from the internal project root after preparing the isolated fixture database and both builds.
 // This script only uses the isolated review servers and their disposable fixture account.
-const internal = 'http://127.0.0.1:8100';
-const website = 'http://127.0.0.1:3100';
+const { internal, website } = reviewUrls();
 const cookies = new Map();
 const version = execFileSync('php', ['-r', "echo hash_file('xxh128', 'public/build/manifest.json');"], { encoding: 'utf8' });
 let checks = 0;

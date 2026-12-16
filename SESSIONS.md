@@ -1045,3 +1045,166 @@ diagrams. Previews are decorative for screen readers, photos cannot start native
 and Puck's original draggable wrapper stays in charge. TypeScript, targeted lint/format, build and
 HTTP checks for the picker and preview images pass. No actual drag/visual acceptance is claimed.
 Use the current editor on port 8100; the detached original-commit preview on 8101 is unchanged.
+
+## 2026-12-16 · Session 24 · Bring main and CMS updates together on dev-kev
+
+**Request.** Move internal work to dev-kev, merge missing main changes and our CMS updates, then
+check/fix only affected CMS issues without modifying other developers' tasks. Website source is
+outside this merge. Fetched internal main/dev-kev; saved `backup/dev-kev-before-cms-merge` at
+`a14cda5` and `backup/cms-before-main-merge` at `fb10ef0`.
+
+**Integration.** Fast-forwarded dev-kev to the CMS branch, then merged `origin/main` (`b49f64e`).
+Resolved conflicts in routes, project overview and the three tracking documents. Project overview
+was taken exactly from main; both route sets were retained. Verified all 50 incoming non-CMS feature
+files are identical to origin/main, including Projects, Daily Logs, Dev Board and the CRM side panel.
+Both teams' historical session/decision records and task rows were preserved. Main keeps FEAT-018,
+UX-004 and D-012; colliding CMS documentation now uses FEAT-023, legacy overflow UX-008 and D-018.
+Older session logs retain their original names with an explicit alias note in STATUS.md.
+
+**Checks.** The integrated full SQLite suite passes: 485 tests / 3,479 assertions. TypeScript,
+CMS-scoped ESLint/Pint and the internal production build pass. The isolated matching website build
+also passes; its generated TypeScript configuration was restored exactly afterwards. No application
+CMS regression has been found so far. Final HTTP check totals are recorded in the task handoff.
+
+**CMS test isolation (BUG-026).** The shared review Home page was already published by the maintainer,
+so the publication test stopped at its pristine-fixture guard before writing. Added configurable
+loopback-only URLs to the four CMS HTTP scripts, with two passing guard tests that reject remote
+targets/credentials. Created a fresh `cms-main-merge.sqlite` fixture database and separate servers
+8102/3102, leaving the user's existing 8100/3100 review content intact. All ten visual-page
+draft/publication checks pass in the isolated setup. Model/content regressions run there too.
+
+**Scope.** No hand edits to other developers' feature files or tests. No normal database migration,
+production changes or website-source edits. Incoming main migrations were applied only to the new
+disposable test database. Local review servers remain available; no push or deployment.
+
+**Final CMS results.** All 75 HTTP checks pass against the merged branch: 10 restored visual pages,
+29 home-model checks, 20 earlier CMS regressions and 16 expanded content/settings checks. The fresh
+database exposed a test-only assertion issue (BUG-027): source project defaults include outer
+whitespace that Laravel's TrimStrings middleware normally removes. The test now compares the
+entire saved structure against request-normalized text, retaining strict checks for every other
+value. Restored untouched defaults in the disposable database and reran all 16 expanded checks
+successfully. No CMS application regression required a production-code fix.
+
+The final 485-test suite, two URL guard tests, TypeScript, CMS-scoped lint/style and both builds
+pass. Rechecked all 50 main-owned files against origin/main after the fixes. The website working
+tree remains exactly as before this task (only its pre-existing untracked preview directory).
+Temporary 8102/3102 test servers are stopped at handoff; existing 8100/3100 review servers remain.
+
+## 2026-12-10 · Session 14 · FEAT-018 Projects rebuild, phase 1
+
+**Asked.** The maintainer said the Projects feature should centre on before and after photos, keep
+daily logs on the project, and connect the pieces that hung off the project page as separate buttons.
+They asked for the best approach and then "start phase 1".
+
+**Changed.** Branch `feat/FEAT-018-project-photos-logs` from `main` at `464a156`.
+- Migration `2026_12_10_000001`: `daily_log_photos` gains `project_id`, `stage`, `taken_on`,
+  `uploaded_by_user_id` and `caption`, and `daily_log_id` becomes nullable. The new columns are
+  backfilled from each photo's log. `projects.cover_photo_id` is added. Placeholder
+  "Photos added from the project gallery." logs with nothing else filled in are deleted, and their
+  photos stay on the project.
+- `ProjectController`:
+  - `show` is now the Overview.
+  - The old show became `estimate`.
+  - `index` sends the cover thumbnail, the latest log date and the photo count.
+- `ProjectPhotoController`: `store` takes a stage and creates no log. A new `cover` action was added.
+- `DailyLogPhotoController@update`: re-tag a photo's stage and edit its caption.
+- `DailyLogController@forProject`: the project's Daily Logs tab.
+- Card shapes moved onto the models (`DailyLog::toCard`, `DailyLogPhoto::toCard`).
+- Front end:
+  - Shared `ProjectHeader` and `ProjectTabs` in `components/projects/`, also added to the Tasks, Budget, POs and Selections pages.
+  - New pages: Overview, Photos (stage sections, upload dialog, compare, viewer with re-tag, caption and cover), Daily Logs tab.
+  - Projects list as a card grid.
+  - Log form, card and viewer extracted to `components/daily-logs/`; the log form now uses `useForm`.
+  - `lib/dates.ts`.
+- `budget.tsx` and `selections.tsx` were not Prettier-clean on `main`. Only the two tab lines were added there, so they were not reformatted.
+
+**Tested.**
+- `./vendor/bin/phpunit`: 354 pass, 2240 assertions.
+- `vendor/bin/pint`: it also dropped an unused `Inertia` import from `routes/web.php` that was already on `main`.
+- `npx tsc --noEmit`: only BUG-011. `eslint` and `prettier --check` are clean on the changed files.
+- Locally on PostgreSQL: migrate, then rollback, then migrate. All 8 photos were kept, and the one placeholder log was removed and then restored.
+- The migration test calls its data steps directly. On SQLite, adding `cover_photo_id` rebuilds `projects`, and inside the test transaction that cascades away logs and photos. PostgreSQL alters the table in place.
+- Playwright pass as admin and as crew. The data the browser test created was removed afterwards.
+
+**Found.** BUG-018: a React key warning on the POs page, from an unkeyed fragment. It was already on `main`.
+
+**IDs.** FEAT-018, BUG-018 and D-012 skip FEAT-010 to 017, BUG-013 to 017 and D-010 to 011, which the unmerged blog branch (`dev-kev`, PR #6) already uses.
+
+**Unfinished.**
+- Merge.
+- Deploy: back up the database first, then `migrate --force` and `npm run build`.
+- Phase 2: proposals, sub bids, change orders, schedule and time cards on the project.
+- The project photo files are still orphaned when a project is deleted (ARCH-003).
+
+**New task IDs.** FEAT-018, BUG-018.
+
+**Recommended next task.** Merge FEAT-018, then BUG-005.
+
+## 2026-12-11 · Session 15 · FEAT-019 Dev Board images, comments and side panel
+
+**Asked.** Add three things to the Dev Board, following the project's conventions: task images (pick
+or paste, upload with a new task or at once on an existing one, thumbnails, confirm before removing,
+limits in browser and server), task comments (text and/or images, author-only delete, Ctrl+Enter,
+toasts), and image/comment counts on the cards with the task form in a right-hand panel. Admin only,
+scoped bindings for nested routes, new migrations only, feature tests, no commit.
+
+**Changed.** Built in the FEAT-018 working tree (FEAT-018 was still uncommitted). At the
+maintainer's request, FEAT-018 was then committed on its own branch and FEAT-019 committed on
+`feat/FEAT-019-dev-board-attachments`, branched from it; files holding both tasks were split.
+- Migration `2026_12_11_000001`: `dev_task_comments` and `dev_task_images` (nullable
+  `dev_task_comment_id`).
+- Models `DevTaskComment`, `DevTaskImage`. `DevTask::images()` (own images only), `comments()` (newest
+  first), and a `deleting` hook that deletes comments and images through Eloquent, then the folder.
+- `App\Support\DevTaskImageStorage`: rules, messages naming each file, and storage that removes
+  written files if the request fails part-way.
+- `DevTaskImageController`, `DevTaskCommentController`. `DevTaskController::store` takes `images[]`
+  and runs in a transaction; `destroy` runs in a transaction; `index` loads images and comments.
+- Front end: `task-form-modal.tsx` is now a `Sheet`; new `image-files.ts`, `image-thumbs.tsx`,
+  `task-comments.tsx`; counts on `task-card.tsx`; the board keeps the open task's id and reads the
+  task from fresh props. Panel requests pass `preserveState: true`, because Inertia's non-GET visits
+  otherwise remount the page and the panel would close.
+
+**Tested.**
+- `./vendor/bin/phpunit`: 381 pass, 2448 assertions (27 new in `DevTaskAttachmentsTest`).
+- `vendor/bin/pint` clean on the changed PHP. `pint --test` across the repository still lists 11 older
+  files.
+- `eslint` and `prettier --check` clean on the Dev Board files. `npx tsc --noEmit`: only BUG-011.
+  `vite build` ok.
+- Playwright on local PostgreSQL (migrated, `storage:link` run) with a temporary admin, deleted
+  afterwards: 35 checks passed. The clipboard was simulated with a dispatched `ClipboardEvent`.
+
+**Found.** STATUS said FEAT-008 was waiting for merge; it is on `main` in `557cf75`. Corrected.
+
+**Decisions.** D-013.
+
+**Unfinished.**
+- Merge FEAT-018, then `feat/FEAT-019-dev-board-attachments`.
+- Deploy: `migrate --force`, `npm run build`, check `public/storage`. PHP `upload_max_filesize` must
+  be at least 10M and `post_max_size` above 25M, with matching web server body limits.
+- The board loads every task's comments on each visit. Fine at today's size; load them per task if
+  the board grows.
+
+**New task IDs.** FEAT-019.
+
+**Recommended next task.** Merge FEAT-018 and FEAT-019, then BUG-005.
+
+**Follow-up, same session.** The maintainer asked that clicking an image open it in a popup instead of
+another page. New `components/dev-board/image-viewer.tsx`, a dialog modelled on `LogPhotoViewer`, with
+previous/next and the arrow keys. `ImageThumbs` thumbnails are now buttons that open it, for saved
+images, pending previews and comment images. Pastes inside the viewer stay there. `eslint`,
+`prettier --check` and `tsc` are clean (BUG-011 aside). Playwright: 12 checks passed.
+The temporary admin from the first pass had only been soft-deleted (`User` uses `SoftDeletes`); it
+was restored for this pass and then force-deleted.
+Later: the maintainer saw a broken thumbnail. Image URLs came from the public disk's absolute URL
+(`APP_URL` = `http://localhost`), but the app runs on `127.0.0.1:8000`; the browser checks had passed
+only because they overrode `APP_URL`. `DevTaskImage::url` now returns the path part only
+(`/storage/...`). `DevTaskAttachmentsTest` asserts the relative URL; 42 Dev Board tests pass.
+
+**UX-004, same session.** The maintainer asked for the CRM pipeline's lead card to open the same way
+as Dev Board tasks; asked to choose, they picked the right-hand panel (not restyling the Dev Board
+cards). The panel scaffolding moved from `task-form-modal.tsx` into a shared
+`components/buffalobuilt/side-panel.tsx`; `LeadFormModal` now renders inside it with its fields and
+behaviour unchanged. `lead-form-modal.tsx` was not Prettier-clean on `HEAD` (2-space indent), so the
+edits kept its style instead of reformatting the file. Playwright: 23 checks passed on local
+PostgreSQL. The test lead was deleted through the panel, and the temporary admin was force-deleted.
+New task ID: UX-004.

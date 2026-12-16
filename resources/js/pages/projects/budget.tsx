@@ -13,6 +13,7 @@ import { Badge } from '@/components/ui/badge';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { useConfirm } from '@/components/buffalobuilt/confirm-dialog';
+import { ProjectTabs } from '@/components/projects/project-tabs';
 import AppLayout from '@/layouts/app-layout';
 import { type BreadcrumbItem } from '@/types';
 import { Button } from '@/components/ui/button';
@@ -112,6 +113,7 @@ export default function ProjectBudget({ project, sections, lines, changeOrders }
       {confirmDialog}
 
       <div className="flex flex-1 flex-col gap-4 p-4 md:p-6">
+        <ProjectTabs projectId={project.id} active="budget" />
         {/* Header */}
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex items-center gap-4">

@@ -1,5 +1,12 @@
 # Home models: local integration handoff
 
+**Main/CMS integration, 16 December:** internal work has moved onto `dev-kev` with the CMS updates
+and `origin/main` combined. Other developers' incoming files are preserved exactly. The full backend
+suite passes 485 tests / 3,479 assertions; TypeScript, CMS lint/style and both builds pass. CMS HTTP
+checks now accept `CMS_REVIEW_INTERNAL_URL` / `CMS_REVIEW_WEBSITE_URL` for separate loopback test
+servers. Merge checks use `cms-main-merge.sqlite` and 8102/3102, preserving published user content
+on the shared review site. Website source and normal databases were not changed by this merge.
+
 **Visual-editor restoration, 16 December:** Home and nine service pages are back in the drag-and-drop
 builder. Home-model records, review/publication, revisions and bug fixes remain. Both repositories
 use `fix/FEAT-014-restore-visual-editor`. Run `php artisan site-pages:restore-visual` in the intended

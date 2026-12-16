@@ -8,6 +8,7 @@ use App\Support\DailyLogPhotoStorage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class DailyLogPhotoController extends Controller
@@ -26,7 +27,7 @@ class DailyLogPhotoController extends Controller
             ]);
         }
 
-        DailyLogPhotoStorage::attach($dailyLog, $files);
+        DailyLogPhotoStorage::attach($dailyLog, $files, $request->user());
 
         return back()->with('success', count($files).' photo'.(count($files) === 1 ? '' : 's').' added.');
     }
@@ -45,11 +46,28 @@ class DailyLogPhotoController extends Controller
         return $this->stream($photo->thumb_path);
     }
 
+    /**
+     * Re-tag a photo's stage or change its caption.
+     */
+    public function update(Request $request, DailyLogPhoto $photo): RedirectResponse
+    {
+        abort_unless($photo->editableBy($request->user()), 403);
+
+        $data = $request->validate([
+            'stage' => ['sometimes', 'required', Rule::in(DailyLogPhoto::STAGES)],
+            'caption' => ['sometimes', 'nullable', 'string', 'max:255'],
+        ]);
+
+        $photo->update($data);
+
+        return back()->with('success', 'Photo updated.');
+    }
+
     public function destroy(Request $request, DailyLogPhoto $photo): RedirectResponse
     {
-        abort_unless($photo->log->editableBy($request->user()), 403);
+        abort_unless($photo->editableBy($request->user()), 403);
 
-        $photo->delete(); // model hook removes the files
+        $photo->delete(); // model hook removes the files; a cover link is nulled by the FK
 
         return back()->with('success', 'Photo removed.');
     }

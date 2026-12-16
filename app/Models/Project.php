@@ -5,6 +5,7 @@ namespace App\Models;
 use Database\Factories\ProjectFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
@@ -164,6 +165,45 @@ class Project extends Model
     public function proposals(): HasMany
     {
         return $this->hasMany(ProjectProposal::class)->orderByDesc('id');
+    }
+
+    /**
+     * @return HasMany<DailyLog, $this>
+     */
+    public function dailyLogs(): HasMany
+    {
+        return $this->hasMany(DailyLog::class);
+    }
+
+    /**
+     * Every photo on the project, with or without a daily log.
+     *
+     * @return HasMany<DailyLogPhoto, $this>
+     */
+    public function photos(): HasMany
+    {
+        return $this->hasMany(DailyLogPhoto::class);
+    }
+
+    /**
+     * The photo chosen to represent the project. When none is chosen the
+     * pages fall back to the newest "after" photo.
+     *
+     * @return BelongsTo<DailyLogPhoto, $this>
+     */
+    public function coverPhoto(): BelongsTo
+    {
+        return $this->belongsTo(DailyLogPhoto::class, 'cover_photo_id');
+    }
+
+    /**
+     * The cover photo, or the newest "after" photo, or the newest photo.
+     */
+    public function displayPhoto(): ?DailyLogPhoto
+    {
+        return $this->coverPhoto
+            ?? $this->photos()->where('stage', DailyLogPhoto::STAGE_AFTER)->latest('taken_on')->latest('id')->first()
+            ?? $this->photos()->latest('taken_on')->latest('id')->first();
     }
 
     /**

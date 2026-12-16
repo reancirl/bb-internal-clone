@@ -1,10 +1,10 @@
+import { reviewUrls } from './review-urls.mjs';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { setTimeout } from 'node:timers/promises';
 
 // Only the disposable review servers and their fixture account.
-const internal = 'http://127.0.0.1:8100',
-    website = 'http://127.0.0.1:3100';
+const { internal, website } = reviewUrls();
 const version = execFileSync('php', ['-r', "echo hash_file('xxh128', 'public/build/manifest.json');"], { encoding: 'utf8' });
 const cookies = new Map();
 async function admin(path, method = 'GET', body) {

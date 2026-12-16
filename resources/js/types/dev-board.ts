@@ -15,6 +15,29 @@ export interface DevTask {
     completed_at: string | null;
     created_at: string;
     updated_at: string;
+    /** The task's own images; a comment's images sit on the comment. */
+    images: DevTaskImage[];
+    /** Newest first. */
+    comments: DevTaskComment[];
+}
+
+export interface DevTaskImage {
+    id: number;
+    /** Public URL of the file as uploaded, used for the thumbnail and the full-size view. */
+    url: string;
+    original_name: string;
+    size_bytes: number;
+}
+
+export interface DevTaskComment {
+    id: number;
+    /** Null for an images-only comment. */
+    body: string | null;
+    /** Null once the author's account is removed. */
+    user_id: number | null;
+    author: { id: number; name: string } | null;
+    images: DevTaskImage[];
+    created_at: string;
 }
 
 export interface DevColumn {

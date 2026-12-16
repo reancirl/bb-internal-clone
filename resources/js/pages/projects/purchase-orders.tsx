@@ -1,5 +1,6 @@
 import { useConfirm } from '@/components/buffalobuilt/confirm-dialog';
 import InputError from '@/components/input-error';
+import { ProjectTabs } from '@/components/projects/project-tabs';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -246,6 +247,7 @@ export default function PurchaseOrders({ project, orders, takeoffOptions, vendor
             {confirmDialog}
 
             <div className="flex flex-1 flex-col gap-4 p-4 md:p-6">
+                <ProjectTabs projectId={project.id} active="purchase-orders" />
                 <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
                         <h1 className="text-foreground text-2xl font-semibold">Purchase Orders</h1>

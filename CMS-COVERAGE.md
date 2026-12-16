@@ -1,5 +1,12 @@
 # CMS coverage and testing status — 16 December 2026
 
+**Current integration:** internal work is on `dev-kev`, combining the CMS updates with `origin/main`
+(`b49f64e`). Full backend checks now pass 485 tests / 3,479 assertions. Incoming non-CMS feature
+files are preserved exactly from main. CMS merge checks use a separate database and ports 8102/3102
+to preserve staff-published content on 8100/3100. The website source/branch is unchanged by this merge.
+All 75 CMS HTTP checks pass on that setup, plus two loopback test-target guard tests. Only CMS test
+isolation and request-normalization assertions needed fixes; no application regression was found.
+
 The internal admin and website are connected locally. Following the maintainer's decision to
 restore the earlier visual approach, there are **10 drag-and-drop pages, 35 content-editor pages
 and Website Settings**, alongside home-model records and the builder for additional pages.
@@ -70,8 +77,10 @@ does not create another price/specification record.
   targeted Prettier/Pint and whitespace checks pass. The existing lead-conversion error-key typo
   and website header/zoom lint issues were corrected while completing these checks.
 
-Review checks use only `storage/app/cms-review.sqlite` and ports 8100/3100. The normal local database
-and environment files were not changed. HTTP checks restore their isolated content fixtures.
+Earlier baseline checks used `storage/app/cms-review.sqlite` and ports 8100/3100. Merge checks use
+`storage/app/cms-main-merge.sqlite` and 8102/3102 with `CMS_REVIEW_INTERNAL_URL` and
+`CMS_REVIEW_WEBSITE_URL`. The normal database, shared review content and environment files were
+not changed. HTTP checks restore their disposable fixtures.
 The browser connector returned no available browsers; no visual acceptance is claimed.
 
 ## Still needed before release

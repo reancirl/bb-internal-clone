@@ -18,7 +18,9 @@ use App\Http\Controllers\CmsController;
 use App\Http\Controllers\DailyLogController;
 use App\Http\Controllers\DailyLogPhotoController;
 use App\Http\Controllers\DevBoardColumnController;
+use App\Http\Controllers\DevTaskCommentController;
 use App\Http\Controllers\DevTaskController;
+use App\Http\Controllers\DevTaskImageController;
 use App\Http\Controllers\HomeModelController;
 use App\Http\Controllers\JobController;
 use App\Http\Controllers\LeadController;
@@ -85,11 +87,15 @@ Route::middleware(['auth'])->group(function () {
     Route::get('projects', [ProjectController::class, 'index'])->name('projects.index');
     Route::get('projects/{project}/export', [ProjectController::class, 'export'])->name('projects.export');
     Route::get('projects/{project}', [ProjectController::class, 'show'])->name('projects.show');
+    Route::get('projects/{project}/estimate', [ProjectController::class, 'estimate'])->name('projects.estimate');
+    Route::get('projects/{project}/daily-logs', [DailyLogController::class, 'forProject'])->name('projects.daily-logs');
     Route::patch('takeoff-lines/{takeoffLine}/toggle', [TakeoffLineController::class, 'toggle'])->name('takeoff-lines.toggle');
 
-    // Photo Gallery — every daily-log photo on a project (everyone views + uploads)
+    // Project photos (before / during / after) — everyone views and uploads;
+    // uploaders and admins re-tag or delete; admins choose the cover
     Route::get('projects/{project}/photos', [ProjectPhotoController::class, 'index'])->name('projects.photos');
     Route::post('projects/{project}/photos', [ProjectPhotoController::class, 'store'])->name('projects.photos.store');
+    Route::patch('projects/{project}/cover', [ProjectPhotoController::class, 'cover'])->middleware('admin')->name('projects.cover');
 
     // Tasks & Punch List — everyone captures and views; creators/admins edit,
     // assignees work their own tasks; admins record punch sign-off
@@ -126,6 +132,7 @@ Route::middleware(['auth'])->group(function () {
     Route::post('daily-logs/{dailyLog}/photos', [DailyLogPhotoController::class, 'store'])->name('daily-logs.photos.store');
     Route::get('daily-log-photos/{photo}', [DailyLogPhotoController::class, 'show'])->name('daily-logs.photos.show');
     Route::get('daily-log-photos/{photo}/thumb', [DailyLogPhotoController::class, 'thumb'])->name('daily-logs.photos.thumb');
+    Route::patch('daily-log-photos/{photo}', [DailyLogPhotoController::class, 'update'])->name('daily-logs.photos.update');
     Route::delete('daily-log-photos/{photo}', [DailyLogPhotoController::class, 'destroy'])->name('daily-logs.photos.destroy');
 
     // Project Budget (bid vs actual) — office only per permissions matrix
@@ -183,6 +190,13 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::post('dev-tasks', [DevTaskController::class, 'store'])->name('dev-tasks.store');
     Route::patch('dev-tasks/{devTask}', [DevTaskController::class, 'update'])->name('dev-tasks.update');
     Route::delete('dev-tasks/{devTask}', [DevTaskController::class, 'destroy'])->name('dev-tasks.destroy');
+    // Scoped bindings: an image or comment from another task is a 404.
+    Route::scopeBindings()->group(function () {
+        Route::post('dev-tasks/{devTask}/images', [DevTaskImageController::class, 'store'])->name('dev-task-images.store');
+        Route::delete('dev-tasks/{devTask}/images/{image}', [DevTaskImageController::class, 'destroy'])->name('dev-task-images.destroy');
+        Route::post('dev-tasks/{devTask}/comments', [DevTaskCommentController::class, 'store'])->name('dev-task-comments.store');
+        Route::delete('dev-tasks/{devTask}/comments/{comment}', [DevTaskCommentController::class, 'destroy'])->name('dev-task-comments.destroy');
+    });
     Route::post('dev-board-columns', [DevBoardColumnController::class, 'store'])->name('dev-board-columns.store');
     Route::patch('dev-board-columns/order', [DevBoardColumnController::class, 'reorder'])->name('dev-board-columns.reorder');
     Route::patch('dev-board-columns/{column}', [DevBoardColumnController::class, 'update'])->name('dev-board-columns.update');

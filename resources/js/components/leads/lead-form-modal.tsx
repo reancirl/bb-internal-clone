@@ -1,14 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, usePage } from '@inertiajs/react';
 import { LEAD_FUNNELS, correspondingStage, NewLead, type FunnelStages, type CrmUser, type Lead, type LeadFunnel } from '@/types/crm';
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog';
+import { SidePanel } from '@/components/buffalobuilt/side-panel';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
@@ -134,19 +127,81 @@ export function LeadFormModal({
     // open with the typed values and the field errors below.
   };
 
-  return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-lg">
-        <DialogHeader>
-          <DialogTitle>{isEdit ? 'Edit Lead' : 'New Lead'}</DialogTitle>
-          <DialogDescription>
-            {isEdit
-              ? `Update ${lead.first_name} ${lead.last_name}'s details.`
-              : 'Add a lead to the funnel you are viewing.'}
-          </DialogDescription>
-        </DialogHeader>
+  const footer = (
+    <>
+      {isEdit && !confirmingDelete && (
+        <div className="flex gap-1">
+          <Button variant="ghost" asChild>
+            <Link href={`/admin/leads/${lead.id}`}>
+              <ExternalLink className="mr-2 h-4 w-4" />
+              Full details
+            </Link>
+          </Button>
+          {onDelete && (
+            <Button
+              variant="ghost"
+              className="text-destructive hover:text-destructive"
+              onClick={() => setConfirmingDelete(true)}
+            >
+              <Trash2 className="mr-2 h-4 w-4" />
+              Delete
+            </Button>
+          )}
+        </div>
+      )}
 
-        <div className="space-y-4 py-2">
+      {isEdit && confirmingDelete ? (
+        <div className="flex w-full flex-wrap items-center justify-between gap-2">
+          <span className="text-destructive text-sm font-medium">
+            Delete this lead and its activity history?
+          </span>
+          <div className="flex gap-2">
+            <Button variant="outline" onClick={() => setConfirmingDelete(false)}>
+              Keep
+            </Button>
+            <Button variant="destructive" onClick={onDelete} disabled={saving}>
+              {saving ? 'Deleting…' : 'Yes, delete'}
+            </Button>
+          </div>
+        </div>
+      ) : (
+        <div className="ml-auto flex gap-2">
+          <Button variant="outline" onClick={() => onOpenChange(false)}>
+            Cancel
+          </Button>
+          <Button
+            onClick={handleSave}
+            disabled={
+              saving ||
+              Boolean(lead && form.funnel !== lead.funnel && !form.lead_stage_id) ||
+              !form.first_name.trim() ||
+              !form.last_name.trim() ||
+              !form.email.trim() ||
+              !form.phone.trim()
+            }
+          >
+            {saving ? 'Saving…' : isEdit ? 'Save Changes' : 'Create Lead'}
+          </Button>
+        </div>
+      )}
+    </>
+  );
+
+  // The same right-hand panel as the Dev Board: the fields scroll, Cancel / Save stay at the bottom,
+  // and picking from a dropdown never closes it.
+  return (
+    <SidePanel
+      open={open}
+      onOpenChange={onOpenChange}
+      title={isEdit ? 'Edit Lead' : 'New Lead'}
+      description={
+        isEdit
+          ? `Update ${lead.first_name} ${lead.last_name}'s details.`
+          : 'Add a lead to the funnel you are viewing.'
+      }
+      footer={footer}
+    >
+        <div className="space-y-4">
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
               <Label htmlFor="first_name">First Name *</Label>
@@ -327,65 +382,6 @@ export function LeadFormModal({
             <FieldError message={errors.next_follow_up_date} />
           </div>
         </div>
-
-        <DialogFooter className={isEdit ? 'sm:justify-between' : undefined}>
-          {isEdit && !confirmingDelete && (
-            <div className="flex gap-1">
-              <Button variant="ghost" asChild>
-                <Link href={`/admin/leads/${lead.id}`}>
-                  <ExternalLink className="mr-2 h-4 w-4" />
-                  Full details
-                </Link>
-              </Button>
-              {onDelete && (
-                <Button
-                  variant="ghost"
-                  className="text-destructive hover:text-destructive"
-                  onClick={() => setConfirmingDelete(true)}
-                >
-                  <Trash2 className="mr-2 h-4 w-4" />
-                  Delete
-                </Button>
-              )}
-            </div>
-          )}
-
-          {isEdit && confirmingDelete ? (
-            <div className="flex w-full items-center justify-between gap-2">
-              <span className="text-destructive text-sm font-medium">
-                Delete this lead and its activity history?
-              </span>
-              <div className="flex gap-2">
-                <Button variant="outline" onClick={() => setConfirmingDelete(false)}>
-                  Keep
-                </Button>
-                <Button variant="destructive" onClick={onDelete} disabled={saving}>
-                  {saving ? 'Deleting…' : 'Yes, delete'}
-                </Button>
-              </div>
-            </div>
-          ) : (
-            <div className="flex gap-2">
-              <Button variant="outline" onClick={() => onOpenChange(false)}>
-                Cancel
-              </Button>
-              <Button
-                onClick={handleSave}
-                disabled={
-                  saving ||
-                  Boolean(lead && form.funnel !== lead.funnel && !form.lead_stage_id) ||
-                  !form.first_name.trim() ||
-                  !form.last_name.trim() ||
-                  !form.email.trim() ||
-                  !form.phone.trim()
-                }
-              >
-                {saving ? 'Saving…' : isEdit ? 'Save Changes' : 'Create Lead'}
-              </Button>
-            </div>
-          )}
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+    </SidePanel>
   );
 }

@@ -12,7 +12,7 @@ import { cn } from '@/lib/utils';
 import { type DevTask, type DevUser } from '@/types/dev-board';
 import { useDraggable } from '@dnd-kit/core';
 import { format, isBefore, parseISO, startOfToday } from 'date-fns';
-import { Calendar, CheckCircle2, ChevronDown, User } from 'lucide-react';
+import { Calendar, CheckCircle2, ChevronDown, Image as ImageIcon, MessageSquare, User } from 'lucide-react';
 import type { PointerEvent } from 'react';
 
 // Keeps a press on a control from starting a card drag.
@@ -40,6 +40,9 @@ export function TaskCard({
     const done = task.completed_at !== null;
     // Due today is not overdue; only days before today are.
     const overdue = !done && task.due_date !== null && isBefore(parseISO(task.due_date), startOfToday());
+    // The task's own images; images posted in comments are not counted here.
+    const imageCount = task.images.length;
+    const commentCount = task.comments.length;
 
     return (
         <div
@@ -68,6 +71,25 @@ export function TaskCard({
                 <h3 className={cn('text-sm leading-snug font-semibold break-words', done && 'text-muted-foreground line-through')}>{task.title}</h3>
                 <PriorityBadge priority={task.priority} />
                 {task.description && <p className="text-muted-foreground line-clamp-2 text-xs whitespace-pre-line">{task.description}</p>}
+
+                {(imageCount > 0 || commentCount > 0) && (
+                    <div className="text-muted-foreground flex items-center gap-3 text-xs">
+                        {imageCount > 0 && (
+                            <span className="flex items-center gap-1" title={`${imageCount} image${imageCount === 1 ? '' : 's'}`}>
+                                <ImageIcon className="h-3 w-3" aria-hidden="true" />
+                                <span className="sr-only">Images:</span>
+                                {imageCount}
+                            </span>
+                        )}
+                        {commentCount > 0 && (
+                            <span className="flex items-center gap-1" title={`${commentCount} comment${commentCount === 1 ? '' : 's'}`}>
+                                <MessageSquare className="h-3 w-3" aria-hidden="true" />
+                                <span className="sr-only">Comments:</span>
+                                {commentCount}
+                            </span>
+                        )}
+                    </div>
+                )}
 
                 {done && task.completed_at ? (
                     <div className="flex items-center gap-1.5 text-xs text-green-700 dark:text-green-400">

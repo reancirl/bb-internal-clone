@@ -1,9 +1,10 @@
+import { reviewUrls } from './review-urls.mjs';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { setTimeout } from 'node:timers/promises';
 
 // Disposable review database and local servers only; snapshots are restored in finally.
-const internal = 'http://127.0.0.1:8100', website = 'http://127.0.0.1:3100';
+const { internal, website } = reviewUrls();
 const version = execFileSync('php', ['-r', "echo hash_file('xxh128', 'public/build/manifest.json');"], { encoding: 'utf8' });
 const cookies = new Map();
 let checks = 0;
@@ -22,7 +23,9 @@ async function publish(page, values) {
     await admin(`/admin/site-pages/${page.id}/publish`, 'POST', { version: current.version, values });
     const saved = await edit(page.id);
     assert.equal(saved.status, 'published', `${page.path} did not publish`);
-    assert.deepEqual(saved.values, values, `${page.path} validation changed submitted values`);
+    // Laravel's TrimStrings middleware trims request strings, including untouched fresh defaults.
+    const submitted = JSON.parse(JSON.stringify(values), (_key, value) => typeof value === 'string' ? value.trim() : value);
+    assert.deepEqual(saved.values, submitted, `${page.path} validation changed submitted content`);
 }
 async function page(path, expected) {
     let raw = '', text = '';
