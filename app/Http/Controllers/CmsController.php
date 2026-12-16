@@ -38,6 +38,7 @@ class CmsController extends Controller
                 $page = SitePage::findOrFail($revision->entity_id);
                 CmsHistory::lock($request, $page);
                 $draft = $revision->snapshot['draft'];
+                $page->kind = array_key_exists('values', $draft) ? SitePage::KIND_CONTENT : SitePage::KIND_BUILDER;
                 $page->draft = $page->isContent() ? ['values' => SiteContent::clean(SiteContent::definition($page->path), $draft['values'] ?? [])] : SitePageBlocks::clean($draft);
                 $page->title = $revision->snapshot['title'];
                 $page->has_unpublished_changes = $page->isPublished();

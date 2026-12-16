@@ -22,10 +22,10 @@ class SitePageController extends Controller
     {
         $pages = SitePage::published()
             ->orderBy('path')
-            ->get(['path', 'kind', 'title', 'published_at'])
+            ->get(['path', 'kind', 'title', 'published', 'published_at'])
             ->map(fn (SitePage $page) => [
                 'path' => $page->path,
-                'kind' => $page->kind,
+                'kind' => $page->publishedKind(),
                 'title' => $page->title,
                 'updated_at' => $page->published_at?->toIso8601String(),
             ]);
@@ -44,7 +44,7 @@ class SitePageController extends Controller
         $page = SitePage::published()->where('path', $validated['path'])->firstOrFail();
 
         // A content page (FEAT-018) sends its field values; the website keeps its own layout.
-        if ($page->isContent()) {
+        if ($page->publishedKind() === SitePage::KIND_CONTENT) {
             $definition = SiteContent::definition($page->path);
             abort_if($definition === null, 404);
 

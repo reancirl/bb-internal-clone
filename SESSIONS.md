@@ -945,3 +945,44 @@ remains in the disposable database. No commit, merge, push or deployment was mad
 editors in the intended environment and release matching versions; verify an approved update live.
 See `CMS-COVERAGE.md` and `HOME-MODELS-HANDOFF.md` for coverage and release prerequisites. The code
 is ready for testing, not marked as a completed CMS release.
+
+## 2026-12-16 · Session 21 · Restore the earlier drag-and-drop approach (FEAT-014)
+
+**Request and scope.** The maintainer preferred the earlier drag-and-drop approach and selected
+"Restore drag-and-drop editing while keeping home models, approvals and bug fixes." Checked the
+latest `origin/dev-kev` with `git fetch origin dev-kev`: it is `a14cda5`, without website-builder
+commits. The relevant builder is `ba0f0f4`; `a1a0149` moved its ten built-in pages into form editors.
+Created `fix/FEAT-014-restore-visual-editor` in both projects; preserved internal `bd86f6d` on
+`backup/cms-before-visual-restore`. Earlier website changes remain in its working tree.
+
+**Implemented.** Restored the original Home and nine service templates and visual-page importing.
+The explicit `site-pages:restore-visual` command saves each old form draft in revision history,
+increments the version and preserves the published snapshot. Public API kind follows published
+data so changing the draft editor does not change the live page. History can recover either
+draft format while preserving the currently published version. Repeated restoration/import skips
+existing visual edits. Home's model-count/size/price metadata uses record placeholders.
+
+The page list defaults to Drag-and-drop pages with explicit editor labels and instructions; other
+form editors have a separate Content editors tab. Shared settings stay in their sidebar entry.
+The misleading New page example/instructions were corrected. The website prefers published
+visual blocks on the original ten routes, preserving its current content fallbacks and newer
+model/workflow connections. No later CMS/model commits were reverted wholesale.
+
+**Verification.** Full SQLite suite: 442 tests, 3,102 assertions, pass. Four new tests cover visual
+importing, unchanged live form content during conversion, archived draft recovery, stale versions,
+unchanged models and idempotence. All ten restored editors/private saves/publishes reached the
+local website through `VisualBuilderWebsiteCheck.mjs`. Existing `CmsWebsiteCheck.mjs`: 20 pass,
+including intentional FAQ clearing in the restored Faq block, image protection/alt updates and
+model redirect chains. Website CMS tests: 10 pass. Both production builds and TypeScript checks,
+website ESLint, targeted admin ESLint, Pint and whitespace checks pass. Every template image exists.
+
+**Data/runtime.** Made a consistent SQLite backup before converting only the isolated review DB:
+`storage/app/cms-review-before-visual-20261216-060207.sqlite`. Ten review pages now open in the
+visual builder at port 8100, with the matching website on 3100. Previous drafts remain in history;
+the HTTP checks restore their fixtures. Normal local/production databases were not changed.
+The earlier detached-commit preview on localhost:8101 remains separate. Browser visual/staff
+acceptance remains open; no push or deployment was made.
+
+**Release.** Install/release matching website code, run the previously required migrations and
+`php artisan site-pages:restore-visual` explicitly for existing installations. Importing alone
+does not convert an existing form draft. Review/publish visual drafts after checking layouts.

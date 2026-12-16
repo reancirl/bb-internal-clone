@@ -33,6 +33,8 @@ const formatDate = (iso: string | null) => (iso ? format(parseISO(iso), 'MMM d, 
 
 export default function SitePagesIndex({ pages, siteUrl }: PageProps) {
     const [creating, setCreating] = useState(false);
+    const [editor, setEditor] = useState<'builder' | 'content'>('builder');
+    const visiblePages = pages.filter((page) => page.path !== '/website-settings' && page.kind === editor);
 
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
@@ -43,16 +45,37 @@ export default function SitePagesIndex({ pages, siteUrl }: PageProps) {
                     <div>
                         <h1 className="text-foreground text-2xl font-semibold">Website Pages</h1>
                         <p className="text-muted-foreground max-w-2xl text-sm">
-                            Build new website pages from blocks, or edit the words, photos and links of the website's own pages (marked{' '}
-                            <Lock className="inline h-3 w-3" /> design locked). Unpublish a page to bring back the website's built-in version.
+                            Open Home or a service page to drag sections and widgets on the page. Other existing pages use the separate content
+                            editor.
                         </p>
                     </div>
                     <Button className="gap-2" onClick={() => setCreating(true)}>
                         <Plus className="h-4 w-4" />
-                        New page
+                        New drag-and-drop page
                     </Button>
                 </div>
 
+                <div className="flex flex-wrap gap-2" aria-label="Editor type">
+                    <Button
+                        variant={editor === 'builder' ? 'default' : 'outline'}
+                        aria-pressed={editor === 'builder'}
+                        onClick={() => setEditor('builder')}
+                    >
+                        Drag-and-drop pages
+                    </Button>
+                    <Button
+                        variant={editor === 'content' ? 'default' : 'outline'}
+                        aria-pressed={editor === 'content'}
+                        onClick={() => setEditor('content')}
+                    >
+                        Content editors
+                    </Button>
+                </div>
+                <p className="text-muted-foreground text-sm">
+                    {editor === 'builder'
+                        ? 'Click a page title to open the visual canvas. Drag blocks from the left onto the page, then select a block to edit it.'
+                        : 'These pages use forms to change wording, photos and links while keeping their layouts fixed. Home models and shared settings have their own sidebar entries.'}
+                </p>
                 <Card className="overflow-hidden">
                     <div className="overflow-x-auto">
                         <table className="w-full min-w-[40rem] text-sm">
@@ -65,15 +88,17 @@ export default function SitePagesIndex({ pages, siteUrl }: PageProps) {
                                 </tr>
                             </thead>
                             <tbody className="divide-border divide-y">
-                                {pages.length === 0 ? (
+                                {visiblePages.length === 0 ? (
                                     <tr>
                                         <td colSpan={4} className="text-muted-foreground px-6 py-12 text-center">
                                             <LayoutTemplate className="mx-auto mb-2 h-6 w-6" />
-                                            No pages yet. Create one to start building.
+                                            {editor === 'builder'
+                                                ? 'No visual pages yet. Create a drag-and-drop page or import the original templates.'
+                                                : 'No content-editor pages here.'}
                                         </td>
                                     </tr>
                                 ) : (
-                                    pages.map((page) => (
+                                    visiblePages.map((page) => (
                                         <tr key={page.id} className="hover:bg-muted/30">
                                             <td className="px-6 py-3">
                                                 <Link href={route('admin.site-pages.edit', page.id)} className="group block min-w-0">
@@ -82,6 +107,12 @@ export default function SitePagesIndex({ pages, siteUrl }: PageProps) {
                                                     </span>
                                                     <span className="text-muted-foreground flex items-center gap-1 truncate text-xs">
                                                         {page.path}
+                                                        {page.kind === 'builder' && (
+                                                            <span className="inline-flex items-center gap-0.5">
+                                                                {' '}
+                                                                · <LayoutTemplate className="h-3 w-3" /> drag and drop
+                                                            </span>
+                                                        )}
                                                         {page.kind === 'content' && (
                                                             <span className="inline-flex items-center gap-0.5" title="Text, photos and links only">
                                                                 · <Lock className="h-3 w-3" /> design locked
@@ -140,9 +171,10 @@ function NewPageDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (o
             <DialogContent>
                 <form onSubmit={submit} className="space-y-4">
                     <DialogHeader>
-                        <DialogTitle>New website page</DialogTitle>
+                        <DialogTitle>New drag-and-drop page</DialogTitle>
                         <DialogDescription>
-                            The address is where the page appears on the website. Use the address of an existing page to replace it once published.
+                            Create a custom page in the visual builder. Choose an unused address; existing website pages are edited from the page
+                            list.
                         </DialogDescription>
                     </DialogHeader>
                     <div className="space-y-2">
@@ -162,10 +194,10 @@ function NewPageDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (o
                             id="page-path"
                             value={form.data.path}
                             maxLength={150}
-                            placeholder="/services/eifs"
+                            placeholder="/spring-open-house"
                             onChange={(e) => form.setData('path', e.target.value)}
                         />
-                        <p className="text-muted-foreground text-xs">Lower-case words and hyphens, for example /services/eifs.</p>
+                        <p className="text-muted-foreground text-xs">Lower-case words and hyphens, for example /spring-open-house.</p>
                         <InputError message={form.errors.path} />
                     </div>
                     <DialogFooter>

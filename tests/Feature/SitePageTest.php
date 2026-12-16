@@ -382,7 +382,7 @@ class SitePageTest extends TestCase
                 ->missing('media'));
     }
 
-    public function test_the_import_command_adds_every_website_page_as_a_content_draft_and_skips_existing_ones(): void
+    public function test_the_import_command_adds_visual_and_content_drafts_and_skips_existing_ones(): void
     {
         $total = count(SiteContent::definitions());
 
@@ -390,15 +390,15 @@ class SitePageTest extends TestCase
             ->expectsOutputToContain($total.' imported, 0 already there, 0 failed.')
             ->assertSuccessful();
 
-        $this->assertSame(0, SitePage::where('kind', SitePage::KIND_BUILDER)->count());
-        $this->assertSame($total, SitePage::where('kind', SitePage::KIND_CONTENT)->count());
+        $this->assertSame(10, SitePage::where('kind', SitePage::KIND_BUILDER)->count());
+        $this->assertSame($total - 10, SitePage::where('kind', SitePage::KIND_CONTENT)->count());
         $this->assertSame(0, SitePage::published()->count());
 
-        // The home page and the service pages are edited with their design locked (FEAT-018).
+        // Home and the original service pages use the restored visual builder.
         $eifs = SitePage::where('path', '/services/eifs')->firstOrFail();
-        $this->assertTrue($eifs->isContent());
-        $this->assertStringStartsWith('/images/', $eifs->draft['values']['hero']['image']['src']);
-        $this->assertTrue(SitePage::where('path', '/')->firstOrFail()->isContent());
+        $this->assertFalse($eifs->isContent());
+        $this->assertNotEmpty($eifs->draft['content']);
+        $this->assertFalse(SitePage::where('path', '/')->firstOrFail()->isContent());
 
         $this->artisan('site-pages:import')
             ->expectsOutputToContain('0 imported, '.$total.' already there, 0 failed.')

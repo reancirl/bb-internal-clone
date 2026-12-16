@@ -160,11 +160,13 @@ try {
     checks++;
     console.log('PASS cleared text, shared image-description refresh and published-photo protection');
 
-    const homeValues = structuredClone(home.values);
-    const oldQuestion = homeValues.faq.items[0].question;
-    homeValues.faq.items = [];
-    await admin('/admin/site-pages/' + home.id + '/publish', 'POST', { values: homeValues });
-    assert.deepEqual((await (await fetch(internal + '/api/page?path=/')).json()).data.values.faq.items, []);
+    const homeValues = structuredClone(home.data ?? home.values);
+    const homeFaq = home.data ? homeValues.content.find(block => block.type === 'Faq').props : homeValues.faq;
+    const oldQuestion = homeFaq.items[0].question;
+    homeFaq.items = [];
+    await admin('/admin/site-pages/' + home.id + '/publish', 'POST', home.data ? { data: homeValues } : { values: homeValues });
+    const homeFeed = (await (await fetch(internal + '/api/page?path=%2F')).json()).data;
+    assert.deepEqual(home.data ? homeFeed.blocks.find(block => block.type === 'Faq').props.items : homeFeed.values.faq.items, []);
     const emptyFaq = await html('/');
     assert.ok(!emptyFaq.raw.includes(oldQuestion), 'Cleared FAQs must not fall back to defaults');
     checks++;
@@ -212,7 +214,7 @@ try {
     await admin('/admin/site-pages/' + gallery.id + '/unpublish', 'POST', {});
     await admin('/admin/site-pages/' + gallery.id, 'PUT', { values: gallery.values });
     await admin('/admin/site-pages/' + home.id + '/unpublish', 'POST', {});
-    await admin('/admin/site-pages/' + home.id, 'PUT', { values: home.values });
+    await admin('/admin/site-pages/' + home.id, 'PUT', home.data ? { data: home.data } : { values: home.values });
     if (createdPage) await admin('/admin/site-pages/' + createdPage, 'DELETE');
     if (uploaded) await admin('/admin/blog/media/' + uploaded.id, 'DELETE');
 }

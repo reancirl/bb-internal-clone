@@ -38,7 +38,7 @@ class CmsHistory
 
     public static function page(Model $page, string $action): void
     {
-        self::record('page', $page, $action, ['title' => $page->title, 'draft' => $page->draft]);
+        self::record('page', $page, $action, ['kind' => $page->kind, 'title' => $page->title, 'draft' => $page->draft]);
     }
 
     public static function checkImages(array $snapshot): void

@@ -247,3 +247,25 @@ staff can toggle availability and contact wording without editing integration se
 
 Both repositories must be reviewed/released together. Automated local checks do not replace
 responsive visual checks, staff acceptance or verifying publication on the live website.
+
+## D-017 · 2026-12-16 · Restore the original visual pages while retaining newer CMS safeguards
+
+The maintainer preferred the drag-and-drop approach in `ba0f0f4` and explicitly selected:
+"Restore drag-and-drop editing while keeping home models, approvals and bug fixes."
+Fetched `origin/dev-kev` is `a14cda5` and contains no website-builder commits. The original builder
+is on the page-builder branch; `a1a0149` moved its ten built-in pages to content forms.
+
+Restore Home and the nine original service templates as visual drafts without reverting the
+later model/workflow commits. Keep the other content editors and shared settings. Show visual
+pages first and label the separate content-editor tab so users know which editor opens.
+
+The explicit `site-pages:restore-visual` command archives the old form draft with its editor kind,
+increments the editor version and does not change the published snapshot. Public API format is
+derived from the published snapshot, allowing a visual draft alongside published form content.
+History can restore either draft format without changing the current public version. Imports and
+repeated restoration leave existing visual drafts intact. No production database is converted here.
+
+The matching website restores builder rendering on those ten routes and retains current content
+fallbacks. Model placeholders also fill builder metadata, preventing the restored seed's pricing
+or model-count wording from becoming another fixed copy. This is a focused reversal of the editor
+choice, not a rollback of the four later CMS commits or a change to dev-kev/main.

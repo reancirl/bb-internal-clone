@@ -63,6 +63,12 @@ class SitePage extends Model
         return $this->kind === self::KIND_CONTENT;
     }
 
+    /** Draft editor changes do not change the format already published to the website. */
+    public function publishedKind(): string
+    {
+        return array_key_exists('values', $this->published ?? []) ? self::KIND_CONTENT : self::KIND_BUILDER;
+    }
+
     public function isPublished(): bool
     {
         return $this->published_at !== null && $this->published !== null;
