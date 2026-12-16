@@ -2,6 +2,7 @@ import { useConfirm } from '@/components/buffalobuilt/confirm-dialog';
 import { FlashToaster } from '@/components/buffalobuilt/flash-toaster';
 import { CmsHistory } from '@/components/cms/history';
 import InputError from '@/components/input-error';
+import { BlockCard } from '@/components/site-pages/block-card';
 import { SiteUrlContext } from '@/components/site-pages/blocks';
 import { sitePageConfig } from '@/components/site-pages/config';
 import { Badge } from '@/components/ui/badge';
@@ -169,6 +170,7 @@ export default function SitePageEdit({ page, siteUrl }: PageProps) {
                             setDirty(true);
                         }}
                         overrides={{
+                            drawerItem: BlockCard,
                             headerActions: () => (
                                 <div className="flex items-center gap-2">
                                     <Button asChild variant="ghost" size="sm" className="gap-1">

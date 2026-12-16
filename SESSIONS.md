@@ -986,3 +986,62 @@ acceptance remains open; no push or deployment was made.
 **Release.** Install/release matching website code, run the previously required migrations and
 `php artisan site-pages:restore-visual` explicitly for existing installations. Importing alone
 does not convert an existing form draft. Review/publish visual drafts after checking layouts.
+
+## 2026-12-16 · Session 22 · Group CMS navigation into a hierarchy (UX-006)
+
+**Request.** Make the sidebar more professional by grouping CMS tools into a hierarchy.
+
+**Changed.** Added an admin-only collapsible Website CMS parent with Pages, Home Models, Blog Posts,
+Media Library, Site Settings and Publishing Activity. Operations, CRM, analytics and Dev Board keep
+their existing placement. Reused the sidebar/submenu and Radix disclosure components, including
+keyboard activation, expanded-state semantics, active-link aria-current and icon-mode tooltips.
+The CMS parent expands the icon-only sidebar; child links close the mobile drawer. Opening another
+page opens the CMS subtree. Matching uses route boundaries and the most specific URL, preventing
+both Blog Posts/Media Library or CRM/Analytics from appearing selected together. Site Settings keeps
+its menu highlight when redirected into the page editor.
+
+**Validation.** Both changed TSX files pass Prettier and ESLint; `npx tsc --noEmit --incremental false`
+and `npm run build` pass. The new navigation module is served by Vite with 200. Authenticated checks
+confirm Pages, Models, Posts, Media and Activity return 200, with the expected Settings redirect.
+No new tests were added for this reversible navigation-only change. Browser discovery again
+returned no browsers, so actual click/touch/visual acceptance remains pending. The existing 442-test
+backend result is the prior baseline, not a rerun for this UI change. Local servers remain running.
+
+**Scope.** No database, permission, publishing, website-source or editor changes. Work remains
+uncommitted on `fix/FEAT-014-restore-visual-editor`; no push or deployment.
+
+**Maintainer clarification.** Blog is separate from Website CMS. Moved Blog back to its own Admin
+entry; the CMS hierarchy now contains Pages, Home Models, Media Library, Site Settings and Publishing
+Activity. The shared media library still uses its existing /admin/blog/media URL, but selecting it
+highlights Website CMS rather than the independent Blog entry. Blog post editing highlights Blog.
+
+## 2026-12-16 · Session 23 · Make draggable blocks visual (UX-007)
+
+**Request.** Present drag-and-drop blocks visually rather than as plain text. The subsequent request
+for today's task report was treated as a status question while completing this authorized UI work.
+
+**Changed.** Added a reusable BlockCard through Puck's supported drawerItem override. All 28 block
+types have a layout thumbnail, icon, short description and grip cue. SVG illustrations distinguish
+columns, headings/text, photos/video, heroes, split layouts, grids/galleries, checklists, statistics,
+quotes, FAQs, buttons, spacing and closing actions. These are illustrative layouts rather than
+screenshots of saved content. They require no image requests, widget mounting or animation in the
+picker. Puck retains its existing draggable wrapper and insertion behavior. No stored page format,
+website renderer, backend, permissions or publication behavior changed.
+
+**Validation.** TypeScript, ESLint/Prettier on both edited TSX files, Vite production build and
+whitespace checks pass. The new card module returns 200 from the running Vite server. No tests
+were added for this reversible presentation-only change; the prior 442-test backend baseline was
+not rerun. The browser connector was unavailable during the earlier sidebar check, so no actual
+drag, keyboard or visual acceptance is claimed. Local review remains running at 8100/3100.
+
+**Scope.** UI work remains uncommitted with the sidebar changes on the existing restoration branch.
+No database changes, push or deployment.
+
+**Visual-picker follow-up.** The maintainer repeated the request for more visual blocks. The initial
+cards were still embedding Puck's default text-row markup. Replaced that markup with standalone
+larger cards and labels read directly from the component configuration. Hero, image/text and gallery
+previews now use real example website photos with lazy loading; other blocks keep their layout
+diagrams. Previews are decorative for screen readers, photos cannot start native image dragging,
+and Puck's original draggable wrapper stays in charge. TypeScript, targeted lint/format, build and
+HTTP checks for the picker and preview images pass. No actual drag/visual acceptance is claimed.
+Use the current editor on port 8100; the detached original-commit preview on 8101 is unchanged.
