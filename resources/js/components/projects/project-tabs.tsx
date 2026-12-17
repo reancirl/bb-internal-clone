@@ -20,39 +20,70 @@ const TABS: { key: ProjectTab; label: string; route: string; icon: LucideIcon; a
 ];
 
 /**
- * The tab strip shared by every page of a project. Budget and POs are
+ * The tabs shared by every page of a project. Budget and POs are
  * office-only, matching their routes.
+ *
+ * Below `xl` the strip does not fit beside the sidebar and hid the last tabs off-screen, so those
+ * widths get a grid of large tiles with every section visible (UX-010). From `xl` the underlined
+ * strip returns; it wraps rather than scrolls, so no tab is ever out of sight.
  */
 export function ProjectTabs({ projectId, active, className }: { projectId: number; active: ProjectTab; className?: string }) {
     const { auth } = usePage<SharedData>().props;
     const isAdmin = auth.user.role === 'admin';
+    const tabs = TABS.filter((t) => isAdmin || !t.adminOnly);
 
     return (
-        <nav aria-label="Project sections" className={cn('-mx-4 overflow-x-auto border-b px-4 md:-mx-6 md:px-6', className)}>
-            <ul className="flex min-w-max gap-1">
-                {TABS.filter((t) => isAdmin || !t.adminOnly).map((tab) => {
+        <nav aria-label="Project sections" className={className}>
+            <ul className={cn('grid gap-2 xl:hidden', tabs.length > 6 ? 'grid-cols-4 lg:grid-cols-8' : 'grid-cols-3 md:grid-cols-6')}>
+                {tabs.map((tab) => {
                     const Icon = tab.icon;
                     const isActive = tab.key === active;
                     return (
-                        <li key={tab.key}>
+                        <li key={tab.key} className="flex">
                             <Link
                                 href={route(tab.route, projectId)}
                                 prefetch
                                 aria-current={isActive ? 'page' : undefined}
                                 className={cn(
-                                    '-mb-px flex items-center gap-1.5 border-b-2 px-3 py-2.5 text-sm font-medium transition-colors',
+                                    'flex min-h-16 flex-1 flex-col items-center justify-center gap-1 rounded-lg border px-1 py-2 text-center text-xs leading-tight font-medium transition-colors',
                                     isActive
-                                        ? 'border-primary text-foreground'
-                                        : 'text-muted-foreground hover:text-foreground hover:border-border border-transparent',
+                                        ? 'border-primary bg-primary text-primary-foreground shadow-sm'
+                                        : 'bg-card text-foreground hover:bg-muted active:bg-muted',
                                 )}
                             >
-                                <Icon className="h-4 w-4" />
+                                <Icon className="size-5" aria-hidden />
                                 {tab.label}
                             </Link>
                         </li>
                     );
                 })}
             </ul>
+            <div className="-mx-6 hidden border-b px-6 xl:block">
+                <ul className="flex flex-wrap gap-1">
+                    {tabs.map((tab) => {
+                        const Icon = tab.icon;
+                        const isActive = tab.key === active;
+                        return (
+                            <li key={tab.key}>
+                                <Link
+                                    href={route(tab.route, projectId)}
+                                    prefetch
+                                    aria-current={isActive ? 'page' : undefined}
+                                    className={cn(
+                                        '-mb-px flex items-center gap-1.5 border-b-2 px-3 py-2.5 text-sm font-medium transition-colors',
+                                        isActive
+                                            ? 'border-primary text-foreground'
+                                            : 'text-muted-foreground hover:text-foreground hover:border-border border-transparent',
+                                    )}
+                                >
+                                    <Icon className="h-4 w-4" />
+                                    {tab.label}
+                                </Link>
+                            </li>
+                        );
+                    })}
+                </ul>
+            </div>
         </nav>
     );
 }

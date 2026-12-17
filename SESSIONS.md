@@ -1247,4 +1247,8 @@ column count misses it.
 
 Then, at the maintainer's request, the bar's More button was renamed Menu, since finding the menu was the original problem. Playwright: 49 checks pass with the new label.
 
-**Unfinished.** Check UX-009 on a real phone, commit, merge. Then UX-010.
+UX-009 committed as `adf2d7c` at the maintainer's request.
+
+**UX-010, same session.** Branch `fix/UX-010-project-tabs-on-phones` from the UX-009 branch (its row was added there). `ProjectTabs` is shared by all eight project pages, so one component changed: a tile grid below `xl`, the underlined strip from `xl`, now wrapping instead of scrolling. The first version switched at `md`; the 820 px screenshot showed the strip still hid Budget, POs and Selections beside the open sidebar, so the switch moved to `xl` and the scope note was added to the row. `./vendor/bin/phpunit` 485 pass; `tsc`, `eslint`, `prettier --check` clean. Playwright 110 of 112: the two failures are UX-011 (Budget 3 px) and BUG-018 (key warning, confirmed to come only from the POs page).
+
+**Unfinished.** Check UX-009 and UX-010 on a real phone, commit UX-010, merge both. Then UX-011.
