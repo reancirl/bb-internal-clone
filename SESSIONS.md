@@ -1251,4 +1251,10 @@ UX-009 committed as `adf2d7c` at the maintainer's request.
 
 **UX-010, same session.** Branch `fix/UX-010-project-tabs-on-phones` from the UX-009 branch (its row was added there). `ProjectTabs` is shared by all eight project pages, so one component changed: a tile grid below `xl`, the underlined strip from `xl`, now wrapping instead of scrolling. The first version switched at `md`; the 820 px screenshot showed the strip still hid Budget, POs and Selections beside the open sidebar, so the switch moved to `xl` and the scope note was added to the row. `./vendor/bin/phpunit` 485 pass; `tsc`, `eslint`, `prettier --check` clean. Playwright 110 of 112: the two failures are UX-011 (Budget 3 px) and BUG-018 (key warning, confirmed to come only from the POs page).
 
-**Unfinished.** Check UX-009 and UX-010 on a real phone, commit UX-010, merge both. Then UX-011.
+UX-010 committed as `7b7c1fd`.
+
+**UX-011, same session.** Branch `fix/UX-011-button-rows-wrap` from the UX-010 branch. Lead page activity buttons: 2×2 grid on phones, wrapping row from `sm`. Budget header: both rows wrap. Line edits only; both files were off Prettier on `main`. `./vendor/bin/phpunit` 485 pass; `tsc` and `eslint` clean. The sweep script still clicked the panel icon to open the menu, which UX-009 hid on phones; it now taps the bar's Menu button. Swept 34 page visits at 390 px (0 px overflow everywhere) and 360 px: only Website Settings, 28 px, from the site-content editor header and SEO fields, recorded as UX-013 and left to the CMS owner (FEAT-022 in progress).
+
+**New task IDs (UX-011).** UX-013.
+
+**Unfinished.** Check UX-009 to UX-011 on a real phone, commit UX-011, merge. Then UX-012.
