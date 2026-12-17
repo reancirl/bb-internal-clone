@@ -91,6 +91,17 @@
     }
 }
 
+/* Height of the phone bottom bar (UX-009), so page content and floating buttons stay above it.
+   It is 0 unless the bar is on the page and the screen is below `md` (where the bar shows). */
+:root {
+    --bottom-nav-offset: 0px;
+}
+@media (width < 48rem) {
+    body:has([data-mobile-bottom-nav]) {
+        --bottom-nav-offset: calc(4rem + 1px + env(safe-area-inset-bottom));
+    }
+}
+
 :root {
     /* BuffaloBuilt brand palette
        primary   = #0F172A  hsl(222, 47%, 11%)

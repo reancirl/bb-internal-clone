@@ -1208,3 +1208,43 @@ behaviour unchanged. `lead-form-modal.tsx` was not Prettier-clean on `HEAD` (2-s
 edits kept its style instead of reformatting the file. Playwright: 23 checks passed on local
 PostgreSQL. The test lead was deleted through the panel, and the temporary admin was force-deleted.
 New task ID: UX-004.
+
+## 2026-12-17 · Session 25 · Phone navigation (UX-009)
+
+**Asked.** Pulled `origin/main` (PR #6, CMS work, fast-forward to `c058785`); ran `composer install`,
+the 5 pending migrations on the local PostgreSQL database, `npm install` and the suite (485 pass).
+Then the maintainer asked for a better phone experience for staff who are not used to apps,
+starting with the menu: the only way in was the bare panel icon, which people did not recognise.
+Offered a labelled button alone or a bottom bar plus the label; the maintainer chose the bottom bar.
+
+**Changed.** Branch `feat/UX-009-mobile-bottom-nav` from `main`.
+- New `components/buffalobuilt/mobile-bottom-nav.tsx`: phone-only (below `md`) bar with Home,
+  Leads, Projects (`route()` names) and More, which opens the existing mobile menu. The current
+  tab follows the path, so project sub-pages keep Projects current; More is marked on any other page.
+- `app-sidebar-header.tsx`: a labelled "☰ Menu" button below `md`; the panel icon stays on desktop.
+  Header side padding is 16 px on phones (was 24).
+- `app.css`: `--bottom-nav-offset`, 0 unless the bar is on the page below `md` (`body:has(...)`).
+  `AppContent` pads the content column with it, which also shortens the full-height boards
+  (`fitViewport`: CRM pipeline, Dev Board). The feedback button and its panel move up by it.
+- `app-sidebar-layout.tsx` was not Prettier-clean on `main`; formatting it only re-sorted classes.
+
+**Tested.**
+- `./vendor/bin/phpunit`: 485 pass, 3479 assertions. `npx tsc --noEmit` clean.
+- `eslint` and `prettier --check` clean on the changed files.
+- Playwright (cached npx copy, the installed Chromium 1243) against the maintainer's running
+  `composer run dev`, 48 checks at 390×844 as crew and admin and at 1280×800; screenshots checked.
+
+**Found.** A 390 px sweep of the 24 pages in the menu: UX-010 (project tabs run off-screen with no
+cue), UX-011 (lead page 171 px and Budget 3 px too wide from button rows that do not wrap), UX-012
+(fields under 16 px make iPhones zoom: Budget 60, blog editor 2). Also many tap targets under 36 px
+and much text under 13 px, recorded as a note under "Next recommended tasks" rather than an ID.
+The Progress table's 32 Verified is right: BUG-012's row has an escaped `|` in its text, so a naive
+column count misses it.
+
+**New task IDs.** UX-009, UX-010, UX-011, UX-012.
+
+**Follow-up, same session.** The maintainer found the header "☰ Menu" button redundant with More and asked to remove it. The header now shows only the breadcrumbs on phones (the panel icon stays hidden below `md`, desktop-only as before). Playwright rerun: 49 checks pass (the Menu-button checks were replaced by: no menu control in the phone header, More is 91×56, tapping beside the menu closes it). `eslint`, `prettier --check` and `tsc` clean.
+
+Then, at the maintainer's request, the bar's More button was renamed Menu, since finding the menu was the original problem. Playwright: 49 checks pass with the new label.
+
+**Unfinished.** Check UX-009 on a real phone, commit, merge. Then UX-010.

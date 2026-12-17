@@ -9,8 +9,9 @@ interface AppContentProps extends React.ComponentProps<'div'> {
 export function AppContent({ variant = 'header', children, className, ...props }: AppContentProps) {
     if (variant === 'sidebar') {
         // min-w-0 lets the column shrink below its widest child, so wide tables scroll inside their card instead of widening the page.
+        // The bottom padding keeps the last content clear of the phone bottom bar (0 on wider screens).
         return (
-            <SidebarInset className={cn('min-w-0', className)} {...props}>
+            <SidebarInset className={cn('min-w-0 pb-(--bottom-nav-offset)', className)} {...props}>
                 {children}
             </SidebarInset>
         );
