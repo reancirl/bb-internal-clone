@@ -91,6 +91,69 @@
     }
 }
 
+/* Height of the phone bottom bar (UX-009), so page content and floating buttons stay above it.
+   It is 0 unless the bar is on the page and the screen is below `md` (where the bar shows). */
+:root {
+    --bottom-nav-offset: 0px;
+}
+@media (width < 48rem) {
+    body:has([data-mobile-bottom-nav]) {
+        --bottom-nav-offset: calc(4rem + 1px + env(safe-area-inset-bottom));
+    }
+}
+
+/* iPhone Safari zooms the whole page when a field under 16px is tapped (UX-012). Below `md`
+   every typing field gets 16px, whatever its own text-* class says. Unlayered on purpose: it
+   must win over Tailwind's utilities layer. Wider screens keep each field's own size. */
+@media (width < 48rem) {
+    input:not([type='checkbox'], [type='radio'], [type='file'], [type='range'], [type='color'], [type='hidden']),
+    select,
+    textarea {
+        font-size: 16px;
+    }
+}
+
+/* Page editor (Puck) in dark mode (UX-014). Puck ships light colours only, set as tokens in its
+   own `puck-tokens` layer; this unlayered block maps them onto the app's dark palette, so its
+   panels follow the appearance setting like every other page and our header buttons sit on a
+   matching background. The website preview is unaffected: its blocks use only the site-* colours. */
+.dark {
+    --puck-color-surface: var(--card);
+    --puck-color-surface-muted: var(--background);
+    --puck-color-surface-subtle: hsl(222, 40%, 11%);
+    --puck-color-surface-inverse: var(--foreground);
+    --puck-color-text: var(--foreground);
+    --puck-color-text-primary: var(--foreground);
+    --puck-color-text-secondary: hsl(215, 19%, 82%);
+    --puck-color-text-muted: var(--muted-foreground);
+    --puck-color-text-subtle: hsl(215, 15%, 58%);
+    --puck-color-text-disabled: hsl(215, 12%, 48%);
+    --puck-color-text-inverse: var(--background);
+    --puck-color-border: var(--border);
+    --puck-color-border-muted: hsl(222, 30%, 14%);
+    --puck-color-border-hover: hsl(222, 20%, 34%);
+    --puck-color-border-inverse: hsl(222, 20%, 34%);
+    --puck-color-bg-disabled: hsl(222, 30%, 20%);
+    --puck-color-interactive: var(--puck-color-azure-07);
+    --puck-color-interactive-hover: var(--puck-color-azure-08);
+    --puck-color-interactive-active: var(--puck-color-azure-09);
+    --puck-color-interactive-inverse-hover: var(--puck-color-azure-04);
+    --puck-color-interactive-inverse-active: var(--puck-color-azure-03);
+    --puck-color-interactive-soft: color-mix(in srgb, var(--puck-color-azure-05) 16%, transparent);
+    --puck-color-interactive-soft-hover: color-mix(in srgb, var(--puck-color-azure-05) 24%, transparent);
+    --puck-color-interactive-subtle: color-mix(in srgb, var(--puck-color-azure-05) 32%, transparent);
+    --puck-color-interactive-neutral-hover: var(--muted);
+    --puck-color-focus-ring: var(--puck-color-azure-06);
+    --puck-color-selection-border: var(--puck-color-azure-06);
+    /* Greys Puck uses directly (dividers, drag handles, the canvas backdrop), flipped. */
+    --puck-color-grey-05: hsl(215, 15%, 58%);
+    --puck-color-grey-07: hsl(222, 20%, 34%);
+    --puck-color-grey-09: hsl(222, 30%, 18%);
+    --puck-color-grey-10: hsl(222, 30%, 15%);
+    --puck-color-grey-11: hsl(222, 40%, 9%);
+    --puck-color-grey-12: hsl(222, 40%, 8%);
+}
+
 :root {
     /* BuffaloBuilt brand palette
        primary   = #0F172A  hsl(222, 47%, 11%)

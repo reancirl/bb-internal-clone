@@ -130,7 +130,7 @@ export default function ProjectBudget({ project, sections, lines, changeOrders }
               </p>
             </div>
           </div>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-4">
             {lines.length > 0 && (
               <div className="text-right text-sm">
                 <div>
@@ -149,7 +149,7 @@ export default function ProjectBudget({ project, sections, lines, changeOrders }
                 </div>
               </div>
             )}
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               {lines.length > 0 && (
                 <Button variant="outline" className="gap-2" asChild>
                   <a href={`/projects/${project.id}/budget/export`}>

@@ -90,7 +90,8 @@ export default function LeadShow({ lead, activities, users, funnelStages }: Lead
                         </div>
                     </div>
 
-                    <div className="flex gap-2">
+                    {/* Two by two on phones, one row that wraps on wider screens (UX-011). */}
+                    <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap">
                         <Button variant="outline" onClick={() => setModalOpen(true)}>
                             <PhoneCall className="mr-2 h-4 w-4" />
                             Log Call

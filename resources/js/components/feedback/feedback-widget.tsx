@@ -249,7 +249,7 @@ export default function FeedbackWidget() {
                     aria-describedby="feedback-subtext"
                     onAnimationEnd={handlePanelAnimationEnd}
                     className={cn(
-                        'bg-popover text-popover-foreground fill-mode-both fixed right-6 bottom-[88px] z-50 max-h-[calc(100vh-120px)] w-[min(400px,calc(100vw-48px))] origin-bottom-right overflow-y-auto rounded-xl border p-5 shadow-lg duration-200 ease-out motion-reduce:animate-none',
+                        'bg-popover text-popover-foreground fill-mode-both fixed right-6 bottom-[calc(88px+var(--bottom-nav-offset))] z-50 max-h-[calc(100vh-120px-var(--bottom-nav-offset))] w-[min(400px,calc(100vw-48px))] origin-bottom-right overflow-y-auto rounded-xl border p-5 shadow-lg duration-200 ease-out motion-reduce:animate-none',
                         open
                             ? 'animate-in fade-in-0 zoom-in-95 slide-in-from-bottom-2'
                             : 'animate-out fade-out-0 zoom-out-95 slide-out-to-bottom-2 pointer-events-none',
@@ -403,7 +403,7 @@ export default function FeedbackWidget() {
                 aria-expanded={open}
                 aria-controls={PANEL_ID}
                 onClick={() => (open ? close() : openPanel())}
-                className="fixed right-6 bottom-6 z-50 size-13 rounded-full shadow-lg [&_svg:not([class*=size-])]:size-5"
+                className="fixed right-6 bottom-[calc(1.5rem+var(--bottom-nav-offset))] z-50 size-13 rounded-full shadow-lg [&_svg:not([class*=size-])]:size-5"
             >
                 <span className="relative size-5">
                     <Flag

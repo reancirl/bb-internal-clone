@@ -1208,3 +1208,67 @@ behaviour unchanged. `lead-form-modal.tsx` was not Prettier-clean on `HEAD` (2-s
 edits kept its style instead of reformatting the file. Playwright: 23 checks passed on local
 PostgreSQL. The test lead was deleted through the panel, and the temporary admin was force-deleted.
 New task ID: UX-004.
+
+## 2026-12-17 · Session 25 · Phone navigation (UX-009)
+
+**Asked.** Pulled `origin/main` (PR #6, CMS work, fast-forward to `c058785`); ran `composer install`,
+the 5 pending migrations on the local PostgreSQL database, `npm install` and the suite (485 pass).
+Then the maintainer asked for a better phone experience for staff who are not used to apps,
+starting with the menu: the only way in was the bare panel icon, which people did not recognise.
+Offered a labelled button alone or a bottom bar plus the label; the maintainer chose the bottom bar.
+
+**Changed.** Branch `feat/UX-009-mobile-bottom-nav` from `main`.
+- New `components/buffalobuilt/mobile-bottom-nav.tsx`: phone-only (below `md`) bar with Home,
+  Leads, Projects (`route()` names) and More, which opens the existing mobile menu. The current
+  tab follows the path, so project sub-pages keep Projects current; More is marked on any other page.
+- `app-sidebar-header.tsx`: a labelled "☰ Menu" button below `md`; the panel icon stays on desktop.
+  Header side padding is 16 px on phones (was 24).
+- `app.css`: `--bottom-nav-offset`, 0 unless the bar is on the page below `md` (`body:has(...)`).
+  `AppContent` pads the content column with it, which also shortens the full-height boards
+  (`fitViewport`: CRM pipeline, Dev Board). The feedback button and its panel move up by it.
+- `app-sidebar-layout.tsx` was not Prettier-clean on `main`; formatting it only re-sorted classes.
+
+**Tested.**
+- `./vendor/bin/phpunit`: 485 pass, 3479 assertions. `npx tsc --noEmit` clean.
+- `eslint` and `prettier --check` clean on the changed files.
+- Playwright (cached npx copy, the installed Chromium 1243) against the maintainer's running
+  `composer run dev`, 48 checks at 390×844 as crew and admin and at 1280×800; screenshots checked.
+
+**Found.** A 390 px sweep of the 24 pages in the menu: UX-010 (project tabs run off-screen with no
+cue), UX-011 (lead page 171 px and Budget 3 px too wide from button rows that do not wrap), UX-012
+(fields under 16 px make iPhones zoom: Budget 60, blog editor 2). Also many tap targets under 36 px
+and much text under 13 px, recorded as a note under "Next recommended tasks" rather than an ID.
+The Progress table's 32 Verified is right: BUG-012's row has an escaped `|` in its text, so a naive
+column count misses it.
+
+**New task IDs.** UX-009, UX-010, UX-011, UX-012.
+
+**Follow-up, same session.** The maintainer found the header "☰ Menu" button redundant with More and asked to remove it. The header now shows only the breadcrumbs on phones (the panel icon stays hidden below `md`, desktop-only as before). Playwright rerun: 49 checks pass (the Menu-button checks were replaced by: no menu control in the phone header, More is 91×56, tapping beside the menu closes it). `eslint`, `prettier --check` and `tsc` clean.
+
+Then, at the maintainer's request, the bar's More button was renamed Menu, since finding the menu was the original problem. Playwright: 49 checks pass with the new label.
+
+UX-009 committed as `adf2d7c` at the maintainer's request.
+
+**UX-010, same session.** Branch `fix/UX-010-project-tabs-on-phones` from the UX-009 branch (its row was added there). `ProjectTabs` is shared by all eight project pages, so one component changed: a tile grid below `xl`, the underlined strip from `xl`, now wrapping instead of scrolling. The first version switched at `md`; the 820 px screenshot showed the strip still hid Budget, POs and Selections beside the open sidebar, so the switch moved to `xl` and the scope note was added to the row. `./vendor/bin/phpunit` 485 pass; `tsc`, `eslint`, `prettier --check` clean. Playwright 110 of 112: the two failures are UX-011 (Budget 3 px) and BUG-018 (key warning, confirmed to come only from the POs page).
+
+UX-010 committed as `7b7c1fd`.
+
+**UX-011, same session.** Branch `fix/UX-011-button-rows-wrap` from the UX-010 branch. Lead page activity buttons: 2×2 grid on phones, wrapping row from `sm`. Budget header: both rows wrap. Line edits only; both files were off Prettier on `main`. `./vendor/bin/phpunit` 485 pass; `tsc` and `eslint` clean. The sweep script still clicked the panel icon to open the menu, which UX-009 hid on phones; it now taps the bar's Menu button. Swept 34 page visits at 390 px (0 px overflow everywhere) and 360 px: only Website Settings, 28 px, from the site-content editor header and SEO fields, recorded as UX-013 and left to the CMS owner (FEAT-022 in progress).
+
+**New task IDs (UX-011).** UX-013.
+
+UX-011 committed as `b38bfe4`.
+
+**UX-012, same session.** Branch `fix/UX-012-no-zoom-on-fields` from the UX-011 branch. The shared `ui/input` already used 16 px on phones; the misses had their own classes (Budget inline fields, `ui/textarea`). Chose one unlayered `app.css` rule below `md` over editing 140+ fields, so future fields are covered too. Measured field font sizes before and after on 8 pages: phones 0 under 16 px at 390 and 360 px; 1280 px JSON identical to before. `./vendor/bin/phpunit` 485 pass; full sweep 0 zoom fields.
+
+**Local data touched.** Budget fields save on change, so the clipping check's sample typing saved the note "Check with framer" on budget line 1 (project 1, Design Fees). Its money columns were untouched; the note was set back to null. Future checks must not type into autosaving fields. Separately, project 7 gained 91 budget lines at 09:49 the same day; no script here opened project 7 or pressed Generate (the page only generates on that button), so they were left alone and reported to the maintainer.
+
+UX-012 committed as `d24cde0`.
+
+**UX-014, same session.** The maintainer reported that the drag-and-drop page editor stays light in dark mode and that Save draft's label is invisible. Cause: Puck's stylesheet has light tokens only (`@layer puck-tokens { :root }`, no hard-coded colours elsewhere), while our shadcn header buttons follow `html.dark`; the disabled outline button in dark tokens on Puck's white header measured 1.04:1. Fix: one unlayered `.dark { --puck-color-* }` block in `app.css` mapped to the app palette. Branch `fix/UX-014-editor-dark-mode` from the UX-012 branch. Local data had only the Website Settings content page, so a temporary unpublished builder page `/ux014-dark-mode-check` was created for the checks and deleted afterwards (no `cms_revisions` or `site_refreshes` rows written). Puck copies `html.dark` into its preview iframe (as before this change), but the site root paints `bg-site-background`, so the preview looks the same; only Puck's drop-zone outline differs. A one-off React "Invalid hook call" error appeared on the first dark run only, did not recur in five later runs, and is put down to Vite re-optimising after the CSS edit. `./vendor/bin/phpunit` 485 pass; Playwright 20 of 20.
+
+**Found.** BUG-028: the editor page is 36 px taller than the window (Revision history bar above an `h-dvh` editor), present since `bd86f6d`; left for the CMS owner.
+
+**New task IDs (UX-014).** UX-014, BUG-028.
+
+**Unfinished.** Check UX-009 to UX-012 on a real phone (UX-012 on an iPhone) and UX-014 in the browser, commit UX-014, merge. Then UX-013 and BUG-028 with the CMS owner.
