@@ -1257,4 +1257,10 @@ UX-010 committed as `7b7c1fd`.
 
 **New task IDs (UX-011).** UX-013.
 
-**Unfinished.** Check UX-009 to UX-011 on a real phone, commit UX-011, merge. Then UX-012.
+UX-011 committed as `b38bfe4`.
+
+**UX-012, same session.** Branch `fix/UX-012-no-zoom-on-fields` from the UX-011 branch. The shared `ui/input` already used 16 px on phones; the misses had their own classes (Budget inline fields, `ui/textarea`). Chose one unlayered `app.css` rule below `md` over editing 140+ fields, so future fields are covered too. Measured field font sizes before and after on 8 pages: phones 0 under 16 px at 390 and 360 px; 1280 px JSON identical to before. `./vendor/bin/phpunit` 485 pass; full sweep 0 zoom fields.
+
+**Local data touched.** Budget fields save on change, so the clipping check's sample typing saved the note "Check with framer" on budget line 1 (project 1, Design Fees). Its money columns were untouched; the note was set back to null. Future checks must not type into autosaving fields. Separately, project 7 gained 91 budget lines at 09:49 the same day; no script here opened project 7 or pressed Generate (the page only generates on that button), so they were left alone and reported to the maintainer.
+
+**Unfinished.** Check UX-009 to UX-012 on a real phone (UX-012 on an iPhone), commit UX-012, merge. Then UX-013 with the CMS owner.

@@ -102,6 +102,17 @@
     }
 }
 
+/* iPhone Safari zooms the whole page when a field under 16px is tapped (UX-012). Below `md`
+   every typing field gets 16px, whatever its own text-* class says. Unlayered on purpose: it
+   must win over Tailwind's utilities layer. Wider screens keep each field's own size. */
+@media (width < 48rem) {
+    input:not([type='checkbox'], [type='radio'], [type='file'], [type='range'], [type='color'], [type='hidden']),
+    select,
+    textarea {
+        font-size: 16px;
+    }
+}
+
 :root {
     /* BuffaloBuilt brand palette
        primary   = #0F172A  hsl(222, 47%, 11%)
