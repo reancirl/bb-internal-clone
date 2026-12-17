@@ -1263,4 +1263,12 @@ UX-011 committed as `b38bfe4`.
 
 **Local data touched.** Budget fields save on change, so the clipping check's sample typing saved the note "Check with framer" on budget line 1 (project 1, Design Fees). Its money columns were untouched; the note was set back to null. Future checks must not type into autosaving fields. Separately, project 7 gained 91 budget lines at 09:49 the same day; no script here opened project 7 or pressed Generate (the page only generates on that button), so they were left alone and reported to the maintainer.
 
-**Unfinished.** Check UX-009 to UX-012 on a real phone (UX-012 on an iPhone), commit UX-012, merge. Then UX-013 with the CMS owner.
+UX-012 committed as `d24cde0`.
+
+**UX-014, same session.** The maintainer reported that the drag-and-drop page editor stays light in dark mode and that Save draft's label is invisible. Cause: Puck's stylesheet has light tokens only (`@layer puck-tokens { :root }`, no hard-coded colours elsewhere), while our shadcn header buttons follow `html.dark`; the disabled outline button in dark tokens on Puck's white header measured 1.04:1. Fix: one unlayered `.dark { --puck-color-* }` block in `app.css` mapped to the app palette. Branch `fix/UX-014-editor-dark-mode` from the UX-012 branch. Local data had only the Website Settings content page, so a temporary unpublished builder page `/ux014-dark-mode-check` was created for the checks and deleted afterwards (no `cms_revisions` or `site_refreshes` rows written). Puck copies `html.dark` into its preview iframe (as before this change), but the site root paints `bg-site-background`, so the preview looks the same; only Puck's drop-zone outline differs. A one-off React "Invalid hook call" error appeared on the first dark run only, did not recur in five later runs, and is put down to Vite re-optimising after the CSS edit. `./vendor/bin/phpunit` 485 pass; Playwright 20 of 20.
+
+**Found.** BUG-028: the editor page is 36 px taller than the window (Revision history bar above an `h-dvh` editor), present since `bd86f6d`; left for the CMS owner.
+
+**New task IDs (UX-014).** UX-014, BUG-028.
+
+**Unfinished.** Check UX-009 to UX-012 on a real phone (UX-012 on an iPhone) and UX-014 in the browser, commit UX-014, merge. Then UX-013 and BUG-028 with the CMS owner.
